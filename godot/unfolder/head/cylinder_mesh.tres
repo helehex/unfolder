@@ -1,0 +1,13 @@
+[gd_resource type="CylinderMesh" format=3 uid="uid://ccko5mw66f84w"]
+
+[ext_resource type="Material" uid="uid://c6mj8nabbod58" path="res://head/edge_material.tres" id="1_35742"]
+
+[resource]
+material = ExtResource("1_35742")
+top_radius = 0.1
+bottom_radius = 0.0
+height = 1.0
+radial_segments = 5
+rings = 0
+cap_top = false
+cap_bottom = false

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bcmhdrf1pgard"]
+
+[ext_resource type="Script" uid="uid://dn6fx08ah7k6d" path="res://camera/camera.gd" id="1_owddq"]
+[ext_resource type="Script" uid="uid://dp550ypjeje22" path="res://unfolder/unfolder.gd" id="2_j73i5"]
+[ext_resource type="Script" uid="uid://bt5rrcjoa5udq" path="res://unfolder/stats.gd" id="4_j73i5"]
+[ext_resource type="Script" uid="uid://eqmb72ri12es" path="res://unfolder/auto.gd" id="5_v7b77"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owddq"]
+bg_color = Color(0.728972, 0.465103, 0.903232, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+shadow_color = Color(0, 0.0705882, 0.392157, 0.364706)
+shadow_size = 2
+shadow_offset = Vector2(0, 1.15)
+
+[sub_resource type="Theme" id="Theme_j73i5"]
+HSlider/styles/slider = SubResource("StyleBoxFlat_owddq")
+
+[node name="Node3D" type="Node3D" unique_id=280305783]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=416229407]
+transform = Transform3D(0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0.707107, -0.5, 0.5, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1609821671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+script = ExtResource("1_owddq")
+
+[node name="Unfolder" type="Node" parent="." unique_id=1502740550]
+script = ExtResource("2_j73i5")
+
+[node name="Label" type="Label3D" parent="Unfolder" unique_id=2130319423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.65)
+visible = false
+double_sided = false
+text = "0"
+
+[node name="Stats" type="Node" parent="." unique_id=1067634846]
+script = ExtResource("4_j73i5")
+
+[node name="Auto" type="Node" parent="." unique_id=1072891636]
+script = ExtResource("5_v7b77")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=184370602]
+follow_viewport_enabled = true
+
+[node name="Top" type="ColorRect" parent="CanvasLayer" unique_id=1085304560]
+custom_minimum_size = Vector2(0, 26)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Top" unique_id=1453015800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="heads" type="Label" parent="CanvasLayer/Top/HBoxContainer" unique_id=352447203]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "heads:"
+
+[node name="rules" type="Label" parent="CanvasLayer/Top/HBoxContainer" unique_id=1089034469]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "rules:"
+
+[node name="walks" type="Label" parent="CanvasLayer/Top/HBoxContainer" unique_id=331478142]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "walks:"
+
+[node name="Bottom" type="ColorRect" parent="CanvasLayer" unique_id=1737629751]
+custom_minimum_size = Vector2(0, 26)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.513726, 0.47451, 0.419608, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Bottom" unique_id=100772174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AutoToggle" type="CheckButton" parent="CanvasLayer/Bottom/HBoxContainer" unique_id=169729098]
+layout_mode = 2
+
+[node name="AutoSpeed" type="HSlider" parent="CanvasLayer/Bottom/HBoxContainer" unique_id=928300342]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("Theme_j73i5")
+max_value = 1000.0
+value = 500.0

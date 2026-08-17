@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d15u0kakmid4d"]
+
+[ext_resource type="Script" uid="uid://csm6pvwrm7g1h" path="res://head/head.gd" id="1_854iw"]
+[ext_resource type="Shape3D" uid="uid://cpdif64hju1gx" path="res://head/sphere_shape.tres" id="2_854iw"]
+[ext_resource type="SphereMesh" uid="uid://p8lya1fiimrp" path="res://head/sphere_mesh.tres" id="3_40y81"]
+
+[node name="Head 0" type="Node3D" unique_id=2121090681]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+script = ExtResource("1_854iw")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1826057709]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=676124589]
+shape = ExtResource("2_854iw")
+debug_fill = false
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=149139019]
+mesh = ExtResource("3_40y81")
+skeleton = NodePath("")
+
+[connection signal="input_event" from="Body" to="." method="_on_body_input_event"]
+[connection signal="mouse_entered" from="Body" to="." method="_on_body_mouse_entered"]
+[connection signal="mouse_exited" from="Body" to="." method="_on_body_mouse_exited"]

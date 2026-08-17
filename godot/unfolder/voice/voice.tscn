@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfymex4iyepya"]
+
+[ext_resource type="AudioStream" uid="uid://w2vyok7jvl5" path="res://voice/bzz.wav" id="1_tscoj"]
+
+[node name="Voice" type="AudioStreamPlayer3D"]
+stream = ExtResource("1_tscoj")
+volume_db = -30.0
+unit_size = 15.0
