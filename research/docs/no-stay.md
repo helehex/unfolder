@@ -83,7 +83,7 @@ The same five steps do not improve Theorem D's hand start (k ≥ 519) for the ru
 | nodes, origin history | 2 | 3 | 5 | 8 | 18 | 91 | 3318 to 3751 |
 | nodes, all histories | 2 | 3 | 4 to 5 | 7 to 9 | 14 to 29 | 41 to 348 | |
 | longest path from the origin | 1 | 2 | 3 | 6 | 13 | at least 84 | |
-| with stays, same number of steps (G_(k+1), history 0^ω) | 2 | 5 | 12 | 59 | 1189 | at least 565,829 | |
+| with stays, same number of steps (G_(k+1), history 0^ω) | 2 | 5 | 12 | 59 | 1189 | 566,182 to 566,198 | |
 
 Both rules satisfy log₂log₂|G_k| = k + O(1). For the upper bound G'_k ⊆ G_(k+1) gives
 |G'_k| < 2^(2^k). For the lower one, L(64x, 32x) has more than 1024x² nodes, so

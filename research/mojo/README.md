@@ -41,6 +41,9 @@ Tested with Mojo 1.3.0.
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (the slowest: a minute or two) |
 
+The graphs of a history, in code: `history_graph(store, roots)` in `unfolding/store.mojo`.
+Along 0^ω the roots are "0", "00", "000", ... Do not write your own loop.
+
 Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 `unfold` enumerates all paths, so it is practical up to U(G5, r).
