@@ -1,26 +1,37 @@
 # Research notes
 
+The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps the folders.
+
 | Path | Contents |
 | --- | --- |
-| `docs/plan.md` | living plan: what to explore and prove next |
-| `docs/variants.md` | the four variants of the rule |
-| `docs/notation.md` | proposed notation: the rule in one line (not yet chosen) |
-| `docs/structure.md` | categorical and functional forms, and which grammars are ruled out |
-| `docs/storage.md` | the stored format for computed results (`store/`), and its limits |
-| `docs/handoff.md` | where the work stands and what to do next |
-| `docs/working-document.md` | the main write-up with diagrams |
-| `docs/findings.md` | results with their status |
-| `docs/open-questions.md` | open problems |
-| `docs/conventions.md` | notation, terms, diagram style |
-| `docs/references.md` | related work |
-| `docs/literature.md` | what is already known, with sources and overlaps |
-| `src/` | small Python reference implementation and checks |
+| `docs/` | notes; start with [findings](docs/findings.md) and the [plan](docs/plan.md) |
+| `mojo/` | Mojo library, checks and figure programs ([README](mojo/README.md)) |
+| `lean/` | Lean proofs ([README](lean/README.md)) |
+| `experiments/` | programs behind particular claims, named in the notes |
+| `src/` | small Python reference implementation; `make verify` |
 | `search/` | C tools for path-length searches |
-| `mojo/` | Mojo library: unfolding and symmetries |
-| `lean/` | Lean proofs; `lake build` |
-| `experiments/` | programs behind the variant sizes |
-| `mojo-plan.md` | what the Mojo library should grow into |
-| `figures/` | diagrams used by the write-up |
+| `store/` | computed path-length sets ([format](docs/storage.md)) |
+| `figures/` | generated diagrams; do not edit by hand |
 | `archive/` | scratch scripts and TikZ sources, unmaintained |
 
-Run `make verify` here to check the setup. On NixOS, try `nix develop` first.
+## The framework in five lines
+1. A node of G_k is a word of depths. pi deletes the last letter.
+2. One step satisfies P + L = delta_r + z (I + A) P (paths P, lassos L).
+3. U(G, r) is the tree of paths and lassos glued by (end, depth).
+4. A node's children are 1 + the path lengths at its neighbours. Where these have no gaps,
+   two longest-path numbers and a distance give them; that fails at some roots.
+5. Moving origin 01^w: same rule with distances from the leaf root; prepending a letter
+   (Phi) gives the limit.
+
+## Loose ends
+- `findings.md` marks results "proved by hand" where Lean has not checked them. Some older
+  results in the write-up were not re-run; `make verify` covers only what `src/verify.py`
+  asserts.
+- The write-up was exported from a [claude.ai doc](https://claude.ai/artifact/P3uRC3CbG7AkX65bAejdE9);
+  the two do not sync, so edit one. A `.tex` version is wanted eventually. Deferred by the
+  author: whether definitions go in one section or near first use.
+- The symmetry results also have a [write-up with diagrams](https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt).
+- Some older SVGs have no Mojo source yet; their scripts are in `archive/`.
+- `flake.nix` has not been built or tested (on NixOS, try `nix develop`).
+- `../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one
+  more than the deepest depth; its history labels are its own).
