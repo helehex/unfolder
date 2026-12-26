@@ -37,26 +37,75 @@ to the right.
 
 ## Theorem D: rooted, arrows forgotten, any roots
 
-`Lattice.lean` and `Rooted.lean` prove Lemmas 0 to 2 of
-[`rooted-growth.md`](../../docs/rooted-growth.md). Here `Rooted k G` says that `G` is
-G_{k+1} for some choice of roots, and `lattice M H` is L(M, H).
-
-| Lean | statement |
-| --- | --- |
-| `lemma0` | a path whose vertices have many depths lifts to a lattice |
-| `Run.teeth` | Lemma 1: paths of every even length from 4n to 2nH |
-| `lemma2` | from L(M, H) with M ≥ 3H + 8n + 8m to L(2mH, K) with K ≤ 2nH − 4n − 4m, for any root |
-| `theorem_D_of_start` | if every G_{k₀+1} contains L(160, 32), then j steps later every history contains L(80x, 16x), x = 2^(2^j) |
-| `size_of_lattice` | such a graph has at least 640x² vertices |
-
-**The starting case is a hypothesis here.** It is not yet checked by Lean.
+**For every choice of roots, G_{519+j} contains the lattice L(80x, 16x) with
+x = 2^(2^j)**, so |G_{519+j}| ≥ 640 x². This is `theorem_D` and `theorem_D_size`.
+The whole proof is in Lean and needs no computer search: no `native_decide`, no
+certificates. Here `Rooted k G` says that `G` is G_{k+1} for some choice of roots, and
+`lattice M H` is L(M, H).
 
 ```mermaid
 flowchart LR
-  S["every G_(k0+1) contains L(160,32)<br/>(hypothesis)"] --> Q["lemma2 with n = x, m = 3x"]
-  Q --> D["L(80x,16x) gives L(80x²,16x²)"]
-  D --> Q
+  A["G_517 contains a<br/>binary tree of depth 258"] -->|"any root"| B["G_518 contains a<br/>doubled tree of depth 257"]
+  B -->|"any root"| C["G_519 contains<br/>L(160, 32)"]
+  C -->|"lemma2, x = 2"| D["L(320, 64)"]
+  D -->|"x = 4"| E["L(1280, 256) …"]
 ```
 
-The form of Lemma 2 differs a little from the hand proof: the teeth use the full
-height H instead of half of it, so that both sides of the new lattice can be chosen.
+| Lean | statement |
+| --- | --- |
+| `Rooted.increasing` | G_{k+1} contains the binomial tree of order k, whatever the roots |
+| `enter` | a graph with two copies of `C` lets any root reach one copy at its root first |
+| `doubled_of_tree` | unfolding a binary tree gives a doubled tree, for any root |
+| `lattice_of_doubled` | unfolding a doubled tree gives a lattice, for any root |
+| `lemma0` | a path whose vertices have many depths lifts to a lattice |
+| `Run.teeth` | Lemma 1: paths of every even length from 4n to 2nH |
+| `lemma2` | from L(M, H) with M ≥ 3H + 8n + 8m to L(2mH, K) with K ≤ 2nH − 4n − 4m, for any root |
+| `starting_lattice` | every G_519 contains L(160, 32) |
+| `theorem_D` | Theorem D |
+
+### The starting case by hand
+
+**1. Trees are everywhere.** G_k is connected and two-coloured. So for any root, the
+nodes (v, dist v) carry a copy of G_k, and the nodes (v, dist v + 1) add a new leaf at
+every vertex. Adding a leaf at every vertex builds the binomial trees, which contain the
+binary trees.
+
+**2. Enter at the top.** Take the tree one level deeper than needed. It holds two disjoint
+copies, so a root's path into it can be continued to the top of a copy it has not touched.
+From there, depth in the tree is depth in the unfolding.
+
+**3. One unfolding doubles the tree.** Stepping back from a child w·a gives a second copy
+w′ of w, two steps deeper. It is joined to all the children of w.
+
+```mermaid
+flowchart TD
+  w["w"] --- a["w0"]
+  w --- b["w1"]
+  w2["w′"] --- a
+  w2 --- b
+  a --- aa["w00"]
+  a --- ab["w01"]
+```
+
+**4. The doubled tree has many lengths.** Going down one level takes 1 step
+(w → w0), or 3 steps (w → w1 → w′ → w0). So the vertex at depth n on the branch 000… is
+reached with every length n, n+2, …, 3n.
+
+```mermaid
+flowchart LR
+  w["w"] -->|"1 step"| t["w0"]
+  w -.->|"1"| s["w1"] -.->|"2"| c["w′"] -.->|"3"| t
+```
+
+**5. So there is a lattice.** The vertices at depths 96 to 256 on that branch form a path,
+and all of them are reached with the lengths of the right parity from 256 to 288.
+`lemma0` turns this into L(160, 32). The same argument gives L(M, H) of any size from a
+deeper tree.
+
+### Compared with the hand proof
+
+[`rooted-growth.md`](../../docs/rooted-growth.md) gets its starting case from a computer
+search, which gives the much earlier G_9 and the constants 64 and 32. The argument above
+starts at G_519 and is checked from end to end. Lemma 2 also differs a little: the teeth
+use the full height H instead of half of it, so that both sides of the new lattice can be
+chosen.
