@@ -22,10 +22,13 @@ Tested with Mojo 1.3.0.
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
+| `check_figures.mojo` | no figure in `../figures/` has an opaque background |
+| `export_png.mojo` | the transparent PNG of a figure (`make png F=... OUT=...`) |
 | `check_roots.mojo` | checks for [`../docs/shortcut-histories.md`](../docs/shortcut-histories.md) |
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
+| `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (slow: several minutes) |
@@ -51,6 +54,7 @@ texlive-fonts-recommended poppler-utils`).
 | `scene.mojo` | the drawing as circles, paths, edges and text |
 | `tikz.mojo`, `svg.mojo` | output formats |
 | `render.mojo` | writes the TikZ and runs LaTeX |
+| `png.mojo` | PNG copies and the transparency check (needs `librsvg2-bin`, `imagemagick`) |
 
 A new rule adds a way to build a `Step`; a new order goes in `layout.mojo`; a new format
 reads a `Scene`. `history(roots, store)` reads computed results from the store.

@@ -246,13 +246,18 @@ theorem to_corner {M H : Nat} {F : Graph} (φ : Sub (lattice M H) F) (hM : M % 2
   obtain ⟨y', hy'⟩ := sub y
   exact ⟨y', hy.trans hy'⟩
 
-/-- **Lemma 2**, general form. If `G` contains L(M, H) with `M ≥ 3H + 8n + 8m`,
-then U(G, r) contains L(2mH, K) for every root `r` and every
-`K ≤ 2nH − 4n − 4m`. -/
-theorem lemma2 {G : Graph} (s : Symm G) (conn : ∀ u v : G.V, Walk G u v) (r : G.V)
+/-- The paths behind Lemma 2. If `G` contains L(M, H) with `M ≥ 3H + 8n + 8m`,
+then from every root `r` there is a path `q` of `2mH` steps each of whose
+vertices has `K` path lengths, for every `K ≤ 2nH − 4n − 4m`. No step here is
+a stay, so it also serves the rule without stays (`NoStay.lean`). -/
+theorem lemma2_paths {G : Graph} (conn : ∀ u v : G.V, Walk G u v) (r : G.V)
     {M H n m K : Nat} (hM : M % 2 = 0) (hH : H % 2 = 0) (two : 2 ≤ H) (mpos : 1 ≤ m)
-    (kpos : 1 ≤ K) (wide : 3 * H + 8 * n + 8 * m ≤ M) (tall : K + 4 * n + 4 * m ≤ 2 * (n * H))
-    (φ : Sub (lattice M H) G) : Nonempty (Sub (lattice (2 * (m * H)) K) (G.grow r)) := by
+    (wide : 3 * H + 8 * n + 8 * m ≤ M) (tall : K + 4 * n + 4 * m ≤ 2 * (n * H))
+    (φ : Sub (lattice M H) G) : ∃ (a : Nat) (q : Nat → G.V),
+      (∀ i, i < 2 * (m * H) → G.adj (q i) (q (i + 1))) ∧
+      (∀ i j, i ≤ 2 * (m * H) → j ≤ 2 * (m * H) → q i = q j → i = j) ∧
+      (∀ i d, i ≤ 2 * (m * H) → a ≤ d → d < a + K → (d + a + i) % 2 = 0 →
+        (G.at_ r).HasPath (q i) d) := by
   -- enter the lattice by a path that meets it only at its end
   have ⟨z, t, ⟨z', hz⟩, pz, away⟩ : ∃ z t, (∃ x, φ.f x = z) ∧ (G.at_ r).IsPath (z :: t) ∧
       ∀ v ∈ t, ¬ ∃ x, φ.f x = v := by
@@ -276,8 +281,7 @@ theorem lemma2 {G : Graph} (s : Symm G) (conn : ∀ u v : G.V, Walk G u v) (r : 
   have teven : (e + H + 0) % 2 = 0 := by omega
   have tfits : e + H + 4 * m ≤ M := by omega
   let q : Nat → G.V := fun i => ψ.f (target.inLattice teven tfits i)
-  refine lemma0 (G := G.at_ r) s (2 * (m * H)) K (t.length + row + 4 * n + H + 4 * m)
-    (by omega) kpos q ?_ ?_ ?_
+  refine ⟨t.length + row + 4 * n + H + 4 * m, q, ?_, ?_, ?_⟩
   · intro i hi
     exact ψ.adj _ _ (target.inLattice_adj teven tfits i hi)
   · intro i j hi hj h
@@ -325,6 +329,18 @@ theorem lemma2 {G : Graph} (s : Symm G) (conn : ∀ u v : G.V, Walk G u v) (r : 
     rw [gend] at this
     have ed : t.length + (row + 2 * k + δ) = d := by omega
     rwa [ed] at this
+
+/-- **Lemma 2**, general form. If `G` contains L(M, H) with `M ≥ 3H + 8n + 8m`,
+then U(G, r) contains L(2mH, K) for every root `r` and every
+`K ≤ 2nH − 4n − 4m`. -/
+theorem lemma2 {G : Graph} (s : Symm G) (conn : ∀ u v : G.V, Walk G u v) (r : G.V)
+    {M H n m K : Nat} (hM : M % 2 = 0) (hH : H % 2 = 0) (two : 2 ≤ H) (mpos : 1 ≤ m)
+    (kpos : 1 ≤ K) (wide : 3 * H + 8 * n + 8 * m ≤ M) (tall : K + 4 * n + 4 * m ≤ 2 * (n * H))
+    (φ : Sub (lattice M H) G) : Nonempty (Sub (lattice (2 * (m * H)) K) (G.grow r)) := by
+  have ⟨a, q, adj, inj, many⟩ := lemma2_paths conn r hM hH two mpos wide tall φ
+  have mH : 2 * m ≤ m * H := by
+    rw [Nat.mul_comm 2 m]; exact Nat.mul_le_mul_left m two
+  exact lemma0 (G := G.at_ r) s (2 * (m * H)) K a (by omega) kpos q adj inj many
 
 /-! ### Theorem D -/
 

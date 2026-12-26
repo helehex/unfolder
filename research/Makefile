@@ -23,6 +23,7 @@ figures:
 	mojo run -I mojo mojo/draw_picture.mojo
 	mojo run -I mojo mojo/draw_notes.mojo
 	mojo run -I mojo mojo/draw_shortcut.mojo
+	mojo run -I mojo mojo/draw_no_stay.mojo
 	mojo run -I mojo mojo/draw_origin.mojo
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
 
@@ -41,10 +42,17 @@ lengths:
 check-docs:
 	mojo run mojo/check_docs.mojo
 
-check: check-docs
+check-figures:
+	mojo run -I mojo mojo/check_figures.mojo
+
+# Transparent PNG of one figure: make png F=figures/x.svg OUT=/path/x.png
+png:
+	mojo run -I mojo mojo/export_png.mojo $(F) $(OUT)
+
+check: check-docs check-figures
 	mojo run -I mojo mojo/test_unfolding.mojo
 	mojo run -I mojo mojo/test_store.mojo
 	mojo run -I mojo mojo/test_figures.mojo
 	mojo run -I mojo mojo/test_lengths.mojo
 
-.PHONY: check check-docs verify gapfree witness figures draw lengths
+.PHONY: check check-docs check-figures png verify gapfree witness figures draw lengths

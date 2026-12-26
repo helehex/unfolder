@@ -21,6 +21,7 @@ Work is on the branch `research-notes`, under `research/`. Read only what the ta
 | limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md) |
 | the other three variants | [variants](research/docs/variants.md) |
+| unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
@@ -28,8 +29,21 @@ Work is on the branch `research-notes`, under `research/`. Read only what the ta
 
 Code and folder map: [research/README.md](research/README.md).
 
+## Figures
+Every figure, including a copy sent to the author, follows this list
+([conventions](research/docs/conventions.md) has the details):
+
+- [ ] made with the Mojo tool ([mojo](research/mojo/README.md)), not by hand
+- [ ] transparent background, readable on light and dark
+- [ ] small nodes, and smaller text before bigger nodes
+- [ ] wide spacing, every edge easy to follow
+- [ ] birth arrows
+- [ ] dead nodes dashed
+- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`,
+      never exported any other way
+
 ## Commands (run inside `research/`)
-- `make check`      docs links and index, then the Mojo tests
+- `make check`      docs links and index, figure backgrounds, then the Mojo tests
 - `make verify`     quick re-check of the main claims (Python 3, standard library)
 - `make figures`    redraw the figures of the notes (needs LaTeX, see the Mojo README)
 - `cd lean && lake build`   check the proofs
@@ -37,6 +51,7 @@ Code and folder map: [research/README.md](research/README.md).
 Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install mojo`
 (tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
 leanprover/lean4 release on GitHub.
+Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
 
 ## Keeping it tidy
 - A new result goes in `findings.md`, under the weakest link of its proof.
