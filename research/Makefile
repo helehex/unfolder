@@ -54,5 +54,38 @@ check: check-docs check-figures
 	mojo run -I mojo mojo/test_store.mojo
 	mojo run -I mojo mojo/test_figures.mojo
 	mojo run -I mojo mojo/test_lengths.mojo
+	mojo run -I mojo mojo/test_symmetry.mojo
 
-.PHONY: check check-docs check-figures png verify gapfree witness figures draw lengths
+# The slower checks behind claims in the notes (a few minutes). Each run has a
+# time and a memory limit (kB).
+LIMIT = ulimit -d 8000000; timeout 900
+check-all: check verify
+	for p in check_gaps check_symmetry check_gauge check_roots check_shortcut limit_shells; do \
+	  echo "== $$p"; $(LIMIT) mojo run -I mojo mojo/$$p.mojo || exit 1; done
+	# Lean reserves far more memory than it uses, so it gets a time limit only.
+	cd lean && timeout 900 lake build
+
+bench:
+	$(LIMIT) mojo run -I mojo mojo/bench.mojo
+
+# Times this library against that of an earlier commit, on the same machine:
+# make bench-compare BASE=<commit>. Fails when a result differs, or a workload
+# over 50 ms got more than 1.25 times slower.
+BASE = origin/main
+bench-compare:
+	rm -rf build/base && mkdir -p build/base
+	git archive $(BASE) mojo | tar -x -C build/base
+	# Mojo imports from the source file's own folder first, so build a copy there.
+	cp mojo/bench.mojo build/base/mojo/
+	mojo build -I build/base/mojo build/base/mojo/bench.mojo -o build/bench-base
+	mojo build -I mojo mojo/bench.mojo -o build/bench-new
+	$(LIMIT) build/bench-base > build/base.tsv
+	$(LIMIT) build/bench-new > build/new.tsv
+	awk -F'\t' 'NR==FNR { ms[$$1] = $$2; out[$$1] = $$3; next } \
+	  { flag = ""; if ($$3 != out[$$1]) { flag = "RESULT CHANGED"; bad = 1 } \
+	    else if ($$2 > 50 && $$2 > 1.25 * ms[$$1]) { flag = "SLOWER"; bad = 1 } \
+	    else if (ms[$$1] > 50 && ms[$$1] > 1.25 * $$2) flag = "faster"; \
+	    printf "%-18s %8d %8d ms  %s\n", $$1, ms[$$1], $$2, flag } \
+	  END { exit bad }' build/base.tsv build/new.tsv
+
+.PHONY: check-all bench bench-compare check check-docs check-figures png verify gapfree witness figures draw lengths
