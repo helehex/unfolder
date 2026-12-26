@@ -52,8 +52,11 @@
 | --- | --- |
 | Letter rule, assuming gap-free | proved |
 | Gap-free for all 1457 (graph, root) pairs with graph G1..G5 | checked, exhaustive |
-| G6 of 0^w and 01^w: gaps targeted below length 320 | checked, randomised; see note |
-| Unfolding preserves gap-freeness | 2649 random inputs (up to 8 vertices), no counterexample |
+| **Gap-free is false in G6**: lengths 1 and 7 but not 3 or 5 | Lean (`native_decide`); [`gap-free.md`](gap-free.md) |
+| Unfolding does not preserve gap-freeness (domino) | Lean (`native_decide`) |
+| Letter rule fails for a deep root of G6 | Lean (`native_decide`) |
+| 595 of the 1412 G6 have an edge on a cycle but on no square | checked (`mojo/check_gaps.mojo`) |
+| Gap-free from the origin of G6 of 0^w and 01^w: targeted below length 320 | checked, randomised; see note |
 | Not every unfolding is gap-free (U of a hexagon) | checked |
 | Deepest node of G_{k+1} = 1 + longest path of G_k | proved |
 

@@ -1,7 +1,8 @@
 # The Lean core
 
 `lake build` from `research/lean` (Lean 4.33.0, no Mathlib). No `sorry`; the only
-axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`.
+axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, except in
+`Gap.lean`, which also uses `native_decide`.
 
 ```mermaid
 flowchart TD
@@ -19,6 +20,10 @@ flowchart TD
 `history next n` is G_{n+1}. "Rooted" means the history 0^ω: the next root is the
 origin. With another root and arrows kept, only what lies below that root is
 reached, so Theorem A needs this.
+
+`Gap.lean` disproves the gap-free conjecture (`not_gap_free`, `domino_unfolds_to_a_gap`,
+`letter_rule_fails`). It is the one file that uses `native_decide`. See
+[`../../docs/gap-free.md`](../../docs/gap-free.md).
 
 `Detour.lean` has `detour`: each free neighbour along a path of X adds 2 to the length of a
 path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md).

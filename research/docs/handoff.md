@@ -20,7 +20,7 @@ Write-up with diagrams: https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt . Stat
 yet agreed.
 
 ## Suggested next steps
-1. Prove or refute the gap-free conjecture (`open-questions.md`, 1). The letter rule, and any
+1. The gap-free conjecture is false (`gap-free.md`); settle the origin-rooted version. The letter rule, and any
    way of building G7 from longest paths alone, rest on it; the other proved results do not.
 2. Find how the longest path l changes from a word to its children.
 3. Add fast path-length search to the Mojo library (`../mojo/`, `../mojo-plan.md`).

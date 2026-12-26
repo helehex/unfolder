@@ -1,9 +1,8 @@
 # Open questions
 
-1. **Gap-free conjecture.** In every graph of every history, from every root r, are
-   the path lengths from r to each vertex of the form {e, e+2, ..., l}? The exhaustive
-   check used all roots of G1..G5.
-2. Does U preserve gap-freeness for connected two-colourable graphs?
+1. ~~Gap-free conjecture.~~ **False**, first in G6 ([`gap-free.md`](gap-free.md)). Open: is
+   every G_k gap-free from its **origin**?
+2. ~~Does U preserve gap-freeness?~~ **No**: the domino.
 3. How does the longest path l change from a word to its children?
 4. Are the colimits of 0^w along iota and along Phi isomorphic?
 5. Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
