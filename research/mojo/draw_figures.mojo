@@ -9,13 +9,13 @@ generator. The conventions are in docs/conventions.md; a figure that departs
 from one says why on the drawing.
 """
 
-from std.math import sqrt, cos, sin, pi
+from std.math import sqrt
 
 from figures.svg import Svg, num, INK, ORANGE, BLUE, PURPLE, GREEN
-from figures.history import Step, next_step, history
+from figures.history import Step, next_step, history, within, limit_ball
 from unfolding.graph import Graph, unfold
 from unfolding.symmetry import isomorphic
-from unfolding.limit import Ball, one_vertex, next_ball, path_lengths_to, node_depths
+from unfolding.limit import one_vertex, next_ball
 
 
 def f(x: Int) -> Float64:
@@ -221,6 +221,13 @@ def thumb(mut s: Svg, g: Step, x: Float64, y: Float64, dx: Float64, dy: Float64,
         node(s, g, p, v, color, 1.3, False)
 
 
+def step_arrow(mut s: Svg, x: Float64, y1: Float64, y2: Float64):
+    """An unfolding step, drawn double so that it does not look like an edge."""
+    s.line(x - 3, y1, x - 3, y2 - 6, INK, 1.4)
+    s.line(x + 3, y1, x + 3, y2 - 6, INK, 1.4)
+    s.path("M" + num(x - 8) + " " + num(y2 - 9) + "L" + num(x) + " " + num(y2) + "L" + num(x + 8) + " " + num(y2 - 9), INK, 1.4)
+
+
 def rank(g: Step) -> Int:
     return len(g.tail) - g.size() + 1
 
@@ -263,9 +270,9 @@ def space_and_gallery() raises:
     var s = Svg()
     var mid = 450.0
     thumb(s, h[0], mid, 30, 26, 30, 7, INK, 0)
-    s.edge(mid, 30, mid, 80, 9, INK, 1.2, 8)
+    step_arrow(s, mid, 40, 66)
     thumb(s, h[1], mid, 80, 26, 30, 7, INK, 6)
-    s.edge(mid, 112, mid, 160, 6, INK, 1.2, 8)
+    step_arrow(s, mid, 123, 148)
     thumb(s, g3, mid - 13, 162, 26, 34, 7, INK, 6)
     var p3 = Layout(mid - 13, 162, 26, 34, 7)
     for r in range(g3.size()):
@@ -563,9 +570,10 @@ def rule() raises:
     for d in range(5):
         s.text(ux + 222, y0 + dy * f(d) + 4, "depth " + String(d), 12, INK, "start")
     var y = y0 + 4 * dy + 46
-    s.text(20, y, "Colour is the vertex of G where a walk ends (orange here does not mean the copy), so that equal circles in one row visibly become one. Columns on the right: vertices of G.", 13, INK, "start")
-    s.text(20, y + 20, "Arrows point the way walks go. Gluing keeps it small: for G5 the walks number 1,901,900 and the nodes of G6 number 1189.", 13, INK, "start")
-    s.save("figures/rule.svg", Int(ux + 290), Int(y) + 34)
+    s.text(20, y, "Colour is the vertex of G where a walk ends, so equal circles in one row visibly become one. Orange does not mean the copy here.", 13, INK, "start")
+    s.text(20, y + 20, "Columns on the right are vertices of G. Arrows point the way walks go.", 13, INK, "start")
+    s.text(20, y + 40, "Gluing keeps it small: for G5 the walks number 1,901,900 and the nodes of G6 number 1189.", 13, INK, "start")
+    s.save("figures/rule.svg", Int(ux + 290), Int(y) + 54)
 
 
 # Theorem D: the side of the lattice squares.
@@ -634,98 +642,82 @@ def square_theorem():
         print(e)
 
 
-# The limit graph, one ring for each depth.
+# The limit graph: a copy of itself, and the counts that double.
 
 
-def limit_rings() raises:
-    var radius = 8
-    var prev = one_vertex()
-    for r in range(1, radius):
-        prev = next_ball(prev, r)
-    # Stage once more at radius 7 so that its last shell is complete.
-    prev = next_ball(prev, radius - 1)
-    var ball = next_ball(prev, radius)
-    var n = ball.size()
-
-    # A node (v, d) is in the copy when d is the distance of v from the root.
-    var nodes = node_depths(prev, path_lengths_to(prev, radius - 1))
-    var copy = List[Bool]()
-    for d in range(radius + 1):
-        for v in range(prev.size()):
-            if (nodes[v] >> UInt64(d)) & 1:
-                var dist = 0 if v == prev.root else prev.depth[v] + 1
-                copy.append(d == dist)
-
-    var parent = List[Int](length=n, fill=-1)
-    var leaves = List[Int](length=n, fill=0)
-    var counts = List[Int](length=radius + 1, fill=0)
+def limit_copy() raises:
+    var root4 = 0
+    var root5 = 0
+    var small = limit_ball(4, root4)
+    # One more unfolding of the ball of radius 4 is the ball of radius 5.
+    var big = within(next_step(small, root4), 5)
+    for v in range(big.size()):
+        if big.column[v] == root4 and big.depth[v] == 1:
+            root5 = v
     var copies = 0
-    for v in range(n):
-        counts[ball.depth[v]] += 1
-        if copy[v]:
+    for v in range(big.size()):
+        if big.copied[v]:
             copies += 1
-        for i in range(ball.start[v], ball.start[v + 1]):
-            var w = Int(ball.adj[i])
-            if ball.depth[w] == ball.depth[v] - 1 and parent[v] < 0:
-                parent[v] = w
-    for j in range(n):
-        var v = n - 1 - j
-        if leaves[v] == 0:
-            leaves[v] = 1
-        if parent[v] >= 0:
-            leaves[parent[v]] += leaves[v]
-    print("ball of radius", radius, ":", n, " copy:", copies)
-
-    # Angle: each subtree gets a share by its leaves, leaving a wedge for labels.
-    var start = List[Float64](length=n, fill=0.0)
-    var used = List[Float64](length=n, fill=0.0)
-    var angle = List[Float64](length=n, fill=0.0)
-    var wedge = 0.34
-    var full = 2 * pi - wedge
-    start[0] = -pi / 2 + wedge / 2
-    for v in range(n):
-        var span = full * f(leaves[v]) / f(leaves[0])
-        if v > 0:
-            var p = parent[v]
-            start[v] = start[p] + used[p]
-            used[p] += span
-        angle[v] = start[v] + span / 2
-
-    var cx = 500.0
-    var cy = 512.0
-    var ring = 56.0
-    var x = List[Float64]()
-    var y = List[Float64]()
-    for v in range(n):
-        x.append(cx + ring * f(ball.depth[v]) * cos(angle[v]))
-        y.append(cy + ring * f(ball.depth[v]) * sin(angle[v]))
+    print("balls:", small.size(), big.size(), " copy:", copies)
 
     var s = Svg()
-    for d in range(1, radius + 1):
-        s.circle(cx, cy, ring * f(d), INK, 0.6, "2 5")
-    for v in range(n):
-        for i in range(ball.start[v], ball.start[v + 1]):
-            var w = Int(ball.adj[i])
-            if ball.depth[w] != ball.depth[v] + 1:
-                continue
-            var c = copy[v] and copy[w]
-            var tree = parent[w] == v
-            var width = 1.8 if c else 1.0
-            var opacity = 1.0 if tree else 0.18
-            s.edge(x[v], y[v], x[w], y[w], 4.2, ORANGE if c else INK, width, 6.0 if tree else 0.0, "", opacity)
-    for v in range(n):
-        s.circle(x[v], y[v], 4.2, ORANGE if copy[v] else INK, 1.4)
-    s.circle(x[ball.root], y[ball.root], 9, INK, 3)
-    for d in range(radius + 1):
-        s.text(cx + (14.0 if d == 1 else 0.0), cy - ring * f(d) + (-9.0 if d == 0 else 5.0), String(counts[d]), 14, INK, "middle", True)
-    s.text(cx, cy - ring * f(radius) - 18, "nodes at each depth", 13)
-    var base = cy + ring * f(radius) + 30
-    legend_line(s, 40, base, ORANGE, "a copy of the whole ball of radius 7: " + String(copies) + " of " + String(n) + " nodes")
-    legend_ring(s, 520, base, INK, 3, "next root")
-    s.text(40, base + 24, "It holds a copy of itself one step behind, and each ring is about twice the last (growth rate 2, proved).", 14, INK, "start")
-    s.text(40, base + 44, "Depth is the distance from the centre, not downward: a radial tree layout, not columns, and not canonical.", 13, INK, "start")
-    s.text(40, base + 62, "Arrows point away from the centre, not by birth. Faint edges are those left out of the drawn tree.", 13, INK, "start")
-    s.save("figures/limit/rings.svg", 1000, Int(base) + 76)
+    var dx = 36.0
+    var y0 = 92.0
+    var a = Layout(72, y0, dx, 72, 13)
+    var b = Layout(a.x0 + dx * f(small.width() - 1) + 100, y0, dx, 72, 13)
+    for d in range(6):
+        s.text(14, y0 + 72 * f(d) + 4, "depth " + String(d), 12, INK, "start")
+    s.text(a.x0 + dx * f(small.width() - 1) / 2, 28, "radius 4: " + String(small.size()) + " nodes", 16, ORANGE)
+    s.text(b.x0 + dx * f(big.width() - 1) / 2, 28, "radius 5: " + String(big.size()) + " nodes", 16)
+    s.text(b.x0 + dx * f(big.width() - 1) / 2, 50, "column = the node of the left ball with that number", 13)
+    for i in range(small.size()):
+        s.text(b.x0 + dx * f(i), y0 - 22, String(i + 1), 12, ORANGE)
+    for e in range(len(small.tail)):
+        edge(s, small, a, e, ORANGE, 2.0, 8)
+    for e in range(len(big.tail)):
+        var c = big.is_copy_edge(e)
+        edge(s, big, b, e, ORANGE if c else INK, 2.0 if c else 1.0, 8.0 if c else 7.0)
+    for v in range(small.size()):
+        node(s, small, a, v, ORANGE, 3.5 if v == root4 else 1.4, False)
+        s.text(a.x(small, v), a.y(small, v) + 4, String(v + 1), 12, ORANGE)
+    for v in range(big.size()):
+        var c = big.copied[v]
+        node(s, big, b, v, ORANGE if c else INK, 3.5 if v == root5 else 1.4, False)
+        if c:
+            # The copy of node i of the left ball is in column i.
+            s.text(b.x(big, v), b.y(big, v) + 4, String(big.column[v] + 1), 12, ORANGE)
+    var y = y0 + 72 * 5 + 48
+    legend_line(s, 72, y, ORANGE, "the ball of radius 4, and its copy inside the ball of radius 5")
+    legend_ring(s, 500, y, INK, 3.5, "next root")
+    s.save("figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 20)
+
+
+def limit_doubling() raises:
+    var ball = one_vertex()
+    for r in range(1, 11):
+        ball = next_ball(ball, r)
+    # Once more, so that the last shell is complete.
+    ball = next_ball(ball, 10)
+    var counts = List[Int](length=11, fill=0)
+    for v in range(ball.size()):
+        counts[ball.depth[v]] += 1
+    var s = Svg()
+    var unit = 1.4
+    s.text(20, 24, "Nodes at each depth of the limit graph", 16, INK, "start", True)
+    for d in range(11):
+        var y = 56 + 30 * f(d)
+        var w = unit * f(counts[d])
+        s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
+        var box = "M80 " + num(y - 8) + "h" + num(w) + "v16h" + num(-w) + "z"
+        s.path(box, BLUE, 1.6)
+        if d > 0:
+            var twice = 80 + 2 * unit * f(counts[d - 1])
+            s.line(twice, y - 13, twice, y + 13, ORANGE, 2.5)
+        s.text(80 + max(w, 2 * unit * f(counts[max(d - 1, 0)])) + 12, y + 4, String(counts[d]), 13, INK, "start")
+    var y = 56 + 30 * 11 + 12.0
+    s.line(28, y - 12, 28, y + 2, ORANGE, 2.5)
+    s.text(40, y, "twice the depth above: each bar ends close to it (the growth rate is exactly 2, proved)", 13, INK, "start")
+    s.save("figures/limit/doubling.svg", 720, Int(y) + 18)
 
 
 # Section 6.1 of docs/limit.md: down one path, up its copy two steps ahead.
@@ -831,18 +823,19 @@ def words_and_phi() raises:
 
 def letter_rule():
     var s = Svg()
-    s.text(20, 24, "Node 0022 of G4: e = 2, ℓ = 6, M = 8. Each circle d is the node 0022d of G5.", 14, INK, "start")
+    s.text(20, 22, "Node 0022 of G4: e = 2, ℓ = 6, M = 8", 14, INK, "start")
+    s.text(20, 40, "Its column in G5 holds the nodes 0022d.", 13, INK, "start")
     for d in range(2, 9):
-        var x = 250 + 76 * f(d - 2)
-        var y = 70.0 if d % 2 == 0 else 130.0
-        var c = BLUE if d % 2 == 0 else ORANGE
-        s.circle(x, y, 18, c, 2)
-        s.text(x, y + 5, String(d), 14, c)
-    s.text(20, 75, "from neighbours: e, e+2 … M", 13, BLUE, "start")
-    s.text(20, 135, "by a stay: e+1 … ℓ+1", 13, ORANGE, "start")
-    s.text(20, 176, "Across is depth, to line up the two kinds: this is one column of a drawing of G5, laid on its side.", 13, INK, "start")
+        var y = 80 + 52 * f(d - 2)
+        var even = d % 2 == 0
+        var c = BLUE if even else ORANGE
+        s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
+        s.circle(180, y, 23, c, 2)
+        s.text(180, y + 4, "0022" + String(d), 12, c)
+    s.text(214, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
+    s.text(214, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
     try:
-        s.save("figures/letter_rule.svg", 740, 192)
+        s.save("figures/letter_rule.svg", 420, 420)
     except e:
         print(e)
 
@@ -859,7 +852,8 @@ def main() raises:
     lassos()
     rule()
     square_theorem()
-    limit_rings()
+    limit_copy()
+    limit_doubling()
     uturn()
     words_and_phi()
     letter_rule()
