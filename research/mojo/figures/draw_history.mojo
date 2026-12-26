@@ -43,7 +43,7 @@ struct Style(Copyable, Movable):
         self.names = "auto"
         self.size = "auto"
         self.scale = 1.0
-        self.dead = False
+        self.dead = True
         self.arrows = True
         self.first = 1
         self.next_root = ""
@@ -226,14 +226,8 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
             var is_root = g.names[v] == next_root
             found = found or is_root
             any_root = any_root or is_root
-            var colour = String(PURPLE) if dead else String(INK)
-            var dash = String("")
-            if dead:
-                dash = "4 3" if named else "2.5 2"
-            var ring = 1.6 if dead else 1.2
-            if is_root and named:
-                ring = 3.0
-            s.circle(vx, vy, r, colour, ring, dash)
+            var ring = 3.0 if is_root and named else 1.2
+            s.circle(vx, vy, r, INK, ring, "", dead)
             if is_root and not named:
                 s.circle(vx, vy, r + 4, INK, 2.5)
             if named:
@@ -282,8 +276,7 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
         s.text(lx + 22, y, "next root", 13, INK, "start")
         lx += 110
     if any_dead:
-        s.circle(lx + 8, y - 4, 8, PURPLE, 1.6, "4 3")
-        s.text(lx + 22, y, "dead: only lassos end here", 13, INK, "start")
+        s.dead_key(lx, y)
         lx += 210
     right = max(right, lx)
     if lx > left:
