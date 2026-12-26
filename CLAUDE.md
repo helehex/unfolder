@@ -3,12 +3,13 @@
 Read `research/docs/handoff.md` first. It says where the work stands.
 
 Layout: `research/` (notes, reference code, searches) is the active work.
-`legacy/` holds the old Mojo library and the Godot unfolder, set aside for now.
+`legacy/` holds the old Mojo library and the Godot unfolder, kept as reference material.
 
-Do not read or search `legacy/` unless the author asks. `.claude/settings.json`
-denies it to the file tools; keep shell searches out of it too. When the author
-wants to work on it, ask them to remove that rule. Do not rewrite the code in it
-without asking.
+Reading and searching `legacy/` is fine. Never write, edit, move or remove anything
+under it, by file tool or shell. `.claude/settings.json` denies edits and the common
+removal commands, but that is only a backstop: cloud project threads do not apply it,
+and a shell script can get round it. The Mojo code there is outdated (2024, old syntax):
+read it for ideas, and write new code in `research/mojo/`.
 
 ## Project brief
 Explore the computational universe: how complexity emerges from a single vertex.

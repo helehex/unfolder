@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#848a93">
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#848a93"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d2691e"/></marker>
+</defs>
+<text x="20" y="24" font-weight="bold">G3 of the loop-closing rule. Each arrow shows the substep that builds it.</text>
+<text x="190" y="58" text-anchor="middle">a</text><text x="350" y="58" text-anchor="middle">b</text>
+<text x="30" y="84">depth 0</text><text x="30" y="164">depth 1</text><text x="30" y="244">depth 2</text>
+<g fill="none" stroke="#848a93" stroke-width="1.3">
+<path d="M186,87 Q172,120 186,152" marker-end="url(#g)"/>
+<path d="M194,153 Q208,120 194,88" marker-end="url(#g)"/>
+<path d="M198,84 L342,156" marker-end="url(#g)"/>
+<path d="M346,167 Q332,200 346,232" marker-end="url(#g)"/>
+<path d="M354,233 Q368,200 354,168" marker-end="url(#g)"/>
+<path d="M342,164 L198,236" marker-end="url(#g)"/>
+</g>
+<path d="M181,237 C96,200 96,120 181,83" fill="none" stroke="#d2691e" stroke-width="2.2" marker-end="url(#o)"/>
+<g fill="none" stroke="#848a93" stroke-width="1.2">
+<circle cx="190" cy="80" r="8" stroke-width="3"/><circle cx="190" cy="160" r="8"/><circle cx="190" cy="240" r="8"/>
+<circle cx="350" cy="160" r="8"/><circle cx="350" cy="240" r="8"/>
+</g>
+<text x="163" y="124">1</text><text x="209" y="124">1</text><text x="274" y="112">1</text>
+<text x="323" y="204">2</text><text x="369" y="204">2</text><text x="274" y="214">2</text>
+<text x="100" y="164" fill="#d2691e">2</text>
+<text x="20" y="278" font-size="12">Followed forwards, the root (thick ring) needs only arrows that leave it, built at substep 1.</text>
+<text x="20" y="297" font-size="12">Walked both ways, it also needs the orange arrow, built at substep 2: the next step would have to wait.</text>
+</svg>

@@ -119,7 +119,7 @@ flowchart TD
 - **Proved:** everything in `findings.md` marked so, and Theorems A to C. Formalised in Lean:
   monotonicity, Theorems A to C with the growth corollary, and the symmetry lifts.
 - **Checked only:** gap-free (all (graph, root) pairs with graph G1…G5; G6 partly),
-  longest paths 0, 1, 2, 7, 24, ≥357, the two symmetry conjectures, recovery of (G, r).
+  longest paths 0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
 - **Assumed:** gap-free, only where the letter rule is used. No other proved result needs
   it. It matters for *describing and computing* the rooted world, not for its foundations.
 
