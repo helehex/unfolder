@@ -208,7 +208,7 @@ flowchart TD
   [gap-free counterexample](gap-free.md). The last one uses
   `native_decide`, so it also trusts the Lean compiler.
 - **Checked only:** gap-free for all (graph, root) pairs with graph G1…G5, longest paths
-  0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
+  0, 1, 2, 7, 24, 493 (G6 now certified), the two symmetry conjectures, recovery of (G, r).
 - **Assumed:** no proved result rests on gap-freeness. Only the three-number description of
   a node's children needs it, and that now holds root by root: false for some roots, open
   from the origin. It matters for *describing and computing* the rooted world, not for its
@@ -239,7 +239,7 @@ Task numbers are kept from the first version of this list.
 
 | Task | Done when |
 | --- | --- |
-| 4. **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
+| 4. **Fast path-length engine in Mojo.** D(v) on G6 of 0^w settled or its open lengths listed; matches the Python oracle | **done** (2026-12-26, [`path-lengths.md`](path-lengths.md)): longest path 493, no gaps, 9 lengths open, G7 to within 16 nodes |
 | 7. **Gap-free from the origin** (0^ω and 01^ω) | **open, reduced** (2026-12-26, [`gap-origin.md`](gap-origin.md)): prove `Missing`, one unfolding step, tested without a counterexample |
 
 ### Ready now, in order of what they would unlock
@@ -250,7 +250,7 @@ Task numbers are kept from the first version of this list.
 | B | **A grammar with memory.** Turn the squaring lemma into an exact rewriting of pieces (lattice, teeth, entry path). HR grammars are ruled out, so the rule must see more than one edge | a finite set of pieces and a substitution that occurs in every step and settles ℓ_(k+1) ≥ ℓ_k²/3 | a description of G_k at coarse scale; Max's grammar |
 | D | **Write the short note**: one vertex, a spark, three sustaining ingredients, the tame worlds and the wild one | a draft where every claim is proved and cites Lean or a proof | something to show |
 | E | **Exact recursion of the 01^ω limit**, a(n) = 2a(n−1) + (−1)ⁿ ([`limit.md`](limit.md), section 8). Shares its method with task 7 | the blind-alley vertices are reached | the first exact count in a rooted history |
-| F | **Where does tame end?** Done for whole steps: forgetting on any positive fraction of them is doubly exponential ([`ingredients.md`](ingredients.md), 1.2). Cuts by length are settled ([`cuts.md`](cuts.md): any power of the size is enough with a large constant, by hand, re-derived by the audit). Open: a fraction of the arrows within a step, and other memories that forbid paths | growth class as a function of the cut | a transition, if there is one |
+| F | **Where does tame end?** Done for whole steps: forgetting on any positive fraction of them is doubly exponential ([`ingredients.md`](ingredients.md), 1.2). Cuts by length are settled ([`cuts.md`](cuts.md): any power b of the size is enough with a large constant, at rate log2(1+min(b,1)), by hand; audited for b <= 0.618). Open: a fraction of the arrows within a step, and other memories that forbid paths | growth class as a function of the cut | a transition, if there is one |
 
 Also open and independent: symmetry conjectures 1 and 2; is (G, r) recoverable from
 U(G, r); replay and settling criteria; whether a gap survives in later graphs
