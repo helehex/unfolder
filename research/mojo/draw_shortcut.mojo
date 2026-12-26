@@ -3,7 +3,9 @@
 Run from research/: mojo run -I mojo mojo/draw_shortcut.mojo
 """
 
-from figures.svg import Svg, num, INK, ORANGE, BLUE, PURPLE, GREEN
+from unfolding.graph import Graph, unfold, path_lengths
+from figures.scene import Scene, num, INK, ORANGE, BLUE, GREEN
+from figures.render import save
 
 
 def f(x: Int) -> Float64:
@@ -13,7 +15,7 @@ def f(x: Int) -> Float64:
 def reduction() raises:
     """G with a Hamiltonian path r -> t, the pendant vertex t', and the node
     (t', n+1) at the end of the lifted path."""
-    var s = Svg()
+    var s = Scene()
     # Left: G' = G + t'. Vertices 0 .. 4 on a row, chord 0-2 above, t' = 5 at the end.
     var gx = List[Float64]()
     var gy = List[Float64]()
@@ -64,12 +66,12 @@ def reduction() raises:
     s.text(x0 + 40.0 * 5 + 20, y0 + 34.0 * 5 + 4, "(t', 6) is a node", 12, BLUE, "start")
     s.text(x0 + 40.0 * 5 + 20, y0 + 34.0 * 5 + 20, "iff K has a Hamiltonian path", 12, BLUE, "start")
     s.text(x0 - 20, y0 + 34.0 * 6 + 40, "arrows: birth direction (depth increases)", 12, INK, "start")
-    s.save("figures/shortcut/reduction.svg", 900, 330)
+    save(s, "figures/shortcut/reduction.svg", 900, 330)
 
 
 def cost() raises:
     """What the naive method pays, on a log scale: nodes, paths, width."""
-    var s = Svg()
+    var s = Scene()
     var names = ["G3", "G4", "G5", "G6"]
     var nodes = [0.70, 1.08, 1.77, 3.08]
     var paths = [0.70, 1.51, 5.74, 22.0]
@@ -95,9 +97,43 @@ def cost() raises:
     s.text(x0 + 112, 48, "paths (G6: Knuth estimate)", 12, INK, "start")
     s.circle(x0 + 290, 44, 5, GREEN, 2.0)
     s.text(x0 + 302, 48, "width (greedy bound)", 12, INK, "start")
-    s.save("figures/shortcut/cost.svg", 520, 340)
+    save(s, "figures/shortcut/cost.svg", 520, 340)
+
+
+def zones() raises:
+    """Distance e and longest path l of every node of G5 (history 0^w, root = origin)."""
+    var g = Graph(1)
+    for _ in range(3):
+        g = unfold(g, 0).graph.copy()
+    var u = unfold(g, 0)
+    var lengths = path_lengths(u.graph, 0)
+    var s = Scene()
+    var x0 = 70.0
+    var yb = 330.0
+    var sc = 11.0
+    s.text(30, 26, "G5 of 0^w: distance e (the last letter) and longest path l of each node", 14, INK, "start", True)
+    s.line(x0, yb, x0 + 14 * sc * 1.4, yb, INK, 1.2)
+    s.line(x0, yb, x0, yb - 25 * sc, INK, 1.2)
+    # l = e and l = 2e - 2
+    s.line(x0, yb, x0 + 12 * sc * 1.4, yb - 12 * sc, INK, 1.0, "4 4")
+    s.line(x0 + 1 * sc * 1.4, yb, x0 + 13 * sc * 1.4, yb - 24 * sc, ORANGE, 1.6)
+    s.text(x0 + 13 * sc * 1.4 + 6, yb - 24 * sc + 4, "l = 2e - 2", 12, ORANGE, "start")
+    s.text(x0 + 12 * sc * 1.4 + 6, yb - 12 * sc + 4, "l = e", 12, INK, "start")
+    for t in range(0, 25, 5):
+        s.text(x0 - 8, yb - f(t) * sc + 4, String(t), 12, INK, "end")
+    for t in range(0, 14, 2):
+        s.text(x0 + f(t) * sc * 1.4, yb + 18, String(t), 12)
+    s.text(x0 + 7 * sc * 1.4, yb + 38, "e: distance from the origin, the last letter of the word", 12)
+    for v in range(u.graph.size()):
+        var l = -1
+        for d in range(u.graph.size()):
+            if lengths[v][d]:
+                l = d
+        s.circle(x0 + f(u.depth[v]) * sc * 1.4, yb - f(l) * sc, 3.2, BLUE, 1.6)
+    save(s, "figures/shortcut/zones.svg", 640, 400)
 
 
 def main() raises:
     reduction()
     cost()
+    zones()

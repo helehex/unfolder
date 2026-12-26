@@ -140,5 +140,7 @@ flowchart TD
    give long paths cheaply in G∞; if they gave all of D(v) there, membership along 01^ω would
    be polynomial in the word. That is the exact recursion of task E.
 
+Part 2, on roots as input, explicit unfoldings and easy vertices: [`shortcut-histories.md`](shortcut-histories.md).
+
 Code: [`../mojo/check_shortcut.mojo`](../mojo/check_shortcut.mojo), figures
 [`../mojo/draw_shortcut.mojo`](../mojo/draw_shortcut.mojo).
