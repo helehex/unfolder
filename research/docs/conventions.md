@@ -46,8 +46,9 @@ A spring (force-directed) layout is another option. It has no columns and is not
 canonical, so say so on the drawing and show depth by number or colour.
 
 Draw arrows unless there is a reason not to. A figure that departs from a convention
-says why on the drawing or in its caption. `mojo/draw_figures.mojo` draws the figures of
-the working document, and those added since for other notes.
+says why on the drawing or in its caption. Figures are TikZ written by Mojo: `mojo/draw.mojo` draws any history, and
+`mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). The general
+drawings mark dead nodes, when asked, with a dashed purple ring.
 
 ### Colours
 Diagrams have a transparent background and must read on both light and dark pages

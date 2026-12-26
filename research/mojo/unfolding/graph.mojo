@@ -44,6 +44,9 @@ struct Unfolding(Movable):
     var copy: List[Bool]
     """True on the first node over each vertex, (v, dist(r, v)). When G is
     two-colourable these nodes form a copy of G."""
+    var alive: List[Bool]
+    """True when a self-avoiding path ends on the node. The rest are dead:
+    only lassos end there."""
 
 
 def _walk(g: Graph, v: Int, d: Int, mut used: List[Bool], mut seen: List[List[Bool]]):
@@ -113,4 +116,9 @@ def unfold(g: Graph, r: Int) -> Unfolding:
             met[vertex[i]] = True
             copy[i] = True
 
-    return Unfolding(h^, vertex^, depth^, copy^)
+    var alive = List[Bool](length=len(vertex), fill=False)
+    for i in range(len(vertex)):
+        if depth[i] < n:
+            alive[i] = lengths[vertex[i]][depth[i]]
+
+    return Unfolding(h^, vertex^, depth^, copy^, alive^)
