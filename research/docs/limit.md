@@ -171,7 +171,7 @@ Then U(X) has a path of length 2D + 2 − d from its origin to (q_d, d):
 Proof. The edges exist by the rule, going down p, turning, and going up q. Two nodes could
 only coincide at the same depth, and there p and q differ. ∎
 
-In G∞ there is a ready-made partner for every path. The gateway copy w is reached in 4 steps,
+In G∞ there is a ready-made partner for every path. The gateway w is reached in 4 steps,
 and also in 6 by way of two vertices beside it. So a long path q through w at index 4 has a
 copy q̂ that runs two steps late, q̂_j = q_(j−2). A path never repeats a vertex, so
 q_(j−2) ≠ q_j: **every long path stays apart from its own late copy.** (For q through w at
@@ -210,8 +210,9 @@ flowchart LR
   w6 --- D
 ```
 
-Yet b itself seems to have every length (searched up to 79), by going far out and coming back.
-So (b, d) is a vertex of G∞ for large d, and the theorem says nothing about its longer paths.
+Yet b itself seems to have every length (searched below 200), by going far out and coming back.
+If so, (b, d) is a vertex of G∞ for every even d ≥ 6, and for large d the theorem says nothing
+about its longer paths.
 **The exact missing statement:** for u on no long path at index d, (u, d) still has paths of
 every length d+1+2k. Such a path cannot be a lift along u. It must reach (u, d) from a
 neighbour.
@@ -244,4 +245,4 @@ length at least **2L − 4**.
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
    about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.
 
-Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.
+Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first and the U-turn; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.

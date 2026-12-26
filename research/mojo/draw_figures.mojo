@@ -728,6 +728,50 @@ def limit_rings() raises:
     s.save("figures/limit/rings.svg", 1000, Int(base) + 76)
 
 
+# Section 6.1 of docs/limit.md: down one path, up its copy two steps ahead.
+
+
+def uturn() raises:
+    var d = 6
+    var deep = 10
+
+    def x(i: Int) -> Float64:
+        return 190 + 62 * f(i - 4)
+
+    def y(k: Int) -> Float64:
+        return 140 + 44 * f(k - 6)
+
+    var s = Svg()
+    s.text(20, 24, "A longer path to the same node: go down the late copy, come back up the early one", 14, INK, "start")
+    s.text(24, 58, "depth", 12)
+    for i in range(4, deep + 1):
+        s.text(x(i), 58, "q" + String(i), 12)
+    for k in range(6, deep + 2):
+        s.text(24, y(k) + 4, String(k))
+
+    # The late copy is at (q(j - 2), j), the path itself at (q(j), j).
+    s.text(x(4) - 70, y(6) - 58, "from ℓ, two steps late", 13, ORANGE)
+    s.edge(x(4) - 62, y(6) - 46, x(4), y(6), 6, ORANGE, 2.2)
+    for j in range(6, deep):
+        s.edge(x(j - 2), y(j), x(j - 1), y(j + 1), 6, ORANGE, 2.2)
+    s.edge(x(deep - 2), y(deep), x(deep - 1), y(deep + 1), 6, ORANGE, 2.2)
+    s.edge(x(deep - 1), y(deep + 1), x(deep), y(deep), 6, BLUE, 2.2)
+    for j in range(deep, d, -1):
+        s.edge(x(j), y(j), x(j - 1), y(j - 1), 6, BLUE, 2.2)
+    for j in range(6, deep + 1):
+        s.circle(x(j - 2), y(j), 6, INK, 1.4)
+        s.circle(x(j), y(j), 6, INK, 1.4)
+    s.circle(x(deep - 1), y(deep + 1), 6, INK, 1.4)
+    s.circle(x(d), y(d), 11, PURPLE, 2.5)
+    s.text(x(d) + 16, y(d) + 4, "the target (q6, 6)", 13, PURPLE, "start")
+    s.text(x(deep - 1) + 14, y(deep + 1) + 5, "turn", 13, INK, "start")
+
+    var base = y(deep + 1) + 45
+    s.text(20, base, "Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.", 13, INK, "start")
+    s.text(20, base + 20, "Turning deeper makes the path as long as you like, in steps of 2.", 13, INK, "start")
+    s.save("figures/limit/uturn.svg", 760, Int(base) + 34)
+
+
 # Small figures of section 11.
 
 
@@ -816,5 +860,6 @@ def main() raises:
     rule()
     square_theorem()
     limit_rings()
+    uturn()
     words_and_phi()
     letter_rule()

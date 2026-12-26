@@ -257,37 +257,6 @@ def spring(radius=8):
     svg("spring.svg", W, 915, body)
 
 
-def uturn(d=6, D=10):
-    """Down one path, up its copy that runs two steps ahead."""
-    X = lambda i: 70 + 62 * i
-    Y = lambda k: 140 + 44 * (k - 6)
-    body = [text(20, 24, "A longer path to the same node: go down the late copy, come back up the early one",
-                 anchor="start", size=14)]
-    body += [text(X(i), 58, f"q{i}", size=12) for i in range(4, D + 1)]
-    body += [text(24, Y(k) + 4, k) for k in range(6, D + 2)]
-    body.append(text(24, 58, "depth", size=12))
-    down = [(X(j - 2), Y(j)) for j in range(6, D + 1)]
-    turn = (X(D - 1), Y(D + 1))
-    up = [(X(j), Y(j)) for j in range(D, d - 1, -1)]
-    start = (X(4) - 62, Y(6) - 46)
-    body.append(arrow(start, down[0], ORANGE, 2.2, 7))
-    body.append(text(start[0] - 4, start[1] - 10, "from ℓ, two steps late", ORANGE, "start"))
-    path = down + [turn]
-    body += [arrow(p, q, ORANGE, 2.2, 7) for p, q in zip(path, path[1:])]
-    path = [turn] + up
-    body += [arrow(p, q, BLUE, 2.2, 7) for p, q in zip(path, path[1:])]
-    body += [node(p, INK, 6) for p in down + [turn] + up]
-    body.append(node(up[-1], PURPLE, 11, 2.5))
-    body.append(text(up[-1][0] + 16, up[-1][1] + 4, f"the target (q{d}, {d})", PURPLE, "start"))
-    body.append(text(turn[0] + 14, turn[1] + 5, "turn", anchor="start"))
-    y = Y(D + 1) + 45
-    body.append(text(20, y, "Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.",
-                     anchor="start"))
-    body.append(text(20, y + 20, "Turning deeper makes the path as long as you like, in steps of 2.", anchor="start"))
-    svg("uturn.svg", 760, y + 34, body)
-
-
-uturn()
 whole()
 spring()
 seed()

@@ -1,46 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="439" viewBox="0 0 760 439" font-family="sans-serif" font-size="13">
-<defs><marker id="a848a93" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#848a93"/></marker><marker id="ad2691e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#d2691e"/></marker><marker id="a2f81f7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#2f81f7"/></marker></defs>
-<text x="20" y="24" fill="#848a93" text-anchor="start" font-size="14">A longer path to the same node: go down the late copy, come back up the early one</text>
-<text x="318" y="58" fill="#848a93" text-anchor="middle" font-size="12">q4</text>
-<text x="380" y="58" fill="#848a93" text-anchor="middle" font-size="12">q5</text>
-<text x="442" y="58" fill="#848a93" text-anchor="middle" font-size="12">q6</text>
-<text x="504" y="58" fill="#848a93" text-anchor="middle" font-size="12">q7</text>
-<text x="566" y="58" fill="#848a93" text-anchor="middle" font-size="12">q8</text>
-<text x="628" y="58" fill="#848a93" text-anchor="middle" font-size="12">q9</text>
-<text x="690" y="58" fill="#848a93" text-anchor="middle" font-size="12">q10</text>
-<text x="24" y="144" fill="#848a93" text-anchor="middle" font-size="13">6</text>
-<text x="24" y="188" fill="#848a93" text-anchor="middle" font-size="13">7</text>
-<text x="24" y="232" fill="#848a93" text-anchor="middle" font-size="13">8</text>
-<text x="24" y="276" fill="#848a93" text-anchor="middle" font-size="13">9</text>
-<text x="24" y="320" fill="#848a93" text-anchor="middle" font-size="13">10</text>
-<text x="24" y="364" fill="#848a93" text-anchor="middle" font-size="13">11</text>
-<text x="24" y="58" fill="#848a93" text-anchor="middle" font-size="12">depth</text>
-<line x1="261.6" y1="98.2" x2="312.4" y2="135.8" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<text x="252" y="84" fill="#d2691e" text-anchor="start" font-size="13">from ℓ, two steps late</text>
-<line x1="323.7" y1="144.1" x2="374.3" y2="179.9" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<line x1="385.7" y1="188.1" x2="436.3" y2="223.9" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<line x1="447.7" y1="232.1" x2="498.3" y2="267.9" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<line x1="509.7" y1="276.1" x2="560.3" y2="311.9" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<line x1="571.7" y1="320.1" x2="622.3" y2="355.9" stroke="#d2691e" stroke-width="2.2" opacity="1.0" marker-end="url(#ad2691e)"/>
-<line x1="633.7" y1="355.9" x2="684.3" y2="320.1" stroke="#2f81f7" stroke-width="2.2" opacity="1.0" marker-end="url(#a2f81f7)"/>
-<line x1="684.3" y1="311.9" x2="633.7" y2="276.1" stroke="#2f81f7" stroke-width="2.2" opacity="1.0" marker-end="url(#a2f81f7)"/>
-<line x1="622.3" y1="267.9" x2="571.7" y2="232.1" stroke="#2f81f7" stroke-width="2.2" opacity="1.0" marker-end="url(#a2f81f7)"/>
-<line x1="560.3" y1="223.9" x2="509.7" y2="188.1" stroke="#2f81f7" stroke-width="2.2" opacity="1.0" marker-end="url(#a2f81f7)"/>
-<line x1="498.3" y1="179.9" x2="447.7" y2="144.1" stroke="#2f81f7" stroke-width="2.2" opacity="1.0" marker-end="url(#a2f81f7)"/>
-<circle cx="318.0" cy="140.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="380.0" cy="184.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="442.0" cy="228.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="504.0" cy="272.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="566.0" cy="316.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="628.0" cy="360.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="690.0" cy="316.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="628.0" cy="272.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="566.0" cy="228.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="504.0" cy="184.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="442.0" cy="140.0" r="6" fill="none" stroke="#848a93" stroke-width="1.4"/>
-<circle cx="442.0" cy="140.0" r="11" fill="none" stroke="#a371f7" stroke-width="2.5"/>
-<text x="458" y="144" fill="#a371f7" text-anchor="start" font-size="13">the target (q6, 6)</text>
-<text x="642" y="365" fill="#848a93" text-anchor="start" font-size="13">turn</text>
-<text x="20" y="405" fill="#848a93" text-anchor="start" font-size="13">Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.</text>
-<text x="20" y="425" fill="#848a93" text-anchor="start" font-size="13">Turning deeper makes the path as long as you like, in steps of 2.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 439" width="760" height="439" font-family="sans-serif">
+<text x="20.0" y="24.0" font-size="14" fill="#848a93" text-anchor="start">A longer path to the same node: go down the late copy, come back up the early one</text>
+<text x="24.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">depth</text>
+<text x="190.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q4</text>
+<text x="252.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q5</text>
+<text x="314.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q6</text>
+<text x="376.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q7</text>
+<text x="438.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q8</text>
+<text x="500.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q9</text>
+<text x="562.0" y="58.0" font-size="12" fill="#848a93" text-anchor="middle">q10</text>
+<text x="24.0" y="144.0" font-size="13" fill="#848a93" text-anchor="middle">6</text>
+<text x="24.0" y="188.0" font-size="13" fill="#848a93" text-anchor="middle">7</text>
+<text x="24.0" y="232.0" font-size="13" fill="#848a93" text-anchor="middle">8</text>
+<text x="24.0" y="276.0" font-size="13" fill="#848a93" text-anchor="middle">9</text>
+<text x="24.0" y="320.0" font-size="13" fill="#848a93" text-anchor="middle">10</text>
+<text x="24.0" y="364.0" font-size="13" fill="#848a93" text-anchor="middle">11</text>
+<text x="120.0" y="82.0" font-size="13" fill="#d2691e" text-anchor="middle">from ℓ, two steps late</text>
+<path d="M132.8 97.6L185.2 136.4" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M185.2 136.4L176.6 134.5L180.9 128.8z" fill="#d2691e"/>
+<path d="M194.9 143.5L247.1 180.5" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M247.1 180.5L238.5 178.8L242.7 173.0z" fill="#d2691e"/>
+<path d="M256.9 187.5L309.1 224.5" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M309.1 224.5L300.5 222.8L304.7 217.0z" fill="#d2691e"/>
+<path d="M318.9 231.5L371.1 268.5" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M371.1 268.5L362.5 266.8L366.7 261.0z" fill="#d2691e"/>
+<path d="M380.9 275.5L433.1 312.5" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M433.1 312.5L424.5 310.8L428.7 305.0z" fill="#d2691e"/>
+<path d="M442.9 319.5L495.1 356.5" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M495.1 356.5L486.5 354.8L490.7 349.0z" fill="#d2691e"/>
+<path d="M504.9 356.5L557.1 319.5" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<path d="M557.1 319.5L552.7 327.0L548.5 321.2z" fill="#2f81f7"/>
+<path d="M557.1 312.5L504.9 275.5" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<path d="M504.9 275.5L513.5 277.2L509.3 283.0z" fill="#2f81f7"/>
+<path d="M495.1 268.5L442.9 231.5" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<path d="M442.9 231.5L451.5 233.2L447.3 239.0z" fill="#2f81f7"/>
+<path d="M433.1 224.5L380.9 187.5" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<path d="M380.9 187.5L389.5 189.2L385.3 195.0z" fill="#2f81f7"/>
+<path d="M371.1 180.5L318.9 143.5" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<path d="M318.9 143.5L327.5 145.2L323.3 151.0z" fill="#2f81f7"/>
+<circle cx="190.0" cy="140.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="314.0" cy="140.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="252.0" cy="184.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="376.0" cy="184.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="314.0" cy="228.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="438.0" cy="228.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="376.0" cy="272.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="500.0" cy="272.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="438.0" cy="316.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="562.0" cy="316.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="500.0" cy="360.0" r="6.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="314.0" cy="140.0" r="11.0" fill="none" stroke="#a371f7" stroke-width="2.5"/>
+<text x="330.0" y="144.0" font-size="13" fill="#a371f7" text-anchor="start">the target (q6, 6)</text>
+<text x="514.0" y="365.0" font-size="13" fill="#848a93" text-anchor="start">turn</text>
+<text x="20.0" y="405.0" font-size="13" fill="#848a93" text-anchor="start">Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.</text>
+<text x="20.0" y="425.0" font-size="13" fill="#848a93" text-anchor="start">Turning deeper makes the path as long as you like, in steps of 2.</text>
 </svg>
