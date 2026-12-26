@@ -30,4 +30,12 @@ figures:
 draw:
 	mojo run -I mojo mojo/draw.mojo $(H)
 
-.PHONY: verify gapfree witness figures draw
+check-docs:
+	mojo run mojo/check_docs.mojo
+
+check: check-docs
+	mojo run -I mojo mojo/test_unfolding.mojo
+	mojo run -I mojo mojo/test_store.mojo
+	mojo run -I mojo mojo/test_figures.mojo
+
+.PHONY: check check-docs verify gapfree witness figures draw
