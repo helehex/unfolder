@@ -5,7 +5,7 @@ Run: mojo run -I mojo mojo/test_figures.mojo
 
 from figures.history import history
 from figures.layout import lex_order, span_order, span, spring, max_span, row_height, columns, grazes
-from figures.scene import segments
+from figures.scene import segments, label_size, NODE
 from figures.tikz import escape
 from figures.draw_history import Style, draw_history
 
@@ -56,6 +56,10 @@ def main() raises:
     var seg = segments("M1.0 2.0l3.0 -4.0h1.0Q0.0 0.0 6.0 6.0z")
     check(len(seg) == 5 and seg[1].p[0] == 4.0 and seg[1].p[1] == -2.0, "path data")
     check(escape("a_b · ℓ") == "a\\_b $\\cdot$ $\\ell$", "escaping")
+
+    # One size of node, whatever the length of the name in it.
+    check(label_size("0", NODE) > label_size("01100", NODE), "longer names, smaller text")
+    check(0.556 * 5 * label_size("01100", NODE) <= 2 * NODE, "five letters fit")
 
     var picture = draw_history(h, roots, Style())
     check(picture.width > 0 and len(picture.scene.items) > 100, "a picture")

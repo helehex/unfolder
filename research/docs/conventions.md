@@ -33,6 +33,17 @@
 ## Diagrams
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. Thick ring: next root.
+
+Edges matter more than nodes, so:
+
+- **Nodes are small and one size across a picture** (radius 11 with a name inside, 4 without).
+  A longer name gets smaller text, never a bigger node. Past 6 letters or 80 nodes, drop the
+  names and head the columns instead, or set the name beside the node.
+- **Space nodes so every edge can be followed**, and tall enough rows that no edge passes
+  through a node it does not join (`layout.row_height`).
+- **Arrows are birth arrows** on every edge of a graph from a history (below).
+
+These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
 Colouring edges by the graph they were born in is one option; it takes the place of
 the orange copy edges.
@@ -74,5 +85,5 @@ Diagrams have a transparent background and must read on both light and dark page
 - Faint context edges are the ink grey at opacity 0.45.
 - Do not use black, white or pale colours: each disappears on one of the two pages.
 - A colour cannot reach more than about 4.4 on both pages at once, so keep text at
-  12 px or larger.
+  12 px or larger. Names inside nodes are the exception: they shrink to fit.
 - Mermaid blocks follow GitHub's theme by themselves; leave their colours unset.

@@ -31,16 +31,16 @@ def reduction() raises:
         var arc = (a == 1 and b == 3)
         if arc:
             s.path(
-                "M" + num(gx[a]) + " " + num(gy[a] - 17) + "Q" + num((gx[a] + gx[b]) / 2) + " " + num(gy[a] - 70) + " " + num(gx[b]) + " " + num(gy[b] - 17),
+                "M" + num(gx[a]) + " " + num(gy[a] - 11) + "Q" + num((gx[a] + gx[b]) / 2) + " " + num(gy[a] - 70) + " " + num(gx[b]) + " " + num(gy[b] - 11),
                 INK,
                 1.4,
             )
         else:
             var hot = b <= 5 and a >= 0 and b == a + 1
-            s.edge(gx[a], gy[a], gx[b], gy[b], 17, ORANGE if hot else INK, 2.4 if hot else 1.4, 0)
+            s.edge(gx[a], gy[a], gx[b], gy[b], 11, ORANGE if hot else INK, 2.4 if hot else 1.4, 0)
     for i in range(6):
-        s.circle(gx[i], gy[i], 17, ORANGE if i < 5 else BLUE, 2.0)
-        s.text(gx[i], gy[i] + 4, String(i) if i < 5 else "t'", 13)
+        s.circle(gx[i], gy[i], 11, ORANGE if i < 5 else BLUE, 2.0)
+        s.label(gx[i], gy[i], String(i) if i < 5 else "t'")
     s.text(gx[0], gy[0] + 38, "r", 12)
     s.text(gx[4], gy[4] + 38, "t", 12)
     s.text(30, 190, "orange: a Hamiltonian path r -> t, then the step to t'", 12, ORANGE, "start")
@@ -50,23 +50,23 @@ def reduction() raises:
     var y0 = 62.0
     s.text(x0 - 20, 28, "U(G', r): the lifted path, one node per depth", 14, INK, "start", True)
     for d in range(6):
-        s.text(x0 - 36, y0 + 34.0 * f(d) + 4, String(d), 12)
-    s.text(x0 - 36, y0 + 34.0 * 6 + 4, "6", 12, BLUE)
-    s.text(x0 - 60, y0 + 34.0 * 3, "depth", 12, INK, "middle")
+        s.text(x0 - 36, y0 + 46.0 * f(d) + 4, String(d), 12)
+    s.text(x0 - 36, y0 + 46.0 * 6 + 4, "6", 12, BLUE)
+    s.text(x0 - 60, y0 + 46.0 * 3, "depth", 12, INK, "middle")
     for d in range(5):
-        var xa = x0 + 40.0 * f(d)
-        var ya = y0 + 34.0 * f(d)
-        var xb = x0 + 40.0 * f(d + 1)
-        var yb = y0 + 34.0 * f(d + 1)
+        var xa = x0 + 52.0 * f(d)
+        var ya = y0 + 46.0 * f(d)
+        var xb = x0 + 52.0 * f(d + 1)
+        var yb = y0 + 46.0 * f(d + 1)
         s.edge(xa, ya, xb, yb, 11, ORANGE, 2.4, 8)
     for d in range(6):
-        s.circle(x0 + 40.0 * f(d), y0 + 34.0 * f(d), 11, ORANGE if d < 5 else BLUE, 2.0)
-    s.circle(x0 + 40.0 * 5, y0 + 34.0 * 5, 11, ORANGE, 2.0)
-    s.circle(x0 + 40.0 * 5, y0 + 34.0 * 5, 11, ORANGE, 2.0)
-    s.text(x0 + 40.0 * 5 + 20, y0 + 34.0 * 5 + 4, "(t', 6) is a node", 12, BLUE, "start")
-    s.text(x0 + 40.0 * 5 + 20, y0 + 34.0 * 5 + 20, "iff K has a Hamiltonian path", 12, BLUE, "start")
-    s.text(x0 - 20, y0 + 34.0 * 6 + 40, "arrows: birth direction (depth increases)", 12, INK, "start")
-    save(s, "figures/shortcut/reduction.svg", 900, 330)
+        s.circle(x0 + 52.0 * f(d), y0 + 46.0 * f(d), 11, ORANGE if d < 5 else BLUE, 2.0)
+    s.circle(x0 + 52.0 * 5, y0 + 46.0 * 5, 11, ORANGE, 2.0)
+    s.circle(x0 + 52.0 * 5, y0 + 46.0 * 5, 11, ORANGE, 2.0)
+    s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 4, "(t', 6) is a node", 12, BLUE, "start")
+    s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 20, "iff K has a Hamiltonian path", 12, BLUE, "start")
+    s.text(x0 - 20, y0 + 46.0 * 6 + 40, "arrows: the direction of the lifted path", 12, INK, "start")
+    save(s, "figures/shortcut/reduction.svg", 940, 430)
 
 
 def cost() raises:

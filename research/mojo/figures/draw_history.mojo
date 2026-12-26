@@ -4,14 +4,16 @@
 from `layout.mojo`, and the result is a Scene that `render.save` writes out.
 """
 
-from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.scene import Scene, NODE, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.history import Step
 from figures.layout import Positions, columns, lex_order, span_order, spring, max_span, row_height
 from figures.labels import Labeller
 
-comptime WIDEST_ROW = 1500.0
-comptime LARGE_UP_TO = 24
-"""Larger graphs get small nodes, named by their column and depth."""
+comptime WIDEST_ROW = 1100.0
+"""Wider pictures are scaled down when shown, and their text with them."""
+comptime NAMED_UP_TO = 80
+comptime LONGEST_NAME = 6
+"""Past either, the nodes of a picture shrink to dots named by column and depth."""
 
 
 struct Style(Copyable, Movable):
@@ -22,9 +24,9 @@ struct Style(Copyable, Movable):
     var labels: String
     """Edge labels: none, birth (the node that made the edge) or signature."""
     var names: String
-    """Node names inside large nodes: auto, on or off."""
+    """Names inside the nodes: auto, on or off."""
     var size: String
-    """Node size: auto, large or small."""
+    """Nodes: named (every node the same size), small (dots) or auto."""
     var scale: Float64
     """Stretches the spacing."""
     var dead: Bool
@@ -128,10 +130,17 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
     var born_to = 1
     var any_headed = False
 
+    # One node size for the whole picture.
+    var fits = True
+    for k in range(style.first - 1, len(h)):
+        fits = fits and h[k].size() <= NAMED_UP_TO
+        for v in range(h[k].size()):
+            fits = fits and display_name(h[k], v).byte_length() <= LONGEST_NAME
+    var small = style.size == "small" or (style.size == "auto" and not fits)
+    var named = style.names == "on" or (style.names == "auto" and not small)
+
     for k in range(style.first - 1, len(h)):
         ref g = h[k]
-        var small = style.size == "small" or (style.size == "auto" and g.size() > LARGE_UP_TO)
-        var named = style.names == "on" or (style.names == "auto" and not small)
         var letters = 0
         for v in range(g.size()):
             letters = max(letters, display_name(g, v).byte_length())
@@ -139,11 +148,11 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
         var dx: Float64
         var dy: Float64
         if named:
-            r = max(12.0, 3.6 * Float64(letters) + 4)
-            dx = 2 * r + 14
-            dy = 2 * r + 40
+            r = NODE
+            dx = 2 * r + 30
+            dy = 2 * r + 44
         else:
-            r = 8.0 if spread else 4.0
+            r = NODE if spread else 4.0
             # Room for the column headings, which are one letter shorter.
             dx = max(34.0, 7.0 * Float64(letters - 1) + 12)
             dy = 56.0
@@ -201,7 +210,7 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
                 colour = born_colour(born)
                 width = 1.8
                 born_to = max(born_to, born)
-            var arrow = (9.0 if named else 6.0) if style.arrows else 0.0
+            var arrow = (8.0 if named else 6.0) if style.arrows else 0.0
             if style.labels == "none":
                 s.edge(labels.x1[e], labels.y1[e], labels.x2[e], labels.y2[e], r, colour, width, arrow)
             else:
@@ -223,15 +232,15 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
                 dash = "4 3" if named else "2.5 2"
             var ring = 1.6 if dead else 1.2
             if is_root and named:
-                ring = 3.5
+                ring = 3.0
             s.circle(vx, vy, r, colour, ring, dash)
             if is_root and not named:
                 s.circle(vx, vy, r + 4, INK, 2.5)
             if named:
-                s.text(vx, vy + 4, display_name(g, v), 12)
+                s.label(vx, vy, display_name(g, v), r)
             elif spread:
                 # No columns to read the depth from.
-                s.text(vx, vy + 4, String(g.depth[v]), 12)
+                s.label(vx, vy, String(g.depth[v]), r)
         if not found:
             raise Error("no node " + next_root + " in G" + String(k + 1))
 

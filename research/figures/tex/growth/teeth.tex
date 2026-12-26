@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=420bp,paperheight=290bp,margin=0pt]{geometry}
+\usepackage[paperwidth=420bp,paperheight=310bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (420,290);
+\useasboundingbox (0,0) rectangle (420,310);
 \draw[ink,line width=1.0bp] (30.0,40.0) circle[radius=4.0bp];
 \draw[ink,line width=1.0bp,draw opacity=0.45] (32.8,42.8) -- (57.2,67.2);
 \draw[ink,line width=1.0bp] (30.0,100.0) circle[radius=4.0bp];
@@ -237,11 +237,12 @@
 \draw[ink,line width=1.0bp,draw opacity=0.45] (387.2,217.2) -- (362.8,192.8);
 \draw[ink,line width=1.0bp,draw opacity=0.45] (387.2,222.8) -- (362.8,247.2);
 \draw[accent1,line width=3.0bp] (30.0,40.0) -- (60.0,70.0) -- (30.0,100.0) -- (60.0,130.0) -- (30.0,160.0) -- (60.0,190.0) -- (30.0,220.0) -- (60.0,250.0) -- (90.0,220.0) -- (120.0,190.0) -- (90.0,160.0) -- (120.0,130.0) -- (90.0,100.0) -- (120.0,70.0) -- (150.0,40.0) -- (180.0,70.0) -- (150.0,100.0) -- (180.0,130.0) -- (210.0,100.0) -- (240.0,70.0) -- (270.0,40.0) -- (300.0,70.0) -- (270.0,100.0) -- (300.0,130.0) -- (270.0,160.0) -- (300.0,190.0) -- (330.0,160.0) -- (360.0,130.0) -- (330.0,100.0) -- (360.0,70.0) -- (390.0,40.0);
-\draw[accent1,line width=2.5bp] (30.0,40.0) circle[radius=7.0bp];
-\draw[accent1,line width=2.5bp] (390.0,40.0) circle[radius=7.0bp];
+\draw[accent1,line width=2.5bp] (30.0,40.0) circle[radius=7.3bp];
+\draw[accent1,line width=2.5bp] (390.0,40.0) circle[radius=7.3bp];
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (90.0,22.0) {t = 6};
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (210.0,22.0) {t = 2};
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (330.0,22.0) {t = 4};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (210.0,278.0) {length 30; changing one depth by 1 changes the length by 2};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (210.0,298.0) {A path in a lattice with no root, so no arrows.};
 \end{tikzpicture}
 \end{document}

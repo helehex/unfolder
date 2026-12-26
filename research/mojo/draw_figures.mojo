@@ -9,8 +9,9 @@ writing a function. Both write TikZ (figures/tex/) and render it. The convention
 from one says why on the drawing.
 """
 
-from figures.scene import Scene, num, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.scene import Scene, NODE, num, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
+from figures.layout import row_height, max_span
 from figures.labels import Labeller
 from figures.draw_history import edge_label
 from figures.history import Step, next_step, history, within, limit_ball
@@ -47,6 +48,14 @@ struct Layout(Copyable, Movable):
         return self.y0 + self.dy * f(g.depth[v])
 
 
+def rows(g: Step, dx: Float64, r: Float64, at_least: Float64) -> Float64:
+    """Row height at which no edge passes through another node."""
+    var rank = List[Int]()
+    for c in range(g.width()):
+        rank.append(c)
+    return max(at_least, row_height(max_span(g, rank), dx, r + 2))
+
+
 def edge(mut s: Scene, g: Step, p: Layout, e: Int, color: String, width: Float64, arrow: Float64, dash: String = ""):
     var a = g.tail[e]
     var b = g.head[e]
@@ -56,7 +65,7 @@ def edge(mut s: Scene, g: Step, p: Layout, e: Int, color: String, width: Float64
 def node(mut s: Scene, g: Step, p: Layout, v: Int, color: String, width: Float64, label: Bool):
     s.circle(p.x(g, v), p.y(g, v), p.r, color, width)
     if label:
-        s.text(p.x(g, v), p.y(g, v) + 4, g.names[v], 12)
+        s.label(p.x(g, v), p.y(g, v), g.names[v], p.r)
 
 
 def legend_line(mut s: Scene, x: Float64, y: Float64, color: String, label: String, dash: String = ""):
@@ -78,7 +87,7 @@ def stationary() raises:
     var x = 30.0
     for k in range(len(h)):
         ref g = h[k]
-        var p = Layout(x, 62, 50, 70, 17)
+        var p = Layout(x, 62, 50, 70, NODE)
         s.text(x + p.dx * f(g.width() - 1) / 2, 24, "G" + String(k + 1), 16)
         for e in range(len(g.tail)):
             var c = g.is_copy_edge(e)
@@ -97,7 +106,7 @@ def labelled_g4(signature: Bool) raises:
     var h = history(strings("0", "00", "000"))
     ref g = h[3]
     var s = Scene()
-    var p = Layout(46, 40, 126, 104, 19)
+    var p = Layout(46, 40, 126, 104, NODE)
     var colors = [String(INK), INK, BLUE, GREEN, PURPLE]
     var labels = Labeller()
     for e in range(len(g.tail)):
@@ -129,7 +138,7 @@ def replay() raises:
     var heads: List[List[String]] = [strings(), strings(), strings("001"), strings("0021", "0111", "0112", "0111")]
     for k in range(len(h)):
         ref g = h[k]
-        var p = Layout(x, 62, 50, 70, 17)
+        var p = Layout(x, 62, 50, 70, NODE)
         s.text(x + p.dx * f(g.width() - 1) / 2, 24, "G" + String(k + 1), 16)
         for e in range(len(g.tail)):
             var copy = k > 1 and g.is_copy_edge(e)
@@ -161,7 +170,7 @@ def settle() raises:
     var x = 30.0
     for k in range(1, len(h)):
         ref g = h[k]
-        var p = Layout(x, 52, 25, 52, 6.5)
+        var p = Layout(x, 52, 32, 86, 5)
         var root = String("0")
         for _ in range(k):
             root += "1"
@@ -185,7 +194,7 @@ def settle() raises:
             if g.names[v] == root:
                 s.circle(p.x(g, v), p.y(g, v), p.r + 4, INK, 3)
         x += p.dx * f(wide) + 52
-    var y = 52 + 6 * 52 + 40.0
+    var y = 52 + 5 * 86 + 40.0
     legend_line(s, 30, y, ORANGE, "settled: the same in every later graph")
     legend_ring(s, 320, y, INK, 3, "next root")
     s.text(440, y, "Only depths 0 to 5 are drawn; node labels are left out.", 13, INK, "start")
@@ -252,45 +261,53 @@ def space_and_gallery() raises:
     step_arrow(s, mid, 40, 66)
     thumb(s, h[1], mid, 80, 26, 30, 7, INK, 6)
     step_arrow(s, mid, 123, 148)
-    thumb(s, g3, mid - 13, 162, 26, 34, 7, INK, 6)
-    var p3 = Layout(mid - 13, 162, 26, 34, 7)
+    thumb(s, g3, mid - 13, 162, 26, 40, 6, INK, 6)
+    var p3 = Layout(mid - 13, 162, 26, 40, 6)
     for r in range(g3.size()):
-        s.circle(p3.x(g3, r), p3.y(g3, r), 11, colors[kind_of[r]], 2.2)
+        s.circle(p3.x(g3, r), p3.y(g3, r), 10, colors[kind_of[r]], 2.2)
     for k in range(1, 4):
         s.text(30, [0.0, 68.0, 200.0, 360.0][k], "G" + String(k + 1), 15)
     s.text(30, 34, "G1", 15)
     for i in range(len(kinds)):
         ref g = kinds[i]
         var cx = 150 + 210 * f(i)
-        s.edge(mid + 30 * (f(i) - 1.5), 250, cx, 310, 4, colors[i], 1.6, 9)
-        thumb(s, g, cx - 9.0 * f(g.width() - 1), 322, 18, 30, 5, colors[i], 5)
-        s.text(cx, 510, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
-        s.text(cx, 528, String(len(fives[i])) + " new G5", 13, colors[i])
-    s.text(450, 556, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
-    save(s, "figures/space.svg", 900, 570)
+        s.edge(mid + 30 * (f(i) - 1.5), 256, cx, 310, 4, colors[i], 1.6, 9)
+        thumb(s, g, cx - 13.0 * f(g.width() - 1), 322, 26, 46, 4, colors[i], 6)
+        s.text(cx, 540, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
+        s.text(cx, 558, String(len(fives[i])) + " new G5", 13, colors[i])
+    s.text(450, 586, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
+    save(s, "figures/space.svg", 900, 600)
 
     var t = Scene()
     var y = 58.0
     var wide = 0.0
-    t.text(14, 20, "All " + String(len(seen)) + " distinct G5, one row for each G4. Purple: merge nodes. Arrows and labels are left out so that they fit.", 13, INK, "start")
+    var across = 5
+    t.text(14, 20, "All " + String(len(seen)) + " distinct G5, grouped by their G4 (left). Purple: merge nodes. Arrows are birth arrows; names are left out.", 13, INK, "start")
     for i in range(len(kinds)):
-        var x = 14.0
-        thumb(t, kinds[i], x, y, 6, 12, 2.2, colors[i], 0)
-        x += 6 * f(kinds[i].width() - 1) + 20
-        t.edge(x - 8, y + 24, x + 22, y + 24, 0, colors[i], 1.6, 8)
-        x += 36
+        thumb(t, kinds[i], 14, y, 12, 24, 2.5, colors[i], 4)
+        var from_x = 14 + 12 * f(kinds[i].width() - 1) + 8
+        t.edge(from_x, y + 36, from_x + 30, y + 36, 0, colors[i], 1.6, 8)
+        var x0 = 14 + 12 * 5 + 56.0
+        var x = x0
         var tall = 0
+        var on_line = 0
         for g in fives[i]:
-            var p = Layout(x, y, 6.5, 12, 2.2)
+            if on_line == across:
+                x = x0
+                y += 24 * f(tall) + 20
+                tall = 0
+                on_line = 0
+            var p = Layout(x, y, 12, 24, 2.5)
             for e in range(len(g.tail)):
-                edge(t, g, p, e, INK, 0.7, 0)
+                edge(t, g, p, e, INK, 0.7, 4)
             for v in range(g.size()):
                 var m = g.merge(v)
-                node(t, g, p, v, PURPLE if m else INK, 2.2 if m else 1.0, False)
-            x += 6.5 * f(g.width() - 1) + 22
+                node(t, g, p, v, PURPLE if m else INK, 2.0 if m else 1.0, False)
+            x += 12 * f(g.width() - 1) + 40
+            wide = max(wide, x)
             tall = max(tall, g.height())
-        wide = max(wide, x)
-        y += 12 * f(tall) + 22
+            on_line += 1
+        y += 24 * f(tall) + 44
     save(t, "figures/gallery.svg", Int(wide), Int(y))
 
 
@@ -334,17 +351,17 @@ def causes() raises:
     for k in range(1, 4):
         for v in range(h[k].size()):
             var u = h[k].column[v]
-            s.edge(xs[k - 1][u], yy(k - 1, u), xs[k][v], yy(k, v), 17, colors[k], 1.5, 8)
+            s.edge(xs[k - 1][u], yy(k - 1, u), xs[k][v], yy(k, v), NODE, colors[k], 1.5, 8)
         for e in range(len(h[k].tail)):
             var a = h[k].tail[e]
             var b = h[k].head[e]
             if h[k].depth[a] > h[k].depth[b]:
                 a, b = b, a
-            s.edge(xs[k][a], yy(k, a), xs[k][b], yy(k, b), 17, INK, 1.1, 8, "5 4")
+            s.edge(xs[k][a], yy(k, a), xs[k][b], yy(k, b), NODE, INK, 1.1, 8, "5 4")
     for k in range(4):
         for v in range(h[k].size()):
-            s.circle(xs[k][v], yy(k, v), 17, colors[k], 2.2 if v == 0 else 1.3)
-            s.text(xs[k][v], yy(k, v) + 4, h[k].names[v], 12)
+            s.circle(xs[k][v], yy(k, v), NODE, colors[k], 2.2 if v == 0 else 1.3)
+            s.label(xs[k][v], yy(k, v), h[k].names[v])
     var y = y0 + dy * 6 + 48
     for k in range(4):
         legend_ring(s, 62 + 90 * f(k), y, colors[k], 2, "G" + String(k + 1))
@@ -509,11 +526,11 @@ def rule() raises:
     var gy = [52.0, 92.0, 132.0, 92.0]
     for v in range(4):
         var w = (v + 1) % 4
-        s.edge(gx[v], gy[v], gx[w], gy[w], 12, INK, 1.2, 0)
+        s.edge(gx[v], gy[v], gx[w], gy[w], NODE, INK, 1.2, 0)
     for v in range(4):
-        s.circle(gx[v], gy[v], 12, colors[v], 2)
+        s.circle(gx[v], gy[v], NODE, colors[v], 2)
         s.text(gx[v], gy[v] + 4, names[v], 13, colors[v])
-    s.circle(110, 52, 17, INK, 3)
+    s.circle(110, 52, 16, INK, 3)
 
     var mid = 40 + 37 * (t.slot - 1) / 2
     s.text(mid + 40, 162, "2. Grow every walk until it first repeats: " + String(len(t.end)) + " walks.", 15, INK, "middle", True)
@@ -534,11 +551,11 @@ def rule() raises:
     for a in range(u.graph.size()):
         for b in u.graph.adj[a]:
             if u.depth[b] == u.depth[a] + 1:
-                s.edge(ux + 60 * f(u.vertex[a]), y0 + dy * f(u.depth[a]), ux + 60 * f(u.vertex[b]), y0 + dy * f(u.depth[b]), 13, INK, 1.1, 0)
+                s.edge(ux + 60 * f(u.vertex[a]), y0 + dy * f(u.depth[a]), ux + 60 * f(u.vertex[b]), y0 + dy * f(u.depth[b]), NODE, INK, 1.1, 0)
     for i in range(u.graph.size()):
         var x = ux + 60 * f(u.vertex[i])
         var y = y0 + dy * f(u.depth[i])
-        s.circle(x, y, 13, colors[u.vertex[i]], 2)
+        s.circle(x, y, NODE, colors[u.vertex[i]], 2)
         s.text(x, y + 4, names[u.vertex[i]], 13, colors[u.vertex[i]])
     for d in range(5):
         s.text(ux + 222, y0 + dy * f(d) + 4, "depth " + String(d), 12, INK, "start")
@@ -631,12 +648,13 @@ def limit_copy() raises:
     print("balls:", small.size(), big.size(), " copy:", copies)
 
     var s = Scene()
-    var dx = 36.0
+    var dx = 46.0
+    var dy = rows(big, dx, NODE, 72)
     var y0 = 92.0
-    var a = Layout(72, y0, dx, 72, 13)
-    var b = Layout(a.x0 + dx * f(small.width() - 1) + 100, y0, dx, 72, 13)
+    var a = Layout(72, y0, dx, dy, NODE)
+    var b = Layout(a.x0 + dx * f(small.width() - 1) + 100, y0, dx, dy, NODE)
     for d in range(6):
-        s.text(14, y0 + 72 * f(d) + 4, "depth " + String(d), 12, INK, "start")
+        s.text(14, y0 + dy * f(d) + 4, "depth " + String(d), 12, INK, "start")
     s.text(a.x0 + dx * f(small.width() - 1) / 2, 28, "radius 4: " + String(small.size()) + " nodes", 16, ORANGE)
     s.text(b.x0 + dx * f(big.width() - 1) / 2, 28, "radius 5: " + String(big.size()) + " nodes", 16)
     s.text(b.x0 + dx * f(big.width() - 1) / 2, 50, "column = the node of the left ball with that number", 13)
@@ -656,7 +674,7 @@ def limit_copy() raises:
         if c:
             # The copy of node i of the left ball is in column i.
             s.text(b.x(big, v), b.y(big, v) + 4, String(big.column[v] + 1), 12, ORANGE)
-    var y = y0 + 72 * 5 + 48
+    var y = y0 + dy * 5 + 48
     legend_line(s, 72, y, ORANGE, "the ball of radius 4, and its copy inside the ball of radius 5")
     legend_ring(s, 500, y, INK, 3.5, "next root")
     save(s, "figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 20)
@@ -744,7 +762,7 @@ def words_and_phi() raises:
     var roots = strings("0", "00", "000")
     for k in range(3):
         ref g = h[k]
-        var p = Layout(x, 56, 80, 82, 21)
+        var p = Layout(x, 56, 80, 82, NODE)
         s.text(x + 40 * f(g.width() - 1), 22, "G" + String(k + 1), 15)
         for e in range(len(g.tail)):
             var c = k > 0 and g.is_copy_edge(e)
@@ -761,8 +779,8 @@ def words_and_phi() raises:
 
     var h2 = history(strings("0", "01"))
     var t = Scene()
-    var a = Layout(90, 56, 90, 82, 21)
-    var b = Layout(330, 56, 90, 82, 21)
+    var a = Layout(90, 56, 90, 82, NODE)
+    var b = Layout(330, 56, 90, 82, NODE)
     t.text(90, 22, "G2", 15)
     t.text(375, 22, "G3", 15)
     ref g2 = h2[1]
@@ -783,8 +801,8 @@ def words_and_phi() raises:
         var from_ = g2.find(String("00") if d == 0 else String("01"))
         var to = g3.find(String("010") if d == 0 else String("011"))
         var y = a.y(g2, from_)
-        t.path("M" + num(a.x(g2, from_) + 24) + " " + num(y) + "Q220 " + num(y + 34) + " " + num(b.x(g3, to) - 24) + " " + num(y), ORANGE, 1.2, "5 4")
-        t.head(b.x(g3, to) - 23, y + 1, 0.9, -0.43, ORANGE, 8)
+        t.path("M" + num(a.x(g2, from_) + 14) + " " + num(y) + "Q220 " + num(y + 34) + " " + num(b.x(g3, to) - 14) + " " + num(y), ORANGE, 1.2, "5 4")
+        t.head(b.x(g3, to) - 13, y + 1, 0.9, -0.43, ORANGE, 8)
     t.text(220, 62, "Φ", 16, ORANGE)
     legend_line(t, 20, 268, ORANGE, "G2 and its image under Φ")
     legend_ring(t, 260, 268, INK, 3.5, "next root")
@@ -800,10 +818,10 @@ def letter_rule() raises:
         var even = d % 2 == 0
         var c = BLUE if even else ORANGE
         s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
-        s.circle(180, y, 23, c, 2)
-        s.text(180, y + 4, "0022" + String(d), 12, c)
-    s.text(214, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
-    s.text(214, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
+        s.circle(180, y, NODE, c, 2)
+        s.text(162, y + 4, "0022" + String(d), 13, c, "end")
+    s.text(200, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
+    s.text(200, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
     save(s, "figures/letter_rule.svg", 420, 420)
 
 
