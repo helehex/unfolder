@@ -9,7 +9,10 @@ Tested with Mojo 1.3.0.
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
-| `draw_figures.mojo`, `figures/` | draws the figures of the notes (SVG, one function each) |
+| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
+| `draw_figures.mojo` | the figures of the notes, one function each |
+| `figures/` | the drawing system, described below |
+| `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
@@ -19,3 +22,31 @@ Tested with Mojo 1.3.0.
 Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 `unfold` enumerates all paths, so it is practical up to U(G5, r).
+
+## Figures
+
+Every figure drawn here is TikZ. The source goes to `../figures/tex/` and the SVG made
+from it to `../figures/`, because GitHub does not render TikZ. Never edit either by hand.
+LaTeX runs only for figures whose source changed. It needs `pdflatex` with TikZ and
+helvet, and `pdftocairo` (Ubuntu: `texlive-latex-recommended texlive-pictures
+texlive-fonts-recommended poppler-utils`).
+
+| File in `figures/` | Layer |
+| --- | --- |
+| `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
+| `layout.mojo` | colex, lex, span-minimizing and spring positions |
+| `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
+| `labels.mojo` | where an edge label breaks its edge |
+| `scene.mojo` | the drawing as circles, paths, edges and text |
+| `tikz.mojo`, `svg.mojo` | output formats |
+| `render.mojo` | writes the TikZ and runs LaTeX |
+
+A new rule adds a way to build a `Step`; a new order goes in `layout.mojo`; a new format
+reads a `Scene`. A stored format for computed results would load into `Step` (not built).
+Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, since TeX
+runs out of room.
+
+`make figures` redraws the figures of `draw_figures.mojo`. These SVGs are older, have no
+Mojo source yet and are not redrawn: `limit/ball`, `limit/delays`, `limit/detour`,
+`limit/seed`, `gap/domino`, `gap/g6-gap`, `growth/fat-path`, `growth/squaring`,
+`growth/teeth`, `notation/one-line`, `plan/four-worlds`, `plan/snake`, `loop-substeps`.

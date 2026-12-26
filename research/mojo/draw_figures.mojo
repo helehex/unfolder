@@ -4,14 +4,15 @@ Run from research/:
 
     mojo run -I mojo mojo/draw_figures.mojo
 
-One function per figure, laid out by hand. This is not a general figure
-generator. The conventions are in docs/conventions.md; a figure that departs
+One function per figure, laid out by hand; `draw.mojo` draws any history without
+writing a function. Both write TikZ (figures/tex/) and render it. The conventions are in docs/conventions.md; a figure that departs
 from one says why on the drawing.
 """
 
-from std.math import sqrt
-
-from figures.svg import Svg, num, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.scene import Scene, num, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.render import save
+from figures.labels import Labeller
+from figures.draw_history import edge_label
 from figures.history import Step, next_step, history, within, limit_ball
 from unfolding.graph import Graph, unfold
 from unfolding.symmetry import isomorphic
@@ -46,24 +47,24 @@ struct Layout(Copyable, Movable):
         return self.y0 + self.dy * f(g.depth[v])
 
 
-def edge(mut s: Svg, g: Step, p: Layout, e: Int, color: String, width: Float64, arrow: Float64, dash: String = ""):
+def edge(mut s: Scene, g: Step, p: Layout, e: Int, color: String, width: Float64, arrow: Float64, dash: String = ""):
     var a = g.tail[e]
     var b = g.head[e]
     s.edge(p.x(g, a), p.y(g, a), p.x(g, b), p.y(g, b), p.r, color, width, arrow, dash)
 
 
-def node(mut s: Svg, g: Step, p: Layout, v: Int, color: String, width: Float64, label: Bool):
+def node(mut s: Scene, g: Step, p: Layout, v: Int, color: String, width: Float64, label: Bool):
     s.circle(p.x(g, v), p.y(g, v), p.r, color, width)
     if label:
         s.text(p.x(g, v), p.y(g, v) + 4, g.names[v], 12)
 
 
-def legend_line(mut s: Svg, x: Float64, y: Float64, color: String, label: String, dash: String = ""):
+def legend_line(mut s: Scene, x: Float64, y: Float64, color: String, label: String, dash: String = ""):
     s.line(x, y - 4, x + 26, y - 4, color, 2.2, dash)
     s.text(x + 34, y, label, 13, INK, "start")
 
 
-def legend_ring(mut s: Svg, x: Float64, y: Float64, color: String, width: Float64, label: String):
+def legend_ring(mut s: Scene, x: Float64, y: Float64, color: String, width: Float64, label: String):
     s.circle(x + 8, y - 4, 8, color, width)
     s.text(x + 22, y, label, 13, INK, "start")
 
@@ -73,7 +74,7 @@ def legend_ring(mut s: Svg, x: Float64, y: Float64, color: String, width: Float6
 
 def stationary() raises:
     var h = history(strings("0", "00", "000"))
-    var s = Svg()
+    var s = Scene()
     var x = 30.0
     for k in range(len(h)):
         ref g = h[k]
@@ -89,60 +90,38 @@ def stationary() raises:
     legend_line(s, 30, y, ORANGE, "copy of the previous graph")
     legend_ring(s, 270, y, INK, 3.5, "next root")
     s.text(30, y + 24, "columns: vertices of the previous graph, colex order; depth runs down", 13, INK, "start")
-    s.save("figures/stationary.svg", Int(x) - 37, Int(y) + 40)
+    save(s, "figures/stationary.svg", Int(x) - 37, Int(y) + 40)
 
 
 def labelled_g4(signature: Bool) raises:
     var h = history(strings("0", "00", "000"))
     ref g = h[3]
-    var s = Svg()
+    var s = Scene()
     var p = Layout(46, 40, 126, 104, 19)
     var colors = [String(INK), INK, BLUE, GREEN, PURPLE]
+    var labels = Labeller()
     for e in range(len(g.tail)):
         var a = g.tail[e]
         var b = g.head[e]
-        var k = g.common(e)
-        var born = k + 1
-        var label = String("")
-        if signature:
-            for i in range(1, len(g.words[a])):
-                var d = g.words[b][i] - g.words[a][i]
-                label += "0" if d == 0 else ("+" if d > 0 else "−")
-        else:
-            for i in range(k):
-                label += String(g.words[a][i])
-        # Labels sit part way along the edge, which is broken around them.
-        var x1 = p.x(g, a)
-        var y1 = p.y(g, a)
-        var x2 = p.x(g, b)
-        var y2 = p.y(g, b)
-        var n = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))
-        if x1 == x2:
-            edge(s, g, p, e, colors[born], 1.8, 9)
-            s.text(x1 + 6, y1 + (y2 - y1) * 0.7, label, 14, colors[born], "start", True)
-            continue
-        var mx = (x1 + x2) / 2
-        var my = (y1 + y2) / 2
-        var ux = (x2 - x1) / n
-        var uy = (y2 - y1) / n
-        var gap = 19.0
-        s.line(x1 + ux * p.r, y1 + uy * p.r, mx - ux * gap, my - uy * gap, colors[born], 1.8)
-        s.edge(mx + ux * (gap - p.r), my + uy * (gap - p.r), x2, y2, p.r, colors[born], 1.8, 9)
-        s.text(mx, my + 5, label, 14, colors[born], "middle", True)
+        labels.add(p.x(g, a), p.y(g, a), p.x(g, b), p.y(g, b))
+    for e in range(len(g.tail)):
+        var born = g.common(e) + 1
+        var label = edge_label(g, e, "signature" if signature else "birth")
+        labels.draw(s, e, label, p.r, colors[born], 1.8, 9)
     for v in range(g.size()):
         node(s, g, p, v, INK, 3.5 if v == 0 else 1.2, True)
-    var y = 40 + 4 * 104 + 8.0
+    var y = 40 + 3 * 104 + 60.0
     for k in range(2, 5):
         legend_line(s, 30 + f(k - 2) * 160, y, colors[k], "born in G" + String(k))
     legend_ring(s, 520, y, INK, 3.5, "next root")
     var w = Int(46 + 126 * f(g.width() - 1) + 50)
-    s.save("figures/signature.svg" if signature else "figures/birth.svg", w, Int(y) + 16)
+    save(s, "figures/signature.svg" if signature else "figures/birth.svg", w, Int(y) + 16)
 
 
 def replay() raises:
     """History 0, 00, 002: the copy, and the old graph rebuilt a second time."""
     var h = history(strings("0", "00", "002"))
-    var s = Svg()
+    var s = Scene()
     var x = 30.0
     var roots = strings("0", "00", "002", "")
     # Edges of the replay: the unfolding of the old graph where the root sits.
@@ -173,12 +152,12 @@ def replay() raises:
     legend_line(s, 230, y, BLUE, "replay (old graph rebuilt)")
     legend_ring(s, 470, y, INK, 3.5, "next root")
     legend_ring(s, 590, y, PURPLE, 2, "merge")
-    s.save("figures/seq_002.svg", max(Int(x) - 37, 680), Int(y) + 16)
+    save(s, "figures/seq_002.svg", max(Int(x) - 37, 680), Int(y) + 16)
 
 
 def settle() raises:
     var h = history(strings("0", "01", "011", "0111", "01111"))
-    var s = Svg()
+    var s = Scene()
     var x = 30.0
     for k in range(1, len(h)):
         ref g = h[k]
@@ -210,10 +189,10 @@ def settle() raises:
     legend_line(s, 30, y, ORANGE, "settled: the same in every later graph")
     legend_ring(s, 320, y, INK, 3, "next root")
     s.text(440, y, "Only depths 0 to 5 are drawn; node labels are left out.", 13, INK, "start")
-    s.save("figures/settle.svg", max(Int(x) - 20, 820), Int(y) + 16)
+    save(s, "figures/settle.svg", max(Int(x) - 20, 820), Int(y) + 16)
 
 
-def thumb(mut s: Svg, g: Step, x: Float64, y: Float64, dx: Float64, dy: Float64, r: Float64, color: String, arrow: Float64):
+def thumb(mut s: Scene, g: Step, x: Float64, y: Float64, dx: Float64, dy: Float64, r: Float64, color: String, arrow: Float64):
     var p = Layout(x, y, dx, dy, r)
     for e in range(len(g.tail)):
         edge(s, g, p, e, INK, 0.9, arrow)
@@ -221,7 +200,7 @@ def thumb(mut s: Svg, g: Step, x: Float64, y: Float64, dx: Float64, dy: Float64,
         node(s, g, p, v, color, 1.3, False)
 
 
-def step_arrow(mut s: Svg, x: Float64, y1: Float64, y2: Float64):
+def step_arrow(mut s: Scene, x: Float64, y1: Float64, y2: Float64):
     """An unfolding step, drawn double so that it does not look like an edge."""
     s.line(x - 3, y1, x - 3, y2 - 6, INK, 1.4)
     s.line(x + 3, y1, x + 3, y2 - 6, INK, 1.4)
@@ -267,7 +246,7 @@ def space_and_gallery() raises:
     print("distinct G4:", len(kinds), " distinct G5:", len(seen))
 
     var colors = [String(BLUE), ORANGE, PURPLE, GREEN]
-    var s = Svg()
+    var s = Scene()
     var mid = 450.0
     thumb(s, h[0], mid, 30, 26, 30, 7, INK, 0)
     step_arrow(s, mid, 40, 66)
@@ -288,9 +267,9 @@ def space_and_gallery() raises:
         s.text(cx, 510, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
         s.text(cx, 528, String(len(fives[i])) + " new G5", 13, colors[i])
     s.text(450, 556, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
-    s.save("figures/space.svg", 900, 570)
+    save(s, "figures/space.svg", 900, 570)
 
-    var t = Svg()
+    var t = Scene()
     var y = 58.0
     var wide = 0.0
     t.text(14, 20, "All " + String(len(seen)) + " distinct G5, one row for each G4. Purple: merge nodes. Arrows and labels are left out so that they fit.", 13, INK, "start")
@@ -312,7 +291,7 @@ def space_and_gallery() raises:
             tall = max(tall, g.height())
         wide = max(wide, x)
         y += 12 * f(tall) + 22
-    t.save("figures/gallery.svg", Int(wide), Int(y))
+    save(t, "figures/gallery.svg", Int(wide), Int(y))
 
 
 def place(h: List[Step], k: Int, v: Int, mut xs: List[List[Float64]], mut slot: Float64):
@@ -342,7 +321,7 @@ def causes() raises:
 
     place(h, 0, 0, xs, next_slot)
     var colors = [String(INK), BLUE, GREEN, ORANGE]
-    var s = Svg()
+    var s = Scene()
     var y0 = 40.0
     var dy = 78.0
 
@@ -372,11 +351,11 @@ def causes() raises:
     legend_line(s, 430, y, INK, "projects to")
     legend_line(s, 560, y, INK, "edge within a graph", "5 4")
     s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level + depth, not depth.", 13, INK, "start")
-    s.save("figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 36)
+    save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 36)
 
 
-def glossary():
-    var s = Svg()
+def glossary() raises:
+    var s = Scene()
     var ys = [60.0, 140.0, 220.0]
     s.text(190, 24, "G with root r", 15)
     s.text(590, 24, "U(G, r)", 15)
@@ -418,14 +397,11 @@ def glossary():
     legend_ring(s, 480, 300, PURPLE, 2, "merge")
     legend_ring(s, 580, 300, INK, 3.5, "chosen root")
     s.text(30, 328, "Node colour shows delay, which this figure defines. G is not from a history, so arrows run the way U makes them: down.", 13, INK, "start")
-    try:
-        s.save("figures/glossary.svg", 870, 342)
-    except e:
-        print(e)
+    save(s, "figures/glossary.svg", 870, 342)
 
 
-def lassos():
-    var s = Svg()
+def lassos() raises:
+    var s = Scene()
     var titles = strings("loop of 1 (stay)", "loop of 2 (step back)", "loop of 4 (a cycle)")
     var walk: List[List[String]] = [strings("r", "a", "a"), strings("r", "a", "r"), strings("r", "a", "b", "c", "r")]
     var tint = [String(INK), BLUE, BLUE]
@@ -470,10 +446,7 @@ def lassos():
                 label += " stay" if k == 0 else " echo"
             s.text(x + 38, y + 5, label, 14, c, "start")
     s.text(20, 458, "Walk arrows are drawn curved where two would lie on one another.", 13, INK, "start")
-    try:
-        s.save("figures/lasso.svg", 830, 472)
-    except e:
-        print(e)
+    save(s, "figures/lasso.svg", 830, 472)
 
 
 # The rule itself: every walk, then glue equal (end, depth).
@@ -528,7 +501,7 @@ def rule() raises:
     var u = unfold(square, 0)
     print("walks:", len(t.end), " nodes:", u.graph.size())
 
-    var s = Svg()
+    var s = Scene()
     var y0 = 196.0
     var dy = 66.0
     s.text(20, 22, "1. Root a graph G.", 15, INK, "start", True)
@@ -573,13 +546,13 @@ def rule() raises:
     s.text(20, y, "Colour is the vertex of G where a walk ends, so equal circles in one row visibly become one. Orange does not mean the copy here.", 13, INK, "start")
     s.text(20, y + 20, "Columns on the right are vertices of G. Arrows point the way walks go.", 13, INK, "start")
     s.text(20, y + 40, "Gluing keeps it small: for G5 the walks number 1,901,900 and the nodes of G6 number 1189.", 13, INK, "start")
-    s.save("figures/rule.svg", Int(ux + 290), Int(y) + 54)
+    save(s, "figures/rule.svg", Int(ux + 290), Int(y) + 54)
 
 
 # Theorem D: the side of the lattice squares.
 
 
-def lattice(mut s: Svg, x0: Float64, y0: Float64, u: Float64, m: Int, h: Int, opacity: Float64):
+def lattice(mut s: Scene, x0: Float64, y0: Float64, u: Float64, m: Int, h: Int, opacity: Float64):
     """The edges of L(m, h): both diagonals of the grid, parity even."""
     var d = String("")
     for i in range(m):
@@ -593,10 +566,10 @@ def lattice(mut s: Svg, x0: Float64, y0: Float64, u: Float64, m: Int, h: Int, op
     s.path(d, INK, 0.8, "", opacity)
 
 
-def square_theorem():
+def square_theorem() raises:
     var colors = [String(ORANGE), BLUE, PURPLE, GREEN]
     var u = 10.0
-    var s = Svg()
+    var s = Scene()
     s.text(20, 24, "A long path in the old lattice is a side of the new one", 17, INK, "start", True)
     # Old lattice L(16, 8) with four teeth of full depth.
     var ox = 40.0
@@ -636,10 +609,7 @@ def square_theorem():
     s.text(20, y, "Why: each vertex of the path is reached by paths of many lengths, one node of U for each. The path's length grows with the lattice's area,", 13, INK, "start")
     s.text(20, y + 19, "so the side is squared at every step, whatever the root: x, x², x⁴, x⁸, … and log log |G_k| grows linearly in k.", 13, INK, "start")
     s.text(20, y + 38, "Schematic: the lemma also spends lattice on entering and on the lengths, and takes L(64x, 32x) to L(64x², 32x²). No arrows: a lattice has no root.", 13, INK, "start")
-    try:
-        s.save("figures/growth/square.svg", 970, Int(y) + 52)
-    except e:
-        print(e)
+    save(s, "figures/growth/square.svg", 970, Int(y) + 52)
 
 
 # The limit graph: a copy of itself, and the counts that double.
@@ -660,7 +630,7 @@ def limit_copy() raises:
             copies += 1
     print("balls:", small.size(), big.size(), " copy:", copies)
 
-    var s = Svg()
+    var s = Scene()
     var dx = 36.0
     var y0 = 92.0
     var a = Layout(72, y0, dx, 72, 13)
@@ -689,7 +659,7 @@ def limit_copy() raises:
     var y = y0 + 72 * 5 + 48
     legend_line(s, 72, y, ORANGE, "the ball of radius 4, and its copy inside the ball of radius 5")
     legend_ring(s, 500, y, INK, 3.5, "next root")
-    s.save("figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 20)
+    save(s, "figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 20)
 
 
 def limit_doubling() raises:
@@ -701,7 +671,7 @@ def limit_doubling() raises:
     var counts = List[Int](length=11, fill=0)
     for v in range(ball.size()):
         counts[ball.depth[v]] += 1
-    var s = Svg()
+    var s = Scene()
     var unit = 1.4
     s.text(20, 24, "Nodes at each depth of the limit graph", 16, INK, "start", True)
     for d in range(11):
@@ -717,7 +687,7 @@ def limit_doubling() raises:
     var y = 56 + 30 * 11 + 12.0
     s.line(28, y - 12, 28, y + 2, ORANGE, 2.5)
     s.text(40, y, "twice the depth above: each bar ends close to it (the growth rate is exactly 2, proved)", 13, INK, "start")
-    s.save("figures/limit/doubling.svg", 720, Int(y) + 18)
+    save(s, "figures/limit/doubling.svg", 720, Int(y) + 18)
 
 
 # Section 6.1 of docs/limit.md: down one path, up its copy two steps ahead.
@@ -733,7 +703,7 @@ def uturn() raises:
     def y(k: Int) -> Float64:
         return 140 + 44 * f(k - 6)
 
-    var s = Svg()
+    var s = Scene()
     s.text(20, 24, "A longer path to the same node: go down the late copy, come back up the early one", 14, INK, "start")
     s.text(24, 58, "depth", 12)
     for i in range(4, deep + 1):
@@ -761,7 +731,7 @@ def uturn() raises:
     var base = y(deep + 1) + 45
     s.text(20, base, "Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.", 13, INK, "start")
     s.text(20, base + 20, "Turning deeper makes the path as long as you like, in steps of 2.", 13, INK, "start")
-    s.save("figures/limit/uturn.svg", 760, Int(base) + 34)
+    save(s, "figures/limit/uturn.svg", 760, Int(base) + 34)
 
 
 # Small figures of section 11.
@@ -769,7 +739,7 @@ def uturn() raises:
 
 def words_and_phi() raises:
     var h = history(strings("0", "00"))
-    var s = Svg()
+    var s = Scene()
     var x = 110.0
     var roots = strings("0", "00", "000")
     for k in range(3):
@@ -787,10 +757,10 @@ def words_and_phi() raises:
         s.text(20, 60 + 82 * f(d), "depth " + String(d), 13, INK, "start")
     legend_line(s, 20, 268, ORANGE, "image of ι, the copy (last letter repeated); π deletes the last letter")
     legend_ring(s, 500, 268, INK, 3.5, "next root")
-    s.save("figures/words.svg", 620, 284)
+    save(s, "figures/words.svg", 620, 284)
 
     var h2 = history(strings("0", "01"))
-    var t = Svg()
+    var t = Scene()
     var a = Layout(90, 56, 90, 82, 21)
     var b = Layout(330, 56, 90, 82, 21)
     t.text(90, 22, "G2", 15)
@@ -818,11 +788,11 @@ def words_and_phi() raises:
     t.text(220, 62, "Φ", 16, ORANGE)
     legend_line(t, 20, 268, ORANGE, "G2 and its image under Φ")
     legend_ring(t, 260, 268, INK, 3.5, "next root")
-    t.save("figures/phi.svg", 470, 284)
+    save(t, "figures/phi.svg", 470, 284)
 
 
-def letter_rule():
-    var s = Svg()
+def letter_rule() raises:
+    var s = Scene()
     s.text(20, 22, "Node 0022 of G4: e = 2, ℓ = 6, M = 8", 14, INK, "start")
     s.text(20, 40, "Its column in G5 holds the nodes 0022d.", 13, INK, "start")
     for d in range(2, 9):
@@ -834,10 +804,7 @@ def letter_rule():
         s.text(180, y + 4, "0022" + String(d), 12, c)
     s.text(214, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
     s.text(214, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
-    try:
-        s.save("figures/letter_rule.svg", 420, 420)
-    except e:
-        print(e)
+    save(s, "figures/letter_rule.svg", 420, 420)
 
 
 def main() raises:

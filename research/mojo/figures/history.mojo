@@ -14,6 +14,7 @@ struct Step(Copyable, Movable):
     var column: List[Int]
     var depth: List[Int]
     var copied: List[Bool]
+    var alive: List[Bool]
     var tail: List[Int]
     var head: List[Int]
 
@@ -24,6 +25,7 @@ struct Step(Copyable, Movable):
         self.column = [0]
         self.depth = [0]
         self.copied = [True]
+        self.alive = [True]
         self.tail = List[Int]()
         self.head = List[Int]()
 
@@ -94,6 +96,7 @@ def next_step(g: Step, root: Int) -> Step:
     s.column = u.vertex.copy()
     s.depth = u.depth.copy()
     s.copied = u.copy.copy()
+    s.alive = u.alive.copy()
     for i in range(len(u.depth)):
         var w = g.words[u.vertex[i]].copy()
         w.append(u.depth[i])
@@ -129,6 +132,7 @@ def within(g: Step, radius: Int) -> Step:
     s.column = List[Int]()
     s.depth = List[Int]()
     s.copied = List[Bool]()
+    s.alive = List[Bool]()
     var index = List[Int](length=g.size(), fill=-1)
     for v in range(g.size()):
         if g.depth[v] <= radius:
@@ -138,6 +142,7 @@ def within(g: Step, radius: Int) -> Step:
             s.column.append(g.column[v])
             s.depth.append(g.depth[v])
             s.copied.append(g.copied[v])
+            s.alive.append(g.alive[v])
     for e in range(len(g.tail)):
         var a = index[g.tail[e]]
         var b = index[g.head[e]]
