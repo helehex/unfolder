@@ -45,6 +45,8 @@ def escape(s: String) raises -> String:
             out += "$\\iota$"
         elif ch == "δ":
             out += "$\\delta$"
+        elif ch == "∈":
+            out += "$\\in$"
         elif ch == "∞":
             out += "$\\infty$"
         elif ch == "→":

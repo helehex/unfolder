@@ -17,7 +17,10 @@
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
-- U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k).
+- U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
+  be named, U_ur (undirected, rooted).
+- Edges of the current rule are undirected. Arrows in drawings are birth arrows (the first
+  letter that differs increases) unless a figure needs them for something else and says so.
 - N[v]: closed neighbourhood. G°: G with a loop at each vertex.
 - pi(v, d) = v (projecting along depth); iota(v) = (v, dist(r, v)).
 - D(v): set of path lengths from the current root to v; l = max D(v);
