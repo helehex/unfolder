@@ -167,7 +167,7 @@ def binomial(n: Int, k: Int) -> Int:
 
 
 def one_edge() -> Graph:
-    """Two joined vertices, the smallest start that needs no pause."""
+    """Two joined vertices, the smallest start that needs no stay."""
     var g = Graph()
     g.succ = [[1], [0]]
     g.depth = [0, 0]
@@ -178,12 +178,12 @@ def one_edge() -> Graph:
 
 
 def check() raises:
-    var no_pause: List[Int] = [2, 3, 5, 8, 18, 91]
+    var no_stay: List[Int] = [2, 3, 5, 8, 18, 91]
     var h = one_edge()
     for k in range(1, 6):
         h = unfold(h, 0, NO_STAY)
-        if len(h.depth) != no_pause[k]:
-            raise Error("no pause, from one edge: wrong size")
+        if len(h.depth) != no_stay[k]:
+            raise Error("no stay, from one edge: wrong size")
     var current = sizes(ALL, 4)
     if current[3] != 12 or current[4] != 59:
         raise Error("current rule: wrong sizes")
@@ -263,14 +263,14 @@ def heading(mut s: Scene, cx: Float64, y: Float64, title: String, shown: String)
 
 def draw() raises:
     var s = Scene()
-    s.text(20, 26, "A pause starts the growth; three ingredients sustain it", 16, INK, "start", True)
+    s.text(20, 26, "A stay starts the growth; three ingredients sustain it", 16, INK, "start", True)
 
     # What starts it.
-    s.text(20, 56, "To start: a pause, or else an edge", 13, ORANGE, "start", True)
+    s.text(20, 56, "To start: a stay, or else an edge", 13, ORANGE, "start", True)
     var top: List[Float64] = [120.0, 350.0, 580.0]
     heading(s, top[0], 80, "the current rule", "G4 from a vertex: 12 nodes")
-    heading(s, top[1], 80, "no pause, from a vertex", "G4: 1 node")
-    heading(s, top[2], 80, "no pause, from an edge", "G4: 8 nodes")
+    heading(s, top[1], 80, "no stay, from a vertex", "G4: 1 node")
+    heading(s, top[2], 80, "no stay, from an edge", "G4: 8 nodes")
     var current = Graph()
     var alone = Graph()
     var edge = one_edge()
