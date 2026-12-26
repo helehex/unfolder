@@ -13,7 +13,7 @@ for the memory and the way back much less than the current rule asks is enough.
 | no memory | G_k infinite from k = 2, nodes are the words 0 = d₁ ≤ … ≤ d_k | by hand; ball bound in Lean |
 | no meeting | every G_k is a tree with (3^(k−1) + 1)/2 nodes, in every history | Lean |
 | no way back | every step at most doubles, in every history | Lean; binomial trees by hand |
-| a longer memory (any walk set containing all paths) | at least doubly exponential | Lean |
+| a longer memory (any prefix-closed walk set containing all paths) | at least doubly exponential | Lean |
 | way back on only some steps | set by the number m of those steps: log₂\|G_k\| between 2^(m−518) and k·2^m | lower bound Lean, upper bound by hand |
 
 "Lean" means checked in [`../lean/Unfolding/`](../lean/Unfolding/) without `sorry` or
@@ -54,7 +54,7 @@ If admitted walks have at most λ steps then λ + 1 ≤ |U(G, r)| ≤ |G| (λ + 
 walk). With at most m visits λ < m|G|, so the growth is doubly exponential, no faster.
 
 How long walks must be is settled in [`cuts.md`](cuts.md): any fixed power of the size is
-enough, and less than every power is not. Something is needed: if walks are cut after c steps, each step multiplies the size by at
+enough, with a large enough constant, and less than every power is not. Something is needed: if walks are cut after c steps, each step multiplies the size by at
 most c + 2, so the growth is at most exponential.
 
 ### 1.2 Forgetting the arrows only sometimes

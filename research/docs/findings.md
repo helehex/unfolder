@@ -42,7 +42,7 @@ flowchart LR
 | **Gap-free is false**: some sixth graph has lengths 1 and 7 but not 3 or 5 | `not_gap_free` | the proof uses 0^w; the statement does not name it |
 | Unfolding does not preserve gap-freeness (the domino) | `domino_unfolds_to_a_gap` | [`gap-free.md`](gap-free.md) |
 | The three-number letter rule fails for a deep root of a sixth graph | `letter_rule_fails` | |
-| Without its hypothesis, `Missing` is false (two squares sharing a corner) | `bowtie_unfolds_to_a_gap` | [`gap-origin.md`](gap-origin.md) |
+| For an arbitrary graph, `Missing` without its hypothesis is false (two squares sharing a corner) | `bowtie_unfolds_to_a_gap` | [`gap-origin.md`](gap-origin.md) |
 
 ## 3. Proved by hand
 
@@ -67,7 +67,7 @@ flowchart LR
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
-| Walks cut at C \|G\|^b steps: doubly exponential for every b > 0, rate log2(1+b) for b <= 0.618; not for cuts below every power | new, not independently checked ([`cuts.md`](cuts.md)) |
+| Walks cut at C \|G\|^b steps, C large enough for b: doubly exponential for every b > 0, rate log2(1+b) for b <= 0.618. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit ([`cuts.md`](cuts.md)) |
 | Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
 | Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |

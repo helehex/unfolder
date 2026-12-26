@@ -12,7 +12,7 @@ From that root, do the path lengths to each vertex have no gaps?
 | --- | --- |
 | The origin of an unfolding is never split: its neighbours that are not leaves all meet at (r,2) | proved, Lean `origin_unsplit` |
 | `Missing` ⇒ every graph of every history over the letters 0 and 1 is gap-free from its next root | proved, Lean `gapFree_of_missing` |
-| `Missing` without "o does not split G" is false (two squares sharing a corner) | Lean `bowtie_unfolds_to_a_gap` (`native_decide`) |
+| For an arbitrary graph, `Missing` without "o does not split G" is false (two squares sharing a corner, not a graph of a history) | Lean `bowtie_unfolds_to_a_gap` (`native_decide`) |
 | `Missing` | **conjectured** |
 
 Lean: [`../lean/Unfolding/Origin.lean`](../lean/Unfolding/Origin.lean).
@@ -56,7 +56,7 @@ root is the origin or the stay leaf on it, at every step. So `Missing` would set
 01^ω and all their mixtures together, and with them the letter rule on those histories.
 
 Without stays it is the same statement, and there is a counterexample to the version without
-the hypothesis among the graphs of a history ([`no-stay.md`](no-stay.md)).
+the hypothesis among the graphs of the histories without stays ([`no-stay.md`](no-stay.md)).
 
 ## 4. Why the hypothesis on o
 

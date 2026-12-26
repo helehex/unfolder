@@ -104,7 +104,7 @@ One of the smallest examples ends at the origin of G'_5:
 
 The path lengths from the origin to that node are 2, 4, 8, 10, 12. By section 1 the same
 happens to U(H, r), with stays. Here r splits H, which is what `Missing` forbids. So the
-hypothesis is needed even for graphs of a history, not only for hand-made ones.
+hypothesis is needed even for graphs made by unfolding (here without stays), not only for hand-made ones.
 
 **The origin history.** Its origin is always a leaf, hanging on a vertex that does not split
 the graph: in U'(G, r), with r a leaf on w, the neighbours of (w,1) that are not leaves all
