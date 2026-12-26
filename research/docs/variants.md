@@ -3,12 +3,10 @@
 A lasting reference for the variants of the unfolding rule. Plans and open tasks are in
 [`plan.md`](plan.md).
 
-Max explored these exact variants before this note was written (Max, 2026-12-26). One
-trace in the repository: since
-[2024-07-16](https://github.com/helehex/unfolder/commit/0dd428c) the root
-[`README.md`](../../README.md) has said that self-edges and undirected edges are the
-*default*. The theorems below were written and checked on 2026-12-26; this note does not
-say whether any were known from the earlier work.
+Max explored these exact variants before this note was written (Max, 2026-12-26). The
+theorems in the table further down were written and checked on 2026-12-26; this note does
+not say whether any were known from the earlier work. What the repository shows of that
+work is in [Earlier work](#earlier-work-in-legacy) at the end.
 
 ## Definitions
 
@@ -81,3 +79,61 @@ Depth words (the depth of a node and of each of its ancestors) for the two tame 
 **Open:** the current rule is conjectured to be doubly exponential too.
 
 How far each source was read, and what was not searched: [`literature.md`](literature.md).
+
+## Earlier work in `legacy/`
+
+Read on 2026-12-26. The code is outdated and was not run.
+
+| Trace | Where | Which variant |
+| --- | --- | --- |
+| "Unfolder-Loop Rule": directed edges, and an edge back from each repeat | described since [2024-02-15](https://github.com/helehex/unfolder/commit/016eef9), code commented out at the end of [`rules.mojo`](../../legacy/mojo/nova/rules.mojo) | arrows kept, rooted, with loops closed (below) |
+| a `self_edge` switch | `unfold_fast_breadth_lg` in `rules.mojo`, marked "this does not work" | no stays |
+| `multiway` | `rules.mojo` | every choice of root in turn (not the rootless rule) |
+| rules stored by parity, both directions followed | [`unfolder.gd`](../../legacy/godot/unfolder/unfolder/unfolder.gd) | arrows forgotten |
+
+No trace of walks starting at every vertex at once, or of the binomial or Catalan counts,
+was found.
+
+## The loop-closing variant
+
+This one is not in the table of four. It keeps the arrows, but when a walk repeats a
+vertex it also adds an arrow from the repeat node back to the node of the first visit.
+The note in `rules.mojo` says it extends every directed loop by one, and that the choice
+of origin does not seem to change the node count. Both are right.
+
+**Sizes: |G_k| = F(2k−1) nodes and F(2k) − 1 arrows, for every choice of roots**
+(F the Fibonacci numbers): 1, 2, 5, 13, 34, 89, 233, 610, …
+
+**Proof** (by hand, not in Lean). Count a stay as a loop of length 1. Claim: every G_k is a
+directed cactus (strongly connected, each arrow on exactly one simple cycle) in which the
+cycles through any one vertex have different lengths. From the root r there is then one
+path to each v, of length d(v). A walk ends by closing a cycle C at the vertex w of C
+nearest r, at depth d(w) + |C|. Different cycles at w give different depths, so no two
+closings merge. Hence U(G) is G with every cycle lengthened by one (each stay becomes a
+cycle of length 2), plus a new stay at every node. The lengths at a node stay different,
+so the claim holds again. With n nodes and c cycles of length at least 2, one step gives
+n′ = 2n + c and c′ = n + c, starting from n = 1, c = 0. So n = F(2k−1), c = F(2k−2), and
+there are n − 1 + c arrows. ∎
+
+The root never enters the count.
+
+```mermaid
+flowchart LR
+  subgraph G2["G2: 2 nodes"]
+    a((a)) --> b((b))
+    b --> a
+  end
+  subgraph G3["G3: 5 nodes"]
+    c((a)) --> d((b))
+    d --> e((a+))
+    e --> c
+    c --> s((s))
+    s --> c
+    d --> t((t))
+    t --> d
+  end
+  G2 -->|"unfold about a: lengthen each cycle"| G3
+```
+
+[`../experiments/loop_rule.mojo`](../experiments/loop_rule.mojo), a fresh reimplementation,
+gives these sizes for every history up to G6 (4420 of them).
