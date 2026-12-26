@@ -326,7 +326,7 @@ G° × ℕ.
 - π commutes with those embeddings. ι does so when they also preserve distances.
 - (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph below allows.
 - The tree of walks alone never creates a cycle when iterated. Every cycle comes from gluing.
-- For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; whether they are isomorphic is open. An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
+- For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; they are not isomorphic ([structure](structure.md), section 2). An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
 
 ## 12. Terms to decide and open questions
 
@@ -345,5 +345,5 @@ G° × ℕ.
 - [ ] What survives if the stopping pattern changes (second repeat, no stays)?
 - [x] Is every graph in every history gap-free from every node? No, from G6 on.
 - [ ] Is every graph of every history gap-free from its origin?
-- [ ] For 0^ω, are the colimits along ι and Φ isomorphic?
+- [x] For 0^ω, are the colimits along ι and Φ isomorphic? No ([structure](structure.md)).
 - [ ] How does ℓ change from a word to its children?

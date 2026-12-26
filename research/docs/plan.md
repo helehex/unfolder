@@ -223,8 +223,8 @@ are completely regular ([`literature.md`](literature.md)).
 | no shortcut: "is this word a node of G_k?" needs more than time polynomial in the word's length | **words only** | this is the claim that would matter (computational irreducibility, logical depth) |
 | some history computes | **words only** | nothing yet |
 
-**The honest summary:** we have proved explosive growth and that no context-free description
-exists. We have not proved that the graphs are unpredictable.
+**The honest summary:** we have proved explosive growth and that no context-free graph
+grammar, of either kind, exists ([`structure.md`](structure.md), section 5). We have not proved that the graphs are unpredictable.
 
 ## 5. Possibilities
 
@@ -258,7 +258,6 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | --- | --- | --- |
 | Exact grammar: how (e, ℓ, M) pass from a word to its children | 4, 7 | G7 counts without building G7; task B is the coarse version that need not wait |
 | Statistics over random histories: size, depth, cycle rank against root kind | 4 | how the constants of growth depend on the history |
-| Categorical form: U as image of an unravelling; initial algebra G∞ | Max's choice of notation ([`notation.md`](notation.md), section 6) | the cleanest notation |
 | Stored results (Max): a format with quick lookup, see below. Not to be built yet | the same choice | diagrams and larger steps without recomputing |
 
 ### Done (2026-12-26)
@@ -269,6 +268,7 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | 2. Lean core | U, monotonicity, Theorems A to C, no `sorry` ([`../lean/Unfolding/`](../lean/Unfolding/)). A needs the history 0^ω |
 | 3. Gap-free | **false**, first in G6; U does not preserve it ([`gap-free.md`](gap-free.md)). The origin version is task 7 |
 | 5. The 01^ω limit | growth rate exactly 2, terms to depth 16 ([`limit.md`](limit.md)) |
+| Categorical and functional forms | history as a fold of H₀, H₁; unfolding forgets its seed (Lean); [`structure.md`](structure.md) |
 | 6. Literature | U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) |
 
 **Stored results** (idea, from Max):
@@ -321,7 +321,7 @@ flowchart LR
 
 | Keep, because a proof uses it or would | Drop or park |
 | --- | --- |
-| time-expanded (tensor) product: Lemma 0 | comonad (proved not to be one) |
+| time-expanded (tensor) product: Lemma 0 | comonad (proved not to be one; [`structure.md`](structure.md)) |
 | longest path and detour distance: task A | Scott's D∞ |
 | fixed point of a contraction, as for substitutions: G∞ | physical space: G∞ has no finite dimension |
 | treewidth, Seese, HR grammars: section 4 | causal sets and Wolfram models as more than analogy |

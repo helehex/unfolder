@@ -80,3 +80,12 @@ Longest path from the root in G1..G6:
 - Distinct root choices producing G2..G6: 1, 1, 4, 39, 1412 (`mojo/`; all G6 compared).
 - (G, r) recoverable from U(G, r) for all 276 connected rooted two-colourable
   graphs up to 7 vertices (re-checked 2026-12-26).
+
+## Structure ([`structure.md`](structure.md))
+| Result | Status |
+| --- | --- |
+| Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | proved; Lean |
+| A periodic history with a leaf step has exactly one fixed point | proved (hand, from the line above) |
+| The colimits of 0^w along iota and Phi are not isomorphic | proved |
+| No vertex replacement grammar generates the G_k (bicliques grow only exponentially) | proved (hand, uses Theorem D) |
+| No context-free word language gives the depth words | proved (hand, uses Theorem D) |
