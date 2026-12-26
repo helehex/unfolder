@@ -13,6 +13,7 @@ struct Rule(Copyable, Movable):
     var rootless: Bool  # walks may start at every vertex
     var stays: Bool  # a step may stay put
     var visits: Int  # visits allowed to one vertex before a walk stops
+    var lingers: Bool  # a stay may be a middle step of a walk, when visits > 1
 
 
 def walk(
@@ -20,6 +21,7 @@ def walk(
     v: Int,
     d: Int,
     visits: Int,
+    lingers: Bool,
     mut used: List[Int],
     mut seen: List[List[Bool]],
 ):
@@ -30,8 +32,12 @@ def walk(
     for w in adj[v]:
         if used[w] < visits:
             used[w] += 1
-            walk(adj, w, d + 1, visits, used, seen)
+            walk(adj, w, d + 1, visits, lingers, used, seen)
             used[w] -= 1
+    if lingers and used[v] < visits:
+        used[v] += 1
+        walk(adj, v, d + 1, visits, lingers, used, seen)
+        used[v] -= 1
 
 
 def unfold(adj: List[List[Int]], rule: Rule) -> List[List[Int]]:
@@ -43,7 +49,7 @@ def unfold(adj: List[List[Int]], rule: Rule) -> List[List[Int]]:
     var used = List[Int](length=n, fill=0)
     for s in range(n if rule.rootless else 1):
         used[s] = 1
-        walk(adj, s, 0, rule.visits, used, seen)
+        walk(adj, s, 0, rule.visits, rule.lingers, used, seen)
         used[s] = 0
 
     var width = 1
@@ -100,10 +106,11 @@ def run(rule: Rule, start: List[List[Int]], steps: Int):
 def main():
     var point: List[List[Int]] = [List[Int]()]
     var edge: List[List[Int]] = [[1], [0]]
-    run(Rule("rooted, undirected (the current rule)", False, False, True, 1), point, 5)
-    run(Rule("rooted, directed", True, False, True, 1), point, 9)
-    run(Rule("rootless, directed", True, True, True, 1), point, 8)
-    run(Rule("rootless, undirected", False, True, True, 1), point, 3)
-    run(Rule("no stays, from a point", False, False, False, 1), point, 5)
-    run(Rule("no stays, from an edge", False, False, False, 1), edge, 5)
-    run(Rule("stop at the second repeat of a vertex", False, False, True, 2), point, 3)
+    run(Rule("rooted, undirected (the current rule)", False, False, True, 1, False), point, 5)
+    run(Rule("rooted, directed", True, False, True, 1, False), point, 9)
+    run(Rule("rootless, directed", True, True, True, 1, False), point, 8)
+    run(Rule("rootless, undirected", False, True, True, 1, False), point, 3)
+    run(Rule("no stays, from a point", False, False, False, 1, False), point, 5)
+    run(Rule("no stays, from an edge", False, False, False, 1, False), edge, 5)
+    run(Rule("second visit allowed", False, False, True, 2, True), point, 2)
+    run(Rule("second visit, a stay only ends a walk", False, False, True, 2, False), point, 3)
