@@ -73,35 +73,39 @@ theorem Walk.hasPath {G : Graph} {r v : G.V} (w : Walk G r v) : ∃ d, (G.at_ r)
       exact ⟨t.length, t, this, rfl⟩
     · exact ⟨_, u :: l, .step (G := G.at_ r) p a h, rfl⟩
 
+/-- Every vertex of U(G, r), arrows forgotten, can be reached from every other,
+whatever `G` is. -/
+theorem grow_connected (G : Graph) (r : G.V) : ∀ u v : (G.grow r).V, Walk (G.grow r) u v := by
+  have s : Symm (G.grow r) := fun _ _ h => Or.symm h
+  have o : (G.at_ r).Node r 0 := Or.inl ⟨rfl, rfl⟩
+  have down : ∀ d (x : (G.grow r).V), x.val.2 = d → Walk (G.grow r) ⟨(r, 0), o⟩ x := by
+    intro d
+    induction d with
+    | zero =>
+      intro ⟨⟨v, e⟩, hv⟩ (he : e = 0)
+      subst he
+      have hv' := hv
+      rcases hv' with ⟨_, (h : v = r)⟩ | ⟨_, _, h, _⟩
+      · have e : (⟨(v, 0), hv⟩ : (G.grow r).V) = ⟨(r, 0), o⟩ := Subtype.ext (Prod.ext h rfl)
+        rw [e]; exact .nil
+      · omega
+    | succ d ih =>
+      intro ⟨⟨v, e⟩, hv⟩ (he : e = d + 1)
+      subst he
+      have hv' := hv
+      rcases hv' with ⟨h, _⟩ | ⟨u, m, h, p, n⟩
+      · omega
+      · have : m = d := by omega
+        subst this
+        refine .cons (ih ⟨(u, m), p.node⟩ rfl) ?_
+        exact Or.inl ⟨rfl, p, n⟩
+  intro u v
+  exact ((down _ u rfl).symm s).trans (down _ v rfl)
+
 /-- Every vertex of a rooted history can be reached from every other. -/
 theorem Rooted.connected {k G} : Rooted k G → ∀ u v : G.V, Walk G u v
   | .point => fun _ _ => .nil
-  | .step (G := G) _ r => by
-    have s : Symm (G.grow r) := fun _ _ h => Or.symm h
-    have o : (G.at_ r).Node r 0 := Or.inl ⟨rfl, rfl⟩
-    have down : ∀ d (x : (G.grow r).V), x.val.2 = d → Walk (G.grow r) ⟨(r, 0), o⟩ x := by
-      intro d
-      induction d with
-      | zero =>
-        intro ⟨⟨v, e⟩, hv⟩ (he : e = 0)
-        subst he
-        have hv' := hv
-        rcases hv' with ⟨_, (h : v = r)⟩ | ⟨_, _, h, _⟩
-        · have e : (⟨(v, 0), hv⟩ : (G.grow r).V) = ⟨(r, 0), o⟩ := Subtype.ext (Prod.ext h rfl)
-          rw [e]; exact .nil
-        · omega
-      | succ d ih =>
-        intro ⟨⟨v, e⟩, hv⟩ (he : e = d + 1)
-        subst he
-        have hv' := hv
-        rcases hv' with ⟨h, _⟩ | ⟨u, m, h, p, n⟩
-        · omega
-        · have : m = d := by omega
-          subst this
-          refine .cons (ih ⟨(u, m), p.node⟩ rfl) ?_
-          exact Or.inl ⟨rfl, p, n⟩
-    intro u v
-    exact ((down _ u rfl).symm s).trans (down _ v rfl)
+  | .step (G := G) _ r => grow_connected G r
 
 /-- Carry a path of `n` steps onwards along new vertices. -/
 theorem hasPath_extend {G : Graph} {t : List G.V} (g : Nat → G.V) (p : G.IsPath (g 0 :: t))

@@ -249,25 +249,16 @@ theorem least (P : Nat → Prop) : ∀ n, P n → ∃ m, P m ∧ ∀ k, P k → 
 theorem toNat_cancel {n : Nat} {a b : Bool} (h : n + a.toNat = n + b.toNat) : a = b := by
   cases a <;> cases b <;> simp at h ⊢
 
-/-- **Universality**: G_{k+1} contains the binomial tree of order `k`. -/
-theorem Rooted.increasing {k G} : Rooted k G → Nonempty (Sub (increasing k) G)
-  | .point => ⟨⟨fun _ => (), fun a b _ => by
-      have nil : ∀ x : (Graph.increasing 0).V, x.val = [] := by
-        intro x
-        match e : x.val with
-        | [] => rfl
-        | y :: _ => exact absurd (x.property.2 y (by simp [e])) (Nat.not_lt_zero _)
-      exact Subtype.ext ((nil a).trans (nil b).symm), fun a b h => by
-      rcases h with ⟨x, e⟩ | ⟨x, e⟩
-      · exact absurd (b.property.2 x (by simp [e])) (Nat.not_lt_zero _)
-      · exact absurd (a.property.2 x (by simp [e])) (Nat.not_lt_zero _)⟩⟩
-  | .step (k := k) (G := G) h r => by
-    have ⟨ψ⟩ := Rooted.increasing h
-    obtain ⟨c, col⟩ := h.twoColoured
+/-- One step carries the binomial tree of order `k` to the one of order `k + 1`,
+for any connected two-coloured `G` and any root. -/
+theorem increasing_step {k : Nat} {G : Graph} (s : Symm G) (conn : ∀ u v : G.V, Walk G u v)
+    (two : TwoColoured G) (r : G.V) (ψ : Sub (increasing k) G) :
+    Nonempty (Sub (increasing (k + 1)) (G.grow r)) := by
+    obtain ⟨c, col⟩ := two
     -- the distance from the root
     have far : ∀ v, ∃ d, (G.at_ r).HasPath v d ∧ ∀ e, (G.at_ r).HasPath v e → d ≤ e := by
       intro v
-      obtain ⟨d, p⟩ := (h.connected r v).hasPath
+      obtain ⟨d, p⟩ := (conn r v).hasPath
       exact least _ d p
     let δ : G.V → Nat := fun v => Classical.choose (far v)
     have reach : ∀ v, (G.at_ r).HasPath v (δ v) := fun v => (Classical.choose_spec (far v)).1
@@ -287,7 +278,6 @@ theorem Rooted.increasing {k G} : Rooted k G → Nonempty (Sub (increasing k) G)
             exact congrArg (· + 1) len'⟩
       obtain ⟨d, le, q⟩ := w
       exact Nat.le_trans ((Classical.choose_spec (far v)).2 d q) le
-    have s := h.symm
     have next : ∀ u v, G.adj u v → δ v = δ u + 1 ∨ δ u = δ v + 1 := by
       intro u v a
       have := near u v a
@@ -386,6 +376,22 @@ theorem Rooted.increasing {k G} : Rooted k G → Nonempty (Sub (increasing k) G)
       rcases h with ⟨a, e⟩ | ⟨a, e⟩
       · exact key x y a e
       · exact Or.symm (key y x a e)
+
+/-- **Universality**: G_{k+1} contains the binomial tree of order `k`. -/
+theorem Rooted.increasing {k G} : Rooted k G → Nonempty (Sub (increasing k) G)
+  | .point => ⟨⟨fun _ => (), fun a b _ => by
+      have nil : ∀ x : (Graph.increasing 0).V, x.val = [] := by
+        intro x
+        match e : x.val with
+        | [] => rfl
+        | y :: _ => exact absurd (x.property.2 y (by simp [e])) (Nat.not_lt_zero _)
+      exact Subtype.ext ((nil a).trans (nil b).symm), fun a b h => by
+      rcases h with ⟨x, e⟩ | ⟨x, e⟩
+      · exact absurd (b.property.2 x (by simp [e])) (Nat.not_lt_zero _)
+      · exact absurd (a.property.2 x (by simp [e])) (Nat.not_lt_zero _)⟩⟩
+  | .step h r =>
+    have ⟨ψ⟩ := Rooted.increasing h
+    increasing_step h.symm h.connected h.twoColoured r ψ
 
 /-- The binary tree inside the binomial tree. -/
 def code : List Bool → List Nat
