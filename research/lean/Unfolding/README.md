@@ -28,6 +28,9 @@ reached, so Theorem A needs this.
 `Detour.lean` has `detour`: each free neighbour along a path of X adds 2 to the length of a
 path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md).
 
+`UTurn.lean` has `uturn`: two paths of X that are never at the same vertex at the same index
+give a path of U(X) that goes down one and back up the other (section 6.1 of the same note).
+
 ## The snake of Theorem C
 
 Columns are the vertices v₀ … v_L of the path, rows are depths 0 … ⌊L/2⌋+1.

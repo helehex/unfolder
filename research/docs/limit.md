@@ -13,6 +13,8 @@ G∞ grows.
 | Detour lemma, the step everything rests on | proved, Lean ([`Detour.lean`](../lean/Unfolding/Detour.lean)) |
 | a(n) = a(0) + … + a(n−1) − 15 + [n even] for n ≥ 9 | ≤ proved; equality **conjectured**, checked to n = 16 |
 | so a(n) = 2·a(n−1) + (−1)ⁿ for n ≥ 10 | **conjectured** (the ≤ above does not give an inequality here), checked to n = 16 |
+| U-turn lemma: two paths of X that stay apart give U(X) every large length of one parity | proved, Lean ([`UTurn.lean`](../lean/Unfolding/UTurn.lean)) |
+| a vertex (u, d) of G∞ has a path of length d+1+2k if d ≥ 8 and some path of length ≥ d+k+1 has u at index d | proved (section 6) |
 | G∞ is the only connected, locally finite graph with a leaf root ℓ that unfolds about ℓ to itself, with ℓ going to the stay leaf | proved |
 
 ![G∞ out to depth 8, spring layout](../figures/limit/spring.svg)
@@ -149,12 +151,75 @@ the right parity below 200.
 
 The theorem of section 4 stops at delay about t because a detour costs a free neighbour, and
 a path of length t has about t of them. Arbitrarily long paths to a vertex near the gateway
-have to go far out and come back by a different way, which the lemma does not do. The
-lattices of section 7 offer the length; what is missing is a way back.
+have to go far out and come back by a different way. Section 6.1 finds that way for many
+vertices, and 6.2 says what is left.
 
 Split by delay, shell n is made of earlier shells:
 
 ![Shell n split by delay](../figures/limit/delays.svg)
+
+### 6.1 The U-turn
+
+**Lemma** (Lean: `uturn`). Let p and q be paths of X from the root with p_i ≠ q_i for
+d ≤ i ≤ D, and let m be p_D, q_D or adjacent to each of them in that sense (m ∈ N[p_D] ∩ N[q_D]).
+Then U(X) has a path of length 2D + 2 − d from its origin to (q_d, d):
+
+(p₀,0) → … → (p_D,D) → (m,D+1) → (q_D,D) → (q_(D−1),D−1) → … → (q_d,d).
+
+Proof. The edges exist by the rule, going down p, turning, and going up q. Two nodes could
+only coincide at the same depth, and there p and q differ. ∎
+
+In G∞ there is a ready-made partner for every path. The gateway copy w is reached in 4 steps,
+and also in 6 by way of two vertices beside it. So a long path q through w at index 4 has a
+copy q̂ that runs two steps late, q̂_j = q_(j−2). A path never repeats a vertex, so
+q_(j−2) ≠ q_j: **every long path stays apart from its own late copy.** (For q through w at
+index 6 use the early copy instead.)
+
+![Down the late copy, turn, back up the early one](../figures/limit/uturn.svg)
+
+**Theorem.** Let u be at index d ≥ 8 on a path of G∞ from ℓ of length at least d+k+1. Then
+the vertex v = (u, d) of U(G∞, ℓ) ≅ G∞ has a path from ℓ of length d+1+2k.
+
+Proof. k = 0 is the monotone lift. For k ≥ 1 apply the lemma with D = d+k−1, down the late
+copy and up q (or down q and up the early copy), then add the first step from ℓ. ∎
+
+So one long path through u settles **all** the lengths of (u, d) at once, with no bound on
+them. The theorem of section 4 stopped at about twice the distance.
+
+### 6.2 Why this does not finish the proof: blind alleys
+
+The theorem asks for a long path **through u at index d**, and some vertices are not on
+long paths late.
+
+**Proved** (the program checks the component). Remove the gateway and its two copies at depths
+4 and 6. A set of **27 vertices** is cut off from the rest, with no other way out. Call one of
+them b, beside the depth-4 copy. A path that goes on for 28 steps after b must leave this set
+through one of the three removed vertices. If it had been far away before reaching b, it has
+already used all the ways out. So b has index at most 45 on such a path.
+
+```mermaid
+flowchart LR
+  L["ℓ side<br/>13 vertices"] --- g(("gateway"))
+  g --- B["blind alley<br/>27 vertices"]
+  g --- w4(("copy at<br/>depth 4"))
+  B --- w4
+  B --- w6(("copy at<br/>depth 6"))
+  w4 --- D["everything else<br/>(infinite)"]
+  w6 --- D
+```
+
+Yet b itself seems to have every length (searched up to 79), by going far out and coming back.
+So (b, d) is a vertex of G∞ for large d, and the theorem says nothing about its longer paths.
+**The exact missing statement:** for u on no long path at index d, (u, d) still has paths of
+every length d+1+2k. Such a path cannot be a lift along u. It must reach (u, d) from a
+neighbour.
+
+Evidence that it is true: equality of the counts to n = 16, and paths of every length below 80
+to the children (b, 6), (b, 8), (b, 10) (randomised search, throwaway script).
+
+A tempting induction fails. Carrying *two* long paths through u, to have one to come up and
+one to go on, gives two paths in U(X) that cross next to the target, and needs four paths one
+level down, then eight.
 
 ## 7. G∞ contains every graph of its history
 
@@ -171,7 +236,8 @@ length at least **2L − 4**.
 
 ## 8. Open
 
-1. Equality in section 6: arbitrarily long paths beyond the gateway.
+1. Equality in section 6. By 6.1 it is enough to reach the vertices (u, d) where u is on no long
+   path at index d (6.2).
 2. A combinatorial reason for the Jacobsthal form a(n) = a(n−1) + 2·a(n−2).
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
    about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.

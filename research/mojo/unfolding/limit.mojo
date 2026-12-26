@@ -169,3 +169,28 @@ def finite_side(ball: Ball, w: Int) -> Int:
         if not reaches:
             total += len(queue)
     return total
+
+
+def component_without(ball: Ball, start: Int, removed: List[Int]) -> Int:
+    """The size of the component of `start` once `removed` is deleted, or -1 if
+    it reaches the boundary. A size that is not -1 also holds in the limit.
+    """
+    var radius = ball.depth[ball.size() - 1]
+    var seen = List[Bool](length=ball.size(), fill=False)
+    for v in removed:
+        seen[v] = True
+    seen[start] = True
+    var queue = List[Int]()
+    queue.append(start)
+    var head = 0
+    while head < len(queue):
+        var v = queue[head]
+        head += 1
+        if ball.depth[v] == radius:
+            return -1
+        for i in range(ball.start[v], ball.start[v + 1]):
+            var u = Int(ball.adj[i])
+            if not seen[u]:
+                seen[u] = True
+                queue.append(u)
+    return len(queue)
