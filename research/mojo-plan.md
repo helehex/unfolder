@@ -12,4 +12,4 @@ Proposed scope, to be agreed with the author before writing:
 
 Step 7 is the graph of 1189 nodes unfolded once more. From the path-length searches it
 has at least 191,000 living nodes, and enumerating paths will not finish; it needs a
-better idea (the gap-free conjecture plus longest paths would be one).
+better idea (gap-freeness from the origin, which is open, plus longest paths would be one).

@@ -108,20 +108,28 @@ flowchart TD
   Def --> P2["birth node, projection<br/>proved"]
   Def --> P3["limit of 01^w<br/>proved"]
   Def --> P4["lifts of symmetries<br/>proved, Lean"]
-  Def --> K["gap-free<br/>checked to G5, conjectured"]
-  K --> LR["letter rule: children from (e, l, M)<br/>proved if gap-free"]
+  Def --> P5["doubly exponential growth<br/>proved, Lean"]
+  Def --> K["gap-free at every root<br/>false in G6, Lean (native_decide)"]
+  Def --> C["children of x = 1 + lengths at its neighbours<br/>proved (letter rule, set form)"]
+  Def --> O["gap-free from the origin<br/>open"]
+  C --> LR["children from (e, l, M)<br/>only where lengths have no gaps"]
+  O -.->|"if true"| LR
   LR --> Gr["grammar: recursion for l<br/>idea"]
   LR --> C7["G7 from longest paths alone<br/>idea"]
   P2 --> S["symmetry generators<br/>conjectured 1 and 2"]
   P4 --> S
 ```
 
-- **Proved:** everything in `findings.md` marked so, and Theorems A to C. Formalised in Lean:
-  monotonicity, Theorems A to C with the growth corollary, Theorem D, and the symmetry lifts.
-- **Checked only:** gap-free (all (graph, root) pairs with graph G1…G5; G6 partly),
-  longest paths 0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
-- **Assumed:** gap-free, only where the letter rule is used. No other proved result needs
-  it. It matters for *describing and computing* the rooted world, not for its foundations.
+- **Proved:** everything in `findings.md` marked so, and Theorems A to D. Formalised in Lean:
+  monotonicity, Theorems A to C with the growth corollary, Theorem D, the symmetry lifts, the
+  [U-turn lemma](limit.md) and the [gap-free counterexample](gap-free.md). The last one uses
+  `native_decide`, so it also trusts the Lean compiler.
+- **Checked only:** gap-free for all (graph, root) pairs with graph G1…G5, longest paths
+  0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
+- **Assumed:** no proved result rests on gap-freeness. Only the three-number description of
+  a node's children needs it, and that now holds root by root: false for some roots, open
+  from the origin. It matters for *describing and computing* the rooted world, not for its
+  foundations.
 
 ## 4. What could "complexity emerges" mean?
 
@@ -140,31 +148,48 @@ Candidates, from most to least within reach.
 6. **Geometry.** Treewidth, expansion, cycle rank (0, 0, 0, 2, 21, 927), and the growth of
    balls in the 01^w limit (1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421; ratio near 2).
 
-## 5. Possibilities, ordered by what they unlock
+## 5. Possibilities
+
+Task numbers are kept from the first version of this list.
+
+### In progress
+
+| Task | Done when |
+| --- | --- |
+| 4. **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
+| 7. **Gap-free from the origin** (0^ω and 01^ω) | a proof, a counterexample or the exact missing statement |
 
 ### Ready now, each independent
 
-| # | Task | Done when |
-| --- | --- | --- |
-| 1 | ~~Rooted growth theorem.~~ **Done:** every history is doubly exponential, see [rooted-growth.md](rooted-growth.md): proved in Lean from k = 519, and from k = 9 with a computer-checked start. The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open | done |
-| 2 | **Lean core.** Define U for digraphs with a start set; prove monotonicity and Theorems A, B, C | **done** 2026-12-26, [`../lean/Unfolding/`](../lean/Unfolding/): no `sorry`. A needs the next root to be the origin (history 0^ω) |
-| 3 | ~~**Gap-free: attack it.**~~ | **done** 2026-12-26: **false**, first in G6; U does not preserve it (domino). Origin-rooted version open. [`gap-free.md`](gap-free.md) |
-| 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
-| 5 | **The 01^w limit.** Compute more shells; test growth rate 2; look for a recursion | **done** 2026-12-26, [`limit.md`](limit.md): rate exactly 2 (proved), terms to depth 16. Open: a(n) = 2a(n−1) + (−1)ⁿ for n ≥ 11 (conjectured) |
-| 6 | ~~**Literature.**~~ Done 2026-12-26: U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) | done |
+| Task | Unlocks |
+| --- | --- |
+| Exact recursion of the 01^ω limit, a(n) = 2a(n−1) + (−1)ⁿ: reach the blind-alley vertices ([`limit.md`](limit.md), section 8). Shares its method with task 7 | the first exact count in a rooted history |
+| Write the short note "forget the arrow of time and order becomes complexity" (section 7) | something to show |
+| Between the worlds: keep a fraction of arrows, or arrows for j generations. Where does tame end? | a phase transition, if there is one |
+| Symmetry conjectures 1 and 2 | structure of Aut U; quotients that speed up 4 |
+| Is (G, r) recoverable from U(G, r)? | histories form a tree, never merge |
+| Replay and settling criteria | classification of histories |
+| Does a gap survive in later graphs? Which edges lie on a square? ([`gap-free.md`](gap-free.md), section 7) | where gaps can occur |
+| Prove the counterexample in Lean without `native_decide` ([`gap-free.md`](gap-free.md), section 6) | a proof that trusts only the kernel |
 
-### Next, after the above
+### Waiting on something
 
-| Task | Needs | Unlocks |
+| Task | Waits for | Unlocks |
 | --- | --- | --- |
-| Grammar: how (e, ℓ, M) pass from a word to its children | 3, 4 | a description of G_k without building it; G7 counts |
-| Between the worlds: keep a fraction of arrows, or arrows for j generations. Where does tame end? | 1 | a phase transition, if there is one |
+| Grammar: how (e, ℓ, M) pass from a word to its children | 4, 7 | a description of G_k without building it; G7 counts |
 | Statistics over random histories: size, depth, cycle rank against root kind | 4 | which histories are tame; does any rooted one stay exponential |
-| Is (G, r) recoverable from U(G, r)? | — | histories form a tree, never merge |
-| Symmetry conjectures 1 and 2 | — | structure of Aut U; quotients that speed up 4 |
-| Replay and settling criteria | — | classification of histories |
-| Categorical form: U as image of an unravelling; initial algebra G∞ | 2 | the cleanest notation |
-| Stored results (Max): a format with quick lookup, see below. Not to be built yet | settled formalization and notation | diagrams and larger steps without recomputing |
+| Categorical form: U as image of an unravelling; initial algebra G∞ | Max's choice of notation ([`notation.md`](notation.md), section 6) | the cleanest notation |
+| Stored results (Max): a format with quick lookup, see below. Not to be built yet | the same choice | diagrams and larger steps without recomputing |
+
+### Done (2026-12-26)
+
+| Task | Result |
+| --- | --- |
+| 1. Rooted growth | every history is doubly exponential ([`rooted-growth.md`](rooted-growth.md)): in Lean from k = 519, and from k = 9 with a computer-checked start. The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open |
+| 2. Lean core | U, monotonicity, Theorems A to C, no `sorry` ([`../lean/Unfolding/`](../lean/Unfolding/)). A needs the history 0^ω |
+| 3. Gap-free | **false**, first in G6; U does not preserve it ([`gap-free.md`](gap-free.md)). The origin version is task 7 |
+| 5. The 01^ω limit | growth rate exactly 2, terms to depth 16 ([`limit.md`](limit.md)) |
+| 6. Literature | U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) |
 
 **Stored results** (idea, from Max):
 
@@ -174,8 +199,9 @@ Candidates, from most to least within reach.
 - G and the set D(v) of path lengths at each vertex determine U(G, r): its edges are
   (u,d) – (w,d+1) with d in D(u) and w in N[u]. So the sets D, one step after another from
   the single vertex, may be all that needs storing. They are far smaller than the edges.
-- If the gap-free conjecture holds, two numbers per vertex replace each set: the shortest
-  and longest path length. The shortest is the distance, which is cheap to recompute.
+- Where D(v) has no gaps, two numbers replace it: the shortest and longest path length. The
+  shortest is the distance, which is cheap to recompute. This fails at some roots and is open
+  from the origin, so a format has to allow full sets.
 - Mark each stored value as exact or only a lower bound.
 
 ### Wilder

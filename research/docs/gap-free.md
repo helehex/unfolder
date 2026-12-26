@@ -4,7 +4,8 @@
 the path lengths from r to each vertex are {e, e+2, …, ℓ} with none missing.
 
 **It fails first in G6**, already in the history 0^ω (with a root other than the origin).
-Checked in Lean: [`../lean/Unfolding/Gap.lean`](../lean/Unfolding/Gap.lean).
+Checked in Lean, using `native_decide` (section 6):
+[`../lean/Unfolding/Gap.lean`](../lean/Unfolding/Gap.lean).
 
 ## 1. What a gap needs: an edge on a cycle but on no square
 
@@ -87,6 +88,18 @@ test says nothing about which lengths occur.
 The last step, evaluating them on G6, uses `native_decide`, so it also trusts the Lean
 compiler. Separately, the Python code in `src/` finds, from the neighbouring node 0,1,2,3,4,25 to
 t, one path of length 3, 82 of length 9 and none of length 5 or 7.
+
+The Lean statements say that *some* rooted sixth graph has such an edge. That it is the
+always-0 history is visible in the proof, not in the statement.
+
+**Without `native_decide` (not done).** Only the sets D on G5 need an exhaustive search:
+548,759 paths from the origin over 59 vertices, from which G6 is built. The missing lengths
+are negative facts, so the search has to be complete. In an experiment with a bitmask search
+under `decide +kernel`, 13,171 paths took about 16 s and 2 GB, 46,805 paths about 30 s and
+4.5 GB, and the whole search ran out of memory. Splitting it into some 100 to 200 subtree
+lemmas of a few thousand paths each looks feasible, at an estimated 10 to 20 minutes of
+kernel time. It also needs a lemma joining the pieces, and a local argument about the
+neighbours of one edge in place of building all of G6.
 
 ## 7. Open
 

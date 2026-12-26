@@ -50,9 +50,11 @@
 ## Path lengths
 | Result | Status |
 | --- | --- |
-| Letter rule, assuming gap-free | proved |
+| Children of x are 1 + the path lengths at its neighbours (plus 0 at the root) | proved |
+| The same as two ranges from (e, l, M), when the lengths have no gaps | proved |
 | Gap-free for all 1457 (graph, root) pairs with graph G1..G5 | checked, exhaustive |
 | **Gap-free is false in G6**: lengths 1 and 7 but not 3 or 5 | Lean (`native_decide`); [`gap-free.md`](gap-free.md) |
+| Gap-free from the origin, at every step | open |
 | Unfolding does not preserve gap-freeness (domino) | Lean (`native_decide`) |
 | Letter rule fails for a deep root of G6 | Lean (`native_decide`) |
 | 595 of the 1412 G6 have an edge on a cycle but on no square | checked (`mojo/check_gaps.mojo`) |
