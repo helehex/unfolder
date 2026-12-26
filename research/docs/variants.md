@@ -68,6 +68,7 @@ Lean counts from 0, so `history n` there is G_{n+1}.
 | B | rootless, kept: \|G_k\| is the k-th Catalan number | `theorem_B`, `theorem_B_size` | same generating tree as [action graphs](https://arxiv.org/pdf/1503.00044) |
 | C | rootless, forgotten: a path of length L gives one of length at least (L+1)(⌊L/2⌋+1) | `theorem_C` | elementary; no statement of it found |
 | Growth | rootless, forgotten, k ≥ 3: 2^(2^(k−3)+1) < \|G_k\| < 2^(2^(k−1)) | `theorem_C_growth` | |
+| D | current rule, any roots, k ≥ 519: G_k contains L(80x, 16x), x = 2^(2^(k−519)), so it is doubly exponential ([`rooted-growth.md`](rooted-growth.md), which also gives k ≥ 9 by computer) | `theorem_D`, `theorem_D_size` | |
 | Lower bound | current rule: 2^(k−1) ≤ \|G_k\| | `rootedForgot_lower` | |
 
 Depth words (the depth of a node and of each of its ancestors) for the two tame variants:
@@ -77,7 +78,7 @@ Depth words (the depth of a node and of each of its ancestors) for the two tame 
 | rooted, kept | d_{i+1} is d_i or d_i + 1 |
 | rootless, kept | 0 ≤ d_{i+1} ≤ d_i + 1 |
 
-**Open:** the current rule is conjectured to be doubly exponential too.
+**Open:** the sharper guess ℓ_(k+1) ≥ ℓ_k²/3 about longest paths.
 
 How far each source was read, and what was not searched: [`literature.md`](literature.md).
 

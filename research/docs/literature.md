@@ -105,8 +105,7 @@ flowchart LR
 - **Line graphs** of a d-regular graph (d ≥ 3) have degree 2d−2 and nd/2 vertices, so they
   grow like 2^Θ(k²).
 
-So "doubly exponential" alone will not impress. The point of Theorems C and the flagship
-conjecture is that *forgetting arrows* turns a binomial or Catalan rule into such growth.
+So "doubly exponential" alone will not impress. The point of Theorems C and D is that *forgetting arrows* turns a binomial or Catalan rule into such growth.
 
 ## Names to adopt
 

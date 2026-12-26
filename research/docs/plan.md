@@ -13,7 +13,7 @@ Status words: **proved** (argument written, by hand unless it says Lean), **chec
    or Catalan numbers: growth that is completely understood.
 3. Forget the arrows between generations and the same rule gives 1, 2, 5, 12, 59, 1189.
 4. In the rootless version this jump is a theorem: exponential becomes doubly exponential.
-5. The flagship goal is the same theorem for the rooted rule.
+5. The rooted rule is doubly exponential too, in every history (proved, Lean).
 
 ## 1. Four worlds
 
@@ -28,13 +28,13 @@ paths ending at v.
 
 | | arrows kept | arrows forgotten |
 | --- | --- | --- |
-| **rooted** | 1, 2, 4, 8, 16, … = 2^(k−1) (proved) | 1, 2, 5, 12, 59, 1189 (checked); doubly exponential (conjectured) |
+| **rooted** | 1, 2, 4, 8, 16, … = 2^(k−1) (proved) | 1, 2, 5, 12, 59, 1189 (checked); doubly exponential (proved) |
 | **rootless** | 1, 2, 5, 14, 42, … = Catalan (proved) | 1, 2, 6, 36 (checked); doubly exponential (proved) |
 
 ```mermaid
 flowchart LR
   A["rooted, arrows kept<br/>2^(k-1)"] -->|"more starting points"| B["rootless, arrows kept<br/>Catalan"]
-  A -->|"forget arrows"| C["rooted, arrows forgotten<br/>current rule"]
+  A -->|"forget arrows"| C["rooted, arrows forgotten<br/>current rule, doubly exponential"]
   B -->|"forget arrows"| D["rootless, arrows forgotten<br/>doubly exponential"]
   C -->|"more starting points"| D
 ```
@@ -117,7 +117,7 @@ flowchart TD
 ```
 
 - **Proved:** everything in `findings.md` marked so, and Theorems A to C. Formalised in Lean:
-  monotonicity, Theorems A to C with the growth corollary, and the symmetry lifts.
+  monotonicity, Theorems A to C with the growth corollary, Theorem D, and the symmetry lifts.
 - **Checked only:** gap-free (all (graph, root) pairs with graph G1…G5; G6 partly),
   longest paths 0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
 - **Assumed:** gap-free, only where the letter rule is used. No other proved result needs
@@ -127,7 +127,7 @@ flowchart TD
 
 Candidates, from most to least within reach.
 
-1. **Growth.** log log |G_k| = Θ(k). Proved rootless; conjectured rooted.
+1. **Growth.** log log |G_k| = Θ(k). **Proved**, rootless and rooted ([Theorem D](rooted-growth.md)).
 2. **No simple succession rule.** In a generating tree where a node at level j has at most
    c^j children, level k has at most c^(k²) nodes. Doubly exponential growth rules all such
    trees out: a precise sense in which that history is beyond the binomial and Catalan world.
@@ -146,7 +146,7 @@ Candidates, from most to least within reach.
 
 | # | Task | Done when |
 | --- | --- | --- |
-| 1 | ~~Rooted growth theorem.~~ **Done:** every history is doubly exponential, see [rooted-growth.md](rooted-growth.md) (hand proof, computer-checked starting case, not in Lean). The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open | |
+| 1 | ~~Rooted growth theorem.~~ **Done:** every history is doubly exponential, see [rooted-growth.md](rooted-growth.md): proved in Lean from k = 519, and from k = 9 with a computer-checked start. The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open | done |
 | 2 | **Lean core.** Define U for digraphs with a start set; prove monotonicity and Theorems A, B, C | **done** 2026-12-26, [`../lean/Unfolding/`](../lean/Unfolding/): no `sorry`. A needs the next root to be the origin (history 0^ω) |
 | 3 | **Gap-free: attack it.** Exhaustive test that U preserves gap-freeness on all connected bipartite graphs up to 10 or 11 vertices; in parallel look for a detour-by-2 lemma using the diamond rule | counterexample, or checked scope stated and a proof or the exact missing lemma |
 | 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
@@ -218,7 +218,7 @@ gap-free theorem or conjecture. Not finding them does not show they are new.
 ## 7. What would be worth showing the world
 
 1. **"Forget the arrow of time and order becomes complexity."** One picture (the four
-   worlds), three short proofs anyone can follow, one striking conjecture. Publishable as a
-   short note once task 1 or task 2 lands.
+   worlds) and short proofs anyone can follow, including doubly exponential growth of the
+   current rule (Theorem D). Tasks 1 and 2 have landed, so a short note can be written.
 2. An interactive page: choose a root, watch G_k grow, flip the two switches.
 3. The Lean library as the companion: every picture backed by a checked statement.
