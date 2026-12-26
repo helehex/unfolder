@@ -138,7 +138,7 @@ e(x) ∈ D(x), so xe(x) → y e(y) is an arrow of U. ∎
 **What the letter rule becomes.** C(x) = 1 + ⋃ D(N(x)) (plus 0 at the root) is the
 definition, so it needs no hypothesis. The three numbers (e, ℓ, M) are a compression of it
 that needs D to be gap-free. That **fails for general roots** (a counterexample in G6 of
-the always-0 history at a deep root, checked in Lean; see [`gap-free.md`](gap-free.md)).
+the always-0 history at a deep root, checked in Lean with `native_decide`; see [`gap-free.md`](gap-free.md)).
 With the root at the origin it is still open. So the notation
 carries whole sets D(x), and the three numbers are at most a shorthand for a special case.
 

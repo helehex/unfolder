@@ -15,5 +15,7 @@ Still open:
 1. U(G, r) is two-colourable and depth equals distance from the origin.
 2. Copy theorem: v -> (v, dist r v) is an embedding when G is two-colourable.
 3. Phi, by induction (functoriality is `Hom.unfold`).
-4. The letter rule from the gap-free hypothesis.
-5. The gap-free conjecture.
+4. The two-range form of the letter rule, for a D(x) with no gaps.
+5. Gap-free from the origin (open).
+
+Gap-freeness at every root is refuted in `Unfolding/Gap.lean`, using `native_decide`.

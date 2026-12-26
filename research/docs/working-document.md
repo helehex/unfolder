@@ -261,7 +261,7 @@ also has the terms to depth 15 and a conjectured closed form.
 
 ## 11. Framework: depth words
 
-**A node is a word of depths, and (conjecturally) three numbers give all its children. The bullets below are for 0^ω; moving origins follow further down.**
+**A node is a word of depths, and three numbers give all its children when its path lengths have no gaps (not so at every root). The bullets below are for 0^ω; moving origins follow further down.**
 
 - The node x in Gk at depth d gives the node xd in Gk+1. Its name is the list of depths taken so far.
 - π deletes the last letter. ι repeats it. So π ∘ ι = identity.
@@ -290,7 +290,7 @@ The equation relates paths to lassos. It does not by itself say which walks are 
 
 ### The letter rule
 
-For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. It is never empty, because a shortest path reaches x. **Gap-free:** D(x) = {e, e+2, …, ℓ}. This was conjectured for every graph and root; it is **false** in general from G6 on ([`gap-free.md`](gap-free.md)), and open for D measured from the origin. Let M be 1 plus the largest ℓ among the neighbours of x.
+For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. It is never empty, because a shortest path reaches x. **Gap-free:** D(x) = {e, e+2, …, ℓ}. This was conjectured for every graph and root; it is **false** in general from G6 on (checked in Lean with `native_decide`; [`gap-free.md`](gap-free.md)), and open for D measured from the origin. Let M be 1 plus the largest ℓ among the neighbours of x.
 
 **If D is gap-free, then (proved)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. Proof: the second range is D(x) shifted by one (walks that end by staying). The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e. At the root, d = 0 is the node itself.
 
@@ -305,7 +305,7 @@ For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and �
 For 01^ω the root of the next unfolding is the stay leaf on the origin. Words still record depths, now measured from that root.
 
 - A walk from the leaf must pass through the origin first. So every path length is one more than from the origin, and e = last letter + 1 (e = 0 at the root itself).
-- The letter rule is unchanged, with D(x) measured from the root (same conjecture).
+- The letter rule is unchanged, with D(x) measured from the root. Its two-range form needs D(x) to have no gaps from that root, which is open.
 - Define Φ by sending 0 to 01 and xd to Φ(x)d. It inserts a 1 after the leading 0. Because U acts on root-keeping embeddings, each Φ is such an embedding, by induction.
 - The colimit along Φ is the limit graph G∞, and unfolding it about its root gives it back (every path is finite). This is the initial algebra of the step (G, r) → (U(G, r), stay leaf). Local finiteness still needs the ball argument of Section 9.
 

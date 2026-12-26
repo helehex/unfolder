@@ -8,5 +8,7 @@
 5. Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
 6. Exactly which histories have a replay?
 7. Which histories settle (converge locally)?
-8. How fast does the number of nodes at each depth of the 01^w limit grow?
+8. ~~How fast does the number of nodes at each depth of the 01^w limit grow?~~ **Rate exactly 2**
+   ([`limit.md`](limit.md)). Open: the exact recursion a(n) = 2a(n−1) + (−1)ⁿ.
 9. What survives if the stopping rule changes (second repeat, no stays)?
+10. Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?
