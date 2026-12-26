@@ -72,9 +72,21 @@ order of travel along a path, causes, a directed rule) only for a reason, and sa
 drawing. A graph that is not from a history has no birth order, so its edges are plain.
 
 Draw arrows unless there is a reason not to. A figure that departs from a convention
-says why on the drawing or in its caption. Figures are TikZ written by Mojo: `mojo/draw.mojo` draws any history, and
-`mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). `draw.mojo` dashes
-dead nodes unless given `--no-dead`.
+says why on the drawing or in its caption. `draw.mojo` dashes dead nodes unless given
+`--no-dead`.
+
+### LaTeX first
+- **TikZ is the source of every diagram**, normally written by the Mojo tool (`mojo/draw.mojo`
+  draws any history; `mojo/README.md` lists the figure programs). No diagram is drawn
+  directly as SVG or PNG.
+- **Render only when needed:** an SVG for a figure that a note shows (GitHub does not render
+  TikZ), a transparent PNG for chat, nothing for a draft. `make figures` runs LaTeX only for
+  figures whose TikZ changed.
+- **The `.tex` of a note's figure is committed** beside its SVG (in `figures/tex/`), so a
+  paper can use it without Mojo and a change shows which SVGs are stale. Drafts stay in
+  `build/`, which git ignores.
+- Two exceptions: the Mermaid flow charts in some notes, whose text GitHub renders itself,
+  and a drawing too large for pdflatex, whose SVG is written from the same scene as its TikZ.
 
 ### Colours
 Diagrams have a transparent background and must read on both light and dark pages

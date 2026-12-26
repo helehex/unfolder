@@ -4,8 +4,13 @@ Run from research/, naming the root of each step:
 
     mojo run -I mojo mojo/draw.mojo 0 00 011 0110
 
-That unfolds G1 about 0, G2 about 00, and so on, and writes
-figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
+That unfolds G1 about 0, G2 about 00, and so on, and writes the TikZ to
+build/history/0-00-011-0110.tex. Nothing is rendered unless asked:
+
+    --png                           a transparent PNG in build/history/, for chat
+    --svg                           a figure for a note: figures/history/...svg,
+                                    with its TikZ in figures/tex/history/
+    --out name.tex|.png|.svg        the same three, at a path you choose
 
     --order colex|lex|span|spring   where the columns go (default colex)
     --colour copy|birth|none        what edge colour means (default copy)
@@ -22,8 +27,6 @@ figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
     --from K                        draw from G K on
     --store DIR                     where computed length sets are kept (default
                                     store; "" recomputes everything)
-    --out figures/name.svg
-    --png                           also write a transparent PNG beside the PDF
 """
 
 from std.sys import argv
@@ -32,7 +35,8 @@ from std.subprocess import run
 from figures.history import Step, history
 from figures.draw_history import Style, draw_history
 from figures.layout import ORDERS
-from figures.render import save
+from figures.render import save, write_source
+from figures.png import render_png, opaque_corners
 
 
 def one_of(flag: String, value: String, choices: String) raises -> String:
@@ -47,7 +51,7 @@ def main() raises:
     var style = Style()
     var roots = List[String]()
     var out = String("")
-    var png = False
+    var kind = String(".tex")
     var store = String("store")
     var i = 1
     while i < len(args):
@@ -58,8 +62,8 @@ def main() raises:
             style.dead = False
         elif a == "--no-arrows":
             style.arrows = False
-        elif a == "--png":
-            png = True
+        elif a == "--png" or a == "--svg":
+            kind = ".png" if a == "--png" else ".svg"
         else:
             if i + 1 >= len(args):
                 raise Error(a + " needs a value")
@@ -113,10 +117,20 @@ def main() raises:
             name += "_x" + String(style.scale)
         if style.first > 1:
             name += "_from" + String(style.first)
-        out = "figures/history/" + name + ".svg"
-    save(picture.scene, out, picture.width, picture.height)
-    if png:
-        var stem = String(out[byte = 0 : out.byte_length() - 4])
-        var pdf = "build/tex/" + stem.replace("/", "_") + "/figure.pdf"
-        _ = run("pdftocairo -png -transp -singlefile -r 144 " + pdf + " " + pdf.replace(".pdf", ""))
-        print("wrote", pdf.replace(".pdf", ".png"))
+        var folder = String("figures/history/" if kind == ".svg" else "build/history/")
+        out = folder + name + kind
+    if out.endswith(".tex"):
+        write_source(picture.scene, out, picture.width, picture.height)
+    elif out.endswith(".svg"):
+        save(picture.scene, out, picture.width, picture.height)
+    elif out.endswith(".png"):
+        # Rendered through an SVG under build/, so no SVG is left in figures/.
+        var draft = "build/png/" + String(out[byte = 0 : out.byte_length() - 4]).replace("/", "_") + ".svg"
+        save(picture.scene, draft, picture.width, picture.height)
+        _ = run("mkdir -p \"$(dirname '" + out + "')\"")
+        render_png(draft, out)
+        if opaque_corners(out) > 0:
+            raise Error(out + " has an opaque background")
+        print("wrote", out, "(transparent)")
+    else:
+        raise Error("--out takes a name ending in .tex, .png or .svg")
