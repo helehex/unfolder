@@ -1,12 +1,13 @@
 """Which ingredients does complexity need? Checks the counts and draws the figure.
 
 Each panel removes one ingredient of the rule and keeps the rest; see section 0 of
-docs/plan.md. Self-contained apart from the SVG writer. Run from research/:
+docs/plan.md. Self-contained apart from the drawing system. Run from research/:
 
     mojo run -I mojo mojo/draw_picture.mojo
 """
 
-from figures.svg import Svg, INK, ORANGE
+from figures.scene import Scene, INK, ORANGE
+from figures.render import save
 
 comptime ALL = 0  # the current rule
 comptime NO_STAY = 1
@@ -177,7 +178,7 @@ def check() raises:
     print("checked: no stays, arrows kept, no merging (", histories, "histories ), all walks")
 
 
-def draw_graph(mut s: Svg, g: Graph, x0: Float64, y0: Float64, dx: Float64, kept: Bool):
+def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, kept: Bool):
     var n = len(g.depth)
     var x = List[Float64]()
     var y = List[Float64]()
@@ -210,15 +211,15 @@ def draw_graph(mut s: Svg, g: Graph, x0: Float64, y0: Float64, dx: Float64, kept
 
 
 def draw() raises:
-    var s = Svg()
+    var s = Scene()
     s.text(20, 26, "Take away one ingredient and the growth is tame", 16, INK, "start", True)
 
     var titles: List[String] = ["all four", "no stays", "arrows kept", "no merging", "no self-avoidance"]
     var growth: List[String] = [
         "doubly exponential",
         "nothing happens",
-        "2^(k&#8722;1)",
-        "(3^(k&#8722;1)+1)/2, trees",
+        "2^(k−1)",
+        "(3^(k−1)+1)/2, trees",
         "infinite, but a lattice",
     ]
     var shown: List[String] = ["G4: 12 nodes", "G4: 1 node", "G4: 8 nodes", "G4: 14 nodes", "G3, first 5 depths"]
@@ -247,7 +248,7 @@ def draw() raises:
 
     s.text(20, 368, "Depth runs down and arrows follow it. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
     s.text(20, 385, "The last panel goes on without end.", 12, INK, "start")
-    s.save("figures/plan/ingredients.svg", 900, 396)
+    save(s, "figures/plan/ingredients.svg", 900, 396)
 
 
 def main() raises:

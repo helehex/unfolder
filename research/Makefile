@@ -20,6 +20,7 @@ witness: build/witness
 # Redraw the notes' figures (needs Mojo, pdflatex and pdftocairo)
 figures:
 	mojo run -I mojo mojo/draw_figures.mojo
+	mojo run -I mojo mojo/draw_picture.mojo
 
 # Draw a history: make draw H="0 00 011 0110"
 draw:
