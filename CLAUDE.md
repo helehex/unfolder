@@ -17,6 +17,7 @@ Work is on the branch `research-notes`, under `research/`. Read only what the ta
 | choosing what to do next | [plan](research/docs/plan.md), section 5 |
 | terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
 | growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [ingredients](research/docs/ingredients.md), [cuts](research/docs/cuts.md) |
+| longest paths, the size of G7 | [path-lengths](research/docs/path-lengths.md) |
 | gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
 | limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md) |
@@ -33,14 +34,16 @@ Code and folder map: [research/README.md](research/README.md).
 Every figure, including a copy sent to the author, follows this list
 ([conventions](research/docs/conventions.md) has the details):
 
-- [ ] made with the Mojo tool ([mojo](research/mojo/README.md)), not by hand
+- [ ] TikZ first, made with the Mojo tool ([mojo](research/mojo/README.md)), never drawn as
+      SVG or PNG
+- [ ] rendered only when needed: SVG for a note, transparent PNG for chat, nothing for a draft
 - [ ] transparent background, readable on light and dark
 - [ ] small nodes, and smaller text before bigger nodes
 - [ ] wide spacing, every edge easy to follow
 - [ ] birth arrows
 - [ ] dead nodes dashed
-- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`,
-      never exported any other way
+- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`
+      (or `draw.mojo --png` for a history no note shows), never exported any other way
 
 ## Commands (run inside `research/`)
 - `make check`      docs links and index, figure backgrounds, then the Mojo tests

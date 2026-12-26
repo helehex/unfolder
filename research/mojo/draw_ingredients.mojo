@@ -299,7 +299,7 @@ def gadget_figure() raises:
         if t > 0:
             step(s, x1 + unit * f(walk[t - 1][0]), 110.0 + unit * f(walk[t - 1][1]), x, y, BLUE)
     s.circle(x1 + unit * 6.0, 110.0 + unit * 2.0, 8.0, BLUE, 1.4)
-    s.text(x1 + unit * 6.0 + 14, 110.0 + unit * 2.0 + 4, "any target", 12, BLUE, "start")
+    s.text(x1 + unit * 6.0, 110.0 + unit * 5.0 - 2.0, "any target", 12, BLUE)
 
     s.text(20, 248, "Two directions of the box are drawn flat, twice: the right copy is further along a third direction.", 12, INK, "start")
     s.text(20, 266, "Arrows show the order of travel here, not birth. z is where the shortest way from the origin enters.", 12, INK, "start")
@@ -309,7 +309,7 @@ def gadget_figure() raises:
 def rate_figure() raises:
     """The limit of log2 log2 |G_k| / k against the exponent of the cut."""
     var s = Scene()
-    s.text(20, 26, "Cut walks at C |G|^b steps: the growth stays doubly exponential for every b > 0", 14, INK, "start", True)
+    s.text(20, 26, "Walks cut at C |G|^b steps grow at rate log2(1 + b)", 14, INK, "start", True)
 
     def px(b: Float64) -> Float64:
         return 70.0 + 440.0 * b
@@ -326,21 +326,75 @@ def rate_figure() raises:
         s.text(px(b), 310, String(i * 2 // 10) + "." + String(i * 2 % 10), 12)
     s.text(290, 330, "b, the exponent of the cut", 12)
     s.text(70, 52, "rate: log2 log2 |G_k| / k", 12, INK, "start")
-    var split = 0.618
-    var phi = log2(1.618)
     for i in range(100):
         var a = 0.01 * f(i)
         var b = 0.01 * f(i + 1)
-        if b <= split:
-            s.line(px(a), py(log2(1 + a)), px(b), py(log2(1 + b)), ORANGE, 2.2)
-        else:
-            s.line(px(a), py(log2(1 + a)), px(b), py(log2(1 + b)), INK, 1.4, "4 3")
-    s.line(px(split), py(phi), px(1.0), py(phi), INK, 1.4, "4 3")
+        s.line(px(a), py(log2(1 + a)), px(b), py(log2(1 + b)), ORANGE, 2.2)
+    # What a meander through m directions reaches: the m-step Fibonacci ratio.
+    var ratio: List[Float64] = [1.6180, 1.8393, 1.9276]
+    for i in range(3):
+        var r = ratio[i]
+        s.line(px(r - 1.0), py(log2(r)), px(1.0), py(log2(r)), INK, 1.2, "4 3")
+        s.circle(px(r - 1.0), py(log2(r)), 3.0, ORANGE, 1.6)
+        var nudge: List[Float64] = [4.0, 6.0, 3.0]
+        s.text(px(1.0) + 8, py(log2(r)) + nudge[i], "m = " + String(i + 2), 11, INK, "start")
     s.circle(px(1.0), py(1.0), 4.0, ORANGE, 2.0)
-    s.text(px(1.0) + 10, py(1.0) + 4, "no cut", 12, ORANGE, "start")
+    s.text(px(1.0) + 8, py(1.0) - 2, "no cut", 12, ORANGE, "start")
     s.text(px(0.30), py(0.55), "log2(1 + b), by hand", 12, ORANGE, "end")
-    s.text(px(0.81), py(0.60), "between these", 12)
+    s.text(px(0.72), py(0.40), "dashed: how far this proof", 12)
+    s.text(px(0.72), py(0.33), "gets with m directions", 12)
     save(s, "figures/ingredients/rate.svg", 600, 342)
+
+
+def fold_figure() raises:
+    """A long path in three directions: a meander over a meander."""
+    var s = Scene()
+    s.text(20, 26, "A long path through m directions: meander along the previous path", 16, INK, "start", True)
+    var r = 3.5
+    var unit = 24.0
+
+    def teeth(n: Int) -> List[Tuple[Int, Int]]:
+        var path: List[Tuple[Int, Int]] = [(0, 0)]
+        for j in range(n):
+            var c = 4 * j
+            for y in range(1, 4):
+                path.append((c + y % 2, y))
+            path.append((c + 2, 4))
+            for y in range(3, 0, -1):
+                path.append((c + 2 + y % 2, y))
+            path.append((c + 4, 0))
+        return path^
+
+    def draw(mut s: Scene, x0: Float64, y0: Float64, cols: Int, n: Int) {imm r, imm unit}:
+        for i in range(cols + 1):
+            for y in range(5):
+                if (i + y) % 2 == 0:
+                    s.circle(x0 + unit * f(i), y0 + unit * f(y), 1.5, INK, 1.0)
+        var path = teeth(n)
+        for t in range(len(path)):
+            var x = x0 + unit * f(path[t][0])
+            var y = y0 + unit * f(path[t][1])
+            s.circle(x, y, r, ORANGE, 2.6 if t == 0 else 1.3)
+            if t > 0:
+                s.edge(x0 + unit * f(path[t - 1][0]), y0 + unit * f(path[t - 1][1]), x, y, r, ORANGE, 1.5, 6.0, "")
+
+    var x0 = 92.0
+    s.text(20, 62, "Directions 1 and 2: 9 columns give a path q of 16 steps.", 13, INK, "start", True)
+    draw(s, x0, 80.0, 9, 2)
+    s.text(x0 - 14, 84, "0", 11, INK, "end")
+    s.text(x0 - 14, 132, "direction 2", 11, INK, "end")
+    s.text(x0 + unit * 4.5, 200, "direction 1", 11)
+
+    s.text(20, 238, "Directions q and 3: the same move along q gives a path of 24 steps.", 13, INK, "start", True)
+    draw(s, x0, 256.0, 16, 3)
+    s.text(x0 - 14, 308, "direction 3", 11, INK, "end")
+    for i in range(0, 17, 4):
+        s.text(x0 + unit * f(i), 370, "q(" + String(i) + ")", 11)
+
+    s.text(20, 398, "Column i of the lower picture is the point q(i) of the upper one, so one step still changes every", 12, INK, "start")
+    s.text(20, 415, "direction by one. Each new direction multiplies the length by about half its side.", 12, INK, "start")
+    s.text(20, 432, "Arrows show the order of travel here, not birth.", 12, INK, "start")
+    save(s, "figures/ingredients/fold.svg", 660, 444)
 
 
 def main() raises:
@@ -352,3 +406,4 @@ def main() raises:
     schedule_figure()
     gadget_figure()
     rate_figure()
+    fold_figure()
