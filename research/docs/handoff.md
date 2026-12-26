@@ -14,6 +14,11 @@
 4. If path lengths have no gaps, two longest-path numbers and a distance give a node's children.
 5. Moving origin 01^w: same rule with distances from the leaf root; prepending a letter (Phi) gives the limit.
 
+## Symmetries and notation (2026-12-26)
+Write-up with diagrams: https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt . Status in
+`findings.md`, code in `../mojo/`, proofs in `../lean/`. Notation there is proposed, not
+yet agreed.
+
 ## Suggested next steps
 1. Prove or refute the gap-free conjecture (`open-questions.md`, 1). Much rests on it.
 2. Find how the longest path l changes from a word to its children.
