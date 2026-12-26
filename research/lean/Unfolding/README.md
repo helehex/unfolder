@@ -35,6 +35,21 @@ path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md)
 `UTurn.lean` has `uturn`: two paths of X that are never at the same vertex at the same index
 give a path of U(X) that goes down one and back up the other (section 6.1 of the same note).
 
+## What explosive growth uses, and the tame cases
+
+`Criterion.lean` and `Tame.lean`, written up in
+[`../../docs/ingredients.md`](../../docs/ingredients.md).
+
+| Lean | statement |
+| --- | --- |
+| `theorem_E` | whatever sits on top of 518 + j unfoldings (`Grows`) contains L(80x, 16x) |
+| `Remembered.grows` | so does every history of a memory that admits all self-avoiding paths (`Memory`) |
+| `theorem_F` | and every history that forgets the arrows on any 518 + j of its steps |
+| `kept_at_most_doubles` | a step that keeps the arrows of a levelled graph at most doubles it |
+| `size_le_of_bounded` | walks of at most L steps: a step multiplies the size by at most L + 2 |
+| `unmerged_tree_size` | no merging: every history consists of trees with (3^k + 1)/2 vertices |
+| `Remembered.balls` | under any memory, a ball of radius R in G_(k+1) has at most (2R+1)^k vertices |
+
 ## The snake of Theorem C
 
 Columns are the vertices v₀ … v_L of the path, rows are depths 0 … ⌊L/2⌋+1.
