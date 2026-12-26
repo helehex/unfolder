@@ -15,21 +15,24 @@ keep the others, and the growth becomes completely understood.**
 
 | Ingredient | In the rule | Without it | Known |
 | --- | --- | --- | --- |
-| a **pause** | a walk may stay | from one vertex nothing ever happens | proved |
-| a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved, 0.1 |
-| a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, 0.1 |
-| a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean for 0^ω |
+| a **pause** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
+| a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved; ball bound in Lean |
+| a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, Lean |
+| a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean |
 | all four | the current rule | doubly exponential, in every history | proved, Lean |
 
 ![G4 of the current rule, beside the graphs with one ingredient removed](../figures/plan/ingredients.svg)
 
 "Nothing" is one vertex with no edge and the empty history. The pause is what gets off that
-point. It is not known to be needed afterwards: without it, from a single edge, the sizes
-are 2, 3, 5, 8, 18, 91 (checked). Choosing a root is **not** an ingredient: walks that start
+point. It is not needed afterwards: without it, every history from a single edge is still
+doubly exponential ([`ingredients.md`](ingredients.md), section 2). Choosing a root is **not** an ingredient: walks that start
 everywhere also give doubly exponential growth.
 
-This shows each ingredient is needed *given the other three*. It does not show that no other
-set of ingredients gives the same.
+This shows memory, meeting and way back are each needed *given the others*. It does not
+show that no other set of ingredients gives the same. [`ingredients.md`](ingredients.md)
+gives a wider sufficient condition: any memory that admits all self-avoiding paths, and
+arrows forgotten on any positive fraction of the steps, already give doubly exponential
+growth.
 
 ### 0.1 Two new proofs
 
@@ -41,8 +44,8 @@ leaf for each stay (n of them) and each step back (n−1). So |G_(k+1)| = 3|G_k|
 So (v, d) is a node exactly when d ≥ dist(v), and its distance from the new origin is d.
 By induction the nodes of G_k are the non-decreasing words 0 = d₁ ≤ … ≤ d_k. There are
 C(R+k−1, k−1) within R steps of the origin: each generation adds one dimension. With other
-roots the words differ, but a ball of radius R in U(G, r) has at most R+1 nodes over each
-vertex of the ball in G, so it is still at most (R+1)^(k−1). ∎
+roots the words differ, but a ball of radius R in U(G, r) has at most 2R+1 nodes over each
+vertex of the ball in G, so it is at most (2R+1)^(k−1). ∎
 
 Counts checked by [`../mojo/draw_picture.mojo`](../mojo/draw_picture.mojo).
 
@@ -165,7 +168,7 @@ Sizes reproduced by [`../experiments/variants.mojo`](../experiments/variants.moj
 | forget arrows between generations | keep them | binomial trees (Theorem A) |
 | one root per step | every vertex starts | no choice of history, so one canonical sequence; no gaps, ever (proved) |
 | next root is the origin | any node | 1, 1, 4, 39, 1412 distinct G2…G6 (checked) |
-| stop at the first repeat | second visit allowed | 1, 3, 18: faster still (checked to G3). 1, 2, 9, 94 if a stay can only end a walk |
+| stop at the first repeat | second visit allowed | 1, 3, 18, or 1, 2, 9, 94 if a stay can only end a walk (checked). At least doubly exponential either way (proved, Lean) |
 | merge equal (vertex, depth) | no merging | a tree; iterating never creates a cycle |
 | | merge by (vertex, depth parity) | idea: finite quotient, tame |
 | | merge walks with equal futures (bisimulation) | idea: states (visited set, end) |
@@ -245,10 +248,9 @@ Task numbers are kept from the first version of this list.
 | --- | --- | --- | --- |
 | A | **Is there a shortcut?** Partly done ([`shortcut.md`](shortcut.md)): computing U(G, r) from G is NP-hard (Theorem 1, proved, checked n ≤ 6); G_k has unbounded treewidth. Part 2 ([`shortcut-histories.md`](shortcut-histories.md)): exact blocks for roots as input and explicit unfoldings, window question W. Open: both routes, polynomial in the word for one history | NP-hardness of longest path in U(G) as an explicit graph, or a polynomial algorithm using the structure of unfoldings | the first real theorem about complexity, not size |
 | B | **A grammar with memory.** Turn the squaring lemma into an exact rewriting of pieces (lattice, teeth, entry path). HR grammars are ruled out, so the rule must see more than one edge | a finite set of pieces and a substitution that occurs in every step and settles ℓ_(k+1) ≥ ℓ_k²/3 | a description of G_k at coarse scale; Max's grammar |
-| C | **Sharpen the four ingredients.** No pause from an edge: still doubly exponential? Second visit allowed: proof it is at least as fast. Put 0.1 in Lean | a theorem for each | the short note can say "minimal" with no loose end |
 | D | **Write the short note**: one vertex, four ingredients, four tame worlds, one wild one | a draft where every claim is proved and cites Lean or a proof | something to show |
 | E | **Exact recursion of the 01^ω limit**, a(n) = 2a(n−1) + (−1)ⁿ ([`limit.md`](limit.md), section 8). Shares its method with task 7 | the blind-alley vertices are reached | the first exact count in a rooted history |
-| F | **Where does tame end?** Arrows kept for j generations, or a fraction kept | growth class as a function of the fraction | a transition, if there is one |
+| F | **Where does tame end?** Done for whole steps: forgetting on any positive fraction of them is doubly exponential ([`ingredients.md`](ingredients.md), 1.2). Open: a fraction of the arrows within a step, and memories that forbid some paths | growth class as a function of the cut | a transition, if there is one |
 
 Also open and independent: symmetry conjectures 1 and 2; is (G, r) recoverable from
 U(G, r); replay and settling criteria; whether a gap survives in later graphs
@@ -272,6 +274,7 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | 5. The 01^ω limit | growth rate exactly 2, terms to depth 16 ([`limit.md`](limit.md)) |
 | Categorical and functional forms | history as a fold of H₀, H₁; unfolding forgets its seed (Lean); [`structure.md`](structure.md) |
 | 6. Literature | U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) |
+| C. The four ingredients | sharpened and generalised, tame cases in Lean ([`ingredients.md`](ingredients.md)) |
 
 **Stored results** (idea, from Max):
 

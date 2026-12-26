@@ -15,6 +15,7 @@ Tested with Mojo 1.3.0.
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
 | `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
+| `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
@@ -50,7 +51,7 @@ Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, sinc
 runs out of room.
 
 `make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
-`draw_notes.mojo` and `draw_shortcut.mojo`.
+`draw_notes.mojo`, `draw_shortcut.mojo` and `draw_ingredients.mojo`.
 
 Large graphs get small nodes, and a node is then named by its column heading and depth.
 Rows are tall enough that no edge passes through a node it does not join: every edge joins
