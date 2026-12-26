@@ -807,7 +807,45 @@ def letter_rule() raises:
     save(s, "figures/letter_rule.svg", 420, 420)
 
 
+def one_line() raises:
+    """G3 with its path lengths D, and G4, for docs/notation.md."""
+    var h = history(strings("0", "00"))
+    h.append(next_step(h[2], h[2].find("000")))
+    var s = Scene()
+    var x = 62.0
+    var titles = strings("G3, with D: the lengths of its paths", "G4")
+    for k in range(2):
+        ref g = h[k + 2]
+        var p = Layout(x, 76, 100.0 if k == 0 else 104.0, 84, 8)
+        s.text(x - 20, 24, titles[k], 14, INK, "start")
+        # One column heading per vertex of the graph before.
+        ref before = h[k + 1]
+        for u in range(before.size()):
+            s.text(x + p.dx * f(u), 48, before.names[u], 12)
+        for e in range(len(g.tail)):
+            var c = k == 1 and g.is_copy_edge(e)
+            edge(s, g, p, e, ORANGE if c else INK, 2.0 if c else 1.4, 10)
+        for v in range(g.size()):
+            node(s, g, p, v, INK, 1.6, False)
+            if g.depth[v] == 0:
+                s.circle(p.x(g, v), p.y(g, v), p.r + 5, INK, 3)
+            var left = g.names[v] == "002" or g.names[v] == "0002" or g.names[v] == "0113"
+            var tx = p.x(g, v) + (-16.0 if left else 16.0)
+            var anchor = String("end") if left else String("start")
+            s.text(tx, p.y(g, v) - 4, g.names[v], 13, INK, anchor)
+            if k == 0:
+                # In G3 about its origin, D(v) holds one length: the depth.
+                s.text(tx, p.y(g, v) + 13, "D = {" + String(g.depth[v]) + "}", 12, BLUE, anchor)
+        x += 340.0
+    for d in range(4):
+        s.text(868, 80 + 84 * f(d), "depth " + String(d), 12, INK, "start")
+    s.text(42, 370, "Edges of the next graph: ud to w(d+1), for every d ∈ D(u), with w equal or next to u.", 13, INK, "start")
+    s.text(42, 392, "Arrows are birth arrows. Orange: the copy of G3. Thick ring: the root.", 13, INK, "start")
+    save(s, "figures/notation/one-line.svg", 930, 406)
+
+
 def main() raises:
+    one_line()
     stationary()
     labelled_g4(False)
     labelled_g4(True)
