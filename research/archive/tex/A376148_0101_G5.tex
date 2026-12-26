@@ -1,0 +1,63 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=1mm,y=-1mm,v/.style={draw,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick,double,double distance=0.7mm] (n0) at (13.0,0.00) {01010};
+  \node[v] (n1) at (0.0,22.00) {01001};
+  \node[v] (n2) at (0.0,44.00) {01002};
+  \node[v] (n3) at (13.0,44.00) {01012};
+  \node[v] (n4) at (26.0,44.00) {00112};
+  \node[v] (n5) at (0.0,84.73) {01003};
+  \node[v] (n6) at (26.0,84.73) {00113};
+  \node[v] (n7) at (52.0,84.73) {01023};
+  \node[v] (n8) at (26.0,125.45) {00114};
+  \node[v] (n9) at (52.0,125.45) {01024};
+  \node[v] (n10) at (39.0,125.45) {01114};
+  \node[v] (n11) at (65.0,84.73) {00123};
+  \node[v] (n12) at (65.0,125.45) {00124};
+  \node[v] (n13) at (91.0,84.73) {00223};
+  \node[v] (n14) at (91.0,125.45) {00224};
+  \node[v] (n15) at (117.0,125.45) {00134};
+  \node[v] (n16) at (130.0,125.45) {00234};
+  \node[v] (n17) at (104.0,84.73) {01223};
+  \node[v] (n18) at (104.0,125.45) {01224};
+  \node[v] (n19) at (143.0,125.45) {01234};
+  \node[v] (n20) at (39.0,44.00) {01112};
+  \node[v] (n21) at (39.0,84.73) {01113};
+  \node[v] (n22) at (78.0,84.73) {01123};
+  \node[v] (n23) at (78.0,125.45) {01124};
+  \node[v] (n24) at (13.0,22.00) {01011};
+  \draw[->] (n0) -- (n24);
+  \draw[->] (n1) -- (n0);
+  \draw[->] (n1) -- (n2);
+  \draw[->] (n1) -- (n3);
+  \draw[->] (n1) -- (n20);
+  \draw[->] (n4) -- (n1);
+  \draw[->] (n4) -- (n5);
+  \draw[->] (n4) -- (n6);
+  \draw[->] (n4) -- (n7);
+  \draw[->] (n4) -- (n11);
+  \draw[->] (n4) -- (n13);
+  \draw[->] (n4) -- (n17);
+  \draw[->] (n5) -- (n20);
+  \draw[->] (n7) -- (n9);
+  \draw[->] (n7) -- (n10);
+  \draw[->] (n7) -- (n20);
+  \draw[->] (n8) -- (n7);
+  \draw[->] (n8) -- (n11);
+  \draw[->] (n8) -- (n13);
+  \draw[->] (n8) -- (n17);
+  \draw[->] (n10) -- (n22);
+  \draw[->] (n11) -- (n12);
+  \draw[->] (n13) -- (n14);
+  \draw[->] (n13) -- (n16);
+  \draw[->] (n15) -- (n13);
+  \draw[->] (n15) -- (n17);
+  \draw[->] (n17) -- (n18);
+  \draw[->] (n17) -- (n19);
+  \draw[->] (n20) -- (n21);
+  \draw[->] (n20) -- (n22);
+  \draw[->] (n22) -- (n23);
+\end{tikzpicture}
+\end{document}

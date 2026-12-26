@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=1mm,y=-1mm,v/.style={draw,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\tiny,align=center}]
+  \node[v,very thick] (h) at (0,0) {01111\\deg 7};
+  \node[v,double,double distance=0.7mm] (m0) at (-54.0,35) {01112\\deg 1};
+  \draw[->] (h) -- (m0);
+  \node[v] (m1) at (-36.0,35) {01122\\deg 1};
+  \draw[->] (h) -- (m1);
+  \node[v] (m2) at (-18.0,35) {01120\\deg 2};
+  \draw[->] (h) -- (m2);
+  \node[v] (m3) at (0.0,35) {01222\\deg 3};
+  \draw[->] (h) -- (m3);
+  \node[v] (m4) at (18.0,35) {01202\\deg 4};
+  \draw[->] (h) -- (m4);
+  \node[v] (m5) at (36.0,35) {00222\\deg 5};
+  \draw[<-] (h) -- (m5);
+  \node[v] (m6) at (54.0,35) {00022\\deg 6};
+  \draw[<-] (h) -- (m6);
+  \node[font=\Large] at (63.0,35) {$\cdots$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{g}{HTML}{808080}\definecolor{c3}{HTML}{E8710A}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=2mm,width=1.5mm]},v/.style={draw=g,circle,minimum size=9mm,inner sep=0pt,font=\ttfamily\scriptsize},dot/.style={fill=g,circle,minimum size=2.6mm,inner sep=0pt},every label/.style={text=g}]
+\node[v,line width=2.2pt] (k1-0) at (0.00,0.00) {0};
+\node[font=\large] at (-1.60,0.00) {$G_1$};
+\node[v,line width=2.2pt] (k2-00) at (0.00,-1.70) {00};
+\node[v] (k2-01) at (0.00,-3.00) {01};
+\draw[->,line width=0.5pt] (k2-00)--(k2-01);
+\node[font=\large] at (-1.60,-1.70) {$G_2$};
+\node[v,line width=2.2pt] (k3-000) at (0.00,-4.70) {000};
+\node[v] (k3-011) at (1.35,-6.00) {011};
+\node[v] (k3-012) at (1.35,-7.30) {012};
+\node[v] (k3-002) at (0.00,-7.30) {002};
+\node[v] (k3-001) at (0.00,-6.00) {001};
+\draw[->,line width=0.5pt] (k3-000)--(k3-001);
+\draw[->,c3,line width=1.6pt] (k3-000)--(k3-011);
+\draw[->,line width=0.5pt] (k3-011)--(k3-002);
+\draw[->,line width=0.5pt] (k3-011)--(k3-012);
+\node[font=\large] at (-1.60,-4.70) {$G_3$};
+\node[v,line width=2.2pt] (k4-0000) at (0.00,-9.00) {0000};
+\node[v] (k4-0001) at (0.00,-10.30) {0001};
+\node[v] (k4-0011) at (1.35,-10.30) {0011};
+\node[v] (k4-0002) at (0.00,-11.60) {0002};
+\node[v] (k4-0012) at (1.35,-11.60) {0012};
+\node[v] (k4-0111) at (2.70,-10.30) {0111};
+\node[v] (k4-0122) at (5.40,-11.60) {0122};
+\node[v] (k4-0123) at (5.40,-12.90) {0123};
+\node[v] (k4-0113) at (2.70,-12.90) {0113};
+\node[v] (k4-0022) at (4.05,-11.60) {0022};
+\node[v] (k4-0023) at (4.05,-12.90) {0023};
+\node[v] (k4-0112) at (2.70,-11.60) {0112};
+\draw[->,line width=0.5pt] (k4-0000)--(k4-0001);
+\draw[->,c3,line width=1.6pt] (k4-0000)--(k4-0011);
+\draw[->,c3,line width=1.6pt] (k4-0000)--(k4-0111);
+\draw[->,line width=0.5pt] (k4-0011)--(k4-0002);
+\draw[->,line width=0.5pt] (k4-0011)--(k4-0012);
+\draw[->,line width=0.5pt] (k4-0022)--(k4-0023);
+\draw[->,line width=0.5pt] (k4-0022)--(k4-0113);
+\draw[->,line width=0.5pt] (k4-0111)--(k4-0002);
+\draw[->,c3,line width=1.6pt] (k4-0111)--(k4-0022);
+\draw[->,line width=0.5pt] (k4-0111)--(k4-0112);
+\draw[->,c3,line width=1.6pt] (k4-0111)--(k4-0122);
+\draw[->,line width=0.5pt] (k4-0122)--(k4-0113);
+\draw[->,line width=0.5pt] (k4-0122)--(k4-0123);
+\node[font=\large] at (-1.60,-9.00) {$G_4$};
+\draw[c3,line width=1.6pt] (4,0)--(4.8,0); \node[anchor=west] at (4.9,0) {copy of the previous graph};
+\draw[line width=2.2pt] (4.4,-0.9) circle(0.22); \node[anchor=west] at (4.9,-0.9) {next root};
+\end{tikzpicture}
+\end{document}

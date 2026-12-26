@@ -1,0 +1,52 @@
+# Findings and their status
+
+"Proved" = hand argument, not formalised. "Checked" = computer, within the scope given.
+
+## Basics
+| Result | Status |
+| --- | --- |
+| Each G_k is two-colourable by depth; a node's distance from the origin is its depth | proved |
+| delta(v,d) is odd exactly for stays (G two-colourable) | proved |
+| The delay-0 nodes form a copy of G; size at least doubles | proved |
+| A delay of 3 or more needs a cycle | proved |
+| Tree with n >= 2 vertices and L non-root leaves unfolds to cycle rank L-1 | proved |
+| 01^w converges locally to a locally finite G_inf with U(G_inf, leaf) = G_inf | proved |
+| 0^w: the origin's degree grows without bound | proved |
+
+## Functional and categorical
+| Result | Status |
+| --- | --- |
+| Paths and lassos are orbits of a choice function f(v) in N[v], cut at first repeat | proved |
+| Edges of U: (u,d)-(w,d+1) iff d in D(u), w in N[u] | proved |
+| P + L = delta_r + z(I+A)P | proved; node set checked to G5 |
+| U is a functor on root-keeping embeddings, not on all homomorphisms | proved |
+| (U, pi) is a copointed endofunctor, not a comonad | proved |
+| Phi (prepend a letter) is a root-keeping isometric embedding for 0^w, 01^w | proved by induction; checked to G5 |
+| Endless words along pi form a Cantor set | short argument |
+| Twin swaps (new or inherited) generate the root-fixing automorphisms of G_2..G_5 of 0^w | checked |
+
+## Path lengths
+| Result | Status |
+| --- | --- |
+| Letter rule, assuming gap-free | proved |
+| Gap-free for all 1457 (graph, root) pairs with graph G1..G5 | checked, exhaustive |
+| G6 of 0^w and 01^w: gaps targeted below length 320 | checked, randomised; see note |
+| Unfolding preserves gap-freeness | 2649 random inputs (up to 8 vertices), no counterexample |
+| Not every unfolding is gap-free (U of a hexagon) | checked |
+| Deepest node of G_{k+1} = 1 + longest path of G_k | proved |
+
+Note on G6: for 01^w every targeted length was found. For 0^w one search filled
+everything below 320; re-runs with `search/witness.c` leave between 0 and a few
+lengths near 320 unfilled, depending on run time. Unfilled means not found, not absent.
+
+Longest path from the root in G1..G6:
+- 0^w: 0, 1, 2, 7, 24, >= 357 (found by `archive/scripts/s.c`; `witness.c` finds about 350)
+- 01^w: 0, 1, 3, 7, 17, >= 137
+- (01)^w, G1..G5: 0, 1, 2, 8, 23
+
+## Sizes
+- 0^w nodes: 1, 2, 5, 12, 59, 1189. Edges: 0, 1, 4, 13, 79, 2115.
+- 01^w nodes: 1, 2, 5, 13, 42, 365. Edges: 0, 1, 4, 13, 51, 586.
+- Distinct root choices producing G2..G6: 1, 1, 4, 39, 1412 (earlier check).
+- (G, r) recoverable from U(G, r) for all 276 connected rooted two-colourable
+  graphs up to 7 vertices (earlier check).

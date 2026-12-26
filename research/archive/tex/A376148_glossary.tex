@@ -1,0 +1,42 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}\definecolor{cg}{HTML}{2A9D5C}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=1.6mm,width=1.2mm]}]
+\fill[c4,opacity=0.0] (7.5,4.6) circle(0);
+\draw[] (7.50,4.60)--(6.00,3.00);
+\draw[] (7.50,4.60)--(9.00,3.00);
+\fill[g] (7.5,4.6) circle(0.13); \node[right=9pt] at (7.5,4.6) {$r$};
+\fill[g] (6.00,3.00) circle(0.13); \node[left=3pt,g] at (6.00,3.00) {$a$};
+\fill[g] (9.00,3.00) circle(0.13); \node[right=3pt,g] at (9.00,3.00) {$b$};
+\draw[line width=1.8pt] (7.5,4.6) circle(0.27); \node at (7.5,5.7) {$G$ with root $r$};
+\draw[->,line width=1pt] (7.5,2.6)--(7.5,1.5) node[midway,right] {$U_r$};
+\fill[c4,opacity=0.14] (7.5,0)--(6,-1.6)--(7.5,-3.2)--(9,-1.6)--cycle;
+\draw[] (7.50,0.00)--(6.00,-1.60);
+\draw[] (7.50,0.00)--(9.00,-1.60);
+\draw[] (7.50,0.00)--(11.00,-1.60);
+\draw[] (6.00,-1.60)--(4.80,-3.20);
+\draw[] (9.00,-1.60)--(10.20,-3.20);
+\draw[] (6.00,-1.60)--(7.50,-3.20);
+\draw[] (9.00,-1.60)--(7.50,-3.20);
+\fill[c3] (7.50,0.00) circle(0.13); \node[right=3pt,c3] at (7.50,0.00) {copy of $r$};
+\fill[c3] (6.00,-1.60) circle(0.13); \node[left=3pt,c3] at (6.00,-1.60) {copy of $a$};
+\fill[c3] (9.00,-1.60) circle(0.13); \node[right=3pt,c3] at (9.00,-1.60) {copy of $b$};
+\fill[g] (11.00,-1.60) circle(0.13); \node[right=3pt,g] at (11.00,-1.60) {stay of $r$};
+\fill[g] (4.80,-3.20) circle(0.13); \node[below=3pt,g] at (4.80,-3.20) {stay of $a$};
+\fill[g] (10.20,-3.20) circle(0.13); \node[below=3pt,g] at (10.20,-3.20) {stay of $b$};
+\fill[c2] (7.50,-3.20) circle(0.13); \node[below=3pt,c2] at (7.50,-3.20) {echo of $r$};
+\draw[c4,line width=0.9pt] (7.5,-3.2) circle(0.24);
+\node at (7.5,0.9) {$U_r(G)$};
+\node[anchor=east,font=\small] at (2.4,4.6) {depth 0};
+\node[anchor=east,font=\small] at (2.4,3.0) {depth 1};
+\node[anchor=east,font=\small] at (2.4,0.0) {depth 0};
+\node[anchor=east,font=\small] at (2.4,-1.6) {depth 1};
+\node[anchor=east,font=\small] at (2.4,-3.2) {depth 2};
+\fill[c3] (1.0,-4.7) circle(0.11); \node[anchor=west] at (1.2,-4.7) {delay 0: copy};
+\fill[g] (4.6,-4.7) circle(0.11); \node[anchor=west] at (4.8,-4.7) {delay 1: stay};
+\fill[c2] (8.2,-4.7) circle(0.11); \node[anchor=west] at (8.4,-4.7) {delay 2: echo};
+\draw[c4,line width=0.9pt] (3,-5.5) circle(0.2); \node[anchor=west] at (3.3,-5.5) {merge};
+\draw[line width=1.8pt] (7,-5.5) circle(0.2); \node[anchor=west] at (7.3,-5.5) {chosen root};
+\end{tikzpicture}
+\end{document}

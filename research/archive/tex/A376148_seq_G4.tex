@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=1mm,y=-1mm,v/.style={draw,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\tiny,align=center}]
+  \node[v,dashed,very thick] (n0) at (52.0,0.00) {0120};
+  \node[v] (n1) at (26.0,22.00) {0111};
+  \node[v] (n2) at (0.0,44.00) {0002};
+  \node[v,dashed] (n3) at (0.0,66.00) {0003};
+  \node[v] (n4) at (13.0,66.00) {0013};
+  \node[v,dashed] (n5) at (0.0,88.00) {0004};
+  \node[v,dashed] (n6) at (13.0,88.00) {0014};
+  \node[v,dashed] (n7) at (26.0,66.00) {0113};
+  \node[v,double,double distance=0.7mm] (n8) at (26.0,44.00) {0112};
+  \node[v] (n9) at (39.0,44.00) {0022};
+  \node[v,dashed] (n10) at (39.0,66.00) {0023};
+  \node[v,dashed] (n11) at (52.0,44.00) {0122};
+  \node[v,dashed] (n12) at (52.0,22.00) {0121};
+  \draw[->,dashed] (n0) -- (n12);
+  \draw[->,dashed] (n1) -- (n0);
+  \draw[->,line width=1.2pt] (n1) -- (n8);
+  \draw[->,dashed] (n1) -- (n11);
+  \draw[->,line width=1.2pt] (n2) -- (n1);
+  \draw[->,dashed] (n2) -- (n3);
+  \draw[->,line width=1.2pt] (n2) -- (n4);
+  \draw[->,dashed] (n2) -- (n7);
+  \draw[->,dashed] (n4) -- (n6);
+  \draw[->,dashed] (n5) -- (n4);
+  \draw[->,line width=1.2pt] (n9) -- (n1);
+  \draw[->,dashed] (n9) -- (n7);
+  \draw[->,dashed] (n9) -- (n10);
+\end{tikzpicture}
+\end{document}

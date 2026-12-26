@@ -1,0 +1,37 @@
+# Handoff (2026-12-26)
+
+## Where things stand
+- The main write-up is `working-document.md`, exported from the claude.ai doc
+  https://claude.ai/artifact/P3uRC3CbG7AkX65bAejdE9 . From now on treat one of
+  the two as the source; they will not sync by themselves.
+- The newest work is Section 11: nodes as depth words, the letter rule, and
+  moving origins.
+
+## The current framework in five lines
+1. A node of G_k is a word of depths. pi deletes the last letter.
+2. One step satisfies P + L = delta_r + z (I + A) P (paths P, lassos L).
+3. U(G, r) is the tree of paths and lassos glued by (end, depth).
+4. If path lengths have no gaps, two longest-path numbers and a distance give a node's children.
+5. Moving origin 01^w: same rule with distances from the leaf root; prepending a letter (Phi) gives the limit.
+
+## Suggested next steps
+1. Prove or refute the gap-free conjecture (`open-questions.md`, 1). Much rests on it.
+2. Find how the longest path l changes from a word to its children.
+3. Start the Mojo library with fast unfolding and path-length search (`../mojo-plan.md`).
+4. Formalise the basics in Lean (`../lean/README.md`).
+
+## Loose ends
+- `findings.md` marks "proved" results. They are hand arguments, none formalised.
+- Some older results in the write-up were not re-run while preparing this repo;
+  `make verify` covers only what `src/verify.py` asserts.
+- Figures in `figures/*.png` are the versions shown in the write-up. Some scripts in
+  `archive/` now draw newer variants that were never put into the document.
+- Stationary, signature and replay figures use birth arrows, so some point back in time.
+- Deferred by the author: whether definitions go in one section or near first use.
+- A `.tex` version of the write-up is wanted eventually.
+- The Mojo code in `mojo/nova` and the Godot project were read in part, not run.
+- `mojo/nova` dates from 2024 and uses Magic and older Mojo syntax; expect to update it.
+- `../../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one more
+  than the deepest depth; its history labels are its own).
+- `flake.nix` has not been built or tested.
+- The terms table in the write-up (Section 12) still lists proposals.

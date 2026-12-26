@@ -1,0 +1,65 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}\definecolor{cg}{HTML}{2A9D5C}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=1.6mm,width=1.2mm]}]
+\draw[opacity=0.5] (0.00,0.00)--(1.60,0.00);
+\draw[opacity=0.5] (1.60,0.00)--(1.60,-1.60);
+\draw[opacity=0.5] (1.60,-1.60)--(0.00,-1.60);
+\draw[opacity=0.5] (0.00,-1.60)--(0.00,0.00);
+\draw[->,g,line width=1.3pt,shorten >=4pt,shorten <=4pt] (0.00,0.00)--(1.60,0.00);
+\draw[->,g,line width=1.3pt] (1.65,0.05) .. controls (2.70,0.60) and (2.70,-0.60) .. (1.68,-0.08);
+\fill[g] (0.00,0.00) circle(0.09); \node[font=\small,above left=2pt] at (0.00,0.00) {$r$};
+\fill[g] (1.60,0.00) circle(0.09); \node[font=\small,above right=2pt] at (1.60,0.00) {$a$};
+\fill[g] (1.60,-1.60) circle(0.09); \node[font=\small,below right=2pt] at (1.60,-1.60) {$b$};
+\fill[g] (0.00,-1.60) circle(0.09); \node[font=\small,below left=2pt] at (0.00,-1.60) {$c$};
+\draw[line width=1.6pt] (0.00,0) circle(0.2);
+\node at (0.80,1.3) {loop of 1};
+\draw (0.30,-3.20)--(0.30,-4.20);
+\draw (0.30,-4.20)--(0.30,-5.20);
+\fill[g] (0.30,-3.20) circle(0.13); \node[anchor=west,g] at (0.55,-3.20) {$(r,0)$};
+\fill[g] (0.30,-4.20) circle(0.13); \node[anchor=west,g] at (0.55,-4.20) {$(a,1)$};
+\fill[g] (0.30,-5.20) circle(0.13); \node[anchor=west,g] at (0.55,-5.20) {$(a,2)$ stay};
+\draw[opacity=0.5] (5.00,0.00)--(6.60,0.00);
+\draw[opacity=0.5] (6.60,0.00)--(6.60,-1.60);
+\draw[opacity=0.5] (6.60,-1.60)--(5.00,-1.60);
+\draw[opacity=0.5] (5.00,-1.60)--(5.00,0.00);
+\draw[->,c2,line width=1.3pt] (5.00,0.00) to[bend left=28] (6.60,0.00);
+\draw[->,c2,line width=1.3pt] (6.60,0.00) to[bend left=28] (5.00,0.00);
+\fill[g] (5.00,0.00) circle(0.09); \node[font=\small,above left=2pt] at (5.00,0.00) {$r$};
+\fill[g] (6.60,0.00) circle(0.09); \node[font=\small,above right=2pt] at (6.60,0.00) {$a$};
+\fill[g] (6.60,-1.60) circle(0.09); \node[font=\small,below right=2pt] at (6.60,-1.60) {$b$};
+\fill[g] (5.00,-1.60) circle(0.09); \node[font=\small,below left=2pt] at (5.00,-1.60) {$c$};
+\draw[line width=1.6pt] (5.00,0) circle(0.2);
+\node at (5.80,1.3) {loop of 2};
+\draw (5.30,-3.20)--(5.30,-4.20);
+\draw (5.30,-4.20)--(5.30,-5.20);
+\fill[g] (5.30,-3.20) circle(0.13); \node[anchor=west,g] at (5.55,-3.20) {$(r,0)$};
+\fill[g] (5.30,-4.20) circle(0.13); \node[anchor=west,g] at (5.55,-4.20) {$(a,1)$};
+\fill[c2] (5.30,-5.20) circle(0.13); \node[anchor=west,c2] at (5.55,-5.20) {$(r,2)$ echo};
+\draw[opacity=0.5] (10.00,0.00)--(11.60,0.00);
+\draw[opacity=0.5] (11.60,0.00)--(11.60,-1.60);
+\draw[opacity=0.5] (11.60,-1.60)--(10.00,-1.60);
+\draw[opacity=0.5] (10.00,-1.60)--(10.00,0.00);
+\draw[->,c2,line width=1.3pt,shorten >=4pt,shorten <=4pt] (10.00,0.00)--(11.60,0.00);
+\draw[->,c2,line width=1.3pt,shorten >=4pt,shorten <=4pt] (11.60,0.00)--(11.60,-1.60);
+\draw[->,c2,line width=1.3pt,shorten >=4pt,shorten <=4pt] (11.60,-1.60)--(10.00,-1.60);
+\draw[->,c2,line width=1.3pt,shorten >=4pt,shorten <=4pt] (10.00,-1.60)--(10.00,0.00);
+\fill[g] (10.00,0.00) circle(0.09); \node[font=\small,above left=2pt] at (10.00,0.00) {$r$};
+\fill[g] (11.60,0.00) circle(0.09); \node[font=\small,above right=2pt] at (11.60,0.00) {$a$};
+\fill[g] (11.60,-1.60) circle(0.09); \node[font=\small,below right=2pt] at (11.60,-1.60) {$b$};
+\fill[g] (10.00,-1.60) circle(0.09); \node[font=\small,below left=2pt] at (10.00,-1.60) {$c$};
+\draw[line width=1.6pt] (10.00,0) circle(0.2);
+\node at (10.80,1.3) {loop of 4};
+\draw (10.30,-3.20)--(10.30,-4.20);
+\draw (10.30,-4.20)--(10.30,-5.20);
+\draw (10.30,-5.20)--(10.30,-6.20);
+\draw (10.30,-6.20)--(10.30,-7.20);
+\fill[g] (10.30,-3.20) circle(0.13); \node[anchor=west,g] at (10.55,-3.20) {$(r,0)$};
+\fill[g] (10.30,-4.20) circle(0.13); \node[anchor=west,g] at (10.55,-4.20) {$(a,1)$};
+\fill[g] (10.30,-5.20) circle(0.13); \node[anchor=west,g] at (10.55,-5.20) {$(b,2)$};
+\fill[g] (10.30,-6.20) circle(0.13); \node[anchor=west,g] at (10.55,-6.20) {$(c,3)$};
+\fill[c2] (10.30,-7.20) circle(0.13); \node[anchor=west,c2] at (10.55,-7.20) {$(r,4)$ echo};
+\node[anchor=east,font=\small] at (-1,-0.8) {walk on $G$}; \node[anchor=east,font=\small] at (-1,-4.2) {becomes};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=1mm,y=-1mm,v/.style={draw,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (n0) at (0.0,0.00) {dot00};
+  \node[v,double,double distance=0.7mm] (n1) at (0.0,22.00) {dot01};
+  \node[v] (n2) at (13.0,22.00) {dot11};
+  \node[v] (n3) at (0.0,44.00) {dot02};
+  \node[v] (n4) at (13.0,44.00) {dot12};
+  \draw[->] (n0) -- (n1);
+  \draw[->] (n0) -- (n2);
+  \draw[->] (n2) -- (n4);
+  \draw[->] (n3) -- (n2);
+\end{tikzpicture}
+\end{document}
