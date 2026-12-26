@@ -11,7 +11,7 @@ G∞ grows.
 | --- | --- |
 | a(n), the number of nodes at depth n, is κ·2ⁿ·(1 + O(2^(−n/2))) with 0.401 < κ < 0.41082. So the growth rate is exactly 2 | proved below |
 | Detour lemma, the step everything rests on | proved, Lean ([`Detour.lean`](../lean/Unfolding/Detour.lean)) |
-| a(n) = a(0) + … + a(n−1) − 15 + [n even], that is a(n) = 2·a(n−1) + (−1)ⁿ, for n ≥ 11 | ≤ proved; equality **conjectured**, checked to n = 15 |
+| a(n) = a(0) + … + a(n−1) − 15 + [n even], that is a(n) = 2·a(n−1) + (−1)ⁿ, for n ≥ 11 | ≤ proved; equality **conjectured**, checked to n = 16 |
 | G∞ is the only connected, locally finite graph with a leaf root that unfolds to itself | proved |
 
 ![G∞ out to depth 8, spring layout](../figures/limit/spring.svg)
@@ -33,18 +33,18 @@ contraction, and the object is its fixed point.
 
 Shell n is the set of nodes at distance n from the origin.
 
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a(n) | 1 | 2 | 3 | 5 | 9 | 15 | 27 | 55 | 108 | 210 | 421 | 841 | 1683 | 3365 | 6731 | 13461 |
+| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a(n) | 1 | 2 | 3 | 5 | 9 | 15 | 27 | 55 | 108 | 210 | 421 | 841 | 1683 | 3365 | 6731 | 13461 | 26923 |
 
 From `research/`:
 
 ```sh
 mojo build -I mojo mojo/limit_shells.mojo -o /tmp/limit_shells
-/tmp/limit_shells 15     # about a minute; 14 takes seconds
+/tmp/limit_shells 15     # about a minute; 14 takes seconds, 16 about half an hour
 ```
 
-a(15) = 13461 was predicted from the recursion before it was computed.
+a(15) = 13461 and a(16) = 26923 were predicted from the recursion before they were computed.
 
 A ball computed at stage R of the iteration has its last shell one node short of the limit.
 The program always runs one stage further than the shells it prints.
@@ -138,7 +138,7 @@ t, t+2, t+4, …. Then equality holds, a(n) = 2·a(n−1) + (−1)ⁿ, and
 
 a(n) = (631·2^(n−9) + (−1)ⁿ) / 3, κ = 631/1536 = 0.410807….
 
-Evidence: equality for n = 11 … 15; and a randomised search in the ball of radius 13 (a
+Evidence: equality for n = 11 … 16; and a randomised search in the ball of radius 13 (a
 throwaway script, not kept) found, for every such vertex with t ≤ 8, paths of every length of
 the right parity below 200.
 

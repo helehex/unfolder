@@ -150,7 +150,7 @@ Candidates, from most to least within reach.
 | 2 | **Lean core.** Define U for digraphs with a start set; prove monotonicity and Theorems A, B, C | **done** 2026-12-26, [`../lean/Unfolding/`](../lean/Unfolding/): no `sorry`. A needs the next root to be the origin (history 0^ω) |
 | 3 | **Gap-free: attack it.** Exhaustive test that U preserves gap-freeness on all connected bipartite graphs up to 10 or 11 vertices; in parallel look for a detour-by-2 lemma using the diamond rule | counterexample, or checked scope stated and a proof or the exact missing lemma |
 | 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
-| 5 | **The 01^w limit.** Compute more shells; test growth rate 2; look for a recursion | **done** 2026-12-26, [`limit.md`](limit.md): rate exactly 2 (proved), terms to depth 15. Open: a(n) = 2a(n−1) + (−1)ⁿ for n ≥ 11 (conjectured) |
+| 5 | **The 01^w limit.** Compute more shells; test growth rate 2; look for a recursion | **done** 2026-12-26, [`limit.md`](limit.md): rate exactly 2 (proved), terms to depth 16. Open: a(n) = 2a(n−1) + (−1)ⁿ for n ≥ 11 (conjectured) |
 | 6 | ~~**Literature.**~~ Done 2026-12-26: U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) | done |
 
 ### Next, after the above
