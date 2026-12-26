@@ -10,16 +10,16 @@ Status words: **proved** (argument written, by hand unless it says Lean), **chec
 
 *Written 2026-12-26. Parts 0.1 to 0.3 are results. Part 0.4 is interpretation.*
 
-**Four ingredients turn one vertex into something we cannot yet describe. Remove any one,
-keep the others, and the growth becomes completely understood.**
+**A pause starts the growth. A memory, a meeting and a way back sustain it: remove any one
+of these three, keep everything else, and the growth becomes completely understood.**
 
-| Ingredient | In the rule | Without it | Known |
-| --- | --- | --- | --- |
-| a **pause** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
-| a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved; ball bound in Lean |
-| a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, Lean |
-| a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean |
-| all four | the current rule | doubly exponential, in every history | proved, Lean |
+| Role | Ingredient | In the rule | Without it | Known |
+| --- | --- | --- | --- | --- |
+| starts | a **pause** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
+| sustains | a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved; ball bound in Lean |
+| sustains | a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, Lean |
+| sustains | a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean |
+| | all four | the current rule | doubly exponential, in every history | proved, Lean |
 
 ![G4 of the current rule, beside the graphs with one ingredient removed](../figures/plan/ingredients.svg)
 
@@ -28,7 +28,7 @@ point. It is not needed afterwards: without it, every history from a single edge
 doubly exponential ([`ingredients.md`](ingredients.md), section 2). Choosing a root is **not** an ingredient: walks that start
 everywhere also give doubly exponential growth.
 
-This shows memory, meeting and way back are each needed *given the others*. It does not
+This shows memory, meeting and way back are each needed *given the others and the pause*. It does not
 show that no other set of ingredients gives the same. [`ingredients.md`](ingredients.md)
 gives a wider sufficient condition: any memory that admits all self-avoiding paths, and
 arrows forgotten on any positive fraction of the steps, already give doubly exponential
@@ -88,7 +88,7 @@ some roots.
 
 ### 0.4 Interpretation
 
-- "A pause, a memory, a meeting and a way back" is a reading of the table, not a theorem
+- "A spark, and three things that keep it going" is a reading of the table, not a theorem
   beyond it.
 - "Forgetting the arrow of time" is a name for letting paths use an edge in either
   direction. Calling that direction *time* is interpretation. The loop-closing rule keeps
@@ -248,7 +248,7 @@ Task numbers are kept from the first version of this list.
 | --- | --- | --- | --- |
 | A | **Is there a shortcut?** Partly done ([`shortcut.md`](shortcut.md)): computing U(G, r) from G is NP-hard (Theorem 1, proved, checked n ≤ 6); G_k has unbounded treewidth. Part 2 ([`shortcut-histories.md`](shortcut-histories.md)): exact blocks for roots as input and explicit unfoldings, window question W. Open: both routes, polynomial in the word for one history | NP-hardness of longest path in U(G) as an explicit graph, or a polynomial algorithm using the structure of unfoldings | the first real theorem about complexity, not size |
 | B | **A grammar with memory.** Turn the squaring lemma into an exact rewriting of pieces (lattice, teeth, entry path). HR grammars are ruled out, so the rule must see more than one edge | a finite set of pieces and a substitution that occurs in every step and settles ℓ_(k+1) ≥ ℓ_k²/3 | a description of G_k at coarse scale; Max's grammar |
-| D | **Write the short note**: one vertex, four ingredients, four tame worlds, one wild one | a draft where every claim is proved and cites Lean or a proof | something to show |
+| D | **Write the short note**: one vertex, a spark, three sustaining ingredients, the tame worlds and the wild one | a draft where every claim is proved and cites Lean or a proof | something to show |
 | E | **Exact recursion of the 01^ω limit**, a(n) = 2a(n−1) + (−1)ⁿ ([`limit.md`](limit.md), section 8). Shares its method with task 7 | the blind-alley vertices are reached | the first exact count in a rooted history |
 | F | **Where does tame end?** Done for whole steps: forgetting on any positive fraction of them is doubly exponential ([`ingredients.md`](ingredients.md), 1.2). Open: a fraction of the arrows within a step, and memories that forbid some paths | growth class as a function of the cut | a transition, if there is one |
 
@@ -338,8 +338,8 @@ gap-free theorem or conjecture. Not finding them does not show they are new.
 
 ## 7. What would be worth showing the world
 
-1. **"Four ingredients from nothing."** The table and picture of section 0: one vertex, a
-   pause, a memory, a meeting and a way back; tame without any one, doubly exponential with
-   all four. Every line has a short proof. Task D.
+1. **"A spark and three ingredients."** The table and picture of section 0: one vertex, a
+   pause to start, then a memory, a meeting and a way back; tame without any one of those
+   three, doubly exponential with them. Task D.
 2. An interactive page: choose a root, watch G_k grow, flip the two switches.
 3. The Lean library as the companion: every picture backed by a checked statement.
