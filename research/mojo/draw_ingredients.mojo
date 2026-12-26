@@ -97,9 +97,12 @@ def memory_figure() raises:
                                 tail[0], tail[1], head[0], head[1], 6.0, INK,
                                 1.1, 6.0,
                             )
+                # From vertex 0 of G2, the edge 0-1: the walks still going
+                # visit 0 at even lengths, up to the number of visits allowed.
+                var alive = p == 2 or (d % 2 == a and d < 2 * (p + 1))
                 s.circle(
                     x0 + 40.0 * f(a), 124.0 + 52.0 * f(d), 6.0, colors[p],
-                    2.8 if d == 0 else 1.8,
+                    2.8 if d == 0 else 1.8, "", not alive,
                 )
     # the last panel goes on
     for a in range(5):
@@ -111,7 +114,8 @@ def memory_figure() raises:
     for d in range(5):
         s.text(34, 128.0 + 52.0 * f(d), String(d), 12)
     s.text(20, 388, "Columns are vertices of G2, depth runs down, arrows are birth arrows. A stay only ends a walk.", 12, INK, "start")
-    save(s, "figures/ingredients/memory.svg", 660, 400)
+    s.dead_key(20, 412, "dashed: dead, no walk that could still go on ends there", 12)
+    save(s, "figures/ingredients/memory.svg", 660, 426)
 
 
 # ---------------------------------------------------------------- schedules

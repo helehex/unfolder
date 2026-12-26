@@ -93,10 +93,26 @@ struct Scene(Movable):
         color: String = INK,
         width: Float64 = 1.2,
         dash: String = "",
+        dead: Bool = False,
     ):
+        """A node. A dead one, where only lassos end, is dashed."""
         # A thick ring grows outwards, so that it does not cover the name.
         var out = max(0.0, width - 2.0) / 2
-        self._add(CIRCLE, x, y, r + out, 0, color, width, 0, dash)
+        var pattern = dash
+        if dead:
+            pattern = "4 3" if r >= 8 else ("2.5 2" if r >= 4 else "1.6 1.4")
+        self._add(CIRCLE, x, y, r + out, 0, color, width, 0, pattern)
+
+    def dead_key(
+        mut self,
+        x: Float64,
+        y: Float64,
+        words: String = "dead: only lassos end there",
+        size: Int = 13,
+    ):
+        """The legend entry for dashed nodes, on the text line at height y."""
+        self.circle(x + 8, y - 4, 8, INK, 1.4, "", True)
+        self.text(x + 22, y, words, size, INK, "start")
 
     def path(
         mut self,

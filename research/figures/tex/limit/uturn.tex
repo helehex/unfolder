@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=760bp,paperheight=439bp,margin=0pt]{geometry}
+\usepackage[paperwidth=760bp,paperheight=459bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (760,439);
+\useasboundingbox (0,0) rectangle (760,459);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (20.0,24.0) {A longer path to the same node: go down the late copy, come back up the early one};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (24.0,58.0) {depth};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (190.0,58.0) {q4};
@@ -59,5 +59,6 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (514.0,365.0) {turn};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,405.0) {Orange is at (q(j$-$2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,425.0) {Turning deeper makes the path as long as you like, in steps of 2. Arrows: the way the path is walked.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,445.0) {Nothing is dashed: which of these nodes are dead depends on the part of X not shown.};
 \end{tikzpicture}
 \end{document}

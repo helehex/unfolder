@@ -63,7 +63,7 @@ def edge(mut s: Scene, g: Step, p: Layout, e: Int, color: String, width: Float64
 
 
 def node(mut s: Scene, g: Step, p: Layout, v: Int, color: String, width: Float64, label: Bool):
-    s.circle(p.x(g, v), p.y(g, v), p.r, color, width)
+    s.circle(p.x(g, v), p.y(g, v), p.r, color, width, "", not g.alive[v])
     if label:
         s.label(p.x(g, v), p.y(g, v), g.names[v], p.r)
 
@@ -98,6 +98,7 @@ def stationary() raises:
     var y = 62 + 3 * 70 + 52.0
     legend_line(s, 30, y, ORANGE, "copy of the previous graph")
     legend_ring(s, 270, y, INK, 3.5, "next root")
+    s.dead_key(390, y)
     s.text(30, y + 24, "columns: vertices of the previous graph, colex order; depth runs down", 13, INK, "start")
     save(s, "figures/stationary.svg", Int(x) - 37, Int(y) + 40)
 
@@ -123,8 +124,9 @@ def labelled_g4(signature: Bool) raises:
     for k in range(2, 5):
         legend_line(s, 30 + f(k - 2) * 160, y, colors[k], "born in G" + String(k))
     legend_ring(s, 520, y, INK, 3.5, "next root")
+    s.dead_key(30, y + 24)
     var w = Int(46 + 126 * f(g.width() - 1) + 50)
-    save(s, "figures/signature.svg" if signature else "figures/birth.svg", w, Int(y) + 16)
+    save(s, "figures/signature.svg" if signature else "figures/birth.svg", w, Int(y) + 40)
 
 
 def replay() raises:
@@ -161,7 +163,8 @@ def replay() raises:
     legend_line(s, 230, y, BLUE, "replay (old graph rebuilt)")
     legend_ring(s, 470, y, INK, 3.5, "next root")
     legend_ring(s, 590, y, PURPLE, 2, "merge")
-    save(s, "figures/seq_002.svg", max(Int(x) - 37, 680), Int(y) + 16)
+    s.dead_key(30, y + 24)
+    save(s, "figures/seq_002.svg", max(Int(x) - 37, 680), Int(y) + 40)
 
 
 def settle() raises:
@@ -198,7 +201,8 @@ def settle() raises:
     legend_line(s, 30, y, ORANGE, "settled: the same in every later graph")
     legend_ring(s, 320, y, INK, 3, "next root")
     s.text(440, y, "Only depths 0 to 5 are drawn; node labels are left out.", 13, INK, "start")
-    save(s, "figures/settle.svg", max(Int(x) - 20, 820), Int(y) + 16)
+    s.dead_key(30, y + 24, "dashed: dead, only lassos end there (not because of the cut)")
+    save(s, "figures/settle.svg", max(Int(x) - 20, 820), Int(y) + 40)
 
 
 def thumb(mut s: Scene, g: Step, x: Float64, y: Float64, dx: Float64, dy: Float64, r: Float64, color: String, arrow: Float64):
@@ -276,13 +280,14 @@ def space_and_gallery() raises:
         s.text(cx, 540, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
         s.text(cx, 558, String(len(fives[i])) + " new G5", 13, colors[i])
     s.text(450, 586, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
-    save(s, "figures/space.svg", 900, 600)
+    s.dead_key(30, 610)
+    save(s, "figures/space.svg", 900, 624)
 
     var t = Scene()
     var y = 58.0
     var wide = 0.0
     var across = 5
-    t.text(14, 20, "All " + String(len(seen)) + " distinct G5, grouped by their G4 (left). Purple: merge nodes. Arrows are birth arrows; names are left out.", 13, INK, "start")
+    t.text(14, 20, "All " + String(len(seen)) + " distinct G5, grouped by their G4 (left). Purple: merge nodes. Dashed: dead nodes. Arrows are birth arrows; names are left out.", 13, INK, "start")
     for i in range(len(kinds)):
         thumb(t, kinds[i], 14, y, 12, 24, 2.5, colors[i], 4)
         var from_x = 14 + 12 * f(kinds[i].width() - 1) + 8
@@ -360,7 +365,7 @@ def causes() raises:
             s.edge(xs[k][a], yy(k, a), xs[k][b], yy(k, b), NODE, INK, 1.1, 8, "5 4")
     for k in range(4):
         for v in range(h[k].size()):
-            s.circle(xs[k][v], yy(k, v), NODE, colors[k], 2.2 if v == 0 else 1.3)
+            s.circle(xs[k][v], yy(k, v), NODE, colors[k], 2.2 if v == 0 else 1.3, "", not h[k].alive[v])
             s.label(xs[k][v], yy(k, v), h[k].names[v])
     var y = y0 + dy * 6 + 48
     for k in range(4):
@@ -368,7 +373,8 @@ def causes() raises:
     legend_line(s, 430, y, INK, "projects to")
     legend_line(s, 560, y, INK, "edge within a graph", "5 4")
     s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level + depth, not depth.", 13, INK, "start")
-    save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 36)
+    s.dead_key(62, y + 48)
+    save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 60)
 
 
 def glossary() raises:
@@ -399,7 +405,8 @@ def glossary() raises:
         var c = color[a[e]] == ORANGE and color[b[e]] == ORANGE
         s.edge(px[a[e]], ys[pd[a[e]]], px[b[e]], ys[pd[b[e]]], 9, ORANGE if c else INK, 2.2 if c else 1.2, 0)
     for v in range(7):
-        s.circle(px[v], ys[pd[v]], 9, color[v], 2.2)
+        # Only the copy is alive: a stay or an echo is where a lasso ends.
+        s.circle(px[v], ys[pd[v]], 9, color[v], 2.2, "", color[v] != ORANGE)
     s.circle(590, 220, 15, PURPLE, 2)
     s.text(606, 56, "copy of r", 14, ORANGE, "start")
     s.text(494, 145, "copy of a", 14, ORANGE, "end")
@@ -414,7 +421,8 @@ def glossary() raises:
     legend_ring(s, 480, 300, PURPLE, 2, "merge")
     legend_ring(s, 580, 300, INK, 3.5, "chosen root")
     s.text(30, 328, "Node colour shows delay, which this figure defines. G is not from a history, so no edge has a birth direction: no arrows.", 13, INK, "start")
-    save(s, "figures/glossary.svg", 870, 342)
+    s.dead_key(30, 352)
+    save(s, "figures/glossary.svg", 870, 366)
 
 
 def lassos() raises:
@@ -457,13 +465,15 @@ def lassos() raises:
             var c = tint[k] if last else String(INK)
             if d > 0:
                 s.edge(x + 20, y - 52, x + 20, y, 8, INK, 1.2, 8)
-            s.circle(x + 20, y, 8, c, 2.0 if last else 1.2)
+            # Each of these walks ends at a node that no path reaches.
+            s.circle(x + 20, y, 8, c, 2.0 if last else 1.2, "", last)
             var label = "(" + walk[k][d] + ", " + String(d) + ")"
             if last:
                 label += " stay" if k == 0 else " echo"
             s.text(x + 38, y + 5, label, 14, c, "start")
     s.text(20, 458, "Walk arrows are drawn curved where two would lie on one another.", 13, INK, "start")
-    save(s, "figures/lasso.svg", 830, 472)
+    s.dead_key(20, 482, "dashed: the node where the lasso ends is dead, no path ends there")
+    save(s, "figures/lasso.svg", 830, 496)
 
 
 # The rule itself: every walk, then glue equal (end, depth).
@@ -507,6 +517,16 @@ struct Tree(Movable):
         self.x[node] = total / f(count)
 
 
+def repeats(t: Tree, node: Int) -> Bool:
+    """Whether the walk to this node of the tree has just repeated a vertex."""
+    var at = t.parent[node]
+    while at >= 0:
+        if t.end[at] == t.end[node]:
+            return True
+        at = t.parent[at]
+    return False
+
+
 def rule() raises:
     var names = strings("r", "a", "b", "c")
     var colors = [String(ORANGE), BLUE, PURPLE, GREEN]
@@ -539,7 +559,8 @@ def rule() raises:
         s.edge(t.x[p], y0 + dy * f(t.depth[p]), t.x[i], y0 + dy * f(t.depth[i]), 11, INK, 1.1, 7)
     for i in range(len(t.end)):
         var y = y0 + dy * f(t.depth[i])
-        s.circle(t.x[i], y, 11, colors[t.end[i]], 1.8)
+        var lasso = repeats(t, i)
+        s.circle(t.x[i], y, 11, colors[t.end[i]], 1.8, "", lasso)
         s.text(t.x[i], y + 4, names[t.end[i]], 13, colors[t.end[i]])
 
     var left = 40 + 37 * t.slot + 50
@@ -555,7 +576,7 @@ def rule() raises:
     for i in range(u.graph.size()):
         var x = ux + 60 * f(u.vertex[i])
         var y = y0 + dy * f(u.depth[i])
-        s.circle(x, y, NODE, colors[u.vertex[i]], 2)
+        s.circle(x, y, NODE, colors[u.vertex[i]], 2, "", not u.alive[i])
         s.text(x, y + 4, names[u.vertex[i]], 13, colors[u.vertex[i]])
     for d in range(5):
         s.text(ux + 222, y0 + dy * f(d) + 4, "depth " + String(d), 12, INK, "start")
@@ -563,7 +584,8 @@ def rule() raises:
     s.text(20, y, "Colour is the vertex of G where a walk ends, so equal circles in one row visibly become one. Orange does not mean the copy here.", 13, INK, "start")
     s.text(20, y + 20, "Columns on the right are vertices of G. Arrows in the tree point the way walks go; G has no birth order, so the glued graph has none.", 13, INK, "start")
     s.text(20, y + 40, "Gluing keeps it small: for G5 the walks number 1,901,900 and the nodes of G6 number 1189.", 13, INK, "start")
-    save(s, "figures/rule.svg", Int(ux + 290), Int(y) + 54)
+    s.dead_key(20, y + 60, "dashed: in the tree a lasso; after gluing a dead node, where only lassos end")
+    save(s, "figures/rule.svg", Int(ux + 290), Int(y) + 74)
 
 
 # Theorem D: the side of the lattice squares.
@@ -677,7 +699,8 @@ def limit_copy() raises:
     var y = y0 + dy * 5 + 48
     legend_line(s, 72, y, ORANGE, "the ball of radius 4, and its copy inside the ball of radius 5")
     legend_ring(s, 500, y, INK, 3.5, "next root")
-    save(s, "figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 20)
+    s.dead_key(72, y + 24, "dashed: dead, only lassos end there (not because the ball is cut)")
+    save(s, "figures/limit/copy.svg", Int(b.x0 + dx * f(big.width() - 1) + 40), Int(y) + 44)
 
 
 def limit_doubling() raises:
@@ -749,7 +772,8 @@ def uturn() raises:
     var base = y(deep + 1) + 45
     s.text(20, base, "Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.", 13, INK, "start")
     s.text(20, base + 20, "Turning deeper makes the path as long as you like, in steps of 2. Arrows: the way the path is walked.", 13, INK, "start")
-    save(s, "figures/limit/uturn.svg", 760, Int(base) + 34)
+    s.text(20, base + 40, "Nothing is dashed: which of these nodes are dead depends on the part of X not shown.", 13, INK, "start")
+    save(s, "figures/limit/uturn.svg", 760, Int(base) + 54)
 
 
 # Small figures of section 11.
@@ -775,7 +799,8 @@ def words_and_phi() raises:
         s.text(20, 60 + 82 * f(d), "depth " + String(d), 13, INK, "start")
     legend_line(s, 20, 268, ORANGE, "image of ι, the copy (last letter repeated); π deletes the last letter")
     legend_ring(s, 500, 268, INK, 3.5, "next root")
-    save(s, "figures/words.svg", 620, 284)
+    s.dead_key(20, 292)
+    save(s, "figures/words.svg", 620, 308)
 
     var h2 = history(strings("0", "01"))
     var t = Scene()
@@ -806,23 +831,34 @@ def words_and_phi() raises:
     t.text(220, 62, "Φ", 16, ORANGE)
     legend_line(t, 20, 268, ORANGE, "G2 and its image under Φ")
     legend_ring(t, 260, 268, INK, 3.5, "next root")
-    save(t, "figures/phi.svg", 470, 284)
+    t.dead_key(20, 292)
+    save(t, "figures/phi.svg", 470, 308)
 
 
 def letter_rule() raises:
     var s = Scene()
     s.text(20, 22, "Node 0022 of G4: e = 2, ℓ = 6, M = 8", 14, INK, "start")
     s.text(20, 40, "Its column in G5 holds the nodes 0022d.", 13, INK, "start")
+    var h = history(strings("0", "00", "000", "0000"))
+    var alive = List[Bool](length=9, fill=False)
+    var nodes = 0
+    for v in range(h[4].size()):
+        if h[3].names[h[4].column[v]] == "0022":
+            alive[h[4].depth[v]] = h[4].alive[v]
+            nodes += 1
+    if nodes != 7:
+        raise Error("the column of 0022 should hold depths 2 to 8")
     for d in range(2, 9):
         var y = 80 + 52 * f(d - 2)
         var even = d % 2 == 0
         var c = BLUE if even else ORANGE
         s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
-        s.circle(180, y, NODE, c, 2)
+        s.circle(180, y, NODE, c, 2, "", not alive[d])
         s.text(162, y + 4, "0022" + String(d), 13, c, "end")
     s.text(200, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
     s.text(200, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
-    save(s, "figures/letter_rule.svg", 420, 420)
+    s.dead_key(20, 438, "dead in G5 of the history 0, 00, 000, 0000")
+    save(s, "figures/letter_rule.svg", 420, 452)
 
 
 def one_line() raises:
@@ -859,7 +895,8 @@ def one_line() raises:
         s.text(868, 80 + 84 * f(d), "depth " + String(d), 12, INK, "start")
     s.text(42, 370, "Edges of the next graph: ud to w(d+1), for every d ∈ D(u), with w equal or next to u.", 13, INK, "start")
     s.text(42, 392, "Arrows are birth arrows. Orange: the copy of G3. Thick ring: the root.", 13, INK, "start")
-    save(s, "figures/notation/one-line.svg", 930, 406)
+    s.dead_key(42, 414)
+    save(s, "figures/notation/one-line.svg", 930, 428)
 
 
 def main() raises:

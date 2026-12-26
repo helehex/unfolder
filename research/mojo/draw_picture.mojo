@@ -23,18 +23,22 @@ struct Graph(Copyable, Movable):
     """The vertex of the previous graph that a node lies over."""
     var words: List[List[Int]]
     """Depth words, which give each edge its birth direction."""
+    var alive: List[Bool]
+    """Whether a path ends at the node."""
 
     def __init__(out self):
         self.succ = [List[Int]()]
         self.depth = [0]
         self.column = [0]
         self.words = [[0]]
+        self.alive = [True]
 
     def node(mut self, column: Int, depth: Int) -> Int:
         self.succ.append(List[Int]())
         self.column.append(column)
         self.depth.append(depth)
         self.words.append(List[Int]())
+        self.alive.append(False)
         return len(self.depth) - 1
 
 
@@ -71,6 +75,7 @@ def walk(
             child = index[key]
         link(out, here, child, mode != KEPT)
         if not used[w]:
+            out.alive[child] = True
             used[w] = True
             walk(g, mode, w, d + 1, child, used, index, out)
             used[w] = False
@@ -109,7 +114,9 @@ def in_colex_order(g: Graph) -> Graph:
     out.depth = List[Int]()
     out.column = List[Int]()
     out.words = List[List[Int]]()
+    out.alive = List[Bool]()
     for i in range(n):
+        out.alive.append(g.alive[old[i]])
         out.words.append(g.words[old[i]].copy())
         out.depth.append(g.depth[old[i]])
         out.column.append(g.column[old[i]])
@@ -160,22 +167,23 @@ def binomial(n: Int, k: Int) -> Int:
 
 
 def one_edge() -> Graph:
-    """Two joined vertices, the smallest start that needs no pause."""
+    """Two joined vertices, the smallest start that needs no stay."""
     var g = Graph()
     g.succ = [[1], [0]]
     g.depth = [0, 0]
     g.column = [0, 1]
     g.words = [[0], [1]]
+    g.alive = [True, True]
     return g^
 
 
 def check() raises:
-    var no_pause: List[Int] = [2, 3, 5, 8, 18, 91]
+    var no_stay: List[Int] = [2, 3, 5, 8, 18, 91]
     var h = one_edge()
     for k in range(1, 6):
         h = unfold(h, 0, NO_STAY)
-        if len(h.depth) != no_pause[k]:
-            raise Error("no pause, from one edge: wrong size")
+        if len(h.depth) != no_stay[k]:
+            raise Error("no stay, from one edge: wrong size")
     var current = sizes(ALL, 4)
     if current[3] != 12 or current[4] != 59:
         raise Error("current rule: wrong sizes")
@@ -245,7 +253,7 @@ def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, ke
                     t, h = b, a
                 s.edge(x[t], y[t], x[h], y[h], 5.0, ORANGE if merged else INK, 1.6 if merged else 1.1, 7.0)
     for v in range(n):
-        s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2)
+        s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2, "", not g.alive[v])
 
 
 def heading(mut s: Scene, cx: Float64, y: Float64, title: String, shown: String):
@@ -255,14 +263,14 @@ def heading(mut s: Scene, cx: Float64, y: Float64, title: String, shown: String)
 
 def draw() raises:
     var s = Scene()
-    s.text(20, 26, "A pause starts the growth; three ingredients sustain it", 16, INK, "start", True)
+    s.text(20, 26, "A stay starts the growth; three ingredients sustain it", 16, INK, "start", True)
 
     # What starts it.
-    s.text(20, 56, "To start: a pause, or else an edge", 13, ORANGE, "start", True)
+    s.text(20, 56, "To start: a stay, or else an edge", 13, ORANGE, "start", True)
     var top: List[Float64] = [120.0, 350.0, 580.0]
     heading(s, top[0], 80, "the current rule", "G4 from a vertex: 12 nodes")
-    heading(s, top[1], 80, "no pause, from a vertex", "G4: 1 node")
-    heading(s, top[2], 80, "no pause, from an edge", "G4: 8 nodes")
+    heading(s, top[1], 80, "no stay, from a vertex", "G4: 1 node")
+    heading(s, top[2], 80, "no stay, from an edge", "G4: 8 nodes")
     var current = Graph()
     var alone = Graph()
     var edge = one_edge()
@@ -316,7 +324,8 @@ def draw() raises:
 
     s.text(20, 756, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
     s.text(20, 773, "Arrows are birth arrows, except where arrows are kept: there they are the edges. See docs/ingredients.md.", 12, INK, "start")
-    save(s, "figures/plan/ingredients.svg", 700, 788)
+    s.dead_key(20, 794, "dashed: dead, no path ends there (with all walks allowed, none is)", 12)
+    save(s, "figures/plan/ingredients.svg", 700, 808)
 
 
 def main() raises:

@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=800bp,paperheight=286bp,margin=0pt]{geometry}
+\usepackage[paperwidth=800bp,paperheight=304bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (800,286);
+\useasboundingbox (0,0) rectangle (800,304);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (20.0,24.0) {A path of length L = 4 in G (rootless rule): the snake in U(G) has length (L+1)($\lfloor$L/2$\rfloor$+1) = 15};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (80.0,48.0) {v0};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (170.0,48.0) {v1};
@@ -91,7 +91,7 @@
 \draw[ink,line width=1.2bp] (260.0,66.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (260.0,122.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (260.0,178.0) circle[radius=6.0bp];
-\draw[ink,line width=1.2bp] (260.0,234.0) circle[radius=6.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 2.5bp off 2bp] (260.0,234.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (350.0,66.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (350.0,122.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (350.0,178.0) circle[radius=6.0bp];
@@ -101,5 +101,7 @@
 \draw[ink,line width=1.2bp] (440.0,178.0) circle[radius=6.0bp];
 \draw[ink,line width=1.2bp] (440.0,234.0) circle[radius=6.0bp];
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,268.0) {Grey: edges of U(G) over the path. Orange: the snake; its arrows show the order of travel, not birth.};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (28.0,286.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (42.0,290.0) {dead: only lassos end there};
 \end{tikzpicture}
 \end{document}

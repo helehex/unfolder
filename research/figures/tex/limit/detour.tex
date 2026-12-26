@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=600bp,paperheight=556bp,margin=0pt]{geometry}
+\usepackage[paperwidth=600bp,paperheight=578bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (600,556);
+\useasboundingbox (0,0) rectangle (600,578);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,18.0) {In X: a path, with a free neighbour y at x1 and at x3. Arrows: the way the path is walked.};
 \draw[ink,line width=1.4bp] (110.0,50.0) circle[radius=5.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (110.0,82.0) {x0};
@@ -58,7 +58,7 @@
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (204.0,214.0) {(x1,1)};
 \draw[ink,line width=1.4bp] (262.3,280.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (251.3,284.0) {(y,2)};
-\draw[ink,line width=1.4bp] (215.0,350.0) circle[radius=6.0bp];
+\draw[ink,line width=1.4bp,dash pattern=on 2.5bp off 2bp] (215.0,350.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (204.0,354.0) {(x1,3)};
 \draw[ink,line width=1.4bp] (320.0,280.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (309.0,284.0) {(x2,2)};
@@ -66,10 +66,12 @@
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (414.0,354.0) {(x3,3)};
 \draw[ink,line width=1.4bp] (472.3,420.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (461.3,424.0) {(y,4)};
-\draw[ink,line width=1.4bp] (425.0,490.0) circle[radius=6.0bp];
+\draw[ink,line width=1.4bp,dash pattern=on 2.5bp off 2bp] (425.0,490.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (414.0,494.0) {(x3,5)};
 \draw[ink,line width=1.4bp] (530.0,420.0) circle[radius=6.0bp];
 \node[anchor=base east,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (519.0,424.0) {(x4,4)};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (300.0,540.0) {Length 4 + 2$\cdot$2 = 8, ending at (x4, 4).};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (208.0,560.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (222.0,564.0) {dead: only lassos end there};
 \end{tikzpicture}
 \end{document}
