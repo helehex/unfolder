@@ -61,6 +61,28 @@ def escape(s: String) raises -> String:
             out += "\\dots{}"
         elif ch == "–":
             out += "--"
+        elif ch == "⟨":
+            out += "$\\langle$"
+        elif ch == "⟩":
+            out += "$\\rangle$"
+        elif ch == "⌊":
+            out += "$\\lfloor$"
+        elif ch == "⌋":
+            out += "$\\rfloor$"
+        elif ch == "′":
+            out += "$'$"
+        elif ch == "₀":
+            out += "$_0$"
+        elif ch == "₁":
+            out += "$_1$"
+        elif ch == "₂":
+            out += "$_2$"
+        elif ch == "₃":
+            out += "$_3$"
+        elif ch == "₄":
+            out += "$_4$"
+        elif ch == "₅":
+            out += "$_5$"
         elif ch == "²":
             out += "$^2$"
         elif ch == "⁴":

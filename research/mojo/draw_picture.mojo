@@ -21,16 +21,20 @@ struct Graph(Copyable, Movable):
     var depth: List[Int]
     var column: List[Int]
     """The vertex of the previous graph that a node lies over."""
+    var words: List[List[Int]]
+    """Depth words, which give each edge its birth direction."""
 
     def __init__(out self):
         self.succ = [List[Int]()]
         self.depth = [0]
         self.column = [0]
+        self.words = [[0]]
 
     def node(mut self, column: Int, depth: Int) -> Int:
         self.succ.append(List[Int]())
         self.column.append(column)
         self.depth.append(depth)
+        self.words.append(List[Int]())
         return len(self.depth) - 1
 
 
@@ -81,6 +85,10 @@ def unfold(g: Graph, root: Int, mode: Int) -> Graph:
     var used = List[Bool](length=n, fill=False)
     used[root] = True
     walk(g, mode, root, 0, 0, used, index, out)
+    for v in range(len(out.depth)):
+        var word = g.words[out.column[v]].copy()
+        word.append(out.depth[v])
+        out.words[v] = word^
     return in_colex_order(out)
 
 
@@ -100,7 +108,9 @@ def in_colex_order(g: Graph) -> Graph:
     out.succ = List[List[Int]]()
     out.depth = List[Int]()
     out.column = List[Int]()
+    out.words = List[List[Int]]()
     for i in range(n):
+        out.words.append(g.words[old[i]].copy())
         out.depth.append(g.depth[old[i]])
         out.column.append(g.column[old[i]])
         var row = List[Int]()
@@ -178,6 +188,13 @@ def check() raises:
     print("checked: no stays, arrows kept, no merging (", histories, "histories ), all walks")
 
 
+def before(a: List[Int], b: List[Int]) -> Bool:
+    for i in range(len(a)):
+        if a[i] != b[i]:
+            return a[i] < b[i]
+    return False
+
+
 def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, kept: Bool):
     var n = len(g.depth)
     var x = List[Float64]()
@@ -205,7 +222,12 @@ def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, ke
         for b in g.succ[a]:
             if g.depth[b] == g.depth[a] + 1:
                 var merged = earlier[b] > 1
-                s.edge(x[a], y[a], x[b], y[b], 5.0, ORANGE if merged else INK, 1.6 if merged else 1.1, 7.0)
+                # Arrows kept are the edges themselves; forgotten, birth arrows.
+                var t = a
+                var h = b
+                if not kept and before(g.words[b], g.words[a]):
+                    t, h = b, a
+                s.edge(x[t], y[t], x[h], y[h], 5.0, ORANGE if merged else INK, 1.6 if merged else 1.1, 7.0)
     for v in range(n):
         s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2)
 
@@ -241,13 +263,21 @@ def draw() raises:
         for b in range(a, 5):
             for c in range(a - 1, a + 2):
                 if c >= 0 and b + 1 < 5 and c <= b + 1:
-                    s.edge(x0 + 32.0 * Float64(a), 104.0 + 48.0 * Float64(b), x0 + 32.0 * Float64(c), 104.0 + 48.0 * Float64(b + 1), 5.0, INK, 1.0, 6.0)
+                    var xa = x0 + 32.0 * Float64(a)
+                    var ya = 104.0 + 48.0 * Float64(b)
+                    var xc = x0 + 32.0 * Float64(c)
+                    var yc = 104.0 + 48.0 * Float64(b + 1)
+                    # The word (0, c, b+1) is born before (0, a, b) when c < a.
+                    if c < a:
+                        s.edge(xc, yc, xa, ya, 5.0, INK, 1.0, 6.0)
+                    else:
+                        s.edge(xa, ya, xc, yc, 5.0, INK, 1.0, 6.0)
     for a in range(5):
         for b in range(a, 5):
             s.circle(x0 + 32.0 * Float64(a), 104.0 + 48.0 * Float64(b), 5.0, INK, 2.8 if b == 0 else 1.2)
 
-    s.text(20, 368, "Depth runs down and arrows follow it. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
-    s.text(20, 385, "The last panel goes on without end.", 12, INK, "start")
+    s.text(20, 368, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
+    s.text(20, 385, "Arrows are birth arrows, except where arrows are kept: there they are the edges. The last panel goes on without end.", 12, INK, "start")
     save(s, "figures/plan/ingredients.svg", 900, 396)
 
 

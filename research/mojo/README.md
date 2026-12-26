@@ -12,6 +12,8 @@ Tested with Mojo 1.3.0.
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
+| `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
+| `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
@@ -47,7 +49,11 @@ reads a `Scene`. A stored format for computed results would load into `Step` (no
 Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, since TeX
 runs out of room.
 
-`make figures` redraws the figures of `draw_figures.mojo` and `draw_picture.mojo`. These SVGs are older, have no
-Mojo source yet and are not redrawn: `limit/ball`, `limit/delays`, `limit/detour`,
-`limit/seed`, `gap/domino`, `gap/g6-gap`, `growth/fat-path`, `growth/squaring`,
-`growth/teeth`, `notation/one-line`, `plan/four-worlds`, `plan/snake`, `loop-substeps`.
+`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
+`draw_notes.mojo` and `draw_shortcut.mojo`.
+
+Large graphs get small nodes, and a node is then named by its column heading and depth.
+Rows are tall enough that no edge passes through a node it does not join: every edge joins
+neighbouring depths, so with columns dx apart and nodes kept clear by c, an edge across s
+columns needs rows at least c s dx / sqrt(dx² − c²) apart. `--size` and `--scale` override
+the sizes.

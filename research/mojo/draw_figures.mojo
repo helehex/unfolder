@@ -361,8 +361,8 @@ def glossary() raises:
     s.text(590, 24, "U(G, r)", 15)
     for d in range(3):
         s.text(20, ys[d] + 4, "depth " + String(d), 13, INK, "start")
-    s.edge(190, 60, 140, 140, 9, INK, 1.2, 8)
-    s.edge(190, 60, 240, 140, 9, INK, 1.2, 8)
+    s.edge(190, 60, 140, 140, 9, INK, 1.2, 0)
+    s.edge(190, 60, 240, 140, 9, INK, 1.2, 0)
     s.circle(190, 60, 9, INK, 1.4)
     s.circle(190, 60, 14, INK, 3.5)
     s.circle(140, 140, 9)
@@ -380,7 +380,7 @@ def glossary() raises:
     var b = [1, 2, 3, 4, 6, 5, 5]
     for e in range(len(a)):
         var c = color[a[e]] == ORANGE and color[b[e]] == ORANGE
-        s.edge(px[a[e]], ys[pd[a[e]]], px[b[e]], ys[pd[b[e]]], 9, ORANGE if c else INK, 2.2 if c else 1.2, 8)
+        s.edge(px[a[e]], ys[pd[a[e]]], px[b[e]], ys[pd[b[e]]], 9, ORANGE if c else INK, 2.2 if c else 1.2, 0)
     for v in range(7):
         s.circle(px[v], ys[pd[v]], 9, color[v], 2.2)
     s.circle(590, 220, 15, PURPLE, 2)
@@ -396,7 +396,7 @@ def glossary() raises:
     legend_ring(s, 330, 300, BLUE, 2.2, "delay 2: echo")
     legend_ring(s, 480, 300, PURPLE, 2, "merge")
     legend_ring(s, 580, 300, INK, 3.5, "chosen root")
-    s.text(30, 328, "Node colour shows delay, which this figure defines. G is not from a history, so arrows run the way U makes them: down.", 13, INK, "start")
+    s.text(30, 328, "Node colour shows delay, which this figure defines. G is not from a history, so no edge has a birth direction: no arrows.", 13, INK, "start")
     save(s, "figures/glossary.svg", 870, 342)
 
 
@@ -534,7 +534,7 @@ def rule() raises:
     for a in range(u.graph.size()):
         for b in u.graph.adj[a]:
             if u.depth[b] == u.depth[a] + 1:
-                s.edge(ux + 60 * f(u.vertex[a]), y0 + dy * f(u.depth[a]), ux + 60 * f(u.vertex[b]), y0 + dy * f(u.depth[b]), 13, INK, 1.1, 8)
+                s.edge(ux + 60 * f(u.vertex[a]), y0 + dy * f(u.depth[a]), ux + 60 * f(u.vertex[b]), y0 + dy * f(u.depth[b]), 13, INK, 1.1, 0)
     for i in range(u.graph.size()):
         var x = ux + 60 * f(u.vertex[i])
         var y = y0 + dy * f(u.depth[i])
@@ -544,7 +544,7 @@ def rule() raises:
         s.text(ux + 222, y0 + dy * f(d) + 4, "depth " + String(d), 12, INK, "start")
     var y = y0 + 4 * dy + 46
     s.text(20, y, "Colour is the vertex of G where a walk ends, so equal circles in one row visibly become one. Orange does not mean the copy here.", 13, INK, "start")
-    s.text(20, y + 20, "Columns on the right are vertices of G. Arrows point the way walks go.", 13, INK, "start")
+    s.text(20, y + 20, "Columns on the right are vertices of G. Arrows in the tree point the way walks go; G has no birth order, so the glued graph has none.", 13, INK, "start")
     s.text(20, y + 40, "Gluing keeps it small: for G5 the walks number 1,901,900 and the nodes of G6 number 1189.", 13, INK, "start")
     save(s, "figures/rule.svg", Int(ux + 290), Int(y) + 54)
 
@@ -730,7 +730,7 @@ def uturn() raises:
 
     var base = y(deep + 1) + 45
     s.text(20, base, "Orange is at (q(j−2), j), blue at (q(j), j): two columns apart at every depth, so they never meet.", 13, INK, "start")
-    s.text(20, base + 20, "Turning deeper makes the path as long as you like, in steps of 2.", 13, INK, "start")
+    s.text(20, base + 20, "Turning deeper makes the path as long as you like, in steps of 2. Arrows: the way the path is walked.", 13, INK, "start")
     save(s, "figures/limit/uturn.svg", 760, Int(base) + 34)
 
 

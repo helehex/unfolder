@@ -10,7 +10,11 @@ figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
     --order colex|lex|span|spring   where the columns go (default colex)
     --colour copy|birth|none        what edge colour means (default copy)
     --labels none|birth|signature   edge labels (default none)
-    --names auto|on|off             node names (default: up to 64 nodes)
+    --size auto|large|small         large nodes carry names; small ones are named
+                                    by column heading and depth (auto: small
+                                    above 24 nodes)
+    --scale X                       stretch the spacing, for example 1.5
+    --names auto|on|off             names inside the nodes
     --dead                          mark nodes where only lassos end
     --no-arrows
     --next NODE                     outline the next root of the last graph
@@ -63,6 +67,12 @@ def main() raises:
                 style.colour = one_of(a, v, "copy, birth, none")
             elif a == "--labels":
                 style.labels = one_of(a, v, "none, birth, signature")
+            elif a == "--size":
+                style.size = one_of(a, v, "auto, large, small")
+            elif a == "--scale":
+                style.scale = atof(v)
+                if style.scale < 0.5 or style.scale > 10:
+                    raise Error("--scale takes a number from 0.5 to 10")
             elif a == "--names":
                 style.names = one_of(a, v, "auto, on, off")
             elif a == "--next":
@@ -91,6 +101,10 @@ def main() raises:
             name += "_" + style.labels + "-labels"
         if style.dead:
             name += "_dead"
+        if style.size != "auto":
+            name += "_" + style.size
+        if style.scale != 1.0:
+            name += "_x" + String(style.scale)
         if style.first > 1:
             name += "_from" + String(style.first)
         out = "figures/history/" + name + ".svg"
