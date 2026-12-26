@@ -2,7 +2,7 @@
 
 Method: collapse twins (same colour, same neighbours), which can be permuted
 freely, then apply orbit-stabiliser to the quotient, using colour refinement
-with backtracking to find each automorphism. Exact, no hashing of graphs.
+with backtracking to find each automorphism. Exact: nothing is hashed.
 """
 
 from .graph import Graph
@@ -61,51 +61,187 @@ def _sorted_ints(var xs: List[Int]) -> List[Int]:
     return xs^
 
 
-def _mix(x: Int) -> UInt64:
-    """SplitMix64 finaliser."""
-    var z = UInt64(x) + 0x9E3779B97F4A7C15
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EB
-    return z ^ (z >> 31)
+def _refine(g: Graph, mut a: List[Int], mut b: List[Int], fresh: Int = -1) -> Bool:
+    """Colour refinement of a and b together: the coarsest equitable partition
+    of two copies of g that respects the colours. False if some cell holds
+    more vertices of one copy than of the other.
 
-
-def _refine(g: Graph, mut a: List[Int], mut b: List[Int]) raises -> Bool:
-    """Refine colourings a and b together. False if they cannot correspond.
-
-    Signatures are hashed. A collision could only leave the partition coarser,
-    and `_find` checks every automorphism it returns, so results stay exact.
+    Hopcroft's method: a cell that splits sends all its parts but the largest
+    back to be split against, so the cost is O((n + m) log n). The first split
+    is by degree, against all vertices at once (splitter -1). If a and b were
+    equitable until the colour `fresh` was given to one vertex of each, only
+    that cell need be split against.
     """
     var n = g.size()
-    var classes = 0
-    while True:
-        var ids = Dict[UInt64, Int]()
-        var count = List[Int]()
-        var na = List[Int](length=n, fill=0)
-        var nb = List[Int](length=n, fill=0)
-        for side in range(2):
-            for v in range(n):
-                var key = _mix(a[v] if side == 0 else b[v]) * 0xD6E8FEB86659FD93
-                for w in g.adj[v]:
-                    key += _mix(a[w] if side == 0 else b[w])
-                var id = ids.get(key, -1)
-                if id < 0:
-                    id = len(count)
-                    ids[key] = id
-                    count.append(0)
-                if side == 0:
-                    na[v] = id
-                    count[id] += 1
+    var total = 2 * n
+    var top = 0
+    for v in range(n):
+        top = max(top, max(a[v], b[v]) + 1)
+
+    # Cells are runs of `elem`; vertex v + n is v in the second copy.
+    var elem = List[Int](length=total, fill=0)
+    var pos = List[Int](length=total, fill=0)
+    var cell = List[Int](length=total, fill=0)
+    var first = List[Int](capacity=total)
+    var size = List[Int](capacity=total)
+    var balance = List[Int](length=top, fill=0)
+    var at = List[Int](length=top, fill=0)
+    for v in range(n):
+        balance[a[v]] += 1
+        balance[b[v]] -= 1
+        at[a[v]] += 1
+        at[b[v]] += 1
+    var start = 0
+    for c in range(top):
+        if balance[c] != 0:
+            return False
+        var members = at[c]
+        if members == 0:
+            continue
+        at[c] = len(first)
+        first.append(start)
+        size.append(members)
+        start += members
+    var marked = List[Int](length=total, fill=0)
+    for v in range(total):
+        var c = at[a[v] if v < n else b[v - n]]
+        cell[v] = c
+        pos[v] = first[c] + marked[c]
+        elem[pos[v]] = v
+        marked[c] += 1
+    for c in range(len(first)):
+        marked[c] = 0
+
+    var queue: List[Int] = [at[fresh] if fresh >= 0 else -1]
+    var queued = List[Bool](length=total, fill=False)
+    if fresh >= 0:
+        queued[at[fresh]] = True
+    var count = List[Int](length=total, fill=0)
+    var members = List[Int]()
+    var touched = List[Int]()
+    var hit = List[Int]()
+    var part = List[Int]()
+    var values = List[Int]()
+    var tally = List[Int](length=total, fill=0)
+    var head = 0
+    # n cells, each balanced, is a matching of the copies: nothing left to split.
+    while head < len(queue) and len(first) < n:
+        var s = queue[head]
+        head += 1
+        members.clear()
+        if s < 0:
+            members.extend(Span(elem))
+        else:
+            queued[s] = False
+            for k in range(first[s], first[s] + size[s]):
+                members.append(elem[k])
+        touched.clear()
+        hit.clear()
+        for v in members:
+            var shift = 0 if v < n else n
+            for u in g.adj[v - shift]:
+                var w = u + shift
+                if count[w] == 0:
+                    hit.append(w)
+                    var c = cell[w]
+                    if marked[c] == 0:
+                        touched.append(c)
+                    # Move w to the back of its cell.
+                    var to = first[c] + size[c] - 1 - marked[c]
+                    var other = elem[to]
+                    elem[pos[w]] = other
+                    pos[other] = pos[w]
+                    elem[to] = w
+                    pos[w] = to
+                    marked[c] += 1
+                count[w] += 1
+        for c in touched:
+            var end = first[c] + size[c]
+            var from_ = end - marked[c]
+            var low = count[elem[from_]]
+            var same = True
+            for k in range(from_ + 1, end):
+                if count[elem[k]] != low:
+                    same = False
+                    break
+            if same and from_ == first[c]:
+                marked[c] = 0
+                continue
+            if not same:
+                # Group equal counts, in linear time and in no special order.
+                part.clear()
+                values.clear()
+                for k in range(from_, end):
+                    var v = elem[k]
+                    part.append(v)
+                    if tally[count[v]] == 0:
+                        values.append(count[v])
+                    tally[count[v]] += 1
+                var next = from_
+                for value in values:
+                    var here = tally[value]
+                    tally[value] = next
+                    next += here
+                for v in part:
+                    var k = tally[count[v]]
+                    tally[count[v]] = k + 1
+                    elem[k] = v
+                    pos[v] = k
+                for value in values:
+                    tally[value] = 0
+            # The parts: the untouched vertices, then each count in turn.
+            var made = len(first)
+            var lo = first[c]
+            var largest = c
+            var longest = 0
+            while lo < end:
+                var hi = lo
+                var value = count[elem[lo]]
+                var excess = 0
+                while hi < end and count[elem[hi]] == value:
+                    excess += 1 if elem[hi] < n else -1
+                    hi += 1
+                if excess != 0:
+                    return False
+                var id = c
+                if lo == first[c]:
+                    size[c] = hi - lo
                 else:
-                    nb[v] = id
-                    count[id] -= 1
-        for c in count:
-            if c != 0:
-                return False
-        a = na^
-        b = nb^
-        if len(count) == classes:
-            return True
-        classes = len(count)
+                    id = len(first)
+                    first.append(lo)
+                    size.append(hi - lo)
+                    for k in range(lo, hi):
+                        cell[elem[k]] = id
+                if hi - lo > longest:
+                    longest = hi - lo
+                    largest = id
+                lo = hi
+            var was_queued = queued[c]
+            for k in range(made - 1, len(first)):
+                var id = c if k < made else k
+                if not queued[id] and (was_queued or id != largest):
+                    queue.append(id)
+                    queued[id] = True
+            marked[c] = 0
+        for w in hit:
+            count[w] = 0
+        if s < 0:
+            # Every cell is now stable against the whole, so one may be left out.
+            var largest = 0
+            for c in range(1, len(first)):
+                if size[c] > size[largest]:
+                    largest = c
+            queue.clear()
+            head = 0
+            for c in range(len(first)):
+                queued[c] = c != largest
+                if queued[c]:
+                    queue.append(c)
+
+    for v in range(n):
+        a[v] = cell[v]
+        b[v] = cell[n + v]
+    return True
 
 
 def _target_class(colours: List[Int]) -> Int:
@@ -121,11 +257,13 @@ def _target_class(colours: List[Int]) -> Int:
     return best
 
 
-def _find(g: Graph, var a: List[Int], var b: List[Int], mut out: List[Int]) raises -> Bool:
+def _find(
+    g: Graph, var a: List[Int], var b: List[Int], mut out: List[Int], fresh: Int = -1
+) -> Bool:
     """An automorphism taking colouring a to colouring b, written to `out`."""
     var from_colours = a.copy()
     var to_colours = b.copy()
-    if not _refine(g, a, b):
+    if not _refine(g, a, b, fresh):
         return False
     var n = g.size()
     var c = _target_class(a)
@@ -152,7 +290,7 @@ def _find(g: Graph, var a: List[Int], var b: List[Int], mut out: List[Int]) rais
             var b2 = b.copy()
             a2[x] = 2 * n
             b2[y] = 2 * n
-            if _find(g, a2^, b2^, out):
+            if _find(g, a2^, b2^, out, 2 * n):
                 return True
     return False
 
@@ -188,7 +326,7 @@ def _search_order(g: Graph, var colours: List[Int], mut gens: List[List[Int]]) r
             a[v] = 2 * n
             b[w] = 2 * n
             var perm = List[Int]()
-            if _find(g, a^, b^, perm):
+            if _find(g, a^, b^, perm, 2 * n):
                 gens.append(perm.copy())
                 for i in range(n):
                     var p = _root(parent, i)
@@ -201,7 +339,7 @@ def _search_order(g: Graph, var colours: List[Int], mut gens: List[List[Int]]) r
         order.times(orbit)
         colours[v] = 2 * n
         var again = colours.copy()
-        _ = _refine(g, colours, again)
+        _ = _refine(g, colours, again, 2 * n)
 
 
 @fieldwise_init
@@ -270,27 +408,6 @@ def symmetry(g: Graph, colours: List[Int]) raises -> Symmetry:
     return Symmetry(twins^, rest^, block^, gens^)
 
 
-def vertex_orbits(g: Graph) raises -> List[Int]:
-    """One representative (the smallest) of each orbit of Aut(g) on vertices."""
-    var n = g.size()
-    var reps = List[Int]()
-    var plain = List[Int](length=n, fill=0)
-    for v in range(n):
-        var found = False
-        for u in reps:
-            var a = plain.copy()
-            var b = plain.copy()
-            a[u] = 1
-            b[v] = 1
-            var perm = List[Int]()
-            if _find(g, a^, b^, perm):
-                found = True
-                break
-        if not found:
-            reps.append(v)
-    return reps^
-
-
 def isomorphic(g: Graph, h: Graph) raises -> Bool:
     """True if two connected graphs are isomorphic. Exact.
 
@@ -343,3 +460,26 @@ def lift_generators(s: Symmetry) -> List[List[Int]]:
                 p[members[i][k]] = members[q[i]][k]
         out.append(p^)
     return out^
+
+
+def vertex_orbits(g: Graph) raises -> List[Int]:
+    """One representative (the smallest) of each orbit of Aut(g) on vertices.
+
+    The orbits are those of the group generated by the generators that
+    `symmetry` finds, so no further search is needed.
+    """
+    var n = g.size()
+    var parent = List[Int]()
+    for i in range(n):
+        parent.append(i)
+    for p in lift_generators(symmetry(g, List[Int](length=n, fill=0))):
+        for i in range(n):
+            var a = _root(parent, i)
+            var b = _root(parent, p[i])
+            # The smaller root stays, so each root is its orbit's smallest.
+            parent[max(a, b)] = min(a, b)
+    var reps = List[Int]()
+    for i in range(n):
+        if parent[i] == i:
+            reps.append(i)
+    return reps^

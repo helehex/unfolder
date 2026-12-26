@@ -17,6 +17,8 @@ Tested with Mojo 1.3.0.
 | `save_g6.mojo` | puts the G6 bounds into the store and sizes G7 |
 | `lengths_of.mojo` | exact D(v) for a file of graphs, for `src/check_lengths.py` |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
+| `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
+| `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
@@ -37,11 +39,32 @@ Tested with Mojo 1.3.0.
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
-| `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (slow: several minutes) |
+| `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (the slowest: a minute or two) |
 
 Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 `unfold` enumerates all paths, so it is practical up to U(G5, r).
+
+## Checks and timings
+
+`make check` after any change (seconds). `make check-all` adds the slower checks and the Lean
+build. `make bench-compare BASE=<commit>` runs today's `bench.mojo` against the library of
+an earlier commit on the same machine, and fails on a changed result or a slowdown. The
+workloads must compile against that commit, so add one only for functions it already has.
+
+Reference timings, ms, best of 3, 4 cores, Mojo 1.3.0. The left column is the symmetry
+search before it used Hopcroft's partition refinement and read orbits off the generators.
+
+| Workload | before | 2026-12-26 |
+| --- | --- | --- |
+| `unfold-G6-x100` | 532 | 473 |
+| `symmetry-G6` | 631 | 128 |
+| `orbits-G6` | 18133 | 30 |
+| `symmetry-all-G5` | 37273 | 7765 |
+| `isomorphism-G5` | 18 | 9 |
+| `exact-lengths-G5` | 24 | 25 |
+| `plain-search-G6` | 226 | 223 |
+| `witness-G6` | 3675 | 3546 |
 
 ## Figures
 

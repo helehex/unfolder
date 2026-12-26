@@ -48,6 +48,8 @@ Every figure, including a copy sent to the author, follows this list
 
 ## Commands (run inside `research/`)
 - `make check`      docs links and index, figure backgrounds, then the Mojo tests
+- `make check-all`  adds the slower claim checks and the Lean build (about 4 minutes)
+- `make bench-compare BASE=<commit>`  time the slow paths against an earlier commit
 - `make verify`     quick re-check of the main claims (Python 3, standard library)
 - `make figures`    redraw the figures of the notes (needs LaTeX, see the Mojo README)
 - `cd lean && lake build`   check the proofs
