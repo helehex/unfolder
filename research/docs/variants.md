@@ -38,7 +38,8 @@ Two further switches, both with a root and arrows forgotten:
 | --- | --- | --- |
 | no stays, from one vertex | 1, 1, 1, … | nothing can happen |
 | no stays, from one edge | 2, 3, 5, 8, 18, 91 | |
-| stop at the second repeat of a vertex | 1, 2, 9, 94 | |
+| second visit to a vertex allowed (a walk stops at the third) | 1, 3, 18 | a stay counts as a visit |
+| the same, but a stay can only end a walk | 1, 2, 9, 94 | |
 
 All sizes are reproduced by [`../experiments/variants.mojo`](../experiments/variants.mojo).
 

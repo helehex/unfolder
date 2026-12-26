@@ -241,7 +241,7 @@ The number of nodes at each depth, checked by computer:
 | Nodes | 1 | 2 | 3 | 5 | 9 | 15 | 27 | 55 | 108 | 210 | 421 |
 
 The growth rate is exactly 2 (proved): see [the note on the limit graph](limit.md), which
-also has the terms to depth 15 and a conjectured closed form.
+also has the terms to depth 16 and a conjectured closed form.
 
 ## 10. What we know
 
@@ -296,7 +296,7 @@ For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and �
 
 ![Node 0022 in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
-- **Evidence:** no gaps in any of the 1457 (graph, root) pairs with graphs G1 to G5 of any history (all paths enumerated). In G6 of 0^ω and of 01^ω, none below length 320 among the lengths up to the longest path found (each has an explicit path).
+- **Evidence:** no gaps in any of the 1457 (graph, root) pairs, counted up to symmetry, with graphs G1 to G5 of any history (all paths enumerated). In G6 of 0^ω and of 01^ω, none below length 320 among the lengths up to the longest path found (each has an explicit path).
 - **Special to this setting:** not every unfolding is gap-free. Unfolding a hexagon leaves a gap.
 - **False:** unfolding does not preserve gap-freeness (the domino), and G6 has gaps from some roots.
 

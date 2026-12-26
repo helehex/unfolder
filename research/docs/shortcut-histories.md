@@ -22,7 +22,7 @@ with arrows forgotten. A node of G_i is its depth word, i letters. **Query**: a 
 
 The second is exponential in k for the deep roots that matter, and a history then carries
 up to Σ log₂|G_i| bits, which is ≥ 2^(k−519) by Theorem D. Counts so far (checked): root
-choices up to G6 number 1·2·5·12·59 = 7080, against 1412 different G6.
+sequences reaching G6 number 5948, against 1412 different G6.
 
 **Upper bound (proved, standard).** |G_k| ≤ 2^(2^k). Deciding MEMBER-H by listing paths takes
 time 2^(2^(2^(O(k)))), and a depth-first search needs space |G_k| bits, so 2^(2^(O(k))). In
@@ -56,7 +56,7 @@ maximum length, which no later step makes shorter, only longer.
    origin carry no information beyond the recent letters. Whether a deep root (a node far from
    the origin) forgets in the same way is open.
 2. *No free choice of shape.* G_(j+1) is the unfolding of G_j, so the only freedom is one
-   node per step. 1412 different G6 arise from 7080 choices; the shape is almost forced.
+   node per step. 1412 different G6 arise from 5948 root sequences; the shape is almost forced.
 3. *Mismatch of sizes.* A history with n bits has |G_k| = 2^(2^(Ω(k))) nodes, with k at
    most n. A reduction from an NP-hard problem of size m needs a gadget of m vertices after
    about log log m steps, built by roots whose choices are only one node each.
@@ -82,7 +82,7 @@ every instance G is inside U(G, r), but the longest path lives in all of U, not 
   proved here. If it does, hardness needs holes, which are gaps in D, and gaps are rare:
   none in G2 to G5, first at G6 ([`gap-free.md`](gap-free.md)).
 - To realise a hard K inside U one needs D(v) both easy to know and thin, and a thin
-  D(v) means G is nearly a tree. A graph with a cycle gives each vertex on it at least two
+  D(v) means G is nearly a tree. A cycle gives some vertices on it at least two
   lengths, and a graph rich enough to hold a hard K gives intervals.
 
 So I found neither a reduction nor an algorithm. **Open**, with the lead that a polynomial
@@ -90,7 +90,7 @@ algorithm for gap-free unfoldings is plausible.
 
 ## 3. Route 3: when D(v) is easy
 
-What is proved: for every vertex v of G∞ with t = dist ≥ 5, D(v) ⊇ {t, t+2, …, 2t−5}
+What is proved: for every vertex v of G∞ with t = dist ≥ 5, D(v) holds every length t, t+2, … up to at least 2t−6
 ([`limit.md`](limit.md), section 4, Detour lemma in Lean); and the U-turn lemma gives every
 length d+1+2k at (u, d) whenever u lies at index d ≥ 8 on a path of length ≥ d+k+1.
 

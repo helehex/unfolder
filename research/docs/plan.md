@@ -165,7 +165,7 @@ Sizes reproduced by [`../experiments/variants.mojo`](../experiments/variants.moj
 | forget arrows between generations | keep them | binomial trees (Theorem A) |
 | one root per step | every vertex starts | no choice of history, so one canonical sequence; no gaps, ever (proved) |
 | next root is the origin | any node | 1, 1, 4, 39, 1412 distinct G2…G6 (checked) |
-| stop at the first repeat | second visit allowed | 1, 2, 9, 94: faster still (checked to G4) |
+| stop at the first repeat | second visit allowed | 1, 3, 18: faster still (checked to G3). 1, 2, 9, 94 if a stay can only end a walk |
 | merge equal (vertex, depth) | no merging | a tree; iterating never creates a cycle |
 | | merge by (vertex, depth parity) | idea: finite quotient, tame |
 | | merge walks with equal futures (bisimulation) | idea: states (visited set, end) |
@@ -201,7 +201,8 @@ flowchart TD
 
 - **Proved:** everything in `findings.md` marked so, and Theorems A to D. Formalised in Lean:
   monotonicity, Theorems A to C with the growth corollary, Theorem D, the symmetry lifts, the
-  [U-turn lemma](limit.md) and the [gap-free counterexample](gap-free.md). The last one uses
+  [detour and U-turn lemmas](limit.md), [forgetting the seed](structure.md) and the
+  [gap-free counterexample](gap-free.md). The last one uses
   `native_decide`, so it also trusts the Lean compiler.
 - **Checked only:** gap-free for all (graph, root) pairs with graph G1…G5, longest paths
   0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
@@ -219,12 +220,13 @@ are completely regular ([`literature.md`](literature.md)).
 | --- | --- | --- |
 | doubly exponential size | proved, Lean | rules out succession rules in which a node at level j has at most c^j children (then level k has at most c^(k²) nodes) |
 | unbounded treewidth: G_k contains L(80x, 16x), hence a large square grid | proved (Theorem D) | **no hyperedge replacement grammar** generates the G_k, since those give bounded treewidth; by [Seese's theorem](https://en.wikipedia.org/wiki/Courcelle%27s_theorem) the MSO₂ theory of {G_k} is undecidable. A plain grid has both properties, so this is not yet complexity |
-| D(v) has gaps, and no three-number rule holds at every root | false conjecture, Lean | the first proof of irregularity, but a local one |
+| D(v) has gaps, and no three-number rule holds at every root | false conjecture, Lean (`native_decide`) | the first proof of irregularity, but a local one |
 | no shortcut: "is this word a node of G_k?" needs more than time polynomial in the word's length | **words only** | this is the claim that would matter (computational irreducibility, logical depth) |
 | some history computes | **words only** | nothing yet |
 
 **The honest summary:** we have proved explosive growth and that no context-free graph
-grammar, of either kind, exists ([`structure.md`](structure.md), section 5). We have not proved that the graphs are unpredictable.
+grammar, hyperedge replacement or confluent vertex replacement, generates them
+([`structure.md`](structure.md), section 5). We have not proved that the graphs are unpredictable.
 
 ## 5. Possibilities
 
