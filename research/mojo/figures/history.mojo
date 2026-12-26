@@ -116,3 +116,53 @@ def history(roots: List[String]) raises -> List[Step]:
         var last = out[len(out) - 1].copy()
         out.append(next_step(last, last.find(r)))
     return out^
+
+
+def within(g: Step, radius: Int) -> Step:
+    """The nodes of depth <= radius and the edges between them.
+
+    Columns still refer to the graph g was unfolded from.
+    """
+    var s = Step()
+    s.words = List[List[Int]]()
+    s.names = List[String]()
+    s.column = List[Int]()
+    s.depth = List[Int]()
+    s.copied = List[Bool]()
+    var index = List[Int](length=g.size(), fill=-1)
+    for v in range(g.size()):
+        if g.depth[v] <= radius:
+            index[v] = s.size()
+            s.words.append(g.words[v].copy())
+            s.names.append(g.names[v])
+            s.column.append(g.column[v])
+            s.depth.append(g.depth[v])
+            s.copied.append(g.copied[v])
+    for e in range(len(g.tail)):
+        var a = index[g.tail[e]]
+        var b = index[g.head[e]]
+        if a >= 0 and b >= 0:
+            s.tail.append(a)
+            s.head.append(b)
+    return s^
+
+
+
+def limit_ball(radius: Int, mut root: Int) -> Step:
+    """The ball of this radius in the limit graph of 01^w, with its next root.
+
+    Paths of length < radius stay inside the ball of radius - 1, so each step
+    unfolds only that. Enough steps make the ball stop changing.
+    """
+    var ball = Step()
+    root = 0
+    for _ in range(radius + 3):
+        var inner = within(ball, radius - 1)
+        # `within` keeps the order, and the root is at depth <= 1.
+        var next = within(next_step(inner, root), radius)
+        for v in range(next.size()):
+            if next.column[v] == root and next.depth[v] == 1:
+                root = v
+                break
+        ball = next^
+    return ball^
