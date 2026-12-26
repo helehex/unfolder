@@ -1,0 +1,49 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=2mm,width=1.5mm]},v/.style={draw=g,circle,minimum size=10mm,inner sep=0pt,font=\ttfamily\scriptsize}]
+\node[v,draw=c2,text=c2,line width=1pt] (p0-00000) at (0.00,-0.00) {00000};
+\node[v,opacity=0.35] (p0-00111) at (1.50,-1.90) {00111};
+\node[v,draw=c2,text=c2,line width=1pt] (p0-01111) at (3.00,-1.90) {01111};
+\node[v,draw=c2,text=c2,line width=1pt] (p0-00022) at (4.50,-3.80) {00022};
+\node[v,draw=c2,text=c2,line width=1pt] (p0-01113) at (3.00,-5.70) {01113};
+\node[v,opacity=0.35] (p0-01124) at (6.00,-7.60) {01124};
+\draw[->,opacity=0.35] (p0-00000) -- (p0-00111);
+\draw[->,c2,line width=1.4pt] (p0-00000) -- (p0-01111);
+\draw[->,opacity=0.35] (p0-00111) -- (p0-00022);
+\draw[->,c2,line width=1.4pt] (p0-01111) -- (p0-00022);
+\draw[->,c2,line width=1.4pt] (p0-00022) -- (p0-01113);
+\draw[->,opacity=0.35] (p0-01113) -- (p0-01124);
+\node[c2] at (3.0,1.4) {history A};
+\node[align=center,font=\footnotesize] at (3.0,-9) {0000, 0111, 0002, 0111\\stops: 0111 again};
+\node[v,draw=c3,text=c3,line width=1pt] (p1-00000) at (6.40,-0.00) {00000};
+\node[v,draw=c3,text=c3,line width=1pt] (p1-00111) at (7.90,-1.90) {00111};
+\node[v,opacity=0.35] (p1-01111) at (9.40,-1.90) {01111};
+\node[v,draw=c3,text=c3,line width=1pt] (p1-00022) at (10.90,-3.80) {00022};
+\node[v,draw=c3,text=c3,line width=1pt] (p1-01113) at (9.40,-5.70) {01113};
+\node[v,draw=c3,text=c3,line width=1pt] (p1-01124) at (12.40,-7.60) {01124};
+\draw[->,c3,line width=1.4pt] (p1-00000) -- (p1-00111);
+\draw[->,opacity=0.35] (p1-00000) -- (p1-01111);
+\draw[->,c3,line width=1.4pt] (p1-00111) -- (p1-00022);
+\draw[->,opacity=0.35] (p1-01111) -- (p1-00022);
+\draw[->,c3,line width=1.4pt] (p1-00022) -- (p1-01113);
+\draw[->,c3,line width=1.4pt] (p1-01113) -- (p1-01124);
+\node[c3] at (9.4,1.4) {history B};
+\node[align=center,font=\footnotesize] at (9.4,-9) {0000, 0011, 0002, 0111, 0112\\never repeats};
+\node[v,draw=c4,text=c4,line width=1pt] (p2-00000) at (12.80,-0.00) {00000};
+\node[v,opacity=0.35] (p2-00111) at (14.30,-1.90) {00111};
+\node[v,draw=c4,text=c4,line width=1pt] (p2-01111) at (15.80,-1.90) {01111};
+\node[v,draw=c4,text=c4,line width=1pt] (p2-00022) at (17.30,-3.80) {00022};
+\node[v,draw=c4,text=c4,line width=1pt] (p2-01113) at (15.80,-5.70) {01113};
+\node[v,draw=c4,text=c4,line width=1pt] (p2-01124) at (18.80,-7.60) {01124};
+\draw[->,opacity=0.35] (p2-00000) -- (p2-00111);
+\draw[->,c4,line width=1.4pt] (p2-00000) -- (p2-01111);
+\draw[->,opacity=0.35] (p2-00111) -- (p2-00022);
+\draw[->,c4,line width=1.4pt] (p2-01111) -- (p2-00022);
+\draw[->,c4,line width=1.4pt] (p2-00022) -- (p2-01113);
+\draw[->,c4,line width=1.4pt] (p2-01113) -- (p2-01124);
+\node[c4] at (15.8,1.4) {phantom path};
+\node[align=center,font=\footnotesize] at (15.8,-9) {in the union graph only:\\no walk took it};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,124 @@
+# Findings, by how each is known
+
+One list, checked through on 2026-12-26 (PR 26 and earlier). A result sits under the weakest
+link of its proof. Details and proofs are in the linked notes.
+
+```mermaid
+flowchart LR
+  A["1. Lean kernel"] --> B["2. Lean with native_decide<br/>also trusts the compiler"]
+  B --> C["3. by hand<br/>some use a computed case"]
+  C --> D["4. computer only<br/>in the stated scope"]
+  D --> E["5. conjectured or open"]
+```
+
+"Current rule" means rooted, edges undirected, stays allowed.
+
+## 1. Proved in Lean (standard axioms only)
+
+| Result | Lean | Note |
+| --- | --- | --- |
+| Monotonicity: more arrows or starts give a larger U | `Hom.unfold` | [`variants.md`](variants.md) |
+| Arrows kept: rooted gives binomial trees (history 0^w), rootless gives Catalan numbers | `theorem_A`, `theorem_B` | |
+| Rootless, undirected: a path of length L gives one of length (L+1)(floor(L/2)+1); growth is doubly exponential | `theorem_C`, `theorem_C_growth` | |
+| Current rule along 0^w: at least 2^(k-1) nodes | `rootedForgot_lower` | |
+| **Theorem D**: current rule, every history, k >= 519: G_k contains L(80x, 16x), x = 2^(2^(k-519)) | `theorem_D`, `theorem_D_size` | [`rooted-growth.md`](rooted-growth.md) |
+| Automorphisms of (G, r) lift to U(G, r); the core of local lifts | `edge_lift`, `localLift_adj` | the step from orbits of pieces is by hand |
+| Detour lemma: each free neighbour along a path adds 2 | `detour` | [`limit.md`](limit.md) |
+| U-turn lemma: two paths that stay apart give a long path down one and up the other | `uturn` | [`limit.md`](limit.md) |
+| Any memory that admits all self-avoiding paths: every history is at least doubly exponential | `theorem_E`, `Remembered.grows` | [`ingredients.md`](ingredients.md) |
+| Arrows forgotten on m steps (keeping steps about the origin): G_k contains the lattice of the m-th step | `theorem_F` | [`ingredients.md`](ingredients.md) |
+| No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
+| Arrows kept: every step at most doubles. Any memory: balls of G_k have at most (2R+1)^(k-1) nodes | `kept_at_most_doubles`, `Remembered.balls` | [`ingredients.md`](ingredients.md) |
+| Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
+| The origin of an unfolding is never split | `origin_unsplit` | [`gap-origin.md`](gap-origin.md) |
+| `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
+| Without stays, every history from one edge has L(80x, 16x), x = 2^(2^j), in G'_(4130+j) | `theorem_G` | [`no-stay.md`](no-stay.md) |
+| On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
+
+## 2. Proved in Lean with `native_decide`
+
+| Result | Lean | Note |
+| --- | --- | --- |
+| **Gap-free is false**: some sixth graph has lengths 1 and 7 but not 3 or 5 | `not_gap_free` | the proof uses 0^w; the statement does not name it |
+| Unfolding does not preserve gap-freeness (the domino) | `domino_unfolds_to_a_gap` | [`gap-free.md`](gap-free.md) |
+| The three-number letter rule fails for a deep root of a sixth graph | `letter_rule_fails` | |
+| For an arbitrary graph, `Missing` without its hypothesis is false (two squares sharing a corner) | `bowtie_unfolds_to_a_gap` | [`gap-origin.md`](gap-origin.md) |
+
+## 3. Proved by hand
+
+| Result | Also uses |
+| --- | --- |
+| Depth two-colours every G_k; a node's distance from the origin is its depth | |
+| Delta(v,d) is odd exactly for stays; the delay-0 nodes are a copy of G; a delay of 3 or more needs a cycle | |
+| Size at least doubles at every step, for every root | |
+| The longest common prefix of an edge's endpoints is the vertex that stayed to make it | also checked to G5, and G6 of 0^w, 01^w |
+| A tree with n >= 2 vertices and L non-root leaves unfolds to cycle rank L-1 | |
+| Children of x are 1 + the path lengths at its neighbours (plus 0 at the root); two ranges from (e, l, M) when there are no gaps | |
+| Deepest node of G_(k+1) = 1 + longest path of G_k | |
+| Paths and lassos are orbits of a choice function; P + L = delta_r + z(I+A)P | node set checked to G5 |
+| U is a functor on root-keeping embeddings, not on all homomorphisms; (U, pi) is copointed | |
+| 01^w converges to a locally finite G_inf = U(G_inf, leaf), the only such graph | [`limit.md`](limit.md) |
+| Its shells grow at rate exactly 2, with 0.401 < kappa <= 631/1536 | computed terms give the bounds on kappa |
+| a(n) <= S(n) - 14 - [n odd] for n >= 9; a path of length d+1+2k to (u, d) when u is late on a long path | a program checks the finite components |
+| Every G_k of 01^w lies in G_inf; a path of length L gives one of length 2L-4 | |
+| The origin's degree grows without bound along 0^w | |
+| Periodic history with a leaf step: exactly one fixed point; the colimits of 0^w along iota and Phi differ | [`structure.md`](structure.md) |
+| Theorem D from k >= 9: L(64x, 32x), x = 2^(2^(k-9)) | starting case by computer (twice, separate code) |
+| No context-free word language gives the depth words | Theorem D |
+| No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
+| Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
+| Walks cut at C \|G\|^b steps, C large enough for b: doubly exponential for every b > 0, rate log2(1+b) for b <= 0.618. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit ([`cuts.md`](cuts.md)) |
+| Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
+| Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
+| Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
+| The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
+| Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`plan.md`](plan.md) 0.1 |
+| Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
+
+## 4. Checked by computer only
+
+| Result | Scope |
+| --- | --- |
+| Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |
+| Nodes along 01^w: 1, 2, 5, 13, 42, 365; edges 0, 1, 4, 13, 51, 586 | same |
+| Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
+| Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
+| 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
+| (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked |
+| No gaps from the origin of G6 of 0^w and 01^w below length 320 | randomised; unfilled means not found, not absent |
+| Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
+| Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
+| Phi is isometric | to G5 |
+
+Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
+the origin ([`no-stay.md`](no-stay.md)).
+
+Longest path from the root in G1..G6:
+
+- 0^w: 0, 1, 2, 7, 24, >= 352 (`search/witness.c`; a longer path is being verified)
+- 01^w: 0, 1, 3, 7, 17, >= 141
+- (01)^w, G1..G5: 0, 1, 2, 8, 23
+
+## 5. Conjectured or open
+
+| Statement | Evidence |
+| --- | --- |
+| `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
+| a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |
+| Twin swaps and local lifts generate Aut U; every automorphism preserves the copy of G | 1457 history cases, 490089 labelled rooted graphs up to 7 vertices, 100000 random graphs on 8 to 12. The second is false with odd cycles; swaps with lifts alone are not enough (square) |
+| l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
+| Window question: in G_k of 0^w every far node has a longest path within a constant of the maximum | G5 only |
+| Is there a shortcut for "is this word a node?" | nothing either way for any history |
+
+Also open:
+
+- How does the longest path l change from a word to its children?
+- Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
+- Exactly which histories have a replay?
+- Which histories settle (converge locally)? Answered for periodic histories with a leaf
+  step whose roots are the origin or its stay leaf ([`structure.md`](structure.md)). Deeper
+  roots are open.
+- What survives if the stopping rule changes (second repeat)?
+- Without stays: is log2|G'_k|/2^k strictly below the rule with stays? Does any history have a
+  locally finite limit?
+- Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?

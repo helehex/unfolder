@@ -1,0 +1,9 @@
+name = "unfolding"
+defaultTargets = ["Unfolding", "Symmetry"]
+
+[[lean_lib]]
+name = "Unfolding"
+globs = ["Unfolding.+"]
+
+[[lean_lib]]
+name = "Symmetry"

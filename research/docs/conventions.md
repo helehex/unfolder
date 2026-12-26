@@ -1,0 +1,94 @@
+# Conventions
+
+## Terms
+| Term | Meaning |
+| --- | --- |
+| vertex / node | element of G / element of U(G, r), a pair (vertex, depth) |
+| walk | from r, each step to a neighbour or stay |
+| path, lasso | walk with no repeat; walk ending at its first repeat (staying counts) |
+| incomplete, complete | general terms for walks under any stopping rule |
+| origin | the node (r, 0) |
+| delay | depth minus dist(r, vertex) |
+| alive / dead | a path ends there / only lassos do |
+| stay, echo | dead via a loop of length 1 / longer loops only |
+| merge | node with two or more neighbours one depth earlier |
+| copy, replay | the two reappearances of the old graph |
+| history | sequence of root choices; anchored if each root is the old root plus one letter |
+| fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
+
+## Notation
+- U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
+  be named, U_ur (undirected, rooted).
+- Definition (agreed): join ud to w(d+1) whenever a path of length d reaches u, and w is u
+  or a neighbour of u. See [`notation.md`](notation.md).
+- Edges of the current rule are undirected. Arrows in drawings are birth arrows (the first
+  letter that differs increases) unless a figure needs them for something else and says so.
+- N[v]: closed neighbourhood. G°: G with a loop at each vertex.
+- pi(v, d) = v (projecting along depth); iota(v) = (v, dist(r, v)).
+- D(v): set of path lengths from the current root to v; l = max D(v);
+  e = dist(r, v); M = 1 + max l over all neighbours.
+- Histories as words: 0^w (stationary), 01^w, (01)^w.
+- delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
+
+## Diagrams
+Time runs down the page (and to the right for successive graphs). Nodes are
+unfilled outline circles at true (id, depth) positions. Thick ring: next root.
+
+Edges matter more than nodes, so:
+
+- **Nodes are small and one size across a picture** (radius 11 with a name inside, 4 without).
+  A longer name gets smaller text, never a bigger node. Past 6 letters or 80 nodes, drop the
+  names and head the columns instead, or set the name beside the node.
+- **Space nodes so every edge can be followed**, and tall enough rows that no edge passes
+  through a node it does not join (`layout.row_height`).
+- **Arrows are birth arrows** on every edge of a graph from a history (below).
+- **Dead nodes are dashed** (unfilled if a figure fills its live nodes), with a legend entry.
+  Any exception is stated on the drawing. A node that only looks dead because the picture is
+  cut off at some depth is not dead.
+- **Name the nodes or label the axes** (vertex columns and depth rows), whichever reads
+  better in the picture.
+
+These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`, `Scene.circle(dead=...)`, `Scene.dead_key`.
+Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
+Colouring edges by the graph they were born in is one option; it takes the place of
+the orange copy edges.
+
+Columns are the vertices of the previous graph, in one of these orders:
+
+| Order | Rule |
+| --- | --- |
+| lexicographic (lex) | compare labels from the first digit; keeps nodes over the same vertex together |
+| colexicographic (colex) | compare labels from the last digit; keeps nodes at the same depth together |
+| span-minimizing | reorder to shorten edges; depends on the edges and the search, so not canonical |
+
+Colex is the default. A drawing that uses another order says so.
+
+A spring (force-directed) layout is another option. It has no columns and is not
+canonical, so say so on the drawing and show depth by number or colour.
+
+Arrows are birth arrows: the edges of this rule are undirected and depth already runs
+down, so an arrow shows which way the edge was born. Use arrows for anything else (the
+order of travel along a path, causes, a directed rule) only for a reason, and say it on the
+drawing. A graph that is not from a history has no birth order, so its edges are plain.
+
+Draw arrows unless there is a reason not to. A figure that departs from a convention
+says why on the drawing or in its caption. Figures are TikZ written by Mojo: `mojo/draw.mojo` draws any history, and
+`mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). `draw.mojo` dashes
+dead nodes unless given `--no-dead`.
+
+### Colours
+Diagrams have a transparent background and must read on both light and dark pages
+(checked on `#ffffff` and `#0d1117`). One fixed palette, with no theme switching:
+
+| Use | Colour | Contrast on light / dark |
+| --- | --- | --- |
+| ink: text, node outlines, edges | `#848a93` grey | 3.5 / 5.4 |
+| first accent: copy edges, a highlighted path | `#d2691e` orange | 3.6 / 5.2 |
+| further accents, in this order | `#2f81f7` blue, `#a371f7` purple, `#2da44e` green | at least 3.2 on both |
+
+- No background rectangle. Nodes have `fill="none"`, so edges stop at the circle's rim.
+- Faint context edges are the ink grey at opacity 0.45.
+- Do not use black, white or pale colours: each disappears on one of the two pages.
+- A colour cannot reach more than about 4.4 on both pages at once, so keep text at
+  12 px or larger. Names inside nodes are the exception: they shrink to fit.
+- Mermaid blocks follow GitHub's theme by themselves; leave their colours unset.

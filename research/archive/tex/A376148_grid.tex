@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot) at (0, 0) {dot};
+\end{tikzpicture}
+\begin{tikzpicture}[x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot0) at (0, 0) {dot0};
+  \node[v] (dot1) at (0, 1) {dot1};
+  \draw (dot0) -- (dot1);
+\end{tikzpicture}
+\begin{tikzpicture}[x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot00) at (0, 0) {dot00};
+  \node[v] (dot01) at (0, 1) {dot01};
+  \node[v] (dot11) at (1, 1) {dot11};
+  \node[v] (dot02) at (0, 2) {dot02};
+  \node[v] (dot12) at (1, 2) {dot12};
+  \draw (dot00) -- (dot01);
+  \draw (dot00) -- (dot11);
+  \draw (dot02) -- (dot11);
+  \draw (dot11) -- (dot12);
+\end{tikzpicture}
+\begin{tikzpicture}[x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot000) at (0, 0) {dot000};
+  \node[v] (dot001) at (0, 1) {dot001};
+  \node[v] (dot011) at (1, 1) {dot011};
+  \node[v] (dot111) at (2, 1) {dot111};
+  \node[v] (dot012) at (1, 2) {dot012};
+  \node[v] (dot002) at (0, 2) {dot002};
+  \node[v] (dot022) at (3, 2) {dot022};
+  \node[v] (dot112) at (2, 2) {dot112};
+  \node[v] (dot122) at (4, 2) {dot122};
+  \node[v] (dot023) at (3, 3) {dot023};
+  \node[v] (dot113) at (2, 3) {dot113};
+  \node[v] (dot123) at (4, 3) {dot123};
+  \draw (dot000) -- (dot001);
+  \draw (dot000) -- (dot011);
+  \draw (dot000) -- (dot111);
+  \draw (dot002) -- (dot011);
+  \draw (dot002) -- (dot111);
+  \draw (dot011) -- (dot012);
+  \draw (dot022) -- (dot023);
+  \draw (dot022) -- (dot111);
+  \draw (dot022) -- (dot113);
+  \draw (dot111) -- (dot112);
+  \draw (dot111) -- (dot122);
+  \draw (dot113) -- (dot122);
+  \draw (dot122) -- (dot123);
+\end{tikzpicture}
+\end{document}

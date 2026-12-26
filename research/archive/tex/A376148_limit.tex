@@ -1,0 +1,85 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=13mm,y=-28mm,v/.style={draw,circle,minimum size=10mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (n27) at (0.0,0) {..111111};
+  \node[v] (n26) at (0.0,1) {..111110};
+  \node[v] (n23) at (0.0,2) {..111101};
+  \node[v] (n24) at (0.0,3) {..111102};
+  \node[v] (n28) at (1.0,3) {..111112};
+  \node[v] (n16) at (-1.0,3) {..111012};
+  \node[v] (n17) at (-1.0,4) {..111013};
+  \node[v] (n25) at (1.0,4) {..111103};
+  \node[v] (n19) at (0.0,4) {..111023};
+  \node[v] (n29) at (2.0,4) {..111123};
+  \node[v] (n6) at (-2.0,4) {..110123};
+  \node[v] (n20) at (3.0,5) {..111024};
+  \node[v] (n18) at (2.0,5) {..111014};
+  \node[v] (n30) at (4.0,5) {..111124};
+  \node[v] (n31) at (1.0,5) {..111234};
+  \node[v] (n7) at (-3.0,5) {..110124};
+  \node[v] (n9) at (-2.0,5) {..110134};
+  \node[v] (n1) at (-4.0,5) {..101234};
+  \node[v] (n21) at (0.0,5) {..111034};
+  \node[v] (n12) at (-1.0,5) {..110234};
+  \node[v] (n32) at (6.0,6) {..111235};
+  \node[v] (n33) at (7.0,6) {..111245};
+  \node[v] (n8) at (2.0,6) {..110125};
+  \node[v] (n11) at (1.0,6) {..110145};
+  \node[v] (n10) at (0.0,6) {..110135};
+  \node[v] (n34) at (-1.0,6) {..112345};
+  \node[v] (n2) at (-6.0,6) {..101235};
+  \node[v] (n3) at (-5.0,6) {..101245};
+  \node[v] (n4) at (-4.0,6) {..101345};
+  \node[v] (n0) at (-7.0,6) {..012345};
+  \node[v] (n15) at (-2.0,6) {..110345};
+  \node[v] (n5) at (-3.0,6) {..102345};
+  \node[v] (n22) at (5.0,6) {..111035};
+  \node[v] (n13) at (3.0,6) {..110235};
+  \node[v] (n14) at (4.0,6) {..110245};
+  \draw[->] (n0) -- (n1);
+  \draw[->] (n1) -- (n2);
+  \draw[->] (n1) -- (n3);
+  \draw[->] (n1) -- (n4);
+  \draw[->] (n1) -- (n5);
+  \draw[->] (n1) -- (n6);
+  \draw[->] (n1) -- (n8);
+  \draw[->] (n1) -- (n11);
+  \draw[->] (n1) -- (n15);
+  \draw[->] (n1) -- (n34);
+  \draw[->] (n6) -- (n7);
+  \draw[->] (n6) -- (n9);
+  \draw[->] (n6) -- (n12);
+  \draw[->] (n6) -- (n16);
+  \draw[->] (n6) -- (n18);
+  \draw[->] (n6) -- (n21);
+  \draw[->] (n6) -- (n31);
+  \draw[->] (n8) -- (n9);
+  \draw[->] (n8) -- (n12);
+  \draw[->] (n8) -- (n21);
+  \draw[->] (n8) -- (n31);
+  \draw[->] (n9) -- (n10);
+  \draw[->] (n11) -- (n12);
+  \draw[->] (n11) -- (n31);
+  \draw[->] (n12) -- (n13);
+  \draw[->] (n12) -- (n14);
+  \draw[->] (n16) -- (n17);
+  \draw[->] (n16) -- (n19);
+  \draw[->] (n16) -- (n23);
+  \draw[->] (n16) -- (n25);
+  \draw[->] (n16) -- (n29);
+  \draw[->] (n18) -- (n19);
+  \draw[->] (n18) -- (n29);
+  \draw[->] (n19) -- (n20);
+  \draw[->] (n21) -- (n22);
+  \draw[->] (n23) -- (n24);
+  \draw[->] (n23) -- (n26);
+  \draw[->] (n23) -- (n28);
+  \draw[->] (n26) -- (n27);
+  \draw[->] (n29) -- (n30);
+  \draw[->] (n31) -- (n32);
+  \draw[->] (n31) -- (n33);
+  \node at (0,6.35) {$\vdots$};
+\end{tikzpicture}
+\end{document}

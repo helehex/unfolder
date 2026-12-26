@@ -1,0 +1,56 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=2mm,width=1.5mm]},v/.style={draw=g,circle,minimum size=10mm,inner sep=0pt,font=\ttfamily\scriptsize}]
+\node[v,line width=2pt] (k1-0) at (0.00,0.00) {0};
+\node[font=\large] at (-1.7,0.00) {$G_1$};
+\node[v,line width=2pt] (k2-00) at (0.00,-2.00) {00};
+\node[v] (k2-01) at (0.00,-3.60) {01};
+\draw[->,dashed] (k2-00) -- (k2-01);
+\node[font=\large] at (-1.7,-2.00) {$G_2$};
+\node[v] (k3-000) at (0.00,-5.60) {000};
+\node[v] (k3-011) at (1.50,-7.20) {011};
+\node[v] (k3-012) at (1.50,-8.80) {012};
+\node[v,line width=2pt] (k3-002) at (0.00,-8.80) {002};
+\node[v] (k3-001) at (0.00,-7.20) {001};
+\draw[->,c2,line width=1.3pt] (k3-000) -- (k3-001);
+\draw[->,c3,line width=1.3pt] (k3-000) -- (k3-011);
+\draw[->,dashed] (k3-011) -- (k3-002);
+\draw[->,dashed] (k3-011) -- (k3-012);
+\node[font=\large] at (-1.7,-5.60) {$G_3$};
+\node[v] (k4-0020) at (4.50,-10.80) {0020};
+\node[v] (k4-0021) at (4.50,-12.40) {0021};
+\node[v] (k4-0111) at (3.00,-12.40) {0111};
+\node[v] (k4-0122) at (6.00,-14.00) {0122};
+\node[v] (k4-0123) at (6.00,-15.60) {0123};
+\node[v] (k4-0113) at (3.00,-15.60) {0113};
+\draw[c4,line width=0.9pt] (3.00,-15.60) circle(0.62);
+\node[v] (k4-0002) at (0.00,-14.00) {0002};
+\node[v] (k4-0003) at (0.00,-15.60) {0003};
+\node[v] (k4-0013) at (1.50,-15.60) {0013};
+\node[v] (k4-0004) at (0.00,-17.20) {0004};
+\node[v] (k4-0014) at (1.50,-17.20) {0014};
+\node[v] (k4-0022) at (4.50,-14.00) {0022};
+\node[v] (k4-0112) at (3.00,-14.00) {0112};
+\draw[->,dashed] (k4-0002) -- (k4-0003);
+\draw[->,c3,line width=1.3pt] (k4-0002) -- (k4-0013);
+\draw[->,dashed] (k4-0002) -- (k4-0113);
+\draw[->,dashed] (k4-0013) -- (k4-0004);
+\draw[->,dashed] (k4-0013) -- (k4-0014);
+\draw[->,c2,line width=1.3pt] (k4-0020) -- (k4-0021);
+\draw[->,c3,line width=1.3pt] (k4-0020) -- (k4-0111);
+\draw[c2,line width=1.3pt,dash pattern=on 5pt off 5pt] (k4-0020) -- (k4-0111);
+\draw[->,c3,line width=1.3pt] (k4-0111) -- (k4-0002);
+\draw[->,c2,line width=1.3pt] (k4-0111) -- (k4-0022);
+\draw[->,c2,line width=1.3pt] (k4-0111) -- (k4-0112);
+\draw[->,c3,line width=1.3pt] (k4-0111) -- (k4-0122);
+\draw[->,dashed] (k4-0122) -- (k4-0113);
+\draw[->,dashed] (k4-0122) -- (k4-0123);
+\node[font=\large] at (-1.7,-10.80) {$G_4$};
+\draw[c3,line width=1.3pt] (3.4,0.00)--(4.1,0.00); \node[anchor=west] at (4.2,0.00) {previous graph (shortest paths)};
+\draw[c2,line width=1.3pt] (3.4,-0.80)--(4.1,-0.80); \node[anchor=west] at (4.2,-0.80) {previous graph again (replayed)};
+\draw[line width=2pt] (3.75,-1.6) circle(0.22); \node[anchor=west] at (4.2,-1.6) {chosen root};
+\draw[c4,line width=0.9pt] (3.75,-2.4) circle(0.22); \node[anchor=west] at (4.2,-2.4) {merge};
+\end{tikzpicture}
+\end{document}

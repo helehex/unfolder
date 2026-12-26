@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\definecolor{flatc}{HTML}{1F77D0}
+\definecolor{repc}{HTML}{E8710A}
+\definecolor{bothc}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=1mm,y=-1mm,v/.style={draw,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\tiny,align=center}]
+\tikzset{flat/.style={draw=flatc,text=flatc,line width=1.2pt},replay/.style={draw=repc,text=repc,line width=1.2pt},both/.style={draw=bothc,text=bothc,line width=1.6pt},fresh/.style={dashed}}
+  \node[v,replay,very thick] (n0) at (52.0,0.00) {0120};
+  \node[v,both] (n1) at (26.0,22.00) {0111};
+  \node[v,flat] (n2) at (0.0,44.00) {0002};
+  \node[v,fresh] (n3) at (0.0,66.00) {0003};
+  \node[v,flat] (n4) at (13.0,66.00) {0013};
+  \node[v,fresh] (n5) at (0.0,88.00) {0004};
+  \node[v,fresh] (n6) at (13.0,88.00) {0014};
+  \node[v,fresh] (n7) at (26.0,66.00) {0113};
+  \node[v,both,double,double distance=0.7mm] (n8) at (26.0,44.00) {0112};
+  \node[v,flat] (n9) at (39.0,44.00) {0022};
+  \node[v,fresh] (n10) at (39.0,66.00) {0023};
+  \node[v,replay] (n11) at (52.0,44.00) {0122};
+  \node[v,replay] (n12) at (52.0,22.00) {0121};
+  \draw[->,replay] (n0) -- (n12);
+  \draw[->,replay] (n1) -- (n0);
+  \draw[->,both] (n1) -- (n8);
+  \draw[->,replay] (n1) -- (n11);
+  \draw[->,flat] (n2) -- (n1);
+  \draw[->,fresh] (n2) -- (n3);
+  \draw[->,flat] (n2) -- (n4);
+  \draw[->,fresh] (n2) -- (n7);
+  \draw[->,fresh] (n4) -- (n6);
+  \draw[->,fresh] (n5) -- (n4);
+  \draw[->,flat] (n9) -- (n1);
+  \draw[->,fresh] (n9) -- (n7);
+  \draw[->,fresh] (n9) -- (n10);
+\end{tikzpicture}
+\end{document}

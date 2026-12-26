@@ -1,0 +1,53 @@
+\documentclass[tikz,border=8pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[v/.style={draw,circle,minimum size=13mm,inner sep=1pt,font=\ttfamily\footnotesize}]
+  \node[v,very thick,fill=black!10] (dot) at (0,0) {dot};
+  \node[above=4mm] at (current bounding box.north) {$G_1$: $a(1)=1$ node};
+\end{tikzpicture}
+\begin{tikzpicture}[v/.style={draw,circle,minimum size=13mm,inner sep=1pt,font=\ttfamily\footnotesize}]
+  \node[v,very thick,fill=black!10] (dot0) at (0,0) {dot0};
+  \node[v] (dot1) at (0,-1.6) {dot1};
+  \draw (dot0) -- (dot1);
+  \node[above=4mm] at (current bounding box.north) {$G_2$: $a(2)=2$ nodes};
+\end{tikzpicture}
+\begin{tikzpicture}[v/.style={draw,circle,minimum size=13mm,inner sep=1pt,font=\ttfamily\footnotesize}]
+  \node[v,very thick,fill=black!10] (dot00) at (0,0) {dot00};
+  \node[v] (dot01) at (-1.4,-1.6) {dot01};
+  \node[v] (dot11) at (1.4,-1.6) {dot11};
+  \node[v] (dot02) at (0,-3.2) {dot02};
+  \node[v] (dot12) at (2.8,-3.2) {dot12};
+  \draw (dot00) -- (dot01);
+  \draw (dot00) -- (dot11);
+  \draw (dot02) -- (dot11);
+  \draw (dot11) -- (dot12);
+  \node[above=4mm] at (current bounding box.north) {$G_3$: $a(3)=5$ nodes};
+\end{tikzpicture}
+\begin{tikzpicture}[v/.style={draw,circle,minimum size=13mm,inner sep=1pt,font=\ttfamily\footnotesize}]
+  \node[v,very thick,fill=black!10] (dot000) at (0,0) {dot000};
+  \node[v] (dot001) at (-3,-1.8) {dot001};
+  \node[v] (dot011) at (0,-1.8) {dot011};
+  \node[v] (dot111) at (3,-1.8) {dot111};
+  \node[v] (dot012) at (-2.2,-3.6) {dot012};
+  \node[v] (dot002) at (0,-3.6) {dot002};
+  \node[v] (dot022) at (2.2,-3.6) {dot022};
+  \node[v] (dot112) at (4.4,-3.6) {dot112};
+  \node[v] (dot122) at (6.6,-3.6) {dot122};
+  \node[v] (dot023) at (1.2,-5.4) {dot023};
+  \node[v] (dot113) at (4.4,-5.4) {dot113};
+  \node[v] (dot123) at (6.6,-5.4) {dot123};
+  \draw (dot000) -- (dot001);
+  \draw (dot000) -- (dot011);
+  \draw (dot000) -- (dot111);
+  \draw (dot002) -- (dot011);
+  \draw (dot002) -- (dot111);
+  \draw (dot011) -- (dot012);
+  \draw (dot022) -- (dot023);
+  \draw (dot022) -- (dot111);
+  \draw (dot022) -- (dot113);
+  \draw (dot111) -- (dot112);
+  \draw (dot111) -- (dot122);
+  \draw (dot113) -- (dot122);
+  \draw (dot122) -- (dot123);
+  \node[above=4mm] at (current bounding box.north) {$G_4$: $a(4)=12$ nodes};
+\end{tikzpicture}
+\end{document}

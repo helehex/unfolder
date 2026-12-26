@@ -1,0 +1,77 @@
+# Graph unfolding
+
+Explore the computational universe: how complexity emerges from a single vertex.
+Mathematics, computer science and physics. Prefer logical and mathematical analysis, use
+computation to check results, and give diagrams with the reasoning at every step.
+
+The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), and merges
+equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
+
+## Where to look
+
+Work is on the branch `research-notes`, under `research/`. Read only what the task needs.
+
+| Task | Read |
+| --- | --- |
+| what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
+| choosing what to do next | [plan](research/docs/plan.md), section 5 |
+| terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
+| growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [ingredients](research/docs/ingredients.md), [cuts](research/docs/cuts.md) |
+| gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
+| limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
+| computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md) |
+| the other three variants | [variants](research/docs/variants.md) |
+| unfolding without stays | [no-stay](research/docs/no-stay.md) |
+| related work | [literature](research/docs/literature.md) |
+| computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
+| Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
+| the long write-up | [working-document](research/docs/working-document.md) |
+
+Code and folder map: [research/README.md](research/README.md).
+
+## Figures
+Every figure, including a copy sent to the author, follows this list
+([conventions](research/docs/conventions.md) has the details):
+
+- [ ] made with the Mojo tool ([mojo](research/mojo/README.md)), not by hand
+- [ ] transparent background, readable on light and dark
+- [ ] small nodes, and smaller text before bigger nodes
+- [ ] wide spacing, every edge easy to follow
+- [ ] birth arrows
+- [ ] dead nodes dashed
+- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`,
+      never exported any other way
+
+## Commands (run inside `research/`)
+- `make check`      docs links and index, figure backgrounds, then the Mojo tests
+- `make verify`     quick re-check of the main claims (Python 3, standard library)
+- `make figures`    redraw the figures of the notes (needs LaTeX, see the Mojo README)
+- `cd lean && lake build`   check the proofs
+
+Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install mojo`
+(tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
+leanprover/lean4 release on GitHub.
+Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
+
+## Keeping it tidy
+- A new result goes in `findings.md`, under the weakest link of its proof.
+- A new note goes in `research/docs/` and in the table above; a new Mojo program goes in
+  `research/mojo/README.md`. `make check-docs` fails otherwise.
+- Correct or remove a statement a result has overtaken. Do not add a second note on it.
+- `research/archive/` and `legacy/` are old material, skipped by the search tool
+  (`.ignore`). Search them only by naming the folder.
+
+## legacy/
+It holds the old Mojo library and the Godot unfolder. Reading is fine. Never write, edit,
+move or remove anything under it, by file tool or shell. `.claude/settings.json` denies
+edits and the common removal commands, but that is only a backstop: cloud project threads
+do not apply it. The code is outdated (2024 syntax): write new code in `research/mojo/`.
+
+## How to work with the author
+- The author is very familiar with Mojo. Ask instead of doing unnecessary work.
+- Prefer Mojo for code (https://mojolang.org/nightly/docs/) and Lean for proofs
+  (https://lean-lang.org/learn/).
+- If they are wrong about something, push back. The goal is to find what is true.
+- Use existing terminology and connect to similar ideas wherever possible.
+- Convey ideas in the simplest way possible.
+- Say how each claim is known: proved, checked by computer (with scope), or conjectured.

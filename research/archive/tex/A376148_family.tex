@@ -1,0 +1,74 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=2mm,width=1.5mm]},v/.style={draw=g,circle,minimum size=10mm,inner sep=0pt,font=\ttfamily\scriptsize}]
+\draw[g,opacity=0.13] (-1,-0.0) -- (17.75,-0.0); \node[font=\scriptsize] at (-1.7,-0.0) {$t=1$};
+\draw[g,opacity=0.13] (-1,-2.1) -- (17.75,-2.1); \node[font=\scriptsize] at (-1.7,-2.1) {$t=2$};
+\draw[g,opacity=0.13] (-1,-4.2) -- (17.75,-4.2); \node[font=\scriptsize] at (-1.7,-4.2) {$t=3$};
+\draw[g,opacity=0.13] (-1,-6.300000000000001) -- (17.75,-6.300000000000001); \node[font=\scriptsize] at (-1.7,-6.300000000000001) {$t=4$};
+\draw[g,opacity=0.13] (-1,-8.4) -- (17.75,-8.4); \node[font=\scriptsize] at (-1.7,-8.4) {$t=5$};
+\draw[g,opacity=0.13] (-1,-10.5) -- (17.75,-10.5); \node[font=\scriptsize] at (-1.7,-10.5) {$t=6$};
+\draw[g,opacity=0.13] (-1,-12.600000000000001) -- (17.75,-12.600000000000001); \node[font=\scriptsize] at (-1.7,-12.600000000000001) {$t=7$};
+\node[v] (f0) at (9.69,-0.00) {0};
+\node[v] (f00) at (5.04,-2.10) {00};
+\node[v] (f01) at (14.34,-4.20) {01};
+\node[v] (f000) at (1.55,-4.20) {000};
+\node[v] (f011) at (12.40,-6.30) {011};
+\node[v] (f012) at (16.28,-8.40) {012};
+\node[v] (f002) at (8.53,-8.40) {002};
+\node[v] (f001) at (5.42,-6.30) {001};
+\node[v] (f0000) at (0.00,-6.30) {0000};
+\node[v] (f0001) at (1.55,-8.40) {0001};
+\node[v] (f0011) at (4.65,-8.40) {0011};
+\node[v] (f0002) at (3.10,-10.50) {0002};
+\node[v] (f0012) at (6.20,-10.50) {0012};
+\node[v] (f0111) at (10.85,-8.40) {0111};
+\node[v] (f0122) at (15.50,-10.50) {0122};
+\node[v] (f0123) at (17.05,-12.60) {0123};
+\node[v] (f0113) at (13.95,-12.60) {0113};
+\node[v] (f0022) at (7.75,-10.50) {0022};
+\node[v] (f0023) at (9.30,-12.60) {0023};
+\node[v] (f0112) at (12.40,-10.50) {0112};
+\draw[->,dashed,opacity=0.45] (f00) -- (f01);
+\draw[->,dashed,opacity=0.45] (f000) -- (f001);
+\draw[->,dashed,opacity=0.45] (f000) -- (f011);
+\draw[->,dashed,opacity=0.45] (f011) -- (f012);
+\draw[->,dashed,opacity=0.45] (f011) -- (f002);
+\draw[->,dashed,opacity=0.45] (f0000) -- (f0001);
+\draw[->,dashed,opacity=0.45] (f0000) -- (f0011);
+\draw[->,dashed,opacity=0.45] (f0000) -- (f0111);
+\draw[->,dashed,opacity=0.45] (f0011) -- (f0002);
+\draw[->,dashed,opacity=0.45] (f0011) -- (f0012);
+\draw[->,dashed,opacity=0.45] (f0111) -- (f0122);
+\draw[->,dashed,opacity=0.45] (f0111) -- (f0002);
+\draw[->,dashed,opacity=0.45] (f0111) -- (f0022);
+\draw[->,dashed,opacity=0.45] (f0111) -- (f0112);
+\draw[->,dashed,opacity=0.45] (f0122) -- (f0113);
+\draw[->,dashed,opacity=0.45] (f0122) -- (f0123);
+\draw[->,dashed,opacity=0.45] (f0022) -- (f0023);
+\draw[->,dashed,opacity=0.45] (f0022) -- (f0113);
+\draw[->,c3,line width=1.2pt] (f0) -- (f00);
+\draw[->,c2,line width=1.2pt] (f0) -- (f01);
+\draw[->,c3,line width=1.2pt] (f00) -- (f000);
+\draw[->,c2,line width=1.2pt] (f00) -- (f001);
+\draw[->,c2,line width=1.2pt] (f00) -- (f002);
+\draw[->,c3,line width=1.2pt] (f01) -- (f011);
+\draw[->,c2,line width=1.2pt] (f01) -- (f012);
+\draw[->,c3,line width=1.2pt] (f000) -- (f0000);
+\draw[->,c2,line width=1.2pt] (f000) -- (f0001);
+\draw[->,c2,line width=1.2pt] (f000) -- (f0002);
+\draw[->,c3,line width=1.2pt] (f011) -- (f0111);
+\draw[->,c2,line width=1.2pt] (f011) -- (f0112);
+\draw[->,c2,line width=1.2pt] (f011) -- (f0113);
+\draw[->,c3,line width=1.2pt] (f012) -- (f0122);
+\draw[->,c2,line width=1.2pt] (f012) -- (f0123);
+\draw[->,c3,line width=1.2pt] (f002) -- (f0022);
+\draw[->,c2,line width=1.2pt] (f002) -- (f0023);
+\draw[->,c3,line width=1.2pt] (f001) -- (f0011);
+\draw[->,c2,line width=1.2pt] (f001) -- (f0012);
+\node[c3,anchor=west] at (-1,-13.80) {shadow, no delay};
+\node[c2,anchor=west] at (3.2,-13.80) {shadow, delayed};
+\node[anchor=west] at (7.2,-13.80) {dashed: a walk step within one level};
+\end{tikzpicture}
+\end{document}

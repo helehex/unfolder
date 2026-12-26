@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot**00) at (0, 0) {dot**00};
+  \node[v] (dot**01) at (0, 1) {dot**01};
+  \node[v] (dot**11) at (1, 1) {dot**11};
+  \node[v] (dot**02) at (0, 2) {dot**02};
+  \node[v] (dot**12) at (1, 2) {dot**12};
+  \node[v] (dot**22) at (2, 2) {dot**22};
+  \node[v] (dot**13) at (1, 3) {dot**13};
+  \node[v] (dot**23) at (2, 3) {dot**23};
+  \node[v] (dot**33) at (3, 3) {dot**33};
+  \node[v] (dot**04) at (0, 4) {dot**04};
+  \node[v] (dot**14) at (1, 4) {dot**14};
+  \node[v] (dot**24) at (2, 4) {dot**24};
+  \node[v] (dot**34) at (3, 4) {dot**34};
+  \node[v] (dot**15) at (1, 5) {dot**15};
+  \node[v] (dot**25) at (2, 5) {dot**25};
+  \node[v] (dot**35) at (3, 5) {dot**35};
+  \node[v] (dot**26) at (2, 6) {dot**26};
+  \node[v] (dot**36) at (3, 6) {dot**36};
+  \node[v] (dot**17) at (1, 7) {dot**17};
+  \node[v] (dot**27) at (2, 7) {dot**27};
+  \node[v] (dot**37) at (3, 7) {dot**37};
+  \node[v] (dot**28) at (2, 8) {dot**28};
+  \node[v] (dot**38) at (3, 8) {dot**38};
+  \draw[->] (dot**00) -- (dot**01);
+  \draw[->] (dot**00) -- (dot**11);
+  \draw[->] (dot**02) -- (dot**11);
+  \draw[->] (dot**04) -- (dot**13);
+  \draw[->] (dot**11) -- (dot**12);
+  \draw[<->] (dot**11) -- (dot**22);
+  \draw[->] (dot**13) -- (dot**14);
+  \draw[<->] (dot**13) -- (dot**22);
+  \draw[<->] (dot**13) -- (dot**24);
+  \draw[<->] (dot**15) -- (dot**24);
+  \draw[<->] (dot**17) -- (dot**26);
+  \draw[->] (dot**22) -- (dot**23);
+  \draw[<->] (dot**22) -- (dot**33);
+  \draw[->] (dot**24) -- (dot**25);
+  \draw[<->] (dot**24) -- (dot**33);
+  \draw[<->] (dot**24) -- (dot**35);
+  \draw[->] (dot**26) -- (dot**27);
+  \draw[<->] (dot**26) -- (dot**35);
+  \draw[<->] (dot**26) -- (dot**37);
+  \draw[->] (dot**28) -- (dot**37);
+  \draw[->] (dot**33) -- (dot**34);
+  \draw[->] (dot**35) -- (dot**36);
+  \draw[->] (dot**37) -- (dot**38);
+\end{tikzpicture}
+\end{document}

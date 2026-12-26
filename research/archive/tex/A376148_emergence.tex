@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=2mm,width=1.5mm]},v/.style={draw=g,circle,minimum size=10mm,inner sep=0pt,font=\ttfamily\scriptsize}]
+\node[v,double,double distance=1.3pt] (k1-0) at (0.00,-0.00) {0};
+\node[align=center] at (0.00,1.4) {$G_1$\\one vertex};
+\node[v,draw=c3,text=c3,line width=1pt,double,double distance=1.3pt] (k2-00) at (2.60,-0.00) {00};
+\node[v] (k2-01) at (2.60,-1.90) {01};
+\draw[->] (k2-00) -- (k2-01);
+\node[align=center] at (2.60,1.4) {$G_2$\\an edge};
+\node[v,draw=c3,text=c3,line width=1pt,double,double distance=1.3pt] (k3-000) at (5.20,-0.00) {000};
+\node[v,draw=c3,text=c3,line width=1pt] (k3-011) at (6.70,-1.90) {011};
+\node[v] (k3-012) at (6.70,-3.80) {012};
+\node[v] (k3-002) at (5.20,-3.80) {002};
+\node[v] (k3-001) at (5.20,-1.90) {001};
+\draw[->] (k3-000) -- (k3-001);
+\draw[->,c3,line width=1.2pt] (k3-000) -- (k3-011);
+\draw[->] (k3-002) -- (k3-011);
+\draw[->] (k3-011) -- (k3-012);
+\node[align=center] at (5.95,1.4) {$G_3$\\branching};
+\node[v,draw=c3,text=c3,line width=1pt,double,double distance=1.3pt] (k4-0000) at (9.30,-0.00) {0000};
+\node[v] (k4-0001) at (9.30,-1.90) {0001};
+\node[v,draw=c3,text=c3,line width=1pt] (k4-0011) at (10.80,-1.90) {0011};
+\node[v] (k4-0002) at (9.30,-3.80) {0002};
+\node[v] (k4-0012) at (10.80,-3.80) {0012};
+\node[v,draw=c3,text=c3,line width=1pt] (k4-0111) at (12.30,-1.90) {0111};
+\node[v,draw=c3,text=c3,line width=1pt] (k4-0122) at (15.30,-3.80) {0122};
+\node[v] (k4-0123) at (15.30,-5.70) {0123};
+\node[v] (k4-0113) at (12.30,-5.70) {0113};
+\node[v,draw=c3,text=c3,line width=1pt] (k4-0022) at (13.80,-3.80) {0022};
+\node[v] (k4-0023) at (13.80,-5.70) {0023};
+\node[v] (k4-0112) at (12.30,-3.80) {0112};
+\begin{scope}[on background layer]\fill[c4,opacity=0.16] (k4-0000.center) -- (k4-0011.center) -- (k4-0002.center) -- (k4-0111.center) -- cycle;\end{scope}
+\begin{scope}[on background layer]\fill[c4,opacity=0.16] (k4-0111.center) -- (k4-0022.center) -- (k4-0113.center) -- (k4-0122.center) -- cycle;\end{scope}
+\draw[->] (k4-0000) -- (k4-0001);
+\draw[->,c3,line width=1.2pt] (k4-0000) -- (k4-0011);
+\draw[->,c3,line width=1.2pt] (k4-0000) -- (k4-0111);
+\draw[->] (k4-0002) -- (k4-0011);
+\draw[->] (k4-0002) -- (k4-0111);
+\draw[->] (k4-0011) -- (k4-0012);
+\draw[->] (k4-0022) -- (k4-0023);
+\draw[->,c3,line width=1.2pt] (k4-0022) -- (k4-0111);
+\draw[->] (k4-0022) -- (k4-0113);
+\draw[->] (k4-0111) -- (k4-0112);
+\draw[->,c3,line width=1.2pt] (k4-0111) -- (k4-0122);
+\draw[->] (k4-0113) -- (k4-0122);
+\draw[->] (k4-0122) -- (k4-0123);
+\node[align=center] at (12.30,1.4) {$G_4$\\first cycles};
+\end{tikzpicture}
+\end{document}

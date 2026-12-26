@@ -1,0 +1,87 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot*000) at (0, 0) {dot*000};
+  \node[v] (dot*001) at (0, 1) {dot*001};
+  \node[v] (dot*011) at (1, 1) {dot*011};
+  \node[v] (dot*111) at (2, 1) {dot*111};
+  \node[v] (dot*002) at (0, 2) {dot*002};
+  \node[v] (dot*012) at (1, 2) {dot*012};
+  \node[v] (dot*112) at (2, 2) {dot*112};
+  \node[v] (dot*022) at (3, 2) {dot*022};
+  \node[v] (dot*122) at (4, 2) {dot*122};
+  \node[v] (dot*222) at (5, 2) {dot*222};
+  \node[v] (dot*113) at (2, 3) {dot*113};
+  \node[v] (dot*023) at (3, 3) {dot*023};
+  \node[v] (dot*123) at (4, 3) {dot*123};
+  \node[v] (dot*223) at (5, 3) {dot*223};
+  \node[v] (dot*133) at (6, 3) {dot*133};
+  \node[v] (dot*233) at (7, 3) {dot*233};
+  \node[v] (dot*004) at (0, 4) {dot*004};
+  \node[v] (dot*114) at (2, 4) {dot*114};
+  \node[v] (dot*024) at (3, 4) {dot*024};
+  \node[v] (dot*124) at (4, 4) {dot*124};
+  \node[v] (dot*224) at (5, 4) {dot*224};
+  \node[v] (dot*134) at (6, 4) {dot*134};
+  \node[v] (dot*234) at (7, 4) {dot*234};
+  \node[v] (dot*115) at (2, 5) {dot*115};
+  \node[v] (dot*125) at (4, 5) {dot*125};
+  \node[v] (dot*225) at (5, 5) {dot*225};
+  \node[v] (dot*135) at (6, 5) {dot*135};
+  \node[v] (dot*235) at (7, 5) {dot*235};
+  \node[v] (dot*226) at (5, 6) {dot*226};
+  \node[v] (dot*136) at (6, 6) {dot*136};
+  \node[v] (dot*236) at (7, 6) {dot*236};
+  \node[v] (dot*117) at (2, 7) {dot*117};
+  \node[v] (dot*227) at (5, 7) {dot*227};
+  \node[v] (dot*137) at (6, 7) {dot*137};
+  \node[v] (dot*237) at (7, 7) {dot*237};
+  \node[v] (dot*228) at (5, 8) {dot*228};
+  \node[v] (dot*238) at (7, 8) {dot*238};
+  \draw[->] (dot*000) -- (dot*001);
+  \draw[->] (dot*000) -- (dot*011);
+  \draw[->] (dot*000) -- (dot*111);
+  \draw[->] (dot*002) -- (dot*011);
+  \draw[->] (dot*002) -- (dot*111);
+  \draw[->] (dot*004) -- (dot*113);
+  \draw[->] (dot*011) -- (dot*012);
+  \draw[->] (dot*022) -- (dot*023);
+  \draw[->] (dot*022) -- (dot*111);
+  \draw[->] (dot*022) -- (dot*113);
+  \draw[->] (dot*024) -- (dot*113);
+  \draw[->] (dot*111) -- (dot*112);
+  \draw[->] (dot*111) -- (dot*122);
+  \draw[<->] (dot*111) -- (dot*222);
+  \draw[->] (dot*113) -- (dot*114);
+  \draw[->] (dot*113) -- (dot*122);
+  \draw[->] (dot*113) -- (dot*124);
+  \draw[<->] (dot*113) -- (dot*222);
+  \draw[<->] (dot*113) -- (dot*224);
+  \draw[->] (dot*115) -- (dot*124);
+  \draw[<->] (dot*115) -- (dot*224);
+  \draw[<->] (dot*117) -- (dot*226);
+  \draw[->] (dot*122) -- (dot*123);
+  \draw[->] (dot*124) -- (dot*125);
+  \draw[->] (dot*133) -- (dot*134);
+  \draw[<->] (dot*133) -- (dot*222);
+  \draw[<->] (dot*133) -- (dot*224);
+  \draw[->] (dot*135) -- (dot*136);
+  \draw[<->] (dot*135) -- (dot*224);
+  \draw[<->] (dot*135) -- (dot*226);
+  \draw[<->] (dot*137) -- (dot*226);
+  \draw[->] (dot*222) -- (dot*223);
+  \draw[->] (dot*222) -- (dot*233);
+  \draw[->] (dot*224) -- (dot*225);
+  \draw[->] (dot*224) -- (dot*233);
+  \draw[->] (dot*224) -- (dot*235);
+  \draw[->] (dot*226) -- (dot*227);
+  \draw[->] (dot*226) -- (dot*235);
+  \draw[->] (dot*226) -- (dot*237);
+  \draw[->] (dot*228) -- (dot*237);
+  \draw[->] (dot*233) -- (dot*234);
+  \draw[->] (dot*235) -- (dot*236);
+  \draw[->] (dot*237) -- (dot*238);
+\end{tikzpicture}
+\end{document}

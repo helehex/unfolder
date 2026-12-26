@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{neutral}{HTML}{808080}
+\begin{document}
+\begin{tikzpicture}[draw=neutral,text=neutral,semithick,>={Stealth[length=2mm,width=1.5mm]},x=15mm,y=-15mm,v/.style={draw,circle,minimum size=8.5mm,inner sep=0pt,font=\ttfamily\tiny}]
+  \node[v,very thick] (dot***0) at (0, 0) {dot***0};
+  \node[v] (dot***1) at (0, 1) {dot***1};
+  \node[v] (dot***2) at (0, 2) {dot***2};
+  \node[v] (dot***3) at (0, 3) {dot***3};
+  \node[v] (dot***4) at (0, 4) {dot***4};
+  \node[v] (dot***5) at (0, 5) {dot***5};
+  \node[v] (dot***6) at (0, 6) {dot***6};
+  \node[v] (dot***7) at (0, 7) {dot***7};
+  \node[v] (dot***8) at (0, 8) {dot***8};
+  \draw[->] (dot***0) -- (dot***1);
+  \draw[<->] (dot***1) -- (dot***2);
+  \draw[<->] (dot***2) -- (dot***3);
+  \draw[<->] (dot***3) -- (dot***4);
+  \draw[<->] (dot***4) -- (dot***5);
+  \draw[<->] (dot***5) -- (dot***6);
+  \draw[<->] (dot***6) -- (dot***7);
+  \draw[<->] (dot***7) -- (dot***8);
+\end{tikzpicture}
+\end{document}

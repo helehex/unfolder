@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}\definecolor{cg}{HTML}{2A9D5C}
+\begin{document}
+\begin{tikzpicture}[draw=g,text=g,>={Stealth[length=1.6mm,width=1.2mm]}]
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0000) at (0.00,-0.00) {0000};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0001) at (0.00,-2.80) {0001};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0011) at (3.10,-2.80) {0011};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0002) at (0.00,-5.60) {0002};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0012) at (3.10,-5.60) {0012};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0111) at (6.20,-2.80) {0111};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0122) at (12.40,-5.60) {0122};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0123) at (12.40,-8.40) {0123};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0113) at (6.20,-8.40) {0113};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0022) at (9.30,-5.60) {0022};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0023) at (9.30,-8.40) {0023};
+\node[draw=g,circle,minimum size=11mm,inner sep=0pt,font=\ttfamily\small] (n0112) at (6.20,-5.60) {0112};
+\draw[->,c4,line width=1.1pt] (n0000)--(n0001) node[pos=0.5,right,inner sep=1.5pt,font=\ttfamily\small,text=c4] {00$+$};
+\draw[->,c3,line width=1.1pt] (n0000)--(n0011) node[pos=0.5,above right,inner sep=1.5pt,font=\ttfamily\small,text=c3] {0$+$$+$};
+\draw[->,c2,line width=1.1pt] (n0000)--(n0111) node[pos=0.55,above right,inner sep=1.5pt,font=\ttfamily\small,text=c2] {$+$$+$$+$};
+\draw[->,c3,line width=1.1pt] (n0011)--(n0002) node[pos=0.5,above left,inner sep=1.5pt,font=\ttfamily\small,text=c3] {0$-$$+$};
+\draw[->,c4,line width=1.1pt] (n0011)--(n0012) node[pos=0.5,right,inner sep=1.5pt,font=\ttfamily\small,text=c4] {00$+$};
+\draw[->,c4,line width=1.1pt] (n0022)--(n0023) node[pos=0.5,right,inner sep=1.5pt,font=\ttfamily\small,text=c4] {00$+$};
+\draw[->,c2,line width=1.1pt] (n0022)--(n0113) node[pos=0.5,above left,inner sep=1.5pt,font=\ttfamily\small,text=c2] {$+$$-$$+$};
+\draw[->,c2,line width=1.1pt] (n0111)--(n0002) node[pos=0.28,above left,inner sep=1.5pt,font=\ttfamily\small,text=c2] {$-$$-$$+$};
+\draw[->,c2,line width=1.1pt] (n0111)--(n0022) node[pos=0.5,above right,inner sep=1.5pt,font=\ttfamily\small,text=c2] {$-$$+$$+$};
+\draw[->,c4,line width=1.1pt] (n0111)--(n0112) node[pos=0.5,right,inner sep=1.5pt,font=\ttfamily\small,text=c4] {00$+$};
+\draw[->,c3,line width=1.1pt] (n0111)--(n0122) node[pos=0.5,above right,inner sep=1.5pt,font=\ttfamily\small,text=c3] {0$+$$+$};
+\draw[->,c3,line width=1.1pt] (n0122)--(n0113) node[pos=0.5,above left,inner sep=1.5pt,font=\ttfamily\small,text=c3] {0$-$$+$};
+\draw[->,c4,line width=1.1pt] (n0122)--(n0123) node[pos=0.5,right,inner sep=1.5pt,font=\ttfamily\small,text=c4] {00$+$};
+\node[c2] at (1,-9.8) {born at level 2}; \node[c3] at (5.5,-9.8) {born at level 3}; \node[c4] at (10,-9.8) {born at level 4};
+\end{tikzpicture}
+\end{document}

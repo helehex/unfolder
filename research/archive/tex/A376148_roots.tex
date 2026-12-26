@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{g}{HTML}{808080}\definecolor{c2}{HTML}{1F77D0}\definecolor{c3}{HTML}{E8710A}\definecolor{c4}{HTML}{8E44AD}
+\begin{document}
+\begin{tikzpicture}[color=g,>={Stealth[length=2mm]},b/.style={draw,rounded corners,align=center,font=\small,inner sep=5pt}]
+\node[b] (a) at (0,0) {$G_1$\\1 node};
+\node[b] (b) at (3,0) {$G_2$\\2 nodes};
+\node[b] (c) at (6,0) {$G_3$\\5 nodes};
+\draw[->] (a)--(b);
+\draw[->] (b)--node[above,font=\scriptsize]{either end}(c);
+\node[b,draw=c3,text=c3] (d0) at (11,3.3) {$G_4$: 12 nodes, 13 edges};
+\draw[->] (c.east) -- node[above,sloped,font=\scriptsize]{root 000} (d0.west);
+\node[b] (d1) at (11,1.0999999999999996) {$G_4$: 13 nodes, 13 edges};
+\draw[->] (c.east) -- node[above,sloped,font=\scriptsize]{root 001} (d1.west);
+\node[b] (d2) at (11,-1.1000000000000005) {$G_4$: 12 nodes, 13 edges};
+\draw[->] (c.east) -- node[above,sloped,font=\scriptsize]{root 011} (d2.west);
+\node[b] (d3) at (11,-3.3000000000000007) {$G_4$: 13 nodes, 13 edges};
+\draw[->] (c.east) -- node[above,sloped,font=\scriptsize]{root 012 or 002} (d3.west);
+\end{tikzpicture}
+\end{document}

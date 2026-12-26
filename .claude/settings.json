@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/legacy/**)",
+      "Bash(rm *legacy*)",
+      "Bash(git rm *legacy*)",
+      "Bash(mv *legacy*)"
+    ]
+  }
+}
