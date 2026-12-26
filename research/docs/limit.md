@@ -144,25 +144,31 @@ the right parity below 200.
 
 The theorem of section 4 stops at delay about t because a detour costs a free neighbour, and
 a path of length t has about t of them. Arbitrarily long paths to a vertex near the gateway
-have to go far out and come back by a different way, which the lemma does not do.
+have to go far out and come back by a different way, which the lemma does not do. The
+lattices of section 7 offer the length; what is missing is a way back.
 
 Split by delay, shell n is made of earlier shells:
 
 ![Shell n split by delay](../figures/limit/delays.svg)
 
-## 7. A by-product for every history
+## 7. G∞ contains every graph of its history
 
-Apply the lemma to a longest path, of length L, in any graph of any history. The argument of
-section 4 gives at least ⌊(L−3)/2⌋ free neighbours, so the unfolding has a path from its
-origin of length at least **2L − 4**. For `0^ω` this bears on the rooted growth question of
-[the plan](plan.md), task 1: it doubles the longest path at each step, which is still far from
-a super-exponential bound.
+Map the single vertex of G₁ to ℓ. If G_k sits inside G∞ with its root r_k on ℓ, then by
+monotonicity U(G_k, r_k) sits inside U(G∞, ℓ) ≅ G∞ with (r_k, 1) = r_(k+1) on ℓ. So by
+induction **every G_k of this history is a subgraph of G∞**, next root on ℓ. With
+[Theorem D](rooted-growth.md), G∞ therefore contains the lattice L(64x, 32x) for arbitrarily
+large x, and paths from ℓ of unbounded length.
+
+The lemma of section 3 also says something about each single step, which Theorem D does not.
+Apply it to a longest path, of length L, in any graph of any history. The argument of section
+4 gives at least ⌊(L−3)/2⌋ free neighbours, so the unfolding has a path from its origin of
+length at least **2L − 4**.
 
 ## 8. Open
 
 1. Equality in section 6: arbitrarily long paths beyond the gateway.
 2. A combinatorial reason for the Jacobsthal form a(n) = a(n−1) + 2·a(n−2).
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
-   about 2ⁿ rule out any finite dimension.
+   about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.
 
 Figures: [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py).
