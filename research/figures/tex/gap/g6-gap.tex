@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=920bp,paperheight=502bp,margin=0pt]{geometry}
+\usepackage[paperwidth=920bp,paperheight=520bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (920,502);
+\useasboundingbox (0,0) rectangle (920,520);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,28.0) {vertex of G5};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (135.0,28.0) {01222};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (245.0,28.0) {01233};
@@ -34,11 +34,11 @@
 \draw[ink,line width=1.2bp,dash pattern=on 4bp off 4bp,draw opacity=0.7,-{Triangle[length=7.0bp,width=6.3bp]}] (253.5,309.0) -- (456.5,237.0);
 \draw[ink,line width=1.2bp,dash pattern=on 4bp off 4bp,draw opacity=0.7,-{Triangle[length=7.0bp,width=6.3bp]}] (566.5,315.0) -- (363.5,387.0);
 \draw[ink,line width=1.2bp,dash pattern=on 4bp off 4bp,draw opacity=0.7,-{Triangle[length=7.0bp,width=6.3bp]}] (142.3,384.8) -- (237.7,317.2);
-\draw[ink,line width=1.2bp] (245.0,390.0) circle[radius=9.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (245.0,390.0) circle[radius=9.0bp];
 \draw[ink,line width=1.2bp] (465.0,390.0) circle[radius=9.0bp];
 \draw[ink,line width=1.2bp] (465.0,234.0) circle[radius=9.0bp];
 \draw[ink,line width=1.2bp] (575.0,312.0) circle[radius=9.0bp];
-\draw[ink,line width=1.2bp] (135.0,390.0) circle[radius=9.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (135.0,390.0) circle[radius=9.0bp];
 \draw[accent2,line width=2.6bp,-{Triangle[length=9.0bp,width=8.1bp]}] (142.3,239.2) -- (237.7,306.8);
 \node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (199.0,268.0) {1};
 \draw[accent2,line width=2.6bp,-{Triangle[length=9.0bp,width=8.1bp]}] (142.3,228.8) -- (237.7,161.2);
@@ -60,13 +60,15 @@
 \draw[accent2,line width=2.4bp] (685.0,156.0) circle[radius=9.2bp];
 \draw[accent2,line width=2.4bp] (795.0,234.0) circle[radius=9.2bp];
 \draw[accent2,line width=2.4bp] (685.0,312.0) circle[radius=9.2bp];
-\draw[accent2,line width=2.4bp] (355.0,390.0) circle[radius=9.2bp];
+\draw[accent2,line width=2.4bp,dash pattern=on 4bp off 3bp] (355.0,390.0) circle[radius=9.2bp];
 \draw[accent1,line width=3.2bp,-{Triangle[length=10.0bp,width=9.0bp]}] (347.7,384.8) -- (252.3,317.2);
 \draw[accent1,line width=2.6bp] (245.0,312.0) circle[radius=9.3bp];
-\draw[accent1,line width=2.6bp] (355.0,390.0) circle[radius=9.3bp];
+\draw[accent1,line width=2.6bp,dash pattern=on 4bp off 3bp] (355.0,390.0) circle[radius=9.3bp];
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{16.0bp}{16.0bp}\selectfont\bfseries] at (225.0,317.0) {b};
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{16.0bp}{16.0bp}\selectfont\bfseries] at (373.0,395.0) {t};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (460.0,458.0) {b to t: 1 step (orange) or 7 (blue). Dashed: every other edge at b or t.};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (460.0,480.0) {None starts a path across of length 3 or 5 (checked in Lean). Arrows are birth arrows; numbers give the order of travel.};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (358.0,500.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (372.0,504.0) {dashed node: dead, only lassos end there};
 \end{tikzpicture}
 \end{document}

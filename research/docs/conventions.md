@@ -42,8 +42,13 @@ Edges matter more than nodes, so:
 - **Space nodes so every edge can be followed**, and tall enough rows that no edge passes
   through a node it does not join (`layout.row_height`).
 - **Arrows are birth arrows** on every edge of a graph from a history (below).
+- **Dead nodes are dashed** (unfilled if a figure fills its live nodes), with a legend entry.
+  Any exception is stated on the drawing. A node that only looks dead because the picture is
+  cut off at some depth is not dead.
+- **Name the nodes or label the axes** (vertex columns and depth rows), whichever reads
+  better in the picture.
 
-These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`.
+These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`, `Scene.circle(dead=...)`, `Scene.dead_key`.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
 Colouring edges by the graph they were born in is one option; it takes the place of
 the orange copy edges.
@@ -68,8 +73,8 @@ drawing. A graph that is not from a history has no birth order, so its edges are
 
 Draw arrows unless there is a reason not to. A figure that departs from a convention
 says why on the drawing or in its caption. Figures are TikZ written by Mojo: `mojo/draw.mojo` draws any history, and
-`mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). The general
-drawings mark dead nodes, when asked, with a dashed purple ring.
+`mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). `draw.mojo` dashes
+dead nodes unless given `--no-dead`.
 
 ### Colours
 Diagrams have a transparent background and must read on both light and dark pages

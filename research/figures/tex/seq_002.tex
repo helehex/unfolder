@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=680bp,paperheight=410bp,margin=0pt]{geometry}
+\usepackage[paperwidth=680bp,paperheight=434bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (680,410);
+\useasboundingbox (0,0) rectangle (680,434);
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{16.0bp}{16.0bp}\selectfont] at (30.0,24.0) {G1};
 \draw[ink,line width=3.5bp] (30.0,62.0) circle[radius=11.8bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (30.0,66.0) {0};
@@ -23,7 +23,7 @@
 \draw[ink,line width=1.2bp,-{Triangle[length=9.0bp,width=8.1bp]}] (114.0,73.0) -- (114.0,121.0);
 \draw[ink,line width=3.5bp] (114.0,62.0) circle[radius=11.8bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (114.0,66.0) {00};
-\draw[ink,line width=1.2bp] (114.0,132.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (114.0,132.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (114.0,136.0) {01};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{16.0bp}{16.0bp}\selectfont] at (223.0,24.0) {G3};
 \draw[accent2,line width=2.2bp,-{Triangle[length=9.0bp,width=8.1bp]}] (198.0,73.0) -- (198.0,121.0);
@@ -32,13 +32,13 @@
 \draw[ink,line width=1.2bp,-{Triangle[length=9.0bp,width=8.1bp]}] (204.4,193.0) -- (241.6,141.0);
 \draw[ink,line width=1.2bp] (198.0,62.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (198.0,66.0) {000};
-\draw[ink,line width=1.2bp] (198.0,132.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (198.0,132.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (198.0,136.0) {001};
 \draw[ink,line width=1.2bp] (248.0,132.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (248.0,136.0) {011};
-\draw[ink,line width=3.5bp] (198.0,202.0) circle[radius=11.8bp];
+\draw[ink,line width=3.5bp,dash pattern=on 4bp off 3bp] (198.0,202.0) circle[radius=11.8bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (198.0,206.0) {002};
-\draw[ink,line width=1.2bp] (248.0,202.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (248.0,202.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (248.0,206.0) {012};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{16.0bp}{16.0bp}\selectfont] at (432.0,24.0) {G4};
 \draw[accent2,line width=2.2bp,-{Triangle[length=9.0bp,width=8.1bp]}] (482.0,73.0) -- (482.0,121.0);
@@ -59,28 +59,28 @@
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (482.0,65.1) {0020};
 \draw[ink,line width=1.2bp] (432.0,132.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (432.0,135.1) {0111};
-\draw[ink,line width=1.2bp] (482.0,132.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (482.0,132.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (482.0,135.1) {0021};
 \draw[ink,line width=1.2bp] (332.0,202.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (332.0,205.1) {0002};
-\draw[ink,line width=1.2bp] (432.0,202.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (432.0,202.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (432.0,205.1) {0112};
-\draw[ink,line width=1.2bp] (482.0,202.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (482.0,202.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (482.0,205.1) {0022};
 \draw[ink,line width=1.2bp] (532.0,202.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (532.0,205.1) {0122};
-\draw[ink,line width=1.2bp] (332.0,272.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (332.0,272.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (332.0,275.1) {0003};
 \draw[ink,line width=1.2bp] (382.0,272.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (382.0,275.1) {0013};
-\draw[ink,line width=1.2bp] (432.0,272.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (432.0,272.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (432.0,275.1) {0113};
 \draw[accent3,line width=2.0bp] (432.0,272.0) circle[radius=16.0bp];
-\draw[ink,line width=1.2bp] (532.0,272.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (532.0,272.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (532.0,275.1) {0123};
-\draw[ink,line width=1.2bp] (332.0,342.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (332.0,342.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (332.0,345.1) {0004};
-\draw[ink,line width=1.2bp] (382.0,342.0) circle[radius=11.0bp];
+\draw[ink,line width=1.2bp,dash pattern=on 4bp off 3bp] (382.0,342.0) circle[radius=11.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (382.0,345.1) {0014};
 \draw[accent1,line width=2.2bp] (30.0,390.0) -- (56.0,390.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (64.0,394.0) {copy (shortest paths)};
@@ -90,5 +90,7 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (492.0,394.0) {next root};
 \draw[accent3,line width=2.0bp] (598.0,390.0) circle[radius=8.0bp];
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (612.0,394.0) {merge};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (38.0,414.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (52.0,418.0) {dead: only lassos end there};
 \end{tikzpicture}
 \end{document}

@@ -188,7 +188,7 @@ def seed() raises:
         if side[v]:
             var color = String(PURPLE) if v == gate else String(INK)
             var y = 40 + 80 * f(dist[v])
-            s.circle(x[v], y, 6, color, 2.5 if v == gate else 1.4)
+            s.circle(x[v], y, 6, color, 2.5 if v == gate else 1.4, "", not words.alive[v])
             left(s, x[v] + 11, y + 4, listed(lengths[v]), color)
     var gx = x[gate]
     var gy = 40 + 80 * f(dist[gate])
@@ -197,7 +197,8 @@ def seed() raises:
     s.text(gx, gy + 140, "everything else (infinite)", 13, BLUE)
     s.text(gx - 14, gy + 4, "gateway", 13, PURPLE, "end")
     s.text(380, 560, "Labels: all path lengths from the next root (t = 0). Arrows are birth arrows.")
-    save(s, "figures/limit/seed.svg", 780, 575)
+    s.dead_key(170, 582, "dashed: dead, no path from the origin ends there at its depth")
+    save(s, "figures/limit/seed.svg", 780, 596)
 
 
 def detour() raises:
@@ -228,11 +229,30 @@ def detour() raises:
     for k in range(8):
         var extra = k == 1 or k == 2 or k == 5 or k == 6
         s.edge(x(column[k]), y(depth[k]), x(column[k + 1]), y(depth[k + 1]), 7, BLUE if extra else ORANGE, 1.8)
+    # X: the path x0..x4 with a pendant at x1 (vertex 5) and at x3 (vertex 6).
+    var graph = Graph(7)
+    for i in range(4):
+        graph.add_edge(i, i + 1)
+    graph.add_edge(1, 5)
+    graph.add_edge(3, 6)
+    var lifted = unfold(graph, 0)
+    var vertex = [0, 1, 5, 1, 2, 3, 6, 3, 4]
+    var dead = 0
     for k in range(9):
-        s.circle(x(column[k]), y(depth[k]), 6, INK, 1.4)
+        var found = False
+        for i in range(lifted.graph.size()):
+            if lifted.vertex[i] == vertex[k] and lifted.depth[i] == depth[k]:
+                found = True
+                dead += Int(not lifted.alive[i])
+                s.circle(x(column[k]), y(depth[k]), 6, INK, 1.4, "", not lifted.alive[i])
+        if not found:
+            raise Error("a node of the detour is missing")
         s.text(x(column[k]) - 11, y(depth[k]) + 4, "(" + names[k] + "," + String(depth[k]) + ")", 12, INK, "end")
     s.text(300, y(5) + 50, "Length 4 + 2·2 = 8, ending at (x4, 4).")
-    save(s, "figures/limit/detour.svg", 600, Int(y(5)) + 66)
+    s.dead_key(200, y(5) + 74)
+    if dead != 2:
+        raise Error("two nodes of the detour should be dead")
+    save(s, "figures/limit/detour.svg", 600, Int(y(5)) + 88)
 
 
 # Gaps (docs/gap-free.md): an edge whose shortest way round is not three steps.
@@ -310,19 +330,20 @@ def domino() raises:
             if u.depth[b] == u.depth[a] + 1:
                 s.edge(x(a), y(a), x(b), y(b), 9, INK, 1, 0, "", 0.45)
     for i in range(u.graph.size()):
-        s.circle(x(i), y(i), 9, INK, 1.2)
+        s.circle(x(i), y(i), 9, INK, 1.2, "", not u.alive[i])
     for k in range(5):
         s.edge(x(path[k]), y(path[k]), x(path[k + 1]), y(path[k + 1]), 9, BLUE, 2.4, 0)
-        s.circle(x(path[k]), y(path[k]), 9, BLUE, 2.4)
+        s.circle(x(path[k]), y(path[k]), 9, BLUE, 2.4, "", not u.alive[path[k]])
     s.edge(x(from_s), y(from_s), x(to_t), y(to_t), 9, ORANGE, 3, 0)
-    s.circle(x(from_s), y(from_s), 9, ORANGE, 2.4)
-    s.circle(x(to_t), y(to_t), 9, ORANGE, 2.4)
+    s.circle(x(from_s), y(from_s), 9, ORANGE, 2.4, "", not u.alive[from_s])
+    s.circle(x(to_t), y(to_t), 9, ORANGE, 2.4, "", not u.alive[to_t])
     s.circle(x(0), y(0), 13, ORANGE, 2)
     s.text(x(from_s) - 11, y(from_s) - 16, "s", 16, ORANGE, "middle", True)
     s.text(x(to_t) - 19, y(to_t) + 4, "t", 16, ORANGE, "middle", True)
     s.text(408, 477, "U(G, 1): from s to t, one step (orange) or five (blue), never three", 14)
     s.text(408, 497, "No arrows: the lengths of paths ignore them.", 12)
-    save(s, "figures/gap/domino.svg", 720, 510)
+    s.dead_key(300, 520, "dead: only lassos end there", 12)
+    save(s, "figures/gap/domino.svg", 720, 534)
 
 
 def g6_gap() raises:
@@ -394,7 +415,7 @@ def g6_gap() raises:
         s.edge(x(tail), y(tail), x(head), y(head), 9, INK, 1.2, 7, "4 4", 0.7)
         others.append(other)
     for i in others:
-        s.circle(x(i), y(i), 9, INK, 1.2)
+        s.circle(x(i), y(i), 9, INK, 1.2, "", not g6.alive[i])
     def born_first(u: Int, v: Int) {imm g6} -> Bool:
         for e in range(len(g6.tail)):
             if g6.tail[e] == u and g6.head[e] == v:
@@ -410,18 +431,19 @@ def g6_gap() raises:
             s.edge(x(v), y(v), x(u), y(u), 9, BLUE, 2.6, 9)
         s.text((x(u) + x(v)) / 2 + 9, (y(u) + y(v)) / 2 - 5, String(k + 1), 13, BLUE)
     for i in path:
-        s.circle(x(i), y(i), 9, BLUE, 2.4)
+        s.circle(x(i), y(i), 9, BLUE, 2.4, "", not g6.alive[i])
     if born_first(b, t):
         s.edge(x(b), y(b), x(t), y(t), 9, ORANGE, 3.2, 10)
     else:
         s.edge(x(t), y(t), x(b), y(b), 9, ORANGE, 3.2, 10)
-    s.circle(x(b), y(b), 9, ORANGE, 2.6)
-    s.circle(x(t), y(t), 9, ORANGE, 2.6)
+    s.circle(x(b), y(b), 9, ORANGE, 2.6, "", not g6.alive[b])
+    s.circle(x(t), y(t), 9, ORANGE, 2.6, "", not g6.alive[t])
     s.text(x(b) - 20, y(b) + 5, "b", 16, ORANGE, "middle", True)
     s.text(x(t) + 18, y(t) + 5, "t", 16, ORANGE, "middle", True)
     s.text(460, 458, "b to t: 1 step (orange) or 7 (blue). Dashed: every other edge at b or t.", 14)
     s.text(460, 480, "None starts a path across of length 3 or 5 (checked in Lean). Arrows are birth arrows; numbers give the order of travel.", 14)
-    save(s, "figures/gap/g6-gap.svg", 920, 502)
+    s.dead_key(350, 504, "dashed node: dead, only lassos end there", 14)
+    save(s, "figures/gap/g6-gap.svg", 920, 520)
 
 
 # Theorem D (docs/rooted-growth.md): schematics on lattices.
@@ -468,7 +490,7 @@ def fat_path() raises:
     for j in range(5):
         left(s, 600, 55 + 34 * f(j), rows[j], INK, 14)
     s.text(445, 215, "L(5, 4) inside U(G, r): column = i, row = depth", 14)
-    s.text(325, 236, "Schematic: a general G has no birth order, so no arrows.", 12)
+    s.text(325, 236, "Schematic: no birth order, so no arrows; nothing is marked dead.", 12)
     save(s, "figures/growth/fat-path.svg", 650, 250)
 
 
@@ -495,7 +517,7 @@ def teeth() raises:
     s.text(210, 22, "t = 2", 14, ORANGE)
     s.text(330, 22, "t = 4", 14, ORANGE)
     s.text(210, 278, "length 30; changing one depth by 1 changes the length by 2", 14)
-    s.text(210, 298, "A path in a lattice with no root, so no arrows.", 12)
+    s.text(210, 298, "A lattice with no root: no arrows, no dead nodes.", 12)
     save(s, "figures/growth/teeth.svg", 420, 310)
 
 
@@ -527,7 +549,7 @@ def squaring() raises:
     s.text(x(296), y(284) + 46, "walk to x", 14, BLUE)
     s.text(x(408), y(284) + 26, "new fat path q′", 14, PURPLE)
     s.text(x(404), y(186) - 14, "x", 14, BLUE)
-    s.text(x(268), y(284) + 70, "A schematic lattice with no root, so no arrows.", 12)
+    s.text(x(268), y(284) + 70, "A schematic lattice with no root, so no arrows and no dead nodes.", 12)
     save(s, "figures/growth/squaring.svg", 810, Int(y(284)) + 84)
 
 
@@ -658,12 +680,13 @@ def four_worlds() raises:
                 var copy = not rootless and g.is_copy_edge(e)
                 s.edge(x(a), y(a), x(b), y(b), 4.5, ORANGE if copy else INK, 1.4 if copy else 1.0, 6)
             for v in range(g.size()):
-                s.circle(x(v), y(v), 4.5, INK, 2.8 if v == 0 and not rootless else 1.1)
+                s.circle(x(v), y(v), 4.5, INK, 2.8 if v == 0 and not rootless else 1.1, "", not g.alive[v])
                 bottom = max(bottom, y(v))
         top = bottom + 46
     left(s, 20, top, "Depth runs down; columns are the previous graph's vertices in colex order. Thick ring: next root. Orange: copy of the previous graph.", INK, 12)
     left(s, 20, top + 18, "Arrows: in the top two rules they are the graph's own edges; where arrows are forgotten they are birth arrows.", INK, 12)
-    save(s, "figures/plan/four-worlds.svg", 840, Int(top) + 34)
+    s.dead_key(20, top + 40, "dead: only lassos end there", 12)
+    save(s, "figures/plan/four-worlds.svg", 840, Int(top) + 54)
 
 
 def snake() raises:
@@ -716,9 +739,14 @@ def snake() raises:
         s.edge(x(va), y(da), x(vb), y(db), 6, ORANGE, 3, 8)
     for v in range(5):
         for d in range(4):
-            s.circle(x(v), y(d), 6, INK, 1.2)
+            var alive = True
+            for i in range(u.size()):
+                if u.column[i] == v and u.depth[i] == d:
+                    alive = u.alive[i]
+            s.circle(x(v), y(d), 6, INK, 1.2, "", not alive)
     left(s, 20, 268, "Grey: edges of U(G) over the path. Orange: the snake; its arrows show the order of travel, not birth.", INK, 12)
-    save(s, "figures/plan/snake.svg", 800, 286)
+    s.dead_key(20, 290, "dead: only lassos end there", 12)
+    save(s, "figures/plan/snake.svg", 800, 304)
 
 
 def loop_substeps() raises:
@@ -746,7 +774,9 @@ def loop_substeps() raises:
     var cx = [190, 190, 190, 350, 350]
     var cy = [80, 160, 240, 160, 240]
     for i in range(5):
-        s.circle(f(cx[i]), f(cy[i]), 8, INK, 3.0 if i == 0 else 1.2)
+        # Paths from the root of G2 reach a at length 0 and b at length 1 only.
+        var alive = (cx[i] == 190 and cy[i] == 80) or (cx[i] == 350 and cy[i] == 160)
+        s.circle(f(cx[i]), f(cy[i]), 8, INK, 3.0 if i == 0 else 1.2, "", not alive)
     var lx = [163, 209, 274, 323, 369, 274]
     var ly = [124, 124, 112, 204, 204, 214]
     var words: List[String] = ["1", "1", "1", "2", "2", "2"]
@@ -755,7 +785,8 @@ def loop_substeps() raises:
     left(s, 100, 164, "2", ORANGE)
     left(s, 20, 278, "Followed forwards, the root (thick ring) needs only arrows that leave it, built at substep 1.", INK, 12)
     left(s, 20, 297, "Walked both ways, it also needs the orange arrow, built at substep 2: the next step would have to wait.", INK, 12)
-    save(s, "figures/loop-substeps.svg", 600, 320)
+    s.dead_key(20, 320, "dead: only lassos end there", 12)
+    save(s, "figures/loop-substeps.svg", 600, 334)
 
 
 def main() raises:

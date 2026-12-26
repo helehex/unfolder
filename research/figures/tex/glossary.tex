@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=870bp,paperheight=342bp,margin=0pt]{geometry}
+\usepackage[paperwidth=870bp,paperheight=366bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (870,342);
+\useasboundingbox (0,0) rectangle (870,366);
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{15.0bp}{15.0bp}\selectfont] at (190.0,24.0) {G with root r};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{15.0bp}{15.0bp}\selectfont] at (590.0,24.0) {U(G, r)};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,64.0) {depth 0};
@@ -42,10 +42,10 @@
 \draw[accent1,line width=2.2bp] (590.0,60.0) circle[radius=9.1bp];
 \draw[accent1,line width=2.2bp] (510.0,140.0) circle[radius=9.1bp];
 \draw[accent1,line width=2.2bp] (670.0,140.0) circle[radius=9.1bp];
-\draw[ink,line width=2.2bp] (780.0,140.0) circle[radius=9.1bp];
-\draw[ink,line width=2.2bp] (450.0,220.0) circle[radius=9.1bp];
-\draw[accent2,line width=2.2bp] (590.0,220.0) circle[radius=9.1bp];
-\draw[ink,line width=2.2bp] (730.0,220.0) circle[radius=9.1bp];
+\draw[ink,line width=2.2bp,dash pattern=on 4bp off 3bp] (780.0,140.0) circle[radius=9.1bp];
+\draw[ink,line width=2.2bp,dash pattern=on 4bp off 3bp] (450.0,220.0) circle[radius=9.1bp];
+\draw[accent2,line width=2.2bp,dash pattern=on 4bp off 3bp] (590.0,220.0) circle[radius=9.1bp];
+\draw[ink,line width=2.2bp,dash pattern=on 4bp off 3bp] (730.0,220.0) circle[radius=9.1bp];
 \draw[accent3,line width=2.0bp] (590.0,220.0) circle[radius=15.0bp];
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (606.0,56.0) {copy of r};
 \node[anchor=base east,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (494.0,145.0) {copy of a};
@@ -65,5 +65,7 @@
 \draw[ink,line width=3.5bp] (588.0,296.0) circle[radius=8.8bp];
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (602.0,300.0) {chosen root};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (30.0,328.0) {Node colour shows delay, which this figure defines. G is not from a history, so no edge has a birth direction: no arrows.};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (38.0,348.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (52.0,352.0) {dead: only lassos end there};
 \end{tikzpicture}
 \end{document}

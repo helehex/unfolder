@@ -23,18 +23,22 @@ struct Graph(Copyable, Movable):
     """The vertex of the previous graph that a node lies over."""
     var words: List[List[Int]]
     """Depth words, which give each edge its birth direction."""
+    var alive: List[Bool]
+    """Whether a path ends at the node."""
 
     def __init__(out self):
         self.succ = [List[Int]()]
         self.depth = [0]
         self.column = [0]
         self.words = [[0]]
+        self.alive = [True]
 
     def node(mut self, column: Int, depth: Int) -> Int:
         self.succ.append(List[Int]())
         self.column.append(column)
         self.depth.append(depth)
         self.words.append(List[Int]())
+        self.alive.append(False)
         return len(self.depth) - 1
 
 
@@ -71,6 +75,7 @@ def walk(
             child = index[key]
         link(out, here, child, mode != KEPT)
         if not used[w]:
+            out.alive[child] = True
             used[w] = True
             walk(g, mode, w, d + 1, child, used, index, out)
             used[w] = False
@@ -109,7 +114,9 @@ def in_colex_order(g: Graph) -> Graph:
     out.depth = List[Int]()
     out.column = List[Int]()
     out.words = List[List[Int]]()
+    out.alive = List[Bool]()
     for i in range(n):
+        out.alive.append(g.alive[old[i]])
         out.words.append(g.words[old[i]].copy())
         out.depth.append(g.depth[old[i]])
         out.column.append(g.column[old[i]])
@@ -166,6 +173,7 @@ def one_edge() -> Graph:
     g.depth = [0, 0]
     g.column = [0, 1]
     g.words = [[0], [1]]
+    g.alive = [True, True]
     return g^
 
 
@@ -245,7 +253,7 @@ def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, ke
                     t, h = b, a
                 s.edge(x[t], y[t], x[h], y[h], 5.0, ORANGE if merged else INK, 1.6 if merged else 1.1, 7.0)
     for v in range(n):
-        s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2)
+        s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2, "", not g.alive[v])
 
 
 def heading(mut s: Scene, cx: Float64, y: Float64, title: String, shown: String):
@@ -316,7 +324,8 @@ def draw() raises:
 
     s.text(20, 756, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
     s.text(20, 773, "Arrows are birth arrows, except where arrows are kept: there they are the edges. See docs/ingredients.md.", 12, INK, "start")
-    save(s, "figures/plan/ingredients.svg", 700, 788)
+    s.dead_key(20, 794, "dashed: dead, no path ends there (with all walks allowed, none is)", 12)
+    save(s, "figures/plan/ingredients.svg", 700, 808)
 
 
 def main() raises:

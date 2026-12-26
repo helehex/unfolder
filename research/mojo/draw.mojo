@@ -16,7 +16,7 @@ figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
                                     small past 80 nodes or 6 letters)
     --scale X                       stretch the spacing, for example 1.5
     --names auto|on|off             names inside the nodes
-    --dead                          mark nodes where only lassos end
+    --no-dead                       do not dash the nodes where only lassos end
     --no-arrows
     --next NODE                     outline the next root of the last graph
     --from K                        draw from G K on
@@ -54,8 +54,8 @@ def main() raises:
         var a = String(args[i])
         if not a.startswith("--"):
             roots.append(a)
-        elif a == "--dead":
-            style.dead = True
+        elif a == "--no-dead":
+            style.dead = False
         elif a == "--no-arrows":
             style.arrows = False
         elif a == "--png":
@@ -105,8 +105,8 @@ def main() raises:
             name += "_" + style.colour
         if style.labels != "none":
             name += "_" + style.labels + "-labels"
-        if style.dead:
-            name += "_dead"
+        if not style.dead:
+            name += "_no-dead"
         if style.size != "auto":
             name += "_" + style.size
         if style.scale != 1.0:
