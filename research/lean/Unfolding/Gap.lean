@@ -281,8 +281,9 @@ theorem Models.hasPath {G : Graph} {F : Fin} (m : Models G F) (r w : { v : Nat /
   · exact to.hasPath
 
 /-- The computed unfolding models U(G, r). -/
-theorem Models.grow {G : Graph} {F : Fin} (m : Models G F) (r : { v : Nat // v < F.n }) :
-    Nonempty (Models (G.grow (m.f r)) (unfold F r.val)) := by
+theorem Models.growDepth {G : Graph} {F : Fin} (m : Models G F) (r : { v : Nat // v < F.n }) :
+    ∃ m' : Models (G.grow (m.f r)) (unfold F r.val), ∀ i, (m'.f i).val.2 =
+      ((nodes F r.val (search F r.val (F.n + 1))).toArray[i.val]?.getD (0, 0)).2 := by
   let D := search F r.val (F.n + 1)
   let N := (nodes F r.val D).toArray
   -- the sets D(v) are right
@@ -329,7 +330,10 @@ theorem Models.grow {G : Graph} {F : Fin} (m : Models G F) (r : { v : Nat // v <
   let f : { v : Nat // v < (unfold F r.val).n } → (G.grow (m.f r)).V := fun i =>
     ⟨(m.f (vert i), (N[i.val]'i.property).2), (isNode (vert i) _).mp (valid _ i.property).2⟩
   have nodup : (nodes F r.val D).Nodup := nodup_nodes F r.val D
-  refine ⟨⟨f, ?_, ?_, ?_⟩⟩
+  refine ⟨⟨f, ?_, ?_, ?_⟩, fun i => ?depth⟩
+  case depth =>
+    show (N[i.val]'i.property).2 = (N[i.val]?.getD (0, 0)).2
+    rw [get _ i.property]
   · intro a b h
     have h' : (m.f (vert a), (N[a.val]'a.property).2) = (m.f (vert b), (N[b.val]'b.property).2) :=
       congrArg Subtype.val h
@@ -359,6 +363,11 @@ theorem Models.grow {G : Graph} {F : Fin} (m : Models G F) (r : { v : Nat // v <
     rw [mem_build F D N _ _ a.property, joined, get _ a.property, get _ b.property,
       Bool.or_eq_true, one a b, one b a]
     exact ⟨fun h => ⟨b.property, h⟩, fun h => h.2⟩
+
+theorem Models.grow {G : Graph} {F : Fin} (m : Models G F) (r : { v : Nat // v < F.n }) :
+    Nonempty (Models (G.grow (m.f r)) (unfold F r.val)) :=
+  let ⟨m', _⟩ := m.growDepth r
+  ⟨m'⟩
 
 /-! ### The history 0^ω -/
 

@@ -30,6 +30,8 @@ flowchart LR
 | No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
 | Arrows kept: every step at most doubles. Any memory: balls of G_k have at most (2R+1)^(k-1) nodes | `kept_at_most_doubles`, `Remembered.balls` | [`ingredients.md`](ingredients.md) |
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
+| The origin of an unfolding is never split | `origin_unsplit` | [`gap-origin.md`](gap-origin.md) |
+| `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -38,6 +40,7 @@ flowchart LR
 | **Gap-free is false**: some sixth graph has lengths 1 and 7 but not 3 or 5 | `not_gap_free` | the proof uses 0^w; the statement does not name it |
 | Unfolding does not preserve gap-freeness (the domino) | `domino_unfolds_to_a_gap` | [`gap-free.md`](gap-free.md) |
 | The three-number letter rule fails for a deep root of a sixth graph | `letter_rule_fails` | |
+| Without its hypothesis, `Missing` is false (two squares sharing a corner) | `bowtie_unfolds_to_a_gap` | [`gap-origin.md`](gap-origin.md) |
 
 ## 3. Proved by hand
 
@@ -93,7 +96,7 @@ Longest path from the root in G1..G6:
 
 | Statement | Evidence |
 | --- | --- |
-| Every G_k is gap-free from its origin | no gap found (section 4) |
+| `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
 | a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |
 | Twin swaps and local lifts generate Aut U; every automorphism preserves the copy of G | 1457 history cases, 490089 labelled rooted graphs up to 7 vertices, 100000 random graphs on 8 to 12. The second is false with odd cycles; swaps with lifts alone are not enough (square) |
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
