@@ -164,6 +164,19 @@ Candidates, from most to least within reach.
 | Symmetry conjectures 1 and 2 | — | structure of Aut U; quotients that speed up 4 |
 | Replay and settling criteria | — | classification of histories |
 | Categorical form: U as image of an unravelling; initial algebra G∞ | 2 | the cleanest notation |
+| Stored results (Max): a format with quick lookup, see below. Not to be built yet | settled formalization and notation | diagrams and larger steps without recomputing |
+
+**Stored results** (idea, from Max):
+
+- Look up by rule and origin history.
+- What to store and what to recompute trades memory against compute. Bound both, so that
+  nothing explodes.
+- G and the set D(v) of path lengths at each vertex determine U(G, r): its edges are
+  (u,d) – (w,d+1) with d in D(u) and w in N[u]. So the sets D, one step after another from
+  the single vertex, may be all that needs storing. They are far smaller than the edges.
+- If the gap-free conjecture holds, two numbers per vertex replace each set: the shortest
+  and longest path length. The shortest is the distance, which is cheap to recompute.
+- Mark each stored value as exact or only a lower bound.
 
 ### Wilder
 
