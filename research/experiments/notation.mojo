@@ -1,4 +1,4 @@
-"""Checks the definition proposed in ../docs/notation.md.
+"""Checks the definition in ../docs/notation.md.
 
 A graph is a reflexive digraph: every vertex has an arrow to itself, so a stay
 is an ordinary arrow. D(u) holds the lengths of the self-avoiding paths that
@@ -118,6 +118,15 @@ def sizes(kept: Bool, rootless: Bool, steps: Int) raises:
                     var want = d <= last if rootless else d == last
                     if D[v][d] != want:
                         raise Error("D is not the set that theorem predicts")
+        # Rooted and kept: every arrow is also the birth arrow.
+        if kept and not rootless:
+            for a in range(len(h.words)):
+                for b in h.succ[a]:
+                    var j = 0
+                    while a != b and h.words[a][j] == h.words[b][j]:
+                        j += 1
+                    if a != b and h.words[b][j] < h.words[a][j]:
+                        raise Error("an arrow against its birth direction")
         g = h^
     var name = ("rootless" if rootless else "rooted") + (
         ", kept" if kept else ", forgotten"

@@ -1,13 +1,14 @@
 # Notation: unfolding in one line
 
-**A proposal, 2026-12-26, revised after Max's first answers (section 6).**
+**The definition of U was agreed with Max on 2026-12-26. The rest is a proposal (section 6).**
 
-**Recommendation.** Let **D(u)** be the set of lengths of the self-avoiding paths from the
+**Definition.** Let **D(u)** be the set of lengths of the self-avoiding paths from the
 root to u. Then the edges of the next graph are
 
 > **ud — w(d+1), for every d ∈ D(u), where w is u or a neighbour of u.**
 
-That line is the whole rule. The nodes are the ends of the edges, and a node is named by a
+In words: join ud to w(d+1) whenever a path of length d reaches u, and w is u or a neighbour
+of u. That line is the whole rule. The nodes are the ends of the edges, and a node is named by a
 word, `ud` = the name of u followed by the depth d. Edges have no direction in this rule.
 Drawings show **birth arrows** (the first letter that differs increases), which record how an
 edge was born; walks ignore them.
@@ -46,6 +47,31 @@ The variants change one thing each:
 | directed (kept) | u ≃ w becomes u → w or u = w, and the next walk follows edges only to greater depth |
 | no stays | w must be a neighbour of u (list the root node by hand) |
 | other stopping rules | D(u) = lengths of the walks to u that are still running |
+
+### The two switches in the line
+
+| Change | Effect |
+| --- | --- |
+| drop "w = u" | no stays; from one vertex nothing ever happens |
+| paths and steps may not go against a birth arrow | binomial trees along 0^ω |
+| neither: every edge both ways, about a root | the structure we study: 1, 2, 5, 12, 59, 1189 |
+
+So the edges walked backwards, from a later letter to an earlier one, are what make the
+structure more than a tree. An edge's signature says how each letter changes along it, and
+walking it backwards reads it with the signs swapped.
+
+Proof of the middle row. Suppose every edge of G is born pointing one depth later, away
+from the root, and G is a tree. A path from the root to u then has one length, the depth of
+u. So the new edges are the stay, ud — u(d+1), and ud — w(d+1) for each child w of u. Both
+are born pointing from ud, and the result is again such a tree, with one new leaf under each
+node. ∎ So along 0^ω, "not against the birth arrow" and "only to greater depth" (the
+directed variant above, Theorem A) are the same rule.
+
+```mermaid
+flowchart LR
+  a["edges both ways<br/>paths can turn back"] --> b["many path lengths<br/>cycles, G4 to G6: 12, 59, 1189"]
+  c["birth arrows only"] --> d["one path to each vertex<br/>binomial tree: 8, 16, 32"]
+```
 
 One variant does not fit: **loop-closing**. There the arrow that ends a lasso goes back to
 the first visit, which depends on the individual walk, not on D. It needs the walk tree.
@@ -243,4 +269,4 @@ Neither library needs a change.
 | Arrows in the definition | edges are undirected in this rule; arrows in drawings are birth arrows, as settled | followed |
 | Name for the rule | leave U implicit; U_ur if needed | followed |
 | Name a graph by its last root | not enough information | agreed for general histories; the full list instead |
-| The line **ud — w(d+1), d ∈ D(u), u ≃ w** as the official definition | asked what was meant | **open** |
+| The line **ud — w(d+1), d ∈ D(u), u ≃ w** as the official definition | a good definition of U | **agreed** |

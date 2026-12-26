@@ -136,7 +136,7 @@ def long_path(
 
 
 def has_fat_path(
-    adj: List[List[Int]], root: Int, m: Int, h: Int, seed: Int
+    adj: List[List[Int]], root: Int, m: Int, h: Int, seed: Int, tries: Int = 4000
 ) raises -> Bool:
     """True if a fat path for (m, h) is found in (adj, root)."""
     var n = len(adj)
@@ -145,7 +145,7 @@ def has_fat_path(
     var hit = List[Bool](length=n * n, fill=False)
     var free = List[Bool](length=n, fill=True)
     free[root] = False
-    for attempt in range(1, 4001):
+    for attempt in range(1, tries + 1):
         var budget = 40 * n
         walk(adj, root, 0, attempt % 2 == 0, free, hit, budget, rng)
         if attempt % 20 != 0:

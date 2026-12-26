@@ -19,6 +19,8 @@
 ## Notation
 - U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
   be named, U_ur (undirected, rooted).
+- Definition (agreed): join ud to w(d+1) whenever a path of length d reaches u, and w is u
+  or a neighbour of u. See [`notation.md`](notation.md).
 - Edges of the current rule are undirected. Arrows in drawings are birth arrows (the first
   letter that differs increases) unless a figure needs them for something else and says so.
 - N[v]: closed neighbourhood. G°: G with a loop at each vertex.
