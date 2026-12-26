@@ -73,7 +73,7 @@ gap**.
 | U preserves gap-freeness | **false** (domino) |
 | Letter rule for an arbitrary root | **false**: in U(G6, b) of 0^ω the node (t, 4) does not exist, though t has paths of lengths 1 and 7 (Lean: `letter_rule_fails`) |
 | Gap-free from every root in G1 … G5 | true (exhaustive) |
-| Gap-free **from the origin** along 0^ω | open; no gap found in G6 by earlier path searches, which are not exhaustive |
+| Gap-free **from the origin** along 0^ω | open in general; **true in G1 … G6** (G6 certified, [`path-lengths.md`](path-lengths.md)) |
 | Letter rule along 0^ω (roots are origins) | open, follows from the line above for each k |
 | Growth theorems, symmetry results, limit of 01^ω | unaffected: none used the conjecture |
 

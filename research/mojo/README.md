@@ -11,6 +11,12 @@ Tested with Mojo 1.3.0.
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
 | `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
 | `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |
+| `unfolding/lengths.mojo` | exact D(v) by blocks and twins, far faster than plain enumeration |
+| `unfolding/witness.mojo` | search for long paths in graphs too large to enumerate |
+| `search_g6.mojo` | every length of G6 of 0^w from saved paths ([`../docs/path-lengths.md`](../docs/path-lengths.md)) |
+| `save_g6.mojo` | puts the G6 bounds into the store and sizes G7 |
+| `lengths_of.mojo` | exact D(v) for a file of graphs, for `src/check_lengths.py` |
+| `test_lengths.mojo` | the exact solver agrees with plain enumeration |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
 | `draw_figures.mojo` | the figures of the notes, one function each |

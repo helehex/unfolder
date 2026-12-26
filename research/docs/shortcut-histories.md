@@ -115,7 +115,8 @@ the right parity between 1 + min e(N[x]) and ℓ_max − c + 1, and none above �
 whether (x, d) is a node of G_(k+1) is decided from the word, e and the single number
 ℓ_max(G_k), for all d outside a window of about c/2 values below ℓ_max + 1. The whole
 difficulty moves to **one number per level** and a constant window. That number is what the
-plan calls the exact recursion: 0, 1, 2, 7, 24, ≥352.
+plan calls the exact recursion: 0, 1, 2, 7, 24, 493. In G6 every node but the origin and one leaf is within 7 of the
+maximum ([`path-lengths.md`](path-lengths.md)).
 
 This does not make a shortcut: ℓ_max(G_k) is the longest path of a graph of doubly
 exponential size and is not known to be computable fast. It does say where to look.
