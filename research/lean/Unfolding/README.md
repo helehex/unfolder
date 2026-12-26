@@ -4,6 +4,20 @@
 axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, except in
 `Gap.lean` and one theorem of `Origin.lean`, which also use `native_decide`.
 
+| File | Contents |
+| --- | --- |
+| `Basic.lean` | the definitions: `Graph`, `unfold`, `forget`, `everywhere`. Start here |
+| `Growth.lean` | histories; Theorems A to C |
+| `Lattice.lean` | the lattice L(M, H); Lemmas 0 to 2 |
+| `Rooted.lean` | Theorem D, given one starting lattice |
+| `Start.lean` | that starting lattice, by hand |
+| `Rate.lean` | each step almost squares the size |
+| `Criterion.lean`, `Tame.lean` | what growth uses; the tame cases |
+| `NoStay.lean` | unfolding without stays |
+| `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
+| `Balls.lean` | unfolding forgets its seed |
+| `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |
+
 ```mermaid
 flowchart TD
   U["Basic: Graph, unfold, forget, everywhere"]

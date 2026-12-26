@@ -28,6 +28,7 @@ Read only what the task needs.
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
 | the long write-up | [working-document](research/docs/working-document.md) |
+| testing how well agents find context | [agent-tasks](research/docs/agent-tasks.md) |
 
 Code and folder map: [research/README.md](research/README.md).
 

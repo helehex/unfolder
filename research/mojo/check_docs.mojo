@@ -3,8 +3,8 @@
 Run from research/: `mojo run mojo/check_docs.mojo` (or `make check-docs`).
 
 Every relative link in the Markdown files must point at something that exists,
-every note in docs/ must be linked from CLAUDE.md, and every program in mojo/
-must be named in mojo/README.md.
+every note in docs/ must be linked from CLAUDE.md, every program in mojo/
+must be named in mojo/README.md, and every file of the Lean core in its README.
 """
 
 from std.os import listdir
@@ -65,6 +65,7 @@ def main() raises:
         bad += broken_links(path)
     bad += unlisted("docs", ".md", "../CLAUDE.md")
     bad += unlisted("mojo", ".mojo", "mojo/README.md")
+    bad += unlisted("lean/Unfolding", ".lean", "lean/Unfolding/README.md")
     if bad > 0:
         raise Error(String(bad) + " problems")
     print("notes ok: " + String(len(files)) + " Markdown files")

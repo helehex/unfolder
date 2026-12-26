@@ -261,8 +261,7 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | Task | Waits for | Unlocks |
 | --- | --- | --- |
 | Exact grammar: how (e, ℓ, M) pass from a word to its children | 4, 7 | G7 counts without building G7; task B is the coarse version that need not wait |
-| Statistics over random histories: size, depth, cycle rank against root kind | 4 | how the constants of growth depend on the history |
-| Stored results (Max): a format with quick lookup, see below. Not to be built yet | the same choice | diagrams and larger steps without recomputing |
+| Statistics over random histories: size, depth, cycle rank against root kind | ready: 4 is done | how the constants of growth depend on the history |
 
 ### Done (2026-12-26)
 
@@ -276,7 +275,7 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | 6. Literature | U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) |
 | C. The four ingredients | sharpened and generalised, tame cases in Lean ([`ingredients.md`](ingredients.md)) |
 
-**Stored results** (idea, from Max):
+**Stored results** (idea, from Max; built, see [`storage.md`](storage.md)):
 
 - Look up by rule and origin history.
 - What to store and what to recompute trades memory against compute. Bound both, so that
