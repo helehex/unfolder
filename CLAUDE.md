@@ -2,9 +2,13 @@
 
 Read `research/docs/handoff.md` first. It says where the work stands.
 
-Layout: `mojo/nova` (Mojo library and `unfold.mojo`), `godot/unfolder` (interactive
-asynchronous unfolder), `research/` (notes, reference code, searches). Do not
-rewrite the Mojo or Godot code without asking.
+Layout: `research/` (notes, reference code, searches) is the active work.
+`legacy/` holds the old Mojo library and the Godot unfolder, set aside for now.
+
+Do not read or search `legacy/` unless the author asks. `.claude/settings.json`
+denies it to the file tools; keep shell searches out of it too. When the author
+wants to work on it, ask them to remove that rule. Do not rewrite the code in it
+without asking.
 
 ## Project brief
 Explore the computational universe: how complexity emerges from a single vertex.

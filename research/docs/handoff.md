@@ -29,8 +29,9 @@
 - Stationary, signature and replay figures use birth arrows, so some point back in time.
 - Deferred by the author: whether definitions go in one section or near first use.
 - A `.tex` version of the write-up is wanted eventually.
-- The Mojo code in `mojo/nova` and the Godot project were read in part, not run.
-- `mojo/nova` dates from 2024 and uses Magic and older Mojo syntax; expect to update it.
+- The Mojo code and the Godot project now live in `legacy/` (denied to Claude Code by
+  `.claude/settings.json`). They were read in part, not run.
+- `legacy/mojo/nova` dates from 2024 and uses Magic and older Mojo syntax; expect to update it.
 - `../../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one more
   than the deepest depth; its history labels are its own).
 - `flake.nix` has not been built or tested.

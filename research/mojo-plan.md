@@ -1,6 +1,6 @@
 # Mojo library plan
 
-Starting point: `../mojo/nova`, which has graph collections, `rules.mojo`
+Starting point: `../legacy/mojo/nova`, which has graph collections, `rules.mojo`
 (`unfold`, `follow`, `multiway`) and tests. Your `TODO.md` asks for step 7,
 more efficient implementations and an isomorphism check.
 
