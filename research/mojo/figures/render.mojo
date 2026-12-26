@@ -1,11 +1,12 @@
-"""Saves a Scene: TikZ source next to the figures, and SVG made from it.
+"""Writes a Scene. TikZ is the source of every drawing; rendering is a second step.
 
-`figures/a/b.svg` gets its source in `figures/tex/a/b.tex`. LaTeX runs only when
-that source changes or the SVG is missing. A scene too large for TeX is written
-straight to SVG, and no source is kept.
+`write_source` writes only the TikZ. `save` is for a figure that a note shows:
+`figures/a/b.svg` gets its source in `figures/tex/a/b.tex`, and LaTeX runs only
+when that source changes or the SVG is missing. A scene too large for pdflatex
+still gets its source, and its SVG is written directly from the Scene.
 """
 
-from std.os import makedirs, remove
+from std.os import makedirs
 from std.os.path import exists
 from std.subprocess import run
 
@@ -56,6 +57,18 @@ def _write(path: String, text: String) raises:
         f.write(text)
 
 
+def write_source(scene: Scene, path: String, width: Int, height: Int) raises:
+    """Writes the TikZ and renders nothing. `path` ends in .tex."""
+    _safe(path)
+    if not path.endswith(".tex"):
+        raise Error("the output name must end in .tex: " + path)
+    # `save` takes a source there to mean that its SVG is up to date.
+    if path.startswith("figures/"):
+        raise Error("a figure under figures/ is saved with its SVG: name it .svg")
+    _write(path, tikz(scene, width, height))
+    print("wrote", path)
+
+
 def save(scene: Scene, name: String, width: Int, height: Int) raises:
     """Writes `name`, an SVG path ending in .svg, and its TikZ source."""
     _safe(name)
@@ -66,16 +79,15 @@ def save(scene: Scene, name: String, width: Int, height: Int) raises:
     if stem.startswith("figures/"):
         source = "figures/tex/" + String(source[byte = 8 :])
 
-    if len(scene.items) > MOST_ITEMS or max(width, height) > MOST_BP:
-        _write(name, svg(scene, width, height))
-        if exists(source):
-            remove(source)
-        print("wrote", name, "(direct SVG: too large for TeX)")
-        return
-
     var text = tikz(scene, width, height)
     if exists(source) and exists(name) and _read(source) == text:
         print("unchanged", name)
+        return
+
+    if len(scene.items) > MOST_ITEMS or max(width, height) > MOST_BP:
+        _write(name, svg(scene, width, height))
+        _write(source, text)
+        print("wrote", name, "and", source, "(SVG written directly: too large for pdflatex)")
         return
 
     var build = String("build/tex/" + stem.replace("/", "_"))
