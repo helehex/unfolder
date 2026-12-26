@@ -8,7 +8,7 @@ Run from research/:
 computed is computed, and checked on the way; the schematics are laid out by hand.
 """
 
-from figures.scene import Scene, num, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.scene import Scene, NODE, num, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
 from figures.history import Step, history, limit_ball
 from unfolding.graph import Graph, unfold, path_lengths
@@ -290,11 +290,11 @@ def domino() raises:
     for e in range(7):
         var a = ends[2 * e]
         var b = ends[2 * e + 1]
-        s.edge(gx[a], gy[a], gx[b], gy[b], 13, INK, 1.4, 0)
+        s.edge(gx[a], gy[a], gx[b], gy[b], NODE, INK, 1.4, 0)
     for v in range(6):
-        s.circle(gx[v], gy[v], 13, INK, 1.4)
-        s.text(gx[v], gy[v] + 4, String(v))
-    s.circle(gx[1], gy[1], 17, ORANGE, 3)
+        s.circle(gx[v], gy[v], NODE, INK, 1.4)
+        s.label(gx[v], gy[v], String(v))
+    s.circle(gx[1], gy[1], 15, ORANGE, 3)
     s.text(108, 182, "G: the domino, root 1")
     s.text(108, 337, "gap-free from every root")
     s.edge(225, 257, 248, 257, 0, INK, 1.4, 8)
@@ -468,14 +468,18 @@ def fat_path() raises:
     for j in range(5):
         left(s, 600, 55 + 34 * f(j), rows[j], INK, 14)
     s.text(445, 215, "L(5, 4) inside U(G, r): column = i, row = depth", 14)
-    save(s, "figures/growth/fat-path.svg", 650, 240)
+    s.text(325, 236, "Schematic: a general G has no birth order, so no arrows.", 12)
+    save(s, "figures/growth/fat-path.svg", 650, 250)
 
 
-def path_through(mut s: Scene, points: List[Int], color: String, width: Float64):
+def path_through(mut s: Scene, points: List[Int], color: String, width: Float64, stretch: Float64 = 1.0):
     """A polyline through (x, y) pairs."""
     var d = String("M")
     for k in range(len(points) // 2):
-        d += ("L" if k > 0 else "") + String(points[2 * k]) + " " + String(points[2 * k + 1])
+        # Stretched about the lattice's corner, (30, 60).
+        var x = 30 + stretch * f(points[2 * k] - 30)
+        var y = 60 + stretch * f(points[2 * k + 1] - 60)
+        d += ("L" if k > 0 else "") + num(x) + " " + num(y)
     s.path(d, color, width)
 
 
@@ -491,30 +495,40 @@ def teeth() raises:
     s.text(210, 22, "t = 2", 14, ORANGE)
     s.text(330, 22, "t = 4", 14, ORANGE)
     s.text(210, 278, "length 30; changing one depth by 1 changes the length by 2", 14)
-    save(s, "figures/growth/teeth.svg", 420, 290)
+    s.text(210, 298, "A path in a lattice with no root, so no arrows.", 12)
+    save(s, "figures/growth/teeth.svg", 420, 310)
 
 
 def squaring() raises:
     var s = Scene()
-    grid(s, 30, 60, 14, 14, 35, 17, 2)
+    var k = 22.0 / 14.0
+
+    def x(v: Int) {imm k} -> Float64:
+        return 30 + k * f(v - 30)
+
+    def y(v: Int) {imm k} -> Float64:
+        return 60 + k * f(v - 60)
+
+    grid(s, 30, 60, 22, 22, 35, 17, 2.5)
     path_through(s, [128, 130, 142, 144, 128, 158, 142, 172, 128, 186, 142, 200, 156, 214, 170, 200, 156, 186,
         170, 172, 156, 158, 170, 144, 184, 130, 198, 144, 184, 158, 198, 172, 212, 186, 226, 172, 212, 158,
-        226, 144, 240, 130], ORANGE, 3)
+        226, 144, 240, 130], ORANGE, 3, k)
     path_through(s, [240, 130, 254, 144, 268, 158, 282, 172, 296, 186, 310, 200, 324, 186, 338, 200, 352, 186,
-        366, 200, 380, 186, 394, 200, 408, 186], BLUE, 3)
+        366, 200, 380, 186, 394, 200, 408, 186], BLUE, 3, k)
     path_through(s, [352, 130, 366, 144, 352, 158, 366, 172, 352, 186, 366, 200, 352, 214, 366, 228, 380, 242,
         394, 228, 380, 214, 394, 200, 380, 186, 394, 172, 380, 158, 394, 144, 408, 130, 422, 144, 408, 158,
         422, 172, 408, 186, 422, 200, 408, 214, 422, 228, 436, 242, 450, 228, 436, 214, 450, 200, 436, 186,
-        450, 172, 436, 158, 450, 144, 464, 130], PURPLE, 2)
-    s.line(78, 35, 128, 130, GREEN, 2)
-    s.circle(128, 130, 7, GREEN, 3)
-    s.circle(408, 186, 7, BLUE, 3)
-    s.text(88, 28, "from the root", 14, GREEN)
-    s.text(184, 310, "meander: any length", 14, ORANGE)
-    s.text(296, 330, "walk to x", 14, BLUE)
-    s.text(408, 310, "new fat path q′", 14, PURPLE)
-    s.text(404, 176, "x", 14, BLUE)
-    save(s, "figures/growth/squaring.svg", 540, 345)
+        450, 172, 436, 158, 450, 144, 464, 130], PURPLE, 2, k)
+    s.line(x(128) - 50, y(130) - 95, x(128), y(130), GREEN, 2)
+    s.circle(x(128), y(130), 7, GREEN, 3)
+    s.circle(x(408), y(186), 7, BLUE, 3)
+    s.text(x(128) - 40, y(130) - 102, "from the root", 14, GREEN)
+    s.text(x(184), y(284) + 26, "meander: any length", 14, ORANGE)
+    s.text(x(296), y(284) + 46, "walk to x", 14, BLUE)
+    s.text(x(408), y(284) + 26, "new fat path q′", 14, PURPLE)
+    s.text(x(404), y(186) - 14, "x", 14, BLUE)
+    s.text(x(268), y(284) + 70, "A schematic lattice with no root, so no arrows.", 12)
+    save(s, "figures/growth/squaring.svg", 810, Int(y(284)) + 84)
 
 
 # The variants of the rule (docs/variants.md, docs/plan.md).
@@ -623,7 +637,7 @@ def four_worlds() raises:
         left(s, 20, top, titles[world], INK, 13, True)
         var g = Step()
         var bottom = top
-        var at: List[Float64] = [48.0, 138.0, 268.0, 458.0]
+        var at: List[Float64] = [48.0, 138.0, 268.0, 470.0]
         for k in range(4):
             if k > 0:
                 g = variant(g, kept, rootless)
@@ -633,10 +647,10 @@ def four_worlds() raises:
             var y0 = top + 44
 
             def x(v: Int) {imm g, imm at, imm k} -> Float64:
-                return at[k] + 46 * f(g.column[v])
+                return at[k] + 56 * f(g.column[v])
 
             def y(v: Int) {imm g, imm y0} -> Float64:
-                return y0 + 38 * f(g.depth[v])
+                return y0 + 56 * f(g.depth[v])
 
             for e in range(len(g.tail)):
                 var a = g.tail[e]
@@ -649,7 +663,7 @@ def four_worlds() raises:
         top = bottom + 46
     left(s, 20, top, "Depth runs down; columns are the previous graph's vertices in colex order. Thick ring: next root. Orange: copy of the previous graph.", INK, 12)
     left(s, 20, top + 18, "Arrows: in the top two rules they are the graph's own edges; where arrows are forgotten they are birth arrows.", INK, 12)
-    save(s, "figures/plan/four-worlds.svg", 820, Int(top) + 34)
+    save(s, "figures/plan/four-worlds.svg", 840, Int(top) + 34)
 
 
 def snake() raises:

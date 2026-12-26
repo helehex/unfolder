@@ -12,6 +12,17 @@ comptime BLUE = "#2f81f7"
 comptime PURPLE = "#a371f7"
 comptime GREEN = "#2da44e"
 
+comptime NODE = 11.0
+"""The radius of a node that carries a name. One size across a picture: a longer
+name gets smaller text, never a bigger node."""
+
+
+def label_size(label: String, r: Float64) -> Float64:
+    """The largest text, up to 11, that fits inside a node of radius r."""
+    var glyphs = max(1, label.count_codepoints())
+    return min(11.0, (2 * r - 3) / (0.556 * Float64(glyphs)))
+
+
 comptime CIRCLE = 0
 comptime PATH = 1
 comptime EDGE = 2
@@ -143,6 +154,18 @@ struct Scene(Movable):
             EDGE, x1 + ux * r, y1 + uy * r, x2 - ux * r, y2 - uy * r,
             color, width, arrow, dash, opacity,
         )
+
+    def label(
+        mut self,
+        x: Float64,
+        y: Float64,
+        s: String,
+        r: Float64 = NODE,
+        color: String = INK,
+    ):
+        """A name centred in the node of radius r at (x, y)."""
+        var size = label_size(s, r)
+        self._add(TEXT, x, y + 0.36 * size, 0, 0, color, 0, size, "", 1.0, s)
 
     def text(
         mut self,

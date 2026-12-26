@@ -210,7 +210,7 @@ def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, ke
             if g.column[u] == g.column[v] and g.depth[u] == g.depth[v]:
                 same += 1
                 before += Int(u < v)
-        var shift = (Float64(before) - Float64(same - 1) / 2) * 12.0
+        var shift = (Float64(before) - Float64(same - 1) / 2) * 18.0
         x.append(x0 + (Float64(g.column[v]) - Float64(width - 1) / 2) * dx + shift)
         y.append(y0 + 52.0 * Float64(g.depth[v]))
     var earlier = List[Int](length=n, fill=0)

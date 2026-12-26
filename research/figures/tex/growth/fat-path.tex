@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=650bp,paperheight=240bp,margin=0pt]{geometry}
+\usepackage[paperwidth=650bp,paperheight=250bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (650,240);
+\useasboundingbox (0,0) rectangle (650,250);
 \draw[accent1,line width=1.8bp] (40.0,120.0) circle[radius=7.0bp];
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (40.0,148.0) {q$_0$};
 \draw[accent1,line width=2.0bp] (47.0,120.0) -- (75.0,120.0);
@@ -104,5 +104,6 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (600.0,157.0) {a+3};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (600.0,191.0) {a+4};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (445.0,215.0) {L(5, 4) inside U(G, r): column = i, row = depth};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (325.0,236.0) {Schematic: a general G has no birth order, so no arrows.};
 \end{tikzpicture}
 \end{document}

@@ -10,9 +10,10 @@ figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
     --order colex|lex|span|spring   where the columns go (default colex)
     --colour copy|birth|none        what edge colour means (default copy)
     --labels none|birth|signature   edge labels (default none)
-    --size auto|large|small         large nodes carry names; small ones are named
-                                    by column heading and depth (auto: small
-                                    above 24 nodes)
+    --size auto|named|small         named nodes are all one size, with smaller
+                                    text for longer names; small ones are dots
+                                    named by column heading and depth (auto:
+                                    small past 80 nodes or 6 letters)
     --scale X                       stretch the spacing, for example 1.5
     --names auto|on|off             names inside the nodes
     --dead                          mark nodes where only lassos end
@@ -68,7 +69,7 @@ def main() raises:
             elif a == "--labels":
                 style.labels = one_of(a, v, "none, birth, signature")
             elif a == "--size":
-                style.size = one_of(a, v, "auto, large, small")
+                style.size = one_of(a, v, "auto, named, small")
             elif a == "--scale":
                 style.scale = atof(v)
                 if style.scale < 0.5 or style.scale > 10:

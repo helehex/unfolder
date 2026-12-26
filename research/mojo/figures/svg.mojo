@@ -43,7 +43,7 @@ def svg(scene: Scene, width: Int, height: Int) -> String:
         elif it.kind == HEAD:
             out += _head(it.x1, it.y1, it.x2, it.y2, it.color, it.size)
         elif it.kind == TEXT:
-            out += '<text x="' + num(it.x1) + '" y="' + num(it.y1) + '" font-size="' + String(Int(it.size))
+            out += '<text x="' + num(it.x1) + '" y="' + num(it.y1) + '" font-size="' + num(it.size)
             out += '" fill="' + it.color + '" text-anchor="' + it.anchor + '"'
             if it.bold:
                 out += ' font-weight="600"'
