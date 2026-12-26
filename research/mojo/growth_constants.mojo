@@ -117,7 +117,7 @@ def nodes_at_most(g: Graph, r: Int) -> Int:
 
 
 def check_bound() raises:
-    """nodes_at_most against the true size, on every step up to U(G5, r)."""
+    """Checks nodes_at_most against the true size, on every step up to U(G5, r)."""
     var level = List[History]()
     level.append(History())
     var checked = 0
