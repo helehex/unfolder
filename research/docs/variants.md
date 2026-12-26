@@ -167,6 +167,8 @@ when the deeper repeat is reached. This already happens in G3, at its origin:
 
 ![G3 with the substep that builds each arrow](../figures/loop-substeps.svg)
 
+Arrows are curved where two join the same pair of nodes.
+
 **What the rule does give up**, compared with the current one:
 
 | Current rule | Loop-closing rule |

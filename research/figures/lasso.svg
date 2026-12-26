@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 472" width="830" height="472" font-family="sans-serif">
+<text x="20.0" y="100.0" font-size="13" fill="#848a93" text-anchor="start">walk on G</text>
+<text x="20.0" y="250.0" font-size="13" fill="#848a93" text-anchor="start">becomes</text>
+<text x="195.0" y="24.0" font-size="14" fill="#848a93" text-anchor="middle">loop of 1 (stay)</text>
+<path d="M150.0 55.0L240.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M240.0 55.0L240.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M240.0 145.0L150.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M150.0 145.0L150.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<circle cx="150.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="126.0" y="44.0" font-size="14" fill="#848a93" text-anchor="middle">r</text>
+<circle cx="240.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="256.0" y="46.0" font-size="14" fill="#848a93" text-anchor="middle">a</text>
+<circle cx="240.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="256.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">b</text>
+<circle cx="150.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="134.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">c</text>
+<circle cx="150.0" cy="55.0" r="13.0" fill="none" stroke="#848a93" stroke-width="3.0"/>
+<path d="M160.0 55.0L230.0 55.0" fill="none" stroke="#848a93" stroke-width="2.0"/>
+<path d="M230.0 55.0L221.0 59.1L221.0 51.0z" fill="#848a93"/>
+<path d="M247.0 51C290.0 28 290.0 92 247.0 60" fill="none" stroke="#848a93" stroke-width="2.0"/>
+<path d="M246.0 59.0L255.8 60.0L251.7 67.0z" fill="#848a93"/>
+<circle cx="170.0" cy="210.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="188.0" y="215.0" font-size="14" fill="#848a93" text-anchor="start">(r, 0)</text>
+<path d="M170.0 218.0L170.0 254.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M170.0 254.0L166.4 246.0L173.6 246.0z" fill="#848a93"/>
+<circle cx="170.0" cy="262.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="188.0" y="267.0" font-size="14" fill="#848a93" text-anchor="start">(a, 1)</text>
+<path d="M170.0 270.0L170.0 306.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M170.0 306.0L166.4 298.0L173.6 298.0z" fill="#848a93"/>
+<circle cx="170.0" cy="314.0" r="8.0" fill="none" stroke="#848a93" stroke-width="2.0"/>
+<text x="188.0" y="319.0" font-size="14" fill="#848a93" text-anchor="start">(a, 2) stay</text>
+<text x="425.0" y="24.0" font-size="14" fill="#848a93" text-anchor="middle">loop of 2 (step back)</text>
+<path d="M380.0 55.0L470.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M470.0 55.0L470.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M470.0 145.0L380.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M380.0 145.0L380.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<circle cx="380.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="356.0" y="44.0" font-size="14" fill="#848a93" text-anchor="middle">r</text>
+<circle cx="470.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="486.0" y="46.0" font-size="14" fill="#848a93" text-anchor="middle">a</text>
+<circle cx="470.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="486.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">b</text>
+<circle cx="380.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="364.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">c</text>
+<circle cx="380.0" cy="55.0" r="13.0" fill="none" stroke="#848a93" stroke-width="3.0"/>
+<path d="M389.0 50Q425.0 28 461.0 50" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M463.0 51.0L453.2 50.0L457.3 43.0z" fill="#2f81f7"/>
+<path d="M461.0 60Q425.0 82 389.0 60" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M387.0 59.0L396.8 60.0L392.7 67.0z" fill="#2f81f7"/>
+<circle cx="400.0" cy="210.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="418.0" y="215.0" font-size="14" fill="#848a93" text-anchor="start">(r, 0)</text>
+<path d="M400.0 218.0L400.0 254.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M400.0 254.0L396.4 246.0L403.6 246.0z" fill="#848a93"/>
+<circle cx="400.0" cy="262.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="418.0" y="267.0" font-size="14" fill="#848a93" text-anchor="start">(a, 1)</text>
+<path d="M400.0 270.0L400.0 306.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M400.0 306.0L396.4 298.0L403.6 298.0z" fill="#848a93"/>
+<circle cx="400.0" cy="314.0" r="8.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="418.0" y="319.0" font-size="14" fill="#2f81f7" text-anchor="start">(r, 2) echo</text>
+<text x="655.0" y="24.0" font-size="14" fill="#848a93" text-anchor="middle">loop of 4 (a cycle)</text>
+<path d="M610.0 55.0L700.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M700.0 55.0L700.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M700.0 145.0L610.0 145.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<path d="M610.0 145.0L610.0 55.0" fill="none" stroke="#848a93" stroke-width="1.0" stroke-opacity="0.45"/>
+<circle cx="610.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="586.0" y="44.0" font-size="14" fill="#848a93" text-anchor="middle">r</text>
+<circle cx="700.0" cy="55.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="716.0" y="46.0" font-size="14" fill="#848a93" text-anchor="middle">a</text>
+<circle cx="700.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="716.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">b</text>
+<circle cx="610.0" cy="145.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="594.0" y="162.0" font-size="14" fill="#848a93" text-anchor="middle">c</text>
+<circle cx="610.0" cy="55.0" r="13.0" fill="none" stroke="#848a93" stroke-width="3.0"/>
+<path d="M620.0 55.0L690.0 55.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M690.0 55.0L681.0 59.1L681.0 51.0z" fill="#2f81f7"/>
+<path d="M700.0 65.0L700.0 135.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M700.0 135.0L696.0 126.0L704.1 126.0z" fill="#2f81f7"/>
+<path d="M690.0 145.0L620.0 145.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M620.0 145.0L629.0 141.0L629.0 149.1z" fill="#2f81f7"/>
+<path d="M610.0 135.0L610.0 65.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<path d="M610.0 65.0L614.1 74.0L606.0 74.0z" fill="#2f81f7"/>
+<circle cx="630.0" cy="210.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="648.0" y="215.0" font-size="14" fill="#848a93" text-anchor="start">(r, 0)</text>
+<path d="M630.0 218.0L630.0 254.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M630.0 254.0L626.4 246.0L633.6 246.0z" fill="#848a93"/>
+<circle cx="630.0" cy="262.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="648.0" y="267.0" font-size="14" fill="#848a93" text-anchor="start">(a, 1)</text>
+<path d="M630.0 270.0L630.0 306.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M630.0 306.0L626.4 298.0L633.6 298.0z" fill="#848a93"/>
+<circle cx="630.0" cy="314.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="648.0" y="319.0" font-size="14" fill="#848a93" text-anchor="start">(b, 2)</text>
+<path d="M630.0 322.0L630.0 358.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M630.0 358.0L626.4 350.0L633.6 350.0z" fill="#848a93"/>
+<circle cx="630.0" cy="366.0" r="8.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="648.0" y="371.0" font-size="14" fill="#848a93" text-anchor="start">(c, 3)</text>
+<path d="M630.0 374.0L630.0 410.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M630.0 410.0L626.4 402.0L633.6 402.0z" fill="#848a93"/>
+<circle cx="630.0" cy="418.0" r="8.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="648.0" y="423.0" font-size="14" fill="#2f81f7" text-anchor="start">(r, 4) echo</text>
+<text x="20.0" y="458.0" font-size="13" fill="#848a93" text-anchor="start">Walk arrows are drawn curved where two would lie on one another.</text>
+</svg>

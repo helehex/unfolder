@@ -38,6 +38,10 @@ The difficulty named in the plan was that a rooted path guarantees only one dept
 vertex. The way round it: do not start from a path. Carry a lattice. A lattice offers
 many path lengths to each of its nodes, whatever the root is.
 
+![A path through the old lattice becomes a side of the new one](../figures/growth/square.svg)
+
+The lattice drawings here have no arrows, because a lattice is a subgraph with no root.
+
 ## Lemma 0: many lengths along a path give a lattice
 
 Let q_0 … q_M be a path in G, and suppose each q_i has paths from r of every length

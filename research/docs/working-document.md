@@ -25,15 +25,17 @@ Both patterns describe a walk that starts at r. The two conditions are needed: t
 
 **Replacement rule:** the walk `r -> v1 -> ... -> vn` becomes the path `(r,0) - (v1,1) - ... - (vn,n)`. Equal pairs are the same node. Lassos are enough, because every path can be extended to one.
 
-![Three lassos on a square and the paths they become](../figures/lasso.png)
+![Three lassos on a square and the paths they become](../figures/lasso.svg)
 
 ## 2. Unfolding
 
 **Unfolding G about r turns every lasso into a straight path, then merges equal (vertex, depth) pairs.** Write U(G, r) for the result, the unfolding up to repetition.
 
+![Unfolding a square: its 22 paths and lassos form a tree, and merging equal (end, depth) pairs leaves 15 nodes](../figures/rule.svg)
+
 Repeating this from a single vertex builds a new graph each step. Below, the next root is always the origin, the node (r,0) (the stationary history 0^ω, Section 6). Each graph has a copy of the one before along the shortest paths from its origin. In the diagrams, depth goes down the page. Their arrows are birth arrows (Section 5), so some point up.
 
-![The stationary history from G1 to G4, laid out by previous vertex across and depth down. Orange edges are the copy of the previous graph and the thick ring is the next root.](../figures/stationary.png)
+![The stationary history from G1 to G4, laid out by previous vertex across and depth down. Orange edges are the copy of the previous graph and the thick ring is the next root.](../figures/stationary.svg)
 
 The sizes run 1, 2, 5, 12 nodes and 0, 1, 4, 13 edges. The next step, G5, already has 59 nodes and 79 edges.
 
@@ -87,7 +89,7 @@ So unfolding G and then projecting along depth returns G. In the other order, un
 
 The **copy** nodes are those with delay 0, all of them alive. Stay and echo nodes are dead: no walk continues from them.
 
-![A forked tree and its unfolding, with each node marked as copy, stay or echo.](../figures/glossary.png)
+![A forked tree and its unfolding, with each node marked as copy, stay or echo.](../figures/glossary.svg)
 
 **Parity** means odd or even. Every unfolding can be coloured in two colours so that neighbours always differ: colour by depth, since each edge changes depth by 1. So let G be a graph in a history. Then:
 
@@ -120,7 +122,7 @@ Every signature is some zeros followed only by `+` and `−` (proved, for every 
 
 The **birth level** is where the signature first becomes non-zero. For example, `0022 – 0111` has signature `+−−`. Its birth arrow runs `0022 → 0111`, and its causal arrow runs the other way.
 
-![G4 of the always-0 history with every edge's signature, arrows read at birth](../figures/signature.png)
+![G4 of the always-0 history with every edge's signature, arrows read at birth](../figures/signature.svg)
 
 **Birth node (proved, for every history):** the longest common prefix x of an edge's two endpoints is the vertex that first made the edge, by staying. If the birth level is j, then x has j−1 digits, so it is a node of G\_{j−1}, and the edge was born in Gj. In the example, `0022 – 0111` shares only `0`, and it descends from `00 – 01`, born when `0` stayed.
 
@@ -171,11 +173,11 @@ Here `x^n` repeats x n times and `x^ω` repeats it forever. The word form only f
 
 The first digit is always 0, the single starting vertex.
 
-![All root choices up to G4. Colour links a root on G3 to the graph it produces.](../figures/space.png)
+![All root choices up to G4. Colour links a root on G3 to the graph it produces.](../figures/space.svg)
 
 One step further there are 39 distinct G5. Each row below starts from one of the four G4 above, matched by arrow colour, and purple nodes are merges.
 
-![All 39 distinct G5, one row per G4: rows of 10, 9, 9 and 11 graphs. Merge nodes are purple.](../figures/gallery.png)
+![All 39 distinct G5, one row per G4: rows of 10, 9, 9 and 11 graphs. Merge nodes are purple.](../figures/gallery.svg)
 
 ## 7. Copies, replays, diamonds
 
@@ -193,7 +195,7 @@ One step further there are 39 distinct G5. Each row below starts from one of the
 
 A replay is not guaranteed. Of the 39 distinct histories that produce G5, 29 have one and 10 do not.
 
-![History 0, 00, 002: copy in orange, replay in blue, merge ringed](../figures/seq_002.png)
+![History 0, 00, 002: copy in orange, replay in blue, merge ringed](../figures/seq_002.svg)
 
 **Diamond rule (proved):** let a path end at w after m steps, with two unvisited neighbours u1 and u2. The unfolding then contains the 4-cycle `(w,m) – (u1,m+1) – (w,m+2) – (u2,m+1)`. A branch unfolds into a diamond.
 
@@ -207,7 +209,7 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 \text{cause}(v,d) \;=\; v \;\wedge \bigvee_{u\,\in\, N[v]\cap S_{d-1}} (u,d-1) \qquad (d\ge 1)
 ```
 
-![Causes across G1 to G5 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level plus depth.](../figures/fine5.png)
+![Causes across G1 to G4 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level plus depth.](../figures/causes.svg)
 
 A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level + depth puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories this clock can fail: when the root r is not the origin, the node (r,0) built from it has a t no later than r’s.
 
@@ -215,7 +217,7 @@ A node of Gk is at level k. A cause is always at an earlier level, or at the sam
 
 **The history `01^ω` settles to a limit around its moving origin (proved).** The new root is a dead end hanging off the old origin. A walk of R+1 steps from it therefore gets no farther than R from the old origin. So radius R+1 of the next graph, with its new root marked, depends only on radius R of this one with its root marked, and each step fixes one more radius.
 
-![The always-1 history from G2 to G6. The settled part is orange.](../figures/settle.png)
+![The always-1 history from G2 to G6. The settled part is orange.](../figures/settle.svg)
 
 In every unfolding each edge changes depth by 1, so a node’s distance from the origin is its depth. In this history a ball of radius R in the next graph is therefore built from the ball of radius R−1 in this one, by a fixed map F. Call the limit G∞ and the stay leaf at its origin ℓ.
 
@@ -267,22 +269,6 @@ also has the terms to depth 15 and a conjectured closed form.
 
 ![Nodes of G1 to G3 named by depth words (Depth words for G1 to G3 of the always-0 history)](../figures/words.svg)
 
-G1\
-G2\
-G3\
-0\
-00\
-01\
-000\
-001\
-011\
-002\
-012\
-depth 0\
-depth 1\
-depth 2\
-Thick ring: in the image of ι (last letter repeated). π deletes the last letter.
-
 ### One step as one equation
 
 Let P and L count paths and lassos by end vertex, with z marking length, and let A be the adjacency matrix of G. Every walk is a path extended by one step, so:
@@ -310,17 +296,6 @@ For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and �
 
 ![Node 0022 in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
-2\
-4\
-6\
-8\
-3\
-5\
-7\
-e up to M\
-e+1 up to ℓ+1\
-Each circle d is the node 0022d in G5.
-
 - **Evidence:** no gaps in any of the 1457 (graph, root) pairs with graphs G1 to G5 of any history (all paths enumerated). In G6 of 0^ω and of 01^ω, none below length 320 among the lengths up to the longest path found (each has an explicit path).
 - **Special to this setting:** not every unfolding is gap-free. Unfolding a hexagon leaves a gap.
 - **Stronger guess:** unfolding preserves gap-freeness for connected two-colourable graphs. No counterexample in 2649 random tests on graphs of at most 8 vertices.
@@ -336,18 +311,6 @@ For 01^ω the root of the next unfolding is the stay leaf on the origin. Words s
 
 ![The map Phi embeds G2 into G3 root to root (Φ for the history 01^ω)](../figures/phi.svg)
 
-G2\
-G3\
-00\
-01\
-010\
-011\
-001\
-002\
-012\
-Φ\
-Purple: image of Φ. Thick ring: the root used for the next unfolding.
-
 ### Where the difficulty goes
 
 The deepest letter in Gk+1 is 1 plus the longest path in Gk (proved). The longest paths in G1 … G6 are 0, 1, 2, 7, 24 and at least 352 (a longer path is being verified). So the rule is short, but its numbers are longest-path lengths, which we have no shortcut for. G7 therefore has depth at least 353, and at least 191,000 living nodes.
@@ -356,16 +319,8 @@ For 01^ω the longest paths from the root in G1 … G6 are 0, 1, 3, 7, 17 and at
 
 ### Functorial facts
 
-![U is the tree of walks glued by endpoint and depth (Unfolding as tree, then gluing)](../figures/tree_glue.svg)
-
-T(G, r): tree of paths and lassos\
-for G5: 1,901,900 walks\
-U(G, r)\
-G6: 1189 nodes, 2115 edges\
-G° × ℕ\
-(vertex, depth), G° = G with loops\
-glue equal (end, depth)\
-include
+Section 2 draws the first two steps. The third is that (vertex, depth) pairs sit inside
+G° × ℕ.
 
 - U acts on embeddings that keep the root. It does not extend to all graph homomorphisms.
 - π commutes with those embeddings. ι does so when they also preserve distances.

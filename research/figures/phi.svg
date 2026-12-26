@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="sans-serif" font-size="14"><rect width="760" height="300" fill="white"/><text x="180" y="24" text-anchor="middle">G2</text><text x="520" y="24" text-anchor="middle">G3</text><path d="M180 82L180 128M502 74L458 136M538 74L582 136M566 172L534 218M594 172L626 218" fill="none" stroke="black" /><circle cx="180" cy="60" r="22" fill="none" stroke="#7F77DD" stroke-width="1.5"/><text x="180" y="65" text-anchor="middle">00</text><circle cx="180" cy="150" r="22" fill="none" stroke="#7F77DD" stroke-width="4"/><text x="180" y="155" text-anchor="middle">01</text><circle cx="520" cy="60" r="22" fill="none" stroke="#7F77DD" stroke-width="1.5"/><text x="520" y="65" text-anchor="middle">010</text><circle cx="440" cy="150" r="22" fill="none" stroke="#7F77DD" stroke-width="4"/><text x="440" y="155" text-anchor="middle">011</text><circle cx="580" cy="150" r="22" fill="none" stroke="black" stroke-width="1.5"/><text x="580" y="155" text-anchor="middle">001</text><circle cx="525" cy="240" r="22" fill="none" stroke="black" stroke-width="1.5"/><text x="525" y="245" text-anchor="middle">002</text><circle cx="635" cy="240" r="22" fill="none" stroke="black" stroke-width="1.5"/><text x="635" y="245" text-anchor="middle">012</text><path d="M206 60L492 60M206 156C280 200 350 200 416 158" fill="none" stroke="#7F77DD" stroke-dasharray="5 4"/><text x="310" y="50" text-anchor="middle">Φ</text><text x="24" y="290" text-anchor="start">Purple: image of Φ. Thick ring: the root used for the next unfolding.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 284" width="470" height="284" font-family="sans-serif">
+<text x="90.0" y="22.0" font-size="15" fill="#848a93" text-anchor="middle">G2</text>
+<text x="375.0" y="22.0" font-size="15" fill="#848a93" text-anchor="middle">G3</text>
+<path d="M90.0 77.0L90.0 117.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M90.0 117.0L86.0 108.0L94.1 108.0z" fill="#d2691e"/>
+<path d="M420.0 77.0L420.0 117.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M420.0 117.0L416.0 108.0L424.1 108.0z" fill="#d2691e"/>
+<path d="M330.0 159.0L330.0 199.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M330.0 199.0L326.0 190.0L334.1 190.0z" fill="#848a93"/>
+<path d="M345.5 152.1L404.5 205.9" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M404.5 205.9L395.1 202.8L400.6 196.8z" fill="#848a93"/>
+<path d="M345.5 123.9L404.5 70.1" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M404.5 70.1L400.6 79.2L395.1 73.2z" fill="#848a93"/>
+<circle cx="90.0" cy="56.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="1.4"/>
+<text x="90.0" y="60.0" font-size="12" fill="#848a93" text-anchor="middle">00</text>
+<circle cx="90.0" cy="138.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="3.5"/>
+<text x="90.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">01</text>
+<circle cx="420.0" cy="56.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="1.4"/>
+<text x="420.0" y="60.0" font-size="12" fill="#848a93" text-anchor="middle">010</text>
+<circle cx="330.0" cy="138.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="330.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">001</text>
+<circle cx="420.0" cy="138.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="3.5"/>
+<text x="420.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">011</text>
+<circle cx="330.0" cy="220.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="330.0" y="224.0" font-size="12" fill="#848a93" text-anchor="middle">002</text>
+<circle cx="420.0" cy="220.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="420.0" y="224.0" font-size="12" fill="#848a93" text-anchor="middle">012</text>
+<path d="M114.0 56.0Q220 90.0 396.0 56.0" fill="none" stroke="#d2691e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M397.0 57.0L391.3 63.7L388.3 57.2z" fill="#d2691e"/>
+<path d="M114.0 138.0Q220 172.0 396.0 138.0" fill="none" stroke="#d2691e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M397.0 139.0L391.3 145.7L388.3 139.2z" fill="#d2691e"/>
+<text x="220.0" y="62.0" font-size="16" fill="#d2691e" text-anchor="middle">Φ</text>
+<path d="M20.0 264.0L46.0 264.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<text x="54.0" y="268.0" font-size="13" fill="#848a93" text-anchor="start">G2 and its image under Φ</text>
+<circle cx="268.0" cy="264.0" r="8.0" fill="none" stroke="#848a93" stroke-width="3.5"/>
+<text x="282.0" y="268.0" font-size="13" fill="#848a93" text-anchor="start">next root</text>
+</svg>
