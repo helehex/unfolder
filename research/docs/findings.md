@@ -78,6 +78,10 @@ flowchart LR
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
 | Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
+| **The growth constant c = lim log2\|G_k\|/2^k depends on the history**: >= 0.1219 after six origin roots, <= 0.1157 after another choice of seven; >= 0.0195 always | computed lattices and size bounds; computer start for 0.0195 ([`growth-constant.md`](growth-constant.md)) |
+| A lattice L(M, H) in G gives L(~MH/2, ~MH/2) in U(G, r), every root | paths checked by program ([`growth-constant.md`](growth-constant.md)) |
+| Along the origin history c/2 < c' < c, so \|G_(k-1)\| < \|G'_k\| < \|G_k\| for large k (G' without stays) | computed lattices ([`growth-constant.md`](growth-constant.md)) |
+| Every node of G_k starts a path of \|G_k\|^(1-o(1)) edges; c is upper semicontinuous | `eventually_almost_square` ([`growth-constant.md`](growth-constant.md)) |
 | Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
 | Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
@@ -131,6 +135,7 @@ Also open:
   step whose roots are the origin or its stay leaf ([`structure.md`](structure.md)). Deeper
   roots are open.
 - What survives if the stopping rule changes (second repeat)?
-- Without stays: is log2|G'_k|/2^k strictly below the rule with stays? Does any history have a
-  locally finite limit?
+- Is the growth constant continuous in the history? Which history has the largest? Do lattices
+  account for all of it ([`growth-constant.md`](growth-constant.md))?
+- Without stays: does any history have a locally finite limit?
 - Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?
