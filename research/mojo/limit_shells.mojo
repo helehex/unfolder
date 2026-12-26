@@ -15,6 +15,8 @@ from std.sys import argv
 from std.testing import assert_equal, assert_true
 
 from unfolding.limit import (
+    Ball,
+    component_without,
     finite_side,
     next_ball,
     node_depths,
@@ -22,6 +24,36 @@ from unfolding.limit import (
     path_lengths_to,
     shell_counts,
 )
+
+
+def neighbour(ball: Ball, v: Int, depth: Int, degree: Int) raises -> Int:
+    for i in range(ball.start[v], ball.start[v + 1]):
+        var u = Int(ball.adj[i])
+        if ball.depth[u] == depth and ball.degree(u) == degree:
+            return u
+    raise Error("no such neighbour")
+
+
+def blind_alley(ball: Ball, gateway: Int) raises:
+    """Section 6 of docs/limit.md: the gateway and its copies at depths 4 and 6
+    cut off 27 vertices, among them the one named b there.
+    """
+    var w4 = neighbour(ball, gateway, 4, 10)
+    var found = 0
+    for i in range(ball.start[w4], ball.start[w4 + 1]):
+        var b = Int(ball.adj[i])
+        if ball.depth[b] != 5 or ball.degree(b) != 7:
+            continue
+        var shallow = 0
+        for j in range(ball.start[b], ball.start[b + 1]):
+            var u = Int(ball.adj[j])
+            shallow += 1 if ball.depth[u] == 4 and ball.degree(u) == 5 else 0
+        if shallow == 2:
+            var w6 = neighbour(ball, b, 6, 16)
+            assert_equal(component_without(ball, b, [gateway, w4, w6]), 27)
+            found += 1
+    assert_equal(found, 1)
+    print("blind alley: 27 vertices behind the gateway and its two copies")
 
 
 def main() raises:
@@ -80,6 +112,8 @@ def main() raises:
             if ball.depth[v] == 3 and ball.degree(v) == 8:
                 assert_equal(finite_side(ball, v), 14)
                 sides += 1
+                if top >= 11:
+                    blind_alley(ball, v)
         assert_equal(sides, 1)
         print("gateway: 14 vertices on its finite side")
     print("all checks passed")
