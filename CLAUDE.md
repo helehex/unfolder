@@ -20,7 +20,7 @@ Work is on the branch `research-notes`, under `research/`. Read only what the ta
 | longest paths, the size of G7 | [path-lengths](research/docs/path-lengths.md) |
 | gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
 | limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
-| computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md) |
+| computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | related work | [literature](research/docs/literature.md) |

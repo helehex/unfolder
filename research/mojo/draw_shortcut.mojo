@@ -133,7 +133,57 @@ def zones() raises:
     save(s, "figures/shortcut/zones.svg", 640, 400)
 
 
+def columns() raises:
+    """The longest path l(u, d) over the nodes (u, d) of three columns of G6 (0^w)."""
+    var picked: List[String] = ["0.0.0.1.1", "0.0.2.3.8", "0.0.0.2.2"]
+    var colors: List[String] = [BLUE, ORANGE, GREEN]
+    var text = String("")
+    with open("lengths/g6-stationary.txt", "r") as file:
+        text = file.read()
+    var x0 = 70.0
+    var yb = 300.0
+    var sx = 17.0
+    var sy = 24.0
+    var low = 485
+    var sc = Scene()
+    sc.text(30, 26, "G6 of 0^w: longest path l(u, d) down three columns u of G5", 14, INK, "start", True)
+    sc.line(x0, yb, x0 + 27 * sx, yb, INK, 1.2)
+    sc.line(x0, yb, x0, yb - 9 * sy, INK, 1.2)
+    for t in range(486, 495, 2):
+        sc.text(x0 - 8, yb - f(t - low) * sy + 4, String(t), 12, INK, "end")
+    for t in range(0, 27, 5):
+        sc.text(x0 + f(t) * sx, yb + 18, String(t), 12)
+    sc.text(x0 + 13 * sx, yb + 38, "d: the last letter of the word, which is the distance from the origin", 12)
+    for k in range(3):
+        sc.circle(x0 + 330 + 0, 56 + 20.0 * f(k), 5, colors[k], 2.0)
+        sc.text(x0 + 342, 60 + 20.0 * f(k), picked[k], 12, INK, "start")
+        var px = -1.0
+        var py = -1.0
+        var rows = List[List[Int]]()
+        for line in text.split("\n"):
+            var parts = line.split(" ")
+            if len(parts) < 3 or line.startswith("#"):
+                continue
+            var word = String(parts[0])
+            var cut = word.rfind(".").value()
+            if String(word[byte = :cut]) != picked[k]:
+                continue
+            var d = Int(String(word[byte = cut + 1 :]))
+            rows.append([d, Int(String(parts[1]))])
+        for r in rows:
+            var x = x0 + f(r[0]) * sx
+            var y = yb - f(r[1] - low) * sy
+            if px >= 0:
+                sc.line(px, py, x, y, colors[k], 1.0, "", 0.6)
+            px = x
+            py = y
+        for r in rows:
+            sc.circle(x0 + f(r[0]) * sx, yb - f(r[1] - low) * sy, 3.2, colors[k], 1.6)
+    save(sc, "figures/shortcut/columns.svg", 640, 360)
+
+
 def main() raises:
     reduction()
     cost()
     zones()
+    columns()
