@@ -60,13 +60,14 @@ everything below 320; re-runs with `search/witness.c` leave between 0 and a few
 lengths near 320 unfilled, depending on run time. Unfilled means not found, not absent.
 
 Longest path from the root in G1..G6:
-- 0^w: 0, 1, 2, 7, 24, >= 357 (found by `archive/scripts/s.c`; `witness.c` finds about 350)
-- 01^w: 0, 1, 3, 7, 17, >= 137
+- 0^w: 0, 1, 2, 7, 24, >= 352 (`search/witness.c`). `archive/scripts/s.c` once gave 357,
+  but its path was not saved and a re-run gave 351. A longer path is being verified.
+- 01^w: 0, 1, 3, 7, 17, >= 141
 - (01)^w, G1..G5: 0, 1, 2, 8, 23
 
 ## Sizes
 - 0^w nodes: 1, 2, 5, 12, 59, 1189. Edges: 0, 1, 4, 13, 79, 2115.
 - 01^w nodes: 1, 2, 5, 13, 42, 365. Edges: 0, 1, 4, 13, 51, 586.
-- Distinct root choices producing G2..G6: 1, 1, 4, 39, 1412 (earlier check).
+- Distinct root choices producing G2..G6: 1, 1, 4, 39, 1412 (`mojo/`; all G6 compared).
 - (G, r) recoverable from U(G, r) for all 276 connected rooted two-colourable
-  graphs up to 7 vertices (earlier check).
+  graphs up to 7 vertices (re-checked 2026-12-26).
