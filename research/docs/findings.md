@@ -25,6 +25,10 @@ flowchart LR
 | Automorphisms of (G, r) lift to U(G, r); the core of local lifts | `edge_lift`, `localLift_adj` | the step from orbits of pieces is by hand |
 | Detour lemma: each free neighbour along a path adds 2 | `detour` | [`limit.md`](limit.md) |
 | U-turn lemma: two paths that stay apart give a long path down one and up the other | `uturn` | [`limit.md`](limit.md) |
+| Any memory that admits all self-avoiding paths: every history is at least doubly exponential | `theorem_E`, `Remembered.grows` | [`ingredients.md`](ingredients.md) |
+| Arrows forgotten on m steps (keeping steps about the origin): G_k contains the lattice of the m-th step | `theorem_F` | [`ingredients.md`](ingredients.md) |
+| No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
+| Arrows kept: every step at most doubles. Any memory: balls of G_k have at most (2R+1)^(k-1) nodes | `kept_at_most_doubles`, `Remembered.balls` | [`ingredients.md`](ingredients.md) |
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
 
 ## 2. Proved in Lean with `native_decide`
@@ -58,6 +62,8 @@ flowchart LR
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
+| Without stays, every history from one edge is doubly exponential: the pause only starts growth | starting case by computer ([`ingredients.md`](ingredients.md), section 2) |
+| Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`plan.md`](plan.md) 0.1 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
