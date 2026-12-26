@@ -33,9 +33,16 @@ draw:
 check-docs:
 	mojo run mojo/check_docs.mojo
 
-check: check-docs
+check-figures:
+	mojo run -I mojo mojo/check_figures.mojo
+
+# Transparent PNG of one figure: make png F=figures/x.svg OUT=/path/x.png
+png:
+	mojo run -I mojo mojo/export_png.mojo $(F) $(OUT)
+
+check: check-docs check-figures
 	mojo run -I mojo mojo/test_unfolding.mojo
 	mojo run -I mojo mojo/test_store.mojo
 	mojo run -I mojo mojo/test_figures.mojo
 
-.PHONY: check check-docs verify gapfree witness figures draw
+.PHONY: check check-docs check-figures png verify gapfree witness figures draw
