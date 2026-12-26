@@ -33,14 +33,16 @@ Code and folder map: [research/README.md](research/README.md).
 Every figure, including a copy sent to the author, follows this list
 ([conventions](research/docs/conventions.md) has the details):
 
-- [ ] made with the Mojo tool ([mojo](research/mojo/README.md)), not by hand
+- [ ] TikZ first, made with the Mojo tool ([mojo](research/mojo/README.md)), never drawn as
+      SVG or PNG
+- [ ] rendered only when needed: SVG for a note, transparent PNG for chat, nothing for a draft
 - [ ] transparent background, readable on light and dark
 - [ ] small nodes, and smaller text before bigger nodes
 - [ ] wide spacing, every edge easy to follow
 - [ ] birth arrows
 - [ ] dead nodes dashed
-- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`,
-      never exported any other way
+- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`
+      (or `draw.mojo --png` for a history no note shows), never exported any other way
 
 ## Commands (run inside `research/`)
 - `make check`      docs links and index, figure backgrounds, then the Mojo tests

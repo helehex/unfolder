@@ -39,8 +39,11 @@ Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 ## Figures
 
-Every figure drawn here is TikZ. The source goes to `../figures/tex/` and the SVG made
-from it to `../figures/`, because GitHub does not render TikZ. Never edit either by hand.
+TikZ is the source of every figure, and rendering is a separate step
+([conventions](../docs/conventions.md#latex-first)). `draw.mojo` writes only the TikZ (to
+`../build/history/`) unless given `--png` or `--svg`. A figure that a note shows has its
+source in `../figures/tex/` and the SVG made from it in `../figures/`, because GitHub does
+not render TikZ. Never edit either by hand.
 LaTeX runs only for figures whose source changed. It needs `pdflatex` with TikZ and
 helvet, and `pdftocairo` (Ubuntu: `texlive-latex-recommended texlive-pictures
 texlive-fonts-recommended poppler-utils`).
@@ -58,8 +61,8 @@ texlive-fonts-recommended poppler-utils`).
 
 A new rule adds a way to build a `Step`; a new order goes in `layout.mojo`; a new format
 reads a `Scene`. `history(roots, store)` reads computed results from the store.
-Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, since TeX
-runs out of room.
+Beyond 20,000 primitives or 14,000 bp pdflatex runs out of room, so the SVG is written
+from the scene; the TikZ is still written.
 
 `make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo` and `draw_ingredients.mojo`.
