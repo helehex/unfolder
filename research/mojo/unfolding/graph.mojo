@@ -44,6 +44,9 @@ struct Unfolding(Movable):
     var copy: List[Bool]
     """True on the first node over each vertex, (v, dist(r, v)). When G is
     two-colourable these nodes form a copy of G."""
+    var alive: List[Bool]
+    """True when a self-avoiding path ends on the node. The rest are dead:
+    only lassos end there."""
 
 
 def _walk(g: Graph, v: Int, d: Int, mut used: List[Bool], mut seen: List[List[Bool]]):
@@ -72,8 +75,16 @@ def path_lengths(g: Graph, r: Int) -> List[List[Bool]]:
 
 def unfold(g: Graph, r: Int) -> Unfolding:
     """U(G, r), for a connected graph G."""
+    return unfold_from(g, r, path_lengths(g, r))
+
+
+def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
+    """U(G, r) from the sets D(v) already known, in time linear in the result.
+
+    `lengths` is what `path_lengths(g, r)` returns, for example read from the
+    store. No path is searched.
+    """
     var n = g.size()
-    var lengths = path_lengths(g, r)
 
     # present[d * n + v]: (v, d) is a node.
     var present = List[Bool](length=(n + 1) * n, fill=False)
@@ -113,4 +124,9 @@ def unfold(g: Graph, r: Int) -> Unfolding:
             met[vertex[i]] = True
             copy[i] = True
 
-    return Unfolding(h^, vertex^, depth^, copy^)
+    var alive = List[Bool](length=len(vertex), fill=False)
+    for i in range(len(vertex)):
+        if depth[i] < n:
+            alive[i] = lengths[vertex[i]][depth[i]]
+
+    return Unfolding(h^, vertex^, depth^, copy^, alive^)

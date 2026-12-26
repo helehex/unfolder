@@ -8,6 +8,21 @@ Tested with Mojo 1.3.0.
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
+| `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
+| `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
+| `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |
+| `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
+| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
+| `draw_figures.mojo` | the figures of the notes, one function each |
+| `figures/` | the drawing system, described below |
+| `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
+| `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
+| `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
+| `draw_origin.mojo` | figures of `docs/gap-origin.md` |
+| `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
+| `test_figures.mojo` | checks of the graph, layout and TikZ layers |
+| `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
+| `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (slow: several minutes) |
@@ -15,3 +30,36 @@ Tested with Mojo 1.3.0.
 Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 `unfold` enumerates all paths, so it is practical up to U(G5, r).
+
+## Figures
+
+Every figure drawn here is TikZ. The source goes to `../figures/tex/` and the SVG made
+from it to `../figures/`, because GitHub does not render TikZ. Never edit either by hand.
+LaTeX runs only for figures whose source changed. It needs `pdflatex` with TikZ and
+helvet, and `pdftocairo` (Ubuntu: `texlive-latex-recommended texlive-pictures
+texlive-fonts-recommended poppler-utils`).
+
+| File in `figures/` | Layer |
+| --- | --- |
+| `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
+| `layout.mojo` | colex, lex, span-minimizing and spring positions |
+| `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
+| `labels.mojo` | where an edge label breaks its edge |
+| `scene.mojo` | the drawing as circles, paths, edges and text |
+| `tikz.mojo`, `svg.mojo` | output formats |
+| `render.mojo` | writes the TikZ and runs LaTeX |
+
+A new rule adds a way to build a `Step`; a new order goes in `layout.mojo`; a new format
+reads a `Scene`. `history(roots, store)` reads computed results from the store.
+Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, since TeX
+runs out of room.
+
+`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
+`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo` and `draw_ingredients.mojo`.
+
+Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
+name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.
+Rows are tall enough that no edge passes through a node it does not join: every edge joins
+neighbouring depths, so with columns dx apart and nodes kept clear by c, an edge across s
+columns needs rows at least c s dx / sqrt(dx² − c²) apart. `--size` and `--scale` override
+the sizes.

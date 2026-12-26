@@ -17,4 +17,17 @@ witness: build/witness
 	$(PY) src/export_history.py 000000 build/g6.txt
 	build/witness build/g6.txt 150
 
-.PHONY: verify gapfree witness
+# Redraw the notes' figures (needs Mojo, pdflatex and pdftocairo)
+figures:
+	mojo run -I mojo mojo/draw_figures.mojo
+	mojo run -I mojo mojo/draw_picture.mojo
+	mojo run -I mojo mojo/draw_notes.mojo
+	mojo run -I mojo mojo/draw_shortcut.mojo
+	mojo run -I mojo mojo/draw_origin.mojo
+	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
+
+# Draw a history: make draw H="0 00 011 0110"
+draw:
+	mojo run -I mojo mojo/draw.mojo $(H)
+
+.PHONY: verify gapfree witness figures draw

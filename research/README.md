@@ -4,6 +4,9 @@
 | --- | --- |
 | `docs/plan.md` | living plan: what to explore and prove next |
 | `docs/variants.md` | the four variants of the rule |
+| `docs/notation.md` | proposed notation: the rule in one line (not yet chosen) |
+| `docs/structure.md` | categorical and functional forms, and which grammars are ruled out |
+| `docs/storage.md` | the stored format for computed results (`store/`), and its limits |
 | `docs/handoff.md` | where the work stands and what to do next |
 | `docs/working-document.md` | the main write-up with diagrams |
 | `docs/findings.md` | results with their status |

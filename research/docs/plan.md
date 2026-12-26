@@ -6,14 +6,96 @@ the status levels. Nothing here restricts what may be tried.
 Status words: **proved** (argument written, by hand unless it says Lean), **checked**
 (computer, in the stated scope), **conjectured**, **idea**.
 
-## 0. The picture in five sentences
+## 0. The picture
 
-1. With no edges at all, the only move is to stay, so the stay is the seed of everything.
-2. Unfold one vertex again and again, keep the arrows of time, and you get binomial trees
-   or Catalan numbers: growth that is completely understood.
-3. Forget the arrows between generations and the same rule gives 1, 2, 5, 12, 59, 1189.
-4. In the rootless version this jump is a theorem: exponential becomes doubly exponential.
-5. The flagship goal is the same theorem for the rooted rule.
+*Written 2026-12-26. Parts 0.1 to 0.3 are results. Part 0.4 is interpretation.*
+
+**A pause starts the growth. A memory, a meeting and a way back sustain it: remove any one
+of these three, keep everything else, and the growth becomes completely understood.**
+
+| Role | Ingredient | In the rule | Without it | Known |
+| --- | --- | --- | --- | --- |
+| starts | a **pause** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
+| sustains | a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved; ball bound in Lean |
+| sustains | a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, Lean |
+| sustains | a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean |
+| | all four | the current rule | doubly exponential, in every history | proved, Lean |
+
+![G4 of the current rule, beside the graphs with one ingredient removed](../figures/plan/ingredients.svg)
+
+"Nothing" is one vertex with no edge and the empty history. The pause is what gets off that
+point. It is not needed afterwards: without it, every history from a single edge is still
+doubly exponential ([`ingredients.md`](ingredients.md), section 2). Choosing a root is **not** an ingredient: walks that start
+everywhere also give doubly exponential growth.
+
+This shows memory, meeting and way back are each needed *given the others and the pause*. It does not
+show that no other set of ingredients gives the same. [`ingredients.md`](ingredients.md)
+gives a wider sufficient condition: any memory that admits all self-avoiding paths, and
+arrows forgotten on any positive fraction of the steps, already give doubly exponential
+growth.
+
+### 0.1 Two new proofs
+
+**No meeting.** Let G be a tree. The paths from r are the branches, so a walk can end only
+by staying at a vertex or by stepping back to its parent. Unmerged, U(G) is G with a new
+leaf for each stay (n of them) and each step back (n−1). So |G_(k+1)| = 3|G_k| − 1. ∎
+
+**No memory.** If walks never stop, then with stays v is reached at every length d ≥ dist(v).
+So (v, d) is a node exactly when d ≥ dist(v), and its distance from the new origin is d.
+By induction the nodes of G_k are the non-decreasing words 0 = d₁ ≤ … ≤ d_k. There are
+C(R+k−1, k−1) within R steps of the origin: each generation adds one dimension. With other
+roots the words differ, but a ball of radius R in U(G, r) has at most 2R+1 nodes over each
+vertex of the ball in G, so it is at most (2R+1)^(k−1). ∎
+
+Counts checked by [`../mojo/draw_picture.mojo`](../mojo/draw_picture.mojo).
+
+### 0.2 The engine
+
+```mermaid
+flowchart LR
+  M["walks meet:<br/>nodes merge"] --> C["cycles"]
+  C -->|"walked either way"| L["many path lengths<br/>to one vertex"]
+  L --> D["one vertex, many depths:<br/>lattices"]
+  D --> M
+```
+
+In every tame case above, the set D(v) of path lengths is read straight from the name of v:
+one number (arrows kept, trees) or an interval (rootless with arrows kept, no memory). In the
+current rule it is a question about long paths. The loop above is what
+[Theorem D](rooted-growth.md) proves: a lattice in G_k gives a lattice with sides about
+squared in G_(k+1), from any root.
+
+### 0.3 Doubly exponential in time, exponential in space
+
+Along 01^ω the graphs sit inside one fixed graph G∞ = U(G∞, ℓ), whose shells grow like 2ⁿ
+([`limit.md`](limit.md)). Yet |G_k| is doubly exponential in k. Both hold because a ball of
+radius R in G∞ has at most 2^(R+1) nodes, so G_k, which lies inside G∞ with its root on ℓ,
+reaches a distance of at least log₂|G_k| − 1 from that root, itself doubly exponential in k.
+
+```mermaid
+flowchart LR
+  F["G∞: fixed by one line,<br/>shells about 2ⁿ"] --- S["G_k lies inside it"]
+  S --- R["how far G_k reaches =<br/>1 + a longest path in G_(k−1)"]
+```
+
+So the object can be simple to define and perhaps simple to count (a linear recursion is
+conjectured), while *which part of it exists at step k* is a longest-path question.
+
+**What the root controls.** Not the growth class: every history is doubly exponential. It
+controls the shape: 01^ω settles to a locally finite limit, under 0^ω the origin's degree
+grows without bound, the sizes differ (1189 against 365 at G6), and gaps in D(v) appear from
+some roots.
+
+### 0.4 Interpretation
+
+- "A spark, and three things that keep it going" is a reading of the table, not a theorem
+  beyond it.
+- "Forgetting the arrow of time" is a name for letting paths use an edge in either
+  direction. Calling that direction *time* is interpretation. The loop-closing rule keeps
+  directions, adds arrows back, and is still tame (Fibonacci).
+- The information in G_k is tiny: the rule and k. So any complexity here is not information.
+  It can only be the work needed to unpack it, which is Bennett's *logical depth*. We have
+  not proved that the work is needed.
 
 ## 1. Four worlds
 
@@ -28,13 +110,13 @@ paths ending at v.
 
 | | arrows kept | arrows forgotten |
 | --- | --- | --- |
-| **rooted** | 1, 2, 4, 8, 16, … = 2^(k−1) (proved) | 1, 2, 5, 12, 59, 1189 (checked); doubly exponential (conjectured) |
+| **rooted** | 1, 2, 4, 8, 16, … = 2^(k−1) (proved) | 1, 2, 5, 12, 59, 1189 (checked); doubly exponential (proved) |
 | **rootless** | 1, 2, 5, 14, 42, … = Catalan (proved) | 1, 2, 6, 36 (checked); doubly exponential (proved) |
 
 ```mermaid
 flowchart LR
   A["rooted, arrows kept<br/>2^(k-1)"] -->|"more starting points"| B["rootless, arrows kept<br/>Catalan"]
-  A -->|"forget arrows"| C["rooted, arrows forgotten<br/>current rule"]
+  A -->|"forget arrows"| C["rooted, arrows forgotten<br/>current rule, doubly exponential"]
   B -->|"forget arrows"| D["rootless, arrows forgotten<br/>doubly exponential"]
   C -->|"more starting points"| D
 ```
@@ -86,7 +168,7 @@ Sizes reproduced by [`../experiments/variants.mojo`](../experiments/variants.moj
 | forget arrows between generations | keep them | binomial trees (Theorem A) |
 | one root per step | every vertex starts | no choice of history, so one canonical sequence; no gaps, ever (proved) |
 | next root is the origin | any node | 1, 1, 4, 39, 1412 distinct G2…G6 (checked) |
-| stop at the first repeat | second visit allowed | 1, 2, 9, 94: faster still (checked to G4) |
+| stop at the first repeat | second visit allowed | 1, 3, 18, or 1, 2, 9, 94 if a stay can only end a walk (checked). At least doubly exponential either way (proved, Lean) |
 | merge equal (vertex, depth) | no merging | a tree; iterating never creates a cycle |
 | | merge by (vertex, depth parity) | idea: finite quotient, tame |
 | | merge walks with equal futures (bisimulation) | idea: states (visited set, end) |
@@ -108,73 +190,114 @@ flowchart TD
   Def --> P2["birth node, projection<br/>proved"]
   Def --> P3["limit of 01^w<br/>proved"]
   Def --> P4["lifts of symmetries<br/>proved, Lean"]
-  Def --> K["gap-free<br/>checked to G5, conjectured"]
-  K --> LR["letter rule: children from (e, l, M)<br/>proved if gap-free"]
+  Def --> P5["doubly exponential growth<br/>proved, Lean"]
+  Def --> K["gap-free at every root<br/>false in G6, Lean (native_decide)"]
+  Def --> C["children of x = 1 + lengths at its neighbours<br/>proved (letter rule, set form)"]
+  Def --> O["gap-free from the origin<br/>open"]
+  C --> LR["children from (e, l, M)<br/>only where lengths have no gaps"]
+  O -.->|"if true"| LR
   LR --> Gr["grammar: recursion for l<br/>idea"]
   LR --> C7["G7 from longest paths alone<br/>idea"]
   P2 --> S["symmetry generators<br/>conjectured 1 and 2"]
   P4 --> S
 ```
 
-- **Proved:** everything in `findings.md` marked so, and Theorems A to C. Formalised in Lean:
-  monotonicity, Theorems A to C with the growth corollary, and the symmetry lifts.
-- **Checked only:** gap-free (all (graph, root) pairs with graph G1…G5; G6 partly),
-  longest paths 0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
-- **Assumed:** gap-free, only where the letter rule is used. No other proved result needs
-  it. It matters for *describing and computing* the rooted world, not for its foundations.
+- **Proved:** everything in `findings.md` marked so, and Theorems A to D. Formalised in Lean:
+  monotonicity, Theorems A to C with the growth corollary, Theorem D, the symmetry lifts, the
+  [detour and U-turn lemmas](limit.md), [forgetting the seed](structure.md) and the
+  [gap-free counterexample](gap-free.md). The last one uses
+  `native_decide`, so it also trusts the Lean compiler.
+- **Checked only:** gap-free for all (graph, root) pairs with graph G1…G5, longest paths
+  0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
+- **Assumed:** no proved result rests on gap-freeness. Only the three-number description of
+  a node's children needs it, and that now holds root by root: false for some roots, open
+  from the origin. It matters for *describing and computing* the rooted world, not for its
+  foundations.
 
-## 4. What could "complexity emerges" mean?
+## 4. What "complexity" we can claim
 
-Candidates, from most to least within reach.
+**Growth alone is not complexity.** Iterated clique graphs of octahedra grow as a tower and
+are completely regular ([`literature.md`](literature.md)).
 
-1. **Growth.** log log |G_k| = Θ(k). Proved rootless; conjectured rooted.
-2. **No simple succession rule.** In a generating tree where a node at level j has at most
-   c^j children, level k has at most c^(k²) nodes. Doubly exponential growth rules all such
-   trees out: a precise sense in which that history is beyond the binomial and Catalan world.
-3. **Language.** Depth words: binary-step words (regular), Dyck-like words (context-free),
-   then the current rule's words (no grammar known). Make the third step a theorem.
-4. **Computation.** How hard is "is this word a node?" as a function of the word's length?
-   Longest path is NP-hard in general, but these graphs are special. Idea: hardness, or a
-   surprising polynomial algorithm. Either is worth having.
-5. **Universality.** Can some history simulate computation? Far off; keep in mind.
-6. **Geometry.** Treewidth, expansion, cycle rank (0, 0, 0, 2, 21, 927), and the growth of
-   balls in the 01^w limit (1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421; ratio near 2).
-
-## 5. Possibilities, ordered by what they unlock
-
-### Ready now, each independent
-
-| # | Task | Done when |
+| Meaning | Status | What it is worth |
 | --- | --- | --- |
-| 1 | **Rooted growth theorem.** Conjecture: ℓ_{k+1} ≥ ℓ_k²/3 (data 1, 2, 7, 24, ≥352 agrees). Start from the snake; the difficulty is that a rooted path guarantees only one depth per vertex | proof of any super-exponential lower bound, or a named obstruction. Fallback: ℓ_{k+1} ≥ (2+c) ℓ_k |
-| 2 | **Lean core.** Define U for digraphs with a start set; prove monotonicity and Theorems A, B, C | **done** 2026-12-26, [`../lean/Unfolding/`](../lean/Unfolding/): no `sorry`. A needs the next root to be the origin (history 0^ω) |
-| 3 | **Gap-free: attack it.** Exhaustive test that U preserves gap-freeness on all connected bipartite graphs up to 10 or 11 vertices; in parallel look for a detour-by-2 lemma using the diamond rule | counterexample, or checked scope stated and a proof or the exact missing lemma |
-| 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
-| 5 | **The 01^w limit.** Compute more shells; test growth rate 2; look for a recursion | terms beyond radius 10 with a reproducible program, and a proof of bounds on the rate or a falsification |
-| 6 | ~~**Literature.**~~ Done 2026-12-26: U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) | done |
+| doubly exponential size | proved, Lean | rules out succession rules in which a node at level j has at most c^j children (then level k has at most c^(k²) nodes) |
+| unbounded treewidth: G_k contains L(80x, 16x), hence a large square grid | proved (Theorem D) | **no hyperedge replacement grammar** generates the G_k, since those give bounded treewidth; by [Seese's theorem](https://en.wikipedia.org/wiki/Courcelle%27s_theorem) the MSO₂ theory of {G_k} is undecidable. A plain grid has both properties, so this is not yet complexity |
+| D(v) has gaps, and no three-number rule holds at every root | false conjecture, Lean (`native_decide`) | the first proof of irregularity, but a local one |
+| no shortcut: "is this word a node of G_k?" needs more than time polynomial in the word's length | **words only** | this is the claim that would matter (computational irreducibility, logical depth) |
+| some history computes | **words only** | nothing yet |
 
-### Next, after the above
+**The honest summary:** we have proved explosive growth and that no context-free graph
+grammar, hyperedge replacement or confluent vertex replacement, generates them
+([`structure.md`](structure.md), section 5). We have not proved that the graphs are unpredictable.
 
-| Task | Needs | Unlocks |
+## 5. Possibilities
+
+Task numbers are kept from the first version of this list.
+
+### In progress
+
+| Task | Done when |
+| --- | --- |
+| 4. **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
+| 7. **Gap-free from the origin** (0^ω and 01^ω) | **open, reduced** (2026-12-26, [`gap-origin.md`](gap-origin.md)): prove `Missing`, one unfolding step, tested without a counterexample |
+
+### Ready now, in order of what they would unlock
+
+| # | Task | Done when | Unlocks |
+| --- | --- | --- | --- |
+| A | **Is there a shortcut?** Partly done ([`shortcut.md`](shortcut.md)): computing U(G, r) from G is NP-hard (Theorem 1, proved, checked n ≤ 6); G_k has unbounded treewidth. Part 2 ([`shortcut-histories.md`](shortcut-histories.md)): exact blocks for roots as input and explicit unfoldings, window question W. Open: both routes, polynomial in the word for one history | NP-hardness of longest path in U(G) as an explicit graph, or a polynomial algorithm using the structure of unfoldings | the first real theorem about complexity, not size |
+| B | **A grammar with memory.** Turn the squaring lemma into an exact rewriting of pieces (lattice, teeth, entry path). HR grammars are ruled out, so the rule must see more than one edge | a finite set of pieces and a substitution that occurs in every step and settles ℓ_(k+1) ≥ ℓ_k²/3 | a description of G_k at coarse scale; Max's grammar |
+| D | **Write the short note**: one vertex, a spark, three sustaining ingredients, the tame worlds and the wild one | a draft where every claim is proved and cites Lean or a proof | something to show |
+| E | **Exact recursion of the 01^ω limit**, a(n) = 2a(n−1) + (−1)ⁿ ([`limit.md`](limit.md), section 8). Shares its method with task 7 | the blind-alley vertices are reached | the first exact count in a rooted history |
+| F | **Where does tame end?** Done for whole steps: forgetting on any positive fraction of them is doubly exponential ([`ingredients.md`](ingredients.md), 1.2). Open: a fraction of the arrows within a step, and memories that forbid some paths | growth class as a function of the cut | a transition, if there is one |
+
+Also open and independent: symmetry conjectures 1 and 2; is (G, r) recoverable from
+U(G, r); replay and settling criteria; whether a gap survives in later graphs
+([`gap-free.md`](gap-free.md), section 7); the counterexample without `native_decide`.
+
+### Waiting on something
+
+| Task | Waits for | Unlocks |
 | --- | --- | --- |
-| Grammar: how (e, ℓ, M) pass from a word to its children | 3, 4 | a description of G_k without building it; G7 counts |
-| Between the worlds: keep a fraction of arrows, or arrows for j generations. Where does tame end? | 1 | a phase transition, if there is one |
-| Statistics over random histories: size, depth, cycle rank against root kind | 4 | which histories are tame; does any rooted one stay exponential |
-| Is (G, r) recoverable from U(G, r)? | — | histories form a tree, never merge |
-| Symmetry conjectures 1 and 2 | — | structure of Aut U; quotients that speed up 4 |
-| Replay and settling criteria | — | classification of histories |
-| Categorical form: U as image of an unravelling; initial algebra G∞ | 2 | the cleanest notation |
+| Exact grammar: how (e, ℓ, M) pass from a word to its children | 4, 7 | G7 counts without building G7; task B is the coarse version that need not wait |
+| Statistics over random histories: size, depth, cycle rank against root kind | 4 | how the constants of growth depend on the history |
+| Stored results (Max): a format with quick lookup, see below. Not to be built yet | the same choice | diagrams and larger steps without recomputing |
+
+### Done (2026-12-26)
+
+| Task | Result |
+| --- | --- |
+| 1. Rooted growth | every history is doubly exponential ([`rooted-growth.md`](rooted-growth.md)): in Lean from k = 519, and from k = 9 with a computer-checked start. The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open |
+| 2. Lean core | U, monotonicity, Theorems A to C, no `sorry` ([`../lean/Unfolding/`](../lean/Unfolding/)). A needs the history 0^ω |
+| 3. Gap-free | **false**, first in G6; U does not preserve it ([`gap-free.md`](gap-free.md)). The origin version is task 7 |
+| 5. The 01^ω limit | growth rate exactly 2, terms to depth 16 ([`limit.md`](limit.md)) |
+| Categorical and functional forms | history as a fold of H₀, H₁; unfolding forgets its seed (Lean); [`structure.md`](structure.md) |
+| 6. Literature | U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) |
+| C. The four ingredients | sharpened and generalised, tame cases in Lean ([`ingredients.md`](ingredients.md)) |
+
+**Stored results** (idea, from Max):
+
+- Look up by rule and origin history.
+- What to store and what to recompute trades memory against compute. Bound both, so that
+  nothing explodes.
+- G and the set D(v) of path lengths at each vertex determine U(G, r): its edges are
+  (u,d) – (w,d+1) with d in D(u) and w in N[u]. So the sets D, one step after another from
+  the single vertex, may be all that needs storing. They are far smaller than the edges.
+- Where D(v) has no gaps, two numbers replace it: the shortest and longest path length. The
+  shortest is the distance, which is cheap to recompute. This fails at some roots and is open
+  from the origin, so a format has to allow full sets.
+- Mark each stored value as exact or only a lower bound.
 
 ### Wilder
 
-- **Physics.** Each G_k is a causal structure with or-causality. Estimate dimension from ball
-  growth; compare with causal sets and with multiway systems. Doubling per radius suggests
-  tree-like (hyperbolic) space, not a manifold.
-- **Other arithmetic.** P + L = δ_r + z (I + A) P over complex weights (interference?) or
-  probabilities (random unfolding).
-- **Continuum.** A limit object for G_k as a graphon or metric space after rescaling.
+- **History as program.** Choose the roots as input. Can a property of G_k then simulate a
+  bounded computation? First define what would count.
 - **Rootless as a model system.** h(v) is one number per vertex. Its distribution under
   iteration may have a limit law.
+- **Parked**, with nothing behind them yet: spacetime dimension and causal sets (shells of
+  G∞ grow like 2ⁿ, so it has no finite dimension), complex or probabilistic weights,
+  graphon limits.
 
 ## 6. Connections
 
@@ -199,13 +322,24 @@ flowchart LR
 | succession rules | [generating trees](https://fpsac-archive.github.io/FPSAC94/ARTICLES/51West.pdf) (West) |
 | the sequence | [OEIS A376148](https://oeis.org/A376148), this project's own entry |
 
+**Which connections carry weight**
+
+| Keep, because a proof uses it or would | Drop or park |
+| --- | --- |
+| time-expanded (tensor) product: Lemma 0 | comonad (proved not to be one; [`structure.md`](structure.md)) |
+| longest path and detour distance: task A | Scott's D∞ |
+| fixed point of a contraction, as for substitutions: G∞ | physical space: G∞ has no finite dimension |
+| treewidth, Seese, HR grammars: section 4 | causal sets and Wolfram models as more than analogy |
+| generating trees: the tame worlds | |
+| self-reproducing gadgets, as in cellular automata: Theorem D | |
+
 A search on 2026-12-26 found no earlier treatment of the merged, iterated unfolding, and no
 gap-free theorem or conjecture. Not finding them does not show they are new.
 
 ## 7. What would be worth showing the world
 
-1. **"Forget the arrow of time and order becomes complexity."** One picture (the four
-   worlds), three short proofs anyone can follow, one striking conjecture. Publishable as a
-   short note once task 1 or task 2 lands.
+1. **"A spark and three ingredients."** The table and picture of section 0: one vertex, a
+   pause to start, then a memory, a meeting and a way back; tame without any one of those
+   three, doubly exponential with them. Task D.
 2. An interactive page: choose a root, watch G_k grow, flip the two switches.
 3. The Lean library as the companion: every picture backed by a checked statement.
