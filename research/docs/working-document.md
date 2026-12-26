@@ -238,7 +238,8 @@ The number of nodes at each depth, checked by computer:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nodes | 1 | 2 | 3 | 5 | 9 | 15 | 27 | 55 | 108 | 210 | 421 |
 
-How fast these grow is open.
+The growth rate is exactly 2 (proved): see [the note on the limit graph](limit.md), which
+also has the terms to depth 15 and a conjectured closed form.
 
 ## 10. What we know
 
