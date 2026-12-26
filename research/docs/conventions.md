@@ -39,3 +39,6 @@ Columns are the vertices of the previous graph, in one of these orders:
 | span-minimizing | reorder to shorten edges; depends on the edges and the search, so not canonical |
 
 Colex is the default. A drawing that uses another order says so.
+
+A spring (force-directed) layout is another option. It has no columns and is not
+canonical, so say so on the drawing and show depth by number or colour.
