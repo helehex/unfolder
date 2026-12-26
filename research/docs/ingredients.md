@@ -47,13 +47,14 @@ Then every history is covered by Theorem E (`Remembered.grows`): G_(519+j) conta
 L(80x, 16x). Examples are "no vertex more than m times", under either reading of a stay
 (`visits`, `visitsMoving`), "no edge twice", and no memory at all.
 
-![G3 as pairs (vertex of G2, depth) under three memories](../figures/ingredients/memory.svg)
+![G3 inside the full lattice, with the edges each memory cuts](../figures/ingredients/memory.svg)
 
 If admitted walks have at most λ steps then λ + 1 ≤ |U(G, r)| ≤ |G| (λ + 2)
 (`size_le_of_bounded` for the upper bound; the lower one counts depths along a longest
 walk). With at most m visits λ < m|G|, so the growth is doubly exponential, no faster.
 
-Something is needed: if walks are cut after c steps, each step multiplies the size by at
+How long walks must be is settled in [`cuts.md`](cuts.md): any fixed power of the size is
+enough, and less than every power is not. Something is needed: if walks are cut after c steps, each step multiplies the size by at
 most c + 2, so the growth is at most exponential.
 
 ### 1.2 Forgetting the arrows only sometimes
@@ -173,8 +174,8 @@ flowchart LR
 one. It says nothing about:
 
 - merging rules other than (end, length): finer ones than "none" and coarser ones;
-- memories that forbid some self-avoiding paths, except the constant cut of 1.1 (a cut
-  that grows with |G| is the natural next case);
+- memories that forbid some self-avoiding paths, except cuts by length
+  ([`cuts.md`](cuts.md));
 - forgetting only part of the arrows within a step;
 - no pause with another memory or another seed.
 

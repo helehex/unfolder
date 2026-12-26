@@ -65,6 +65,7 @@ flowchart LR
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
+| Walks cut at C \|G\|^b steps: doubly exponential for every b > 0, rate log2(1+b) for b <= 0.618; not for cuts below every power | new, not independently checked ([`cuts.md`](cuts.md)) |
 | Without stays, every history from one edge is doubly exponential: the pause only starts growth | starting case by computer ([`ingredients.md`](ingredients.md), section 2) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
