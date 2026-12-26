@@ -9,7 +9,8 @@ equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 
 ## Where to look
 
-Work is on the branch `research-notes`, under `research/`. Read only what the task needs.
+Work is on `main`, under `research/`: a branch and a pull request for each finished piece.
+Read only what the task needs.
 
 | Task | Read |
 | --- | --- |
