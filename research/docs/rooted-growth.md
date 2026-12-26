@@ -161,6 +161,32 @@ minutes with Mojo 1.3.0.
 8, 18 and 137 cases. For each it wrote down the path q and one path for every length Lemma 0
 needs, then verified them edge by edge. No case failed. That code is not in the repository. ∎
 
+## Each step almost squares
+
+**In every history, |G_(k+1)| = |G_k|^(2 − o(1)).** This is
+`eventually_almost_square` in Lean: for every q, all late steps have
+(|G_k| + 1)^(2q − 1) < (|G_(k+1)| + 1)^q.
+
+Let e_k = log₂(|G_k| + 1) / 2^(k−1), with G₁ one vertex.
+
+```mermaid
+flowchart LR
+  U["U(G) has at most |G| (|G| + 1) nodes"] --> M["e_k never increases"]
+  D["Theorem D"] --> P["e_k stays above a positive number"]
+  M --> L["e_k has a positive limit e"]
+  P --> L
+  L --> S["log |G_(k+1)| / log |G_k| → 2"]
+```
+
+So |G_k| = 2^((e + o(1)) 2^(k−1)), with a constant e > 0 that may depend on the history. A step
+with exponent at most 2 − 1/q multiplies e_k by at most 1 − 1/(2q), so there are fewer than
+2^517 (2q − 1) such steps (`slow_le`). Theorem D alone only gives rate 1,
+log₂ log₂ |G_k| / k → 1, which would allow the exponent to keep swinging.
+
+The sizes along 0^w show it: the exponents of the last three steps, 12 → 59 → 1189 → G7,
+are 1.64, 1.74 and 1.87. Since e_k only falls, the size of G7
+([`path-lengths.md`](path-lengths.md)) gives e < 0.299.
+
 ## What this covers, and what it does not
 
 - **Covered:** the current rule (rooted, arrows forgotten, stays allowed), for every

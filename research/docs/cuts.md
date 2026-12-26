@@ -15,12 +15,16 @@ N_k = |G_k| and c_k = c(G_k).
 | a constant | at most exponential | proved (Lean, `size_le_of_bounded`) |
 | \|G\|^o(1), for example (log \|G\|)^100 | not doubly exponential | by hand, one line |
 | ⌈C \|G\|^β⌉, β > 0, C large | log₂ log₂ N_k / k → log₂(1 + min(β, 1)) | by hand, below |
-| none | rate 1 | [`rooted-growth.md`](rooted-growth.md) |
+| none | rate 1, and N_(k+1) = N_k^(2 − o(1)), for every history | proved (Lean, `eventually_almost_square`) |
 
-None of the hand proof is in Lean. The audit thread re-derived the version with two
-directions (m = 2 below, which gives the rate for β ≤ 0.618) on 2026-12-26. The extension
-to m directions is newer and **has not been checked independently**. The walks of the step
-lemma are built and checked on small boxes.
+None of the hand proof for β < 1 is in Lean. The audit thread re-derived it on 2026-12-26,
+for two directions and then for m. The walks of the step lemma are built and checked on
+small boxes, and the audit built them again with separate code on boxes with sides of 80
+and more.
+
+**For β ≥ 1 none of this is needed.** A walk has at most |G| steps, so with C ≥ 2 nothing
+is cut, and the uncut rule is covered in every history
+([`rooted-growth.md`](rooted-growth.md), "Each step almost squares").
 
 ![Rate against the exponent of the cut](../figures/ingredients/rate.svg)
 
@@ -121,22 +125,24 @@ the rate is at least the rate at 1, and it is never above 1.
 the m-step Fibonacci numbers: φ₂ = 1.618, φ₃ = 1.839, φ₄ = 1.928, rising to 2. Take any
 ρ < 1 + β and then m with ρ < φ_m. For β ≤ 0.618 two directions are enough.
 
-**Start.** Choose C so large that nothing is cut for as many steps as wanted. Those graphs
-are the usual ones, so by Theorem D they contain large lattices. One more step gives a
-three-dimensional box (the same walk, with a sheet of targets). Then apply the step lemma
-with two directions until there are m + 1 long sides.
+**Start.** Choose C so large, depending on β only, that nothing is cut until the lattices
+of Theorem D are large. One more step gives a three-dimensional box (the same walk, with a
+sheet of targets). Then apply the step lemma with two directions. This alone makes the
+sides grow without bound, at a rate above 1. So for any m, go on until the sides are as
+large as the induction below needs, and only then use m directions. The constant C never
+depends on m.
 
-**Induction.** Let w_k = log₂ of the new side made at step k. From now on the m newest
-directions are the long ones, and the (m+1)th newest is shortened. The sides only grow, so
-the newest is the longest. The lemma gives, for a constant K depending on m and β,
+**Induction.** Let w_k = log₂ of the new side made at step k. Make m + 1 more long sides, and then
+let the m newest be the directions and shorten the (m+1)th newest. The new side is always
+the longest, since it is at least twice the one before or as long as the cut allows. The lemma gives, for a constant K depending on m and β,
 
 - w_k ≥ min(β L_k, w_(k−1) + ⋯ + w_(k−m)) − K, since c_k ≥ C N_k^β;
 - L_(k+1) ≥ L_k + w_k − 3, where L_k = Σ_j log₂(s_j/2) over the sides of the box, so that L_k ≤ log₂ N_k.
 
 Then w_k ≥ A ρ^k for a suitable A. For the second term of the minimum this is
 ρ^(−1) + ⋯ + ρ^(−m) > 1, which says ρ < φ_m. For the first, L_k ≥ Σ_(j<k) (w_j − 3), which
-is about A ρ^k / (ρ − 1), and β/(ρ − 1) > 1. The base cases are uncut steps, and by taking enough of
-them their w are as large as needed. So log₂ log₂ N_k / k is eventually at least log₂ ρ. ∎
+is about A ρ^k / (ρ − 1), and β/(ρ − 1) > 1. The base cases are the last steps with two directions, and by
+taking enough of those their w are as large as needed. So log₂ log₂ N_k / k is eventually at least log₂ ρ. ∎
 
 ## What is open
 
