@@ -17,7 +17,7 @@ G∞ grows.
 | a vertex (u, d) of G∞ has a path of length d+1+2k if d ≥ 8 and some path of length ≥ d+k+1 has u at index d | proved (section 6) |
 | G∞ is the only connected, locally finite graph with a leaf root ℓ that unfolds about ℓ to itself, with ℓ going to the stay leaf | proved |
 
-![G∞ out to depth 8, spring layout](../figures/limit/spring.svg)
+![G∞ out to depth 8, one ring per depth; the orange part is a copy of the ball of radius 7](../figures/limit/rings.svg)
 
 ## 1. The object, without the limit
 
@@ -131,6 +131,8 @@ E(n) looks constant: 15 for odd n and 14 for even n, from n = 9 on.
 
 ![The finite part of G∞ and the gateway, with all path lengths](../figures/limit/seed.svg)
 
+This one is drawn as a tree, not in columns, so that the gateway stands apart.
+
 **Proved.** Remove one vertex of degree 8 at t = 4, the **gateway**. This cuts off 14 vertices:
 13 on the side of ℓ (ℓ included), and the gateway's own stay leaf (the program checks this:
 their components stay inside the ball). Paths to those 14 are confined to a finite graph, so
@@ -242,4 +244,4 @@ length at least **2L − 4**.
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
    about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.
 
-Figures: [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py).
+Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.

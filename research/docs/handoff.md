@@ -32,7 +32,7 @@ The current list of things to try is in `plan.md`.
 - `findings.md` marks "proved" results. Those not marked "Lean" are hand arguments.
 - Some older results in the write-up were not re-run while preparing this repo;
   `make verify` covers only what `src/verify.py` asserts.
-- Figures in `figures/*.png` are the versions shown in the write-up. Some scripts in
+- Figures of the write-up are drawn by `mojo/draw_figures.mojo` (SVG). Some scripts in
   `archive/` now draw newer variants that were never put into the document.
 - Stationary, signature and replay figures use birth arrows, so some point back in time.
 - Deferred by the author: whether definitions go in one section or near first use.
