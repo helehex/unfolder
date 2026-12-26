@@ -25,6 +25,10 @@ reached, so Theorem A needs this.
 `letter_rule_fails`). It is the one file that uses `native_decide`. See
 [`../../docs/gap-free.md`](../../docs/gap-free.md).
 
+`Balls.lean` has `forgets_seed`: after R steps that move the root to the stay leaf, the ball of
+radius R about the root does not depend on the starting graph
+([`../../docs/structure.md`](../../docs/structure.md)).
+
 `Detour.lean` has `detour`: each free neighbour along a path of X adds 2 to the length of a
 path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md).
 
