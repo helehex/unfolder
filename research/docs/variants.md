@@ -37,7 +37,7 @@ Two further switches, both with a root and arrows forgotten:
 | Change | Nodes | Note |
 | --- | --- | --- |
 | no stays, from one vertex | 1, 1, 1, … | nothing can happen |
-| no stays, from one edge | 2, 3, 5, 8, 18, 91 | doubly exponential in every history ([`ingredients.md`](ingredients.md)) |
+| no stays, from one edge | 2, 3, 5, 8, 18, 91 | doubly exponential in every history ([`no-stay.md`](no-stay.md)) |
 | second visit to a vertex allowed (a walk stops at the third) | 1, 3, 18 | a stay counts as a visit |
 | the same, but a stay can only end a walk | 1, 2, 9, 94 | |
 

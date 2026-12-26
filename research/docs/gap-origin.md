@@ -55,6 +55,9 @@ Induction on k. It starts at the single vertex and covers every word over {0, 1}
 root is the origin or the stay leaf on it, at every step. So `Missing` would settle 0^ω,
 01^ω and all their mixtures together, and with them the letter rule on those histories.
 
+Without stays it is the same statement, and there is a counterexample to the version without
+the hypothesis among the graphs of a history ([`no-stay.md`](no-stay.md)).
+
 ## 4. Why the hypothesis on o
 
 Two squares sharing a corner are gap-free from the corner. In the unfolding, (0,2) is

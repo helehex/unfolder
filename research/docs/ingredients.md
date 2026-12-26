@@ -3,13 +3,13 @@
 2026-12-26. Task C, and part of task F, of the [plan](plan.md). This tests the table of
 its section 0 and asks what the four ingredients are.
 
-**The pause only starts things. A memory, a meeting and a way back keep them going**, and
+**The stay only starts things. A memory, a meeting and a way back keep them going**, and
 for the memory and the way back much less than the current rule asks is enough.
 
 | Change | What happens | How it is known |
 | --- | --- | --- |
-| no pause, from one vertex | nothing | proved (by hand, one line) |
-| no pause, from one edge | still doubly exponential, in every history | computer-checked start, then the lemmas of [`rooted-growth.md`](rooted-growth.md) by hand |
+| no stays, from one vertex | nothing | proved (by hand, one line) |
+| no stays, from one edge | still doubly exponential, in every history | Lean ([`no-stay.md`](no-stay.md)) |
 | no memory | G_k infinite from k = 2, nodes are the words 0 = d₁ ≤ … ≤ d_k | by hand; ball bound in Lean |
 | no meeting | every G_k is a tree with (3^(k−1) + 1)/2 nodes, in every history | Lean |
 | no way back | every step at most doubles, in every history | Lean; binomial trees by hand |
@@ -84,29 +84,16 @@ The lower bound needs keeping steps about the origin: about another root a keepi
 sees only what lies below it, and the graph can shrink. Keeping a fraction of the arrows
 *within* one step is a different question, and open.
 
-## 2. No pause
+## 2. No stays
 
 From one vertex nothing happens. From one edge, without stays, the sizes along the origin
 history are 2, 3, 5, 8, 18, 91.
 
-**Every history from one edge is doubly exponential**: G_(10+j) contains L(64x, 32x),
-x = 2^(2^j).
-
-```mermaid
-flowchart LR
-  E["one edge"] -->|"every choice of roots<br/>(computer)"| A["L(8, 4) by G7"]
-  A --> B["L(12, 8) in G8"]
-  B --> C["L(40, 24) in G9"]
-  C --> D["L(128, 64) in G10"]
-  D -->|"squaring lemma"| F["L(64x, 32x), x = 2^(2^j)"]
-```
-
-The first arrow is [`../experiments/no_pause.mojo`](../experiments/no_pause.mojo): it
-follows every history until it has the lattice (22540 pairs of graph and root). Later
-graphs keep it, since without stays U(G, r) still contains a connected G. The other steps
-are facts B to D and Lemma 2 of [`rooted-growth.md`](rooted-growth.md), none of which uses
-a stay. So the pause is needed only to get off a single point. This is not in Lean, and it
-is checked for this seed and this memory only.
+**Every history from one edge is doubly exponential.** So the stay is needed only to get off
+a single point. There are two proofs, both in [`no-stay.md`](no-stay.md): by hand and all in
+Lean from G'_4130 (`theorem_G`), and from G'_10 with a computer-checked start
+([`../experiments/no_stay_start.mojo`](../experiments/no_stay_start.mojo), 22540 pairs of
+graph and root). This is shown for this seed and this memory only.
 
 ## 3. The tame cases
 
@@ -157,7 +144,7 @@ reached. So its size is the sum, over vertices, of the number of lengths.
 
 | Ingredient | What it does to that sum | Without it |
 | --- | --- | --- |
-| pause | gives a lone vertex something to do | the sum stays 1 |
+| stay | gives a lone vertex something to do | the sum stays 1 |
 | memory | makes walks end, so the sum is finite; longer is as good | infinitely many lengths |
 | meeting | keeps vertices few and joined in cycles | the graph is a tree, whose paths are short |
 | way back | gives a vertex many lengths | one length per vertex |
@@ -177,10 +164,10 @@ one. It says nothing about:
 - memories that forbid some self-avoiding paths, except cuts by length
   ([`cuts.md`](cuts.md));
 - forgetting only part of the arrows within a step;
-- no pause with another memory or another seed.
+- no stays with another memory or another seed.
 
 ## Reproduce
 
-From `research/`: `mojo run -I experiments experiments/no_pause.mojo` (a few minutes),
+From `research/`: `mojo run -I experiments experiments/no_stay_start.mojo` (a few minutes),
 `mojo run experiments/rooted_growth.mojo`,
 `mojo run -I mojo -I experiments mojo/draw_ingredients.mojo`, and `lake build` in `lean/`.

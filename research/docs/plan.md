@@ -10,12 +10,12 @@ Status words: **proved** (argument written, by hand unless it says Lean), **chec
 
 *Written 2026-12-26. Parts 0.1 to 0.3 are results. Part 0.4 is interpretation.*
 
-**A pause starts the growth. A memory, a meeting and a way back sustain it: remove any one
+**A stay starts the growth. A memory, a meeting and a way back sustain it: remove any one
 of these three, keep everything else, and the growth becomes completely understood.**
 
 | Role | Ingredient | In the rule | Without it | Known |
 | --- | --- | --- | --- | --- |
-| starts | a **pause** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
+| starts | a **stay** | a walk may stay | from one vertex nothing ever happens; from one edge, still doubly exponential | proved; computer-checked start |
 | sustains | a **memory** | a walk stops at its first repeat | G_k is infinite, but its nodes are 0 = d₁ ≤ d₂ ≤ … ≤ d_k, a lattice of polynomial growth | proved; ball bound in Lean |
 | sustains | a **meeting** | equal (end, length) are one node | every G_k is a tree with (3^(k−1)+1)/2 nodes | proved, Lean |
 | sustains | a **way back** | arrows are forgotten | binomial trees, 2^(k−1) along 0^ω, never more | proved, Lean |
@@ -23,12 +23,12 @@ of these three, keep everything else, and the growth becomes completely understo
 
 ![G4 of the current rule, beside the graphs with one ingredient removed](../figures/plan/ingredients.svg)
 
-"Nothing" is one vertex with no edge and the empty history. The pause is what gets off that
+"Nothing" is one vertex with no edge and the empty history. The stay is what gets off that
 point. It is not needed afterwards: without it, every history from a single edge is still
-doubly exponential ([`ingredients.md`](ingredients.md), section 2). Choosing a root is **not** an ingredient: walks that start
+doubly exponential ([`no-stay.md`](no-stay.md)). Choosing a root is **not** an ingredient: walks that start
 everywhere also give doubly exponential growth.
 
-This shows memory, meeting and way back are each needed *given the others and the pause*. It does not
+This shows memory, meeting and way back are each needed *given the others and the stay*. It does not
 show that no other set of ingredients gives the same. [`ingredients.md`](ingredients.md)
 gives a wider sufficient condition: any memory that admits all self-avoiding paths, and
 arrows forgotten on any positive fraction of the steps, already give doubly exponential
@@ -339,7 +339,7 @@ gap-free theorem or conjecture. Not finding them does not show they are new.
 ## 7. What would be worth showing the world
 
 1. **"A spark and three ingredients."** The table and picture of section 0: one vertex, a
-   pause to start, then a memory, a meeting and a way back; tame without any one of those
+   stay to start, then a memory, a meeting and a way back; tame without any one of those
    three, doubly exponential with them. Task D.
 2. An interactive page: choose a root, watch G_k grow, flip the two switches.
 3. The Lean library as the companion: every picture backed by a checked statement.

@@ -67,6 +67,17 @@ depth 2   2         6
 That is (L+1)(⌊L/2⌋+1) = 8 steps, each one row up or down and at most one column
 to the right.
 
+## Without stays
+
+`NoStay.lean`, written up in [`../../docs/no-stay.md`](../../docs/no-stay.md).
+
+| Lean | statement |
+| --- | --- |
+| `unfoldS`, `growS`, `NoStay` | U'(G), a walk that moves at every step; its histories from one edge |
+| `stay_node_is_leaf` | on a two-coloured graph all that stays add to U(G, r) are leaves |
+| `NoStay.long`, `comb_grows`, `chain_grows`, `lattice_of_chain` | paths, a comb, a chain of squares, L(160, 32) |
+| `theorem_G` | every G'_(4130+j) contains L(80x, 16x), x = 2^(2^j); no search, no `native_decide` |
+
 ## Theorem D: rooted, arrows forgotten, any roots
 
 **For every choice of roots, G_{519+j} contains the lattice L(80x, 16x) with
