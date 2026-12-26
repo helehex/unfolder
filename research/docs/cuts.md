@@ -2,8 +2,9 @@
 
 2026-12-26. Follows section 1.1 of [`ingredients.md`](ingredients.md).
 
-**Walks cut at any fixed power of the size still give doubly exponential growth. Walks cut
-below every power do not.**
+**For every power of the size there is a constant such that walks cut at that multiple of
+the power still give doubly exponential growth. Walks cut below every power do not.** For a
+small constant the question is open.
 
 The rule: a walk goes on only while it is self-avoiding **and** has at most c(G) steps.
 Merge, forget arrows and root at the origin as before. Write G_k for this history,
@@ -17,8 +18,8 @@ N_k = |G_k| and c_k = c(G_k).
 | the same, 0.618 < β ≤ 1 | doubly exponential, rate between log₂ 1.618 and log₂(1 + β) | by hand |
 | none | rate 1 | [`rooted-growth.md`](rooted-growth.md) |
 
-None of the hand proof is in Lean, and nobody has checked it independently. The paths of its
-one new step are checked on small boxes.
+None of the hand proof is in Lean. The audit thread re-derived it independently on 2026-12-26
+and found it sound for C large. The paths of its one new step are checked on small boxes.
 
 ![Rate against the exponent of the cut](../figures/ingredients/rate.svg)
 
@@ -99,7 +100,7 @@ direction is shortened only once.
 two newest are the largest. The lemma gives, for a constant K,
 
 - w_k ≥ min(β L_k, w_(k−1) + w_(k−2)) − K, since c_k ≥ C N_k^β;
-- L_(k+1) ≥ L_k + w_k − 3, where L_k ≤ log₂ N_k is the log of the box's volume.
+- L_(k+1) ≥ L_k + w_k − 3, where L_k = Σ_j log₂(s_j/2) over the sides of the box, so that L_k ≤ log₂ N_k.
 
 Let ρ < min(1 + β, 1.618). Then w_k ≥ A ρ^k for a suitable A. For the second term of the
 minimum this is ρ² < ρ + 1. For the first, L_k ≥ Σ_(j<k) (w_j − 3), which is about
@@ -108,6 +109,9 @@ like Fibonacci numbers. So log₂ log₂ N_k / k is eventually at least log₂ �
 
 ## What is open
 
+- A small constant C. The start needs C so large that nothing is cut until the box exists,
+  and the induction needs c_k ≥ c_(k−1) + 1. Neither is shown for, say, C = 1/100 and β
+  small.
 - The rate for 0.618 < β < 1. It should be log₂(1 + β): a meander through more directions
   would replace 1.618 by numbers approaching 2, but that needs a longer version of Lemma 1.
 - Histories with other roots. The proof uses that the box is within c_(k−1) + 1 of the root.
