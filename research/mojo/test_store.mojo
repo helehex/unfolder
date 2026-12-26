@@ -3,6 +3,7 @@
 Run from research/: mojo run -I mojo mojo/test_store.mojo
 """
 
+from std.subprocess import run
 from std.testing import assert_equal, assert_true, assert_false
 
 from figures.history import history
@@ -66,6 +67,8 @@ def every_history(store: String, roots: List[String], g: Graph, words: List[List
 
 def main() raises:
     var store = String("build/test_store")
+    # Records left by an earlier run would answer for the searches tested here.
+    _ = run("rm -rf " + store)
     var count = 0
     every_history(store, List[String](), Graph(1), [[0]], 4, count)
     print("histories up to G5 checked:", count)
