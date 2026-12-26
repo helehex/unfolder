@@ -296,7 +296,7 @@ For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and �
 
 ![Node 0022 in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
-- **Evidence:** no gaps in any of the 1457 (graph, root) pairs, counted up to symmetry, with graphs G1 to G5 of any history (all paths enumerated). In G6 of 0^ω and of 01^ω, none below length 320 among the lengths up to the longest path found (each has an explicit path).
+- **Evidence:** no gaps in any of the 1457 (graph, root) pairs, counted up to symmetry, with graphs G1 to G5 of any history (all paths enumerated). G6 of 0^ω has none from its origin ([`path-lengths.md`](path-lengths.md)). In G6 of 01^ω, none below length 320 (each length has an explicit path).
 - **Special to this setting:** not every unfolding is gap-free. Unfolding a hexagon leaves a gap.
 - **False:** unfolding does not preserve gap-freeness (the domino), and G6 has gaps from some roots.
 

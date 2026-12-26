@@ -12,7 +12,8 @@ of `localLift_adj` is not formalised.
 What Lean has proved is listed in [findings](../docs/findings.md), sections 1 and 2, and file
 by file in [Unfolding](Unfolding/README.md). Not yet formalised, as far as a search of the
 file names shows:
-1. U(G, r) is two-colourable and depth equals distance from the origin.
+1. Depth equals distance from the origin. (Two-colouring is done for rooted histories:
+   `Rooted.twoColoured`.)
 2. Copy theorem: v -> (v, dist r v) is an embedding when G is two-colourable.
 3. Phi, by induction (functoriality is `Hom.unfold`).
 4. The two-range form of the letter rule, for a D(x) with no gaps.
