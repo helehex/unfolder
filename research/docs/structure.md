@@ -9,11 +9,11 @@ proposal.
 Use the categorical words *initial algebra* and *fixed point* for limits. Do not build
 foundations on category theory beyond that.
 
-- H₀ X: unfold about the root, forget the arrows, take the origin (r,0) as the next root.
+- H₀ X: unfold about the root (edges undirected, as in the current rule), take the origin (r,0) as the next root.
 - H₁ X: the same, but take the stay leaf (r,1).
 
-Both are defined on every rooted graph. A word w ∈ {0,1}* is a history, and
-G⟨0w⟩ = fold H over w, starting from one vertex. So `0^ω` is H₀ forever, `01^ω` is H₁
+Both are defined on every rooted graph. A word w ∈ {0,1}* is a history, the one whose roots
+are the prefixes of 0w, and its last graph is the fold of H over w, starting from one vertex. So `0^ω` is H₀ forever, `01^ω` is H₁
 forever, and `(01)^ω` alternates. Deeper roots are not covered by this form.
 
 ```mermaid
@@ -56,7 +56,7 @@ What follows (by hand from the theorem):
   locally finite graph L(v), with H_a L(v) = L(va). G∞ of [`limit.md`](limit.md) is
   L(…111).
 - **Periodic histories.** For a period p containing a 1, H_p (the letters of p in turn) has
-  **exactly one** fixed point. It is its initial algebra and the limit of G⟨p^n⟩. Every
+  **exactly one** fixed point. It is its initial algebra and the limit of the graphs after p, pp, ppp, …. Every
   fixed point has the same balls by the theorem, is connected because unfoldings are, and
   is locally finite because the balls are finite; König's lemma gives the isomorphism.
 - So `(01)^ω` does not settle to one graph. It settles to **two**, one for odd and one for
