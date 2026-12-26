@@ -122,6 +122,29 @@ The **birth level** is where the signature first becomes non-zero. For example, 
 
 ![G4 of the always-0 history with every edge's signature, arrows read at birth](../figures/signature.png)
 
+**Birth node (proved, for every history):** the longest common prefix x of an edge's two endpoints is the vertex that first made the edge, by staying. If the birth level is j, then x has j−1 digits, so it is a node of G\_{j−1}, and the edge was born in Gj. In the example, `0022 – 0111` shares only `0`, and it descends from `00 – 01`, born when `0` stayed.
+
+Proof, by induction along the history. An edge of U(G, r) is (u,d) – (w,d+1) with w in N[u]. If w = u, it is new, and its labels `ud` and `u(d+1)` share exactly u. If w ≠ u, it lifts the edge u – w of G, and `ud` and `w(d+1)` share exactly what u and w share. So lifting never changes the prefix.
+
+Cutting both endpoints to j digits gives the birth edge itself, (x,d) – (x,d+1), so the labels also say at which depth x stayed. In the tree of labels, where π steps to the parent, x is the lowest common ancestor of the two ends.
+
+```latex
+x = \operatorname{lcp}(a,b), \qquad j = |x|+1, \qquad \{a_1\ldots a_j,\; b_1\ldots b_j\} = \{xd,\; x(d{+}1)\}, \quad d=\min(a_j,b_j)
+```
+
+![G4 of the always-0 history, each edge labelled by its birth node and coloured by the graph it was born in](../figures/birth.svg)
+
+For the stationary history, counted by computer on G5:
+
+| Born in | Birth nodes | Edges of G5 |
+| --- | --- | --- |
+| G2 | `0` | 16 |
+| G3 | `00`, `01` | 6 + 10 = 16 |
+| G4 | `000`, `001`, `011`, `002`, `012` | 2 + 4 + 4 + 6 + 6 = 22 |
+| G5 | the 12 nodes of G4 | 25 |
+
+The rule was also checked by computer against births tracked step by step: every choice of roots up to G5, and G6 of `0^ω` and `01^ω`.
+
 ## 6. Histories
 
 **A history is the sequence of chosen roots, a path through the space of graphs.** G1 is one vertex, and each next graph unfolds Gk about a root rk. The root is a node of Gk, so its label has k digits.
@@ -223,6 +246,7 @@ How fast these grow is open.
 | --- | --- |
 | Every history nests: each graph contains a copy of the one before | proved |
 | Size at least doubles at every step | proved |
+| An edge's birth node is the longest common prefix of its endpoints | proved |
 | A tree with n ≥ 2 vertices and L non-root leaves unfolds to cycle rank L−1, delays at most 2 | proved |
 | A delay of 3 or more needs a cycle in the old graph | proved |
 | Distinct root choices giving G2 … G6: 1, 1, 4, 39, 1412, all different graphs | checked by computer |

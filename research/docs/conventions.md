@@ -29,6 +29,8 @@
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. Thick ring: next root.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
+Colouring edges by the graph they were born in is one option; it takes the place of
+the orange copy edges.
 
 Columns are the vertices of the previous graph, in one of these orders:
 

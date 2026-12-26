@@ -9,6 +9,7 @@
 | delta(v,d) is odd exactly for stays (G two-colourable) | proved |
 | The delay-0 nodes form a copy of G; size at least doubles | proved |
 | A delay of 3 or more needs a cycle | proved |
+| The longest common prefix of an edge's endpoints is the vertex that stayed to make it | proved; checked for all root choices to G5, and G6 of 0^w, 01^w |
 | Tree with n >= 2 vertices and L non-root leaves unfolds to cycle rank L-1 | proved |
 | 01^w converges locally to a locally finite G_inf with U(G_inf, leaf) = G_inf | proved |
 | 0^w: the origin's degree grows without bound | proved |
