@@ -104,5 +104,5 @@ neighbours of one edge in place of building all of G6.
 ## 7. Open
 
 - Does every history keep a gap in every later graph? The copy of G6 in G7 gets new paths.
-- Is every G_k gap-free from its origin?
+- Is every G_k gap-free from its origin? It rests on one statement ([`gap-origin.md`](gap-origin.md)).
 - Which edges of U(G, r) lie on a square? A description would say where gaps can occur.

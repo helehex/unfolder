@@ -2,7 +2,7 @@
 
 `lake build` from `research/lean` (Lean 4.33.0, no Mathlib). No `sorry`; the only
 axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, except in
-`Gap.lean`, which also uses `native_decide`.
+`Gap.lean` and one theorem of `Origin.lean`, which also use `native_decide`.
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,9 @@ origin. With another root and arrows kept, only what lies below that root is
 reached, so Theorem A needs this.
 
 `Gap.lean` disproves the gap-free conjecture (`not_gap_free`, `domino_unfolds_to_a_gap`,
-`letter_rule_fails`). It is the one file that uses `native_decide`. See
+`letter_rule_fails`). It and `Origin.lean`'s `bowtie_unfolds_to_a_gap` use `native_decide`.
+`Origin.lean` reduces gap-freeness from the origin to one statement (`gapFree_of_missing`,
+[`../../docs/gap-origin.md`](../../docs/gap-origin.md)). See
 [`../../docs/gap-free.md`](../../docs/gap-free.md).
 
 `Balls.lean` has `forgets_seed`: after R steps that move the root to the stay leaf, the ball of

@@ -1,7 +1,8 @@
 # Open questions
 
 1. ~~Gap-free conjecture.~~ **False**, first in G6 ([`gap-free.md`](gap-free.md)). Open: is
-   every G_k gap-free from its **origin**?
+   every G_k gap-free from its **origin**? Reduced to one statement about a single step
+   ([`gap-origin.md`](gap-origin.md)).
 2. ~~Does U preserve gap-freeness?~~ **No**: the domino.
 3. How does the longest path l change from a word to its children?
 4. ~~Are the colimits of 0^w along iota and along Phi isomorphic?~~ **No**: only the Phi one has a

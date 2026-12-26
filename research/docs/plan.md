@@ -240,7 +240,7 @@ Task numbers are kept from the first version of this list.
 | Task | Done when |
 | --- | --- |
 | 4. **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
-| 7. **Gap-free from the origin** (0^ω and 01^ω) | a proof, a counterexample or the exact missing statement |
+| 7. **Gap-free from the origin** (0^ω and 01^ω) | **open, reduced** (2026-12-26, [`gap-origin.md`](gap-origin.md)): prove `Missing`, one unfolding step, tested without a counterexample |
 
 ### Ready now, in order of what they would unlock
 

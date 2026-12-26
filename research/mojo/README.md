@@ -18,6 +18,7 @@ Tested with Mojo 1.3.0.
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
 | `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
+| `draw_origin.mojo` | figures of `docs/gap-origin.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
@@ -54,7 +55,7 @@ Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, sinc
 runs out of room.
 
 `make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
-`draw_notes.mojo`, `draw_shortcut.mojo` and `draw_ingredients.mojo`.
+`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo` and `draw_ingredients.mojo`.
 
 Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
 name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.
