@@ -208,7 +208,7 @@ flowchart TD
   [gap-free counterexample](gap-free.md). The last one uses
   `native_decide`, so it also trusts the Lean compiler.
 - **Checked only:** gap-free for all (graph, root) pairs with graph G1…G5, longest paths
-  0, 1, 2, 7, 24, ≥352, the two symmetry conjectures, recovery of (G, r).
+  0, 1, 2, 7, 24, 493 (G6 now certified), the two symmetry conjectures, recovery of (G, r).
 - **Assumed:** no proved result rests on gap-freeness. Only the three-number description of
   a node's children needs it, and that now holds root by root: false for some roots, open
   from the origin. It matters for *describing and computing* the rooted world, not for its
@@ -239,7 +239,7 @@ Task numbers are kept from the first version of this list.
 
 | Task | Done when |
 | --- | --- |
-| 4. **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
+| 4. **Fast path-length engine in Mojo.** D(v) on G6 of 0^w settled or its open lengths listed; matches the Python oracle | **done** (2026-12-26, [`path-lengths.md`](path-lengths.md)): longest path 493, no gaps, 9 lengths open, G7 to within 16 nodes |
 | 7. **Gap-free from the origin** (0^ω and 01^ω) | **open, reduced** (2026-12-26, [`gap-origin.md`](gap-origin.md)): prove `Missing`, one unfolding step, tested without a counterexample |
 
 ### Ready now, in order of what they would unlock

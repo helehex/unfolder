@@ -85,7 +85,9 @@ flowchart LR
 | Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
 | (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked |
-| No gaps from the origin of G6 of 0^w and 01^w below length 320 | randomised; unfilled means not found, not absent |
+| G6 of 0^w from its origin: D(v) has no gaps at any node; exact at 1180 of 1189 nodes; longest path 493 ([`path-lengths.md`](path-lengths.md)) | paths saved; upper bounds by integer certificates |
+| G7 of 0^w has 566,182 to 566,198 nodes | same |
+| No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
@@ -95,7 +97,7 @@ the origin ([`no-stay.md`](no-stay.md)).
 
 Longest path from the root in G1..G6:
 
-- 0^w: 0, 1, 2, 7, 24, >= 352 (`search/witness.c`; a longer path is being verified)
+- 0^w: 0, 1, 2, 7, 24, 493 ([`path-lengths.md`](path-lengths.md))
 - 01^w: 0, 1, 3, 7, 17, >= 141
 - (01)^w, G1..G5: 0, 1, 2, 8, 23
 

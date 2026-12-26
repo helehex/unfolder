@@ -313,7 +313,7 @@ For 01^ω the root of the next unfolding is the stay leaf on the origin. Words s
 
 ### Where the difficulty goes
 
-The deepest letter in Gk+1 is 1 plus the longest path in Gk (proved). The longest paths in G1 … G6 are 0, 1, 2, 7, 24 and at least 352 (a longer path is being verified). So the rule is short, but its numbers are longest-path lengths, which we have no shortcut for. G7 therefore has depth at least 353, and at least 191,000 living nodes.
+The deepest letter in Gk+1 is 1 plus the longest path in Gk (proved). The longest paths in G1 … G6 are 0, 1, 2, 7, 24 and 493 ([path lengths](path-lengths.md)). So the rule is short, but its numbers are longest-path lengths, which we have no shortcut for. G7 therefore has depth 494 and about 566,000 nodes, about 283,000 of them living.
 
 For 01^ω the longest paths from the root in G1 … G6 are 0, 1, 3, 7, 17 and at least 141.
 
