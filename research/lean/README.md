@@ -1,4 +1,11 @@
-# Lean targets (no code yet)
+# Lean
+
+`Symmetry.lean` (Lean 4.33.0, core only, no `sorry`): automorphisms of (G, r) lift to
+U(G, r), and a lift can be applied to one side of a wall of fixed nodes. It works with
+an abstract adjacency relation; the step from "one orbit of pieces" to the hypotheses
+of `localLift_adj` is not formalised.
+
+## Targets
 
 Suggested order:
 1. Definitions: reflexive neighbourhood, path, lasso, U(G, r) by

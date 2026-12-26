@@ -24,7 +24,16 @@
 | (U, pi) is a copointed endofunctor, not a comonad | proved |
 | Phi (prepend a letter) is a root-keeping isometric embedding for 0^w, 01^w | proved by induction; checked to G5 |
 | Endless words along pi form a Cantor set | short argument |
-| Twin swaps (new or inherited) generate the root-fixing automorphisms of G_2..G_5 of 0^w | checked |
+| Twin swaps (new or inherited) generate the root-fixing automorphisms of G_2..G_5 of 0^w | checked; extended below |
+
+## Symmetries (two-colourable G, automorphisms fixing the root)
+| Result | Status |
+| --- | --- |
+| Automorphisms of (G, r) lift to U(G, r) | proved; Lean |
+| Local lifts: the lift applied to one orbit of pieces of U cut at the fixed nodes | proved; core lemma in Lean |
+| Twin swaps and local lifts generate Aut U | conjectured; checked for all 1457 history pairs, all 490089 labelled rooted graphs up to 7 vertices, 100000 random graphs on 8 to 12 |
+| Every automorphism of U preserves the copy of G | conjectured; same checks. False with odd cycles |
+| Twin swaps alone, with lifts, are not enough | checked; smallest case U(square, r) |
 
 ## Path lengths
 | Result | Status |
