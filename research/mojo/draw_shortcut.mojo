@@ -65,7 +65,7 @@ def reduction() raises:
     s.circle(x0 + 52.0 * 5, y0 + 46.0 * 5, 11, ORANGE, 2.0)
     s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 4, "(t', 6) is a node", 12, BLUE, "start")
     s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 20, "iff K has a Hamiltonian path", 12, BLUE, "start")
-    s.text(x0 - 20, y0 + 46.0 * 6 + 40, "arrows: birth direction (depth increases)", 12, INK, "start")
+    s.text(x0 - 20, y0 + 46.0 * 6 + 40, "arrows: the direction of the lifted path", 12, INK, "start")
     save(s, "figures/shortcut/reduction.svg", 940, 430)
 
 

@@ -159,7 +159,23 @@ def binomial(n: Int, k: Int) -> Int:
     return r
 
 
+def one_edge() -> Graph:
+    """Two joined vertices, the smallest start that needs no pause."""
+    var g = Graph()
+    g.succ = [[1], [0]]
+    g.depth = [0, 0]
+    g.column = [0, 1]
+    g.words = [[0], [1]]
+    return g^
+
+
 def check() raises:
+    var no_pause: List[Int] = [2, 3, 5, 8, 18, 91]
+    var h = one_edge()
+    for k in range(1, 6):
+        h = unfold(h, 0, NO_STAY)
+        if len(h.depth) != no_pause[k]:
+            raise Error("no pause, from one edge: wrong size")
     var current = sizes(ALL, 4)
     if current[3] != 12 or current[4] != 59:
         raise Error("current rule: wrong sizes")
@@ -232,41 +248,60 @@ def draw_graph(mut s: Scene, g: Graph, x0: Float64, y0: Float64, dx: Float64, ke
         s.circle(x[v], y[v], 5.0, ORANGE if earlier[v] > 1 else INK, 2.8 if v == 0 else 1.2)
 
 
+def heading(mut s: Scene, cx: Float64, y: Float64, title: String, shown: String):
+    s.text(cx, y, title, 14, INK, "middle", True)
+    s.text(cx, y + 18, shown, 12)
+
+
 def draw() raises:
     var s = Scene()
-    s.text(20, 26, "Take away one ingredient and the growth is tame", 16, INK, "start", True)
+    s.text(20, 26, "A pause starts the growth; three ingredients sustain it", 16, INK, "start", True)
 
-    var titles: List[String] = ["all four", "no stays", "arrows kept", "no merging", "no self-avoidance"]
-    var growth: List[String] = [
-        "doubly exponential",
-        "nothing happens",
-        "2^(k−1)",
-        "(3^(k−1)+1)/2, trees",
-        "infinite, but a lattice",
-    ]
-    var shown: List[String] = ["G4: 12 nodes", "G4: 1 node", "G4: 8 nodes", "G4: 14 nodes", "G3, first 5 depths"]
-    var centre: List[Float64] = [100.0, 262.0, 390.0, 590.0, 815.0]
-    var spread: List[Float64] = [34.0, 30.0, 30.0, 44.0, 0.0]
-    for p in range(5):
-        s.text(centre[p], 60, titles[p], 14, INK, "middle", True)
-        s.text(centre[p], 78, shown[p], 12)
-        s.text(centre[p], 340, growth[p], 13, ORANGE if p == 0 else INK)
-    for mode in range(4):
-        var g = Graph()
-        for _ in range(3):
-            g = unfold(g, 0, mode)
-        draw_graph(s, g, centre[mode], 104, spread[mode], mode == KEPT)
+    # What starts it.
+    s.text(20, 56, "To start: a pause, or else an edge", 13, ORANGE, "start", True)
+    var top: List[Float64] = [120.0, 350.0, 580.0]
+    heading(s, top[0], 80, "the current rule", "G4 from a vertex: 12 nodes")
+    heading(s, top[1], 80, "no pause, from a vertex", "G4: 1 node")
+    heading(s, top[2], 80, "no pause, from an edge", "G4: 8 nodes")
+    var current = Graph()
+    var alone = Graph()
+    var edge = one_edge()
+    for _ in range(3):
+        current = unfold(current, 0, ALL)
+        alone = unfold(alone, 0, NO_STAY)
+        edge = unfold(edge, 0, NO_STAY)
+    draw_graph(s, current, top[0], 122, 34, False)
+    draw_graph(s, alone, top[1], 122, 34, False)
+    draw_graph(s, edge, top[2], 122, 40, False)
+    s.text(top[0], 356, "doubly exponential", 13, ORANGE)
+    s.text(top[1], 356, "nothing happens", 13)
+    s.text(top[2], 356, "still doubly exponential", 13, ORANGE)
+    s.text(top[2], 374, "2, 3, 5, 8, 18, 91, ...", 12)
+
+    # What keeps it going: remove one and it is tame.
+    s.line(20, 396, 680, 396, INK, 0.8, "", 0.45)
+    s.text(20, 420, "To sustain: a way back, a meeting and a memory", 13, ORANGE, "start", True)
+    heading(s, top[0], 444, "no way back", "arrows kept, G4: 8 nodes")
+    heading(s, top[1], 444, "no meeting", "no merging, G4: 14 nodes")
+    heading(s, top[2], 444, "no memory", "G3, first 5 depths")
+    var kept = Graph()
+    var tree = Graph()
+    for _ in range(3):
+        kept = unfold(kept, 0, KEPT)
+        tree = unfold(tree, 0, NO_MERGE)
+    draw_graph(s, kept, top[0], 486, 34, True)
+    draw_graph(s, tree, top[1], 486, 44, False)
 
     # All walks: G3 is {(d2, d3) : d2 <= d3}; an edge changes d3 by one, d2 by at most one.
-    var x0 = centre[4] - 64.0
+    var x0 = top[2] - 64.0
     for a in range(5):
         for b in range(a, 5):
             for c in range(a - 1, a + 2):
                 if c >= 0 and b + 1 < 5 and c <= b + 1:
                     var xa = x0 + 32.0 * Float64(a)
-                    var ya = 104.0 + 48.0 * Float64(b)
+                    var ya = 486.0 + 52.0 * Float64(b)
                     var xc = x0 + 32.0 * Float64(c)
-                    var yc = 104.0 + 48.0 * Float64(b + 1)
+                    var yc = 486.0 + 52.0 * Float64(b + 1)
                     # The word (0, c, b+1) is born before (0, a, b) when c < a.
                     if c < a:
                         s.edge(xc, yc, xa, ya, 5.0, INK, 1.0, 6.0)
@@ -274,11 +309,14 @@ def draw() raises:
                         s.edge(xa, ya, xc, yc, 5.0, INK, 1.0, 6.0)
     for a in range(5):
         for b in range(a, 5):
-            s.circle(x0 + 32.0 * Float64(a), 104.0 + 48.0 * Float64(b), 5.0, INK, 2.8 if b == 0 else 1.2)
+            s.circle(x0 + 32.0 * Float64(a), 486.0 + 52.0 * Float64(b), 5.0, INK, 2.8 if b == 0 else 1.2)
+    s.text(top[0], 722, "at most doubles", 13)
+    s.text(top[1], 722, "trees of (3^(k−1)+1)/2", 13)
+    s.text(top[2], 722, "infinite, but a lattice", 13)
 
-    s.text(20, 368, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
-    s.text(20, 385, "Arrows are birth arrows, except where arrows are kept: there they are the edges. The last panel goes on without end.", 12, INK, "start")
-    save(s, "figures/plan/ingredients.svg", 900, 396)
+    s.text(20, 756, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
+    s.text(20, 773, "Arrows are birth arrows, except where arrows are kept: there they are the edges. See docs/ingredients.md.", 12, INK, "start")
+    save(s, "figures/plan/ingredients.svg", 700, 788)
 
 
 def main() raises:

@@ -177,7 +177,7 @@
 <g fill="rgb(17.64679%, 64.312744%, 30.587769%)" fill-opacity="1">
 <use xlink:href="#glyph-1-0" x="469.555" y="286.797"/>
 </g>
-<path fill="none" stroke-width="3.50003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 57 -40 C 57 -33.925781 52.074219 -29 46 -29 C 39.925781 -29 35 -33.925781 35 -40 C 35 -46.074219 39.925781 -51 46 -51 C 52.074219 -51 57 -46.074219 57 -40 Z M 57 -40 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
+<path fill="none" stroke-width="3.50003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 57.800781 -40 C 57.800781 -33.484375 52.515625 -28.199219 46 -28.199219 C 39.484375 -28.199219 34.199219 -33.484375 34.199219 -40 C 34.199219 -46.515625 39.484375 -51.800781 46 -51.800781 C 52.515625 -51.800781 57.800781 -46.515625 57.800781 -40 Z M 57.800781 -40 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
 <g fill="rgb(51.763916%, 54.116821%, 57.647705%)" fill-opacity="1">
 <use xlink:href="#glyph-2-0" x="36.548" y="43.1"/>
 <use xlink:href="#glyph-2-0" x="41.274" y="43.1"/>
@@ -312,7 +312,7 @@
 <use xlink:href="#glyph-3-5" x="427.875" y="411.995"/>
 <use xlink:href="#glyph-3-8" x="437.989" y="411.995"/>
 </g>
-<path fill="none" stroke-width="3.50003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 536 -408 C 536 -403.582031 532.417969 -400 528 -400 C 523.582031 -400 520 -403.582031 520 -408 C 520 -412.417969 523.582031 -416 528 -416 C 532.417969 -416 536 -412.417969 536 -408 Z M 536 -408 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
+<path fill="none" stroke-width="3.50003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 536.800781 -408 C 536.800781 -403.140625 532.859375 -399.199219 528 -399.199219 C 523.140625 -399.199219 519.199219 -403.140625 519.199219 -408 C 519.199219 -412.859375 523.140625 -416.800781 528 -416.800781 C 532.859375 -416.800781 536.800781 -412.859375 536.800781 -408 Z M 536.800781 -408 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
 <g fill="rgb(51.763916%, 54.116821%, 57.647705%)" fill-opacity="1">
 <use xlink:href="#glyph-3-3" x="542.193" y="411.995"/>
 <use xlink:href="#glyph-3-9" x="549.421" y="411.995"/>

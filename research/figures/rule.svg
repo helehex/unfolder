@@ -300,7 +300,7 @@
 <g fill="rgb(17.64679%, 64.312744%, 30.587769%)" fill-opacity="1">
 <use xlink:href="#glyph-1-3" x="56.749" y="95.999"/>
 </g>
-<path fill="none" stroke-width="3.00003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 126 -52 C 126 -43.164062 118.835938 -36 110 -36 C 101.164062 -36 94 -43.164062 94 -52 C 94 -60.835938 101.164062 -68 110 -68 C 118.835938 -68 126 -60.835938 126 -52 Z M 126 -52 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
+<path fill="none" stroke-width="3.00003" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(51.763916%, 54.116821%, 57.647705%)" stroke-opacity="1" stroke-miterlimit="10" d="M 126.5 -52 C 126.5 -42.886719 119.113281 -35.5 110 -35.5 C 100.886719 -35.5 93.5 -42.886719 93.5 -52 C 93.5 -61.113281 100.886719 -68.5 110 -68.5 C 119.113281 -68.5 126.5 -61.113281 126.5 -52 Z M 126.5 -52 " transform="matrix(1, 0, 0, -1, 0, 0)"/>
 <g fill="rgb(51.763916%, 54.116821%, 57.647705%)" fill-opacity="1">
 <use xlink:href="#glyph-0-11" x="163.761" y="161.998"/>
 <use xlink:href="#glyph-0-1" x="172.101" y="161.998"/>

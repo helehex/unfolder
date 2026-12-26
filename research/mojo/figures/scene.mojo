@@ -94,7 +94,9 @@ struct Scene(Movable):
         width: Float64 = 1.2,
         dash: String = "",
     ):
-        self._add(CIRCLE, x, y, r, 0, color, width, 0, dash)
+        # A thick ring grows outwards, so that it does not cover the name.
+        var out = max(0.0, width - 2.0) / 2
+        self._add(CIRCLE, x, y, r + out, 0, color, width, 0, dash)
 
     def path(
         mut self,

@@ -261,22 +261,22 @@ def space_and_gallery() raises:
     step_arrow(s, mid, 40, 66)
     thumb(s, h[1], mid, 80, 26, 30, 7, INK, 6)
     step_arrow(s, mid, 123, 148)
-    thumb(s, g3, mid - 13, 162, 26, 34, 6, INK, 6)
-    var p3 = Layout(mid - 13, 162, 26, 34, 6)
+    thumb(s, g3, mid - 13, 162, 26, 40, 6, INK, 6)
+    var p3 = Layout(mid - 13, 162, 26, 40, 6)
     for r in range(g3.size()):
-        s.circle(p3.x(g3, r), p3.y(g3, r), 11, colors[kind_of[r]], 2.2)
+        s.circle(p3.x(g3, r), p3.y(g3, r), 10, colors[kind_of[r]], 2.2)
     for k in range(1, 4):
         s.text(30, [0.0, 68.0, 200.0, 360.0][k], "G" + String(k + 1), 15)
     s.text(30, 34, "G1", 15)
     for i in range(len(kinds)):
         ref g = kinds[i]
         var cx = 150 + 210 * f(i)
-        s.edge(mid + 30 * (f(i) - 1.5), 250, cx, 310, 4, colors[i], 1.6, 9)
+        s.edge(mid + 30 * (f(i) - 1.5), 256, cx, 310, 4, colors[i], 1.6, 9)
         thumb(s, g, cx - 13.0 * f(g.width() - 1), 322, 26, 46, 4, colors[i], 6)
-        s.text(cx, 510, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
-        s.text(cx, 528, String(len(fives[i])) + " new G5", 13, colors[i])
-    s.text(450, 556, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
-    save(s, "figures/space.svg", 900, 570)
+        s.text(cx, 540, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
+        s.text(cx, 558, String(len(fives[i])) + " new G5", 13, colors[i])
+    s.text(450, 586, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
+    save(s, "figures/space.svg", 900, 600)
 
     var t = Scene()
     var y = 58.0
@@ -819,7 +819,7 @@ def letter_rule() raises:
         var c = BLUE if even else ORANGE
         s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
         s.circle(180, y, NODE, c, 2)
-        s.label(180, y, "0022" + String(d), NODE, c)
+        s.text(162, y + 4, "0022" + String(d), 13, c, "end")
     s.text(200, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
     s.text(200, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
     save(s, "figures/letter_rule.svg", 420, 420)

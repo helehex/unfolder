@@ -53,7 +53,8 @@ runs out of room.
 `make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo` and `draw_ingredients.mojo`.
 
-Large graphs get small nodes, and a node is then named by its column heading and depth.
+Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
+name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.
 Rows are tall enough that no edge passes through a node it does not join: every edge joins
 neighbouring depths, so with columns dx apart and nodes kept clear by c, an edge across s
 columns needs rows at least c s dx / sqrt(dx² − c²) apart. `--size` and `--scale` override
