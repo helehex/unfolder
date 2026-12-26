@@ -21,7 +21,7 @@
 - N[v]: closed neighbourhood. G°: G with a loop at each vertex.
 - pi(v, d) = v (projecting along depth); iota(v) = (v, dist(r, v)).
 - D(v): set of path lengths from the current root to v; l = max D(v);
-  e = dist(r, v); M = 1 + max l over living neighbours.
+  e = dist(r, v); M = 1 + max l over all neighbours.
 - Histories as words: 0^w (stationary), 01^w, (01)^w.
 - delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
 

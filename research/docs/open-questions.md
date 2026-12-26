@@ -1,7 +1,7 @@
 # Open questions
 
-1. **Gap-free conjecture.** In every graph of every history, are the path lengths
-   from any node to any node's vertex of the form {e, e+2, ..., l}? The exhaustive
+1. **Gap-free conjecture.** In every graph of every history, from every root r, are
+   the path lengths from r to each vertex of the form {e, e+2, ..., l}? The exhaustive
    check used all roots of G1..G5.
 2. Does U preserve gap-freeness for connected two-colourable graphs?
 3. How does the longest path l change from a word to its children?

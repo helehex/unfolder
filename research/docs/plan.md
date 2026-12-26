@@ -41,9 +41,12 @@ flowchart LR
 
 Every arrow is an inclusion, step by step. **Monotonicity (proved):** if every arrow of G is
 an arrow of H and every starting vertex of G is one of H, then U(G) is inside U(H), because
-every path of G is a path of H. So the current rule satisfies 2^(k−1) ≤ |G_k|.
+every path of G is a path of H. So along 0^ω the current rule satisfies 2^(k−1) ≤ |G_k|. The bound
+holds in every history for a second reason: from any root, (v, dist) and (v, dist+1) are both
+nodes, so each step at least doubles the size.
 
-**Theorem A (rooted, arrows kept; proved).** Every G_k is a binomial tree.
+**Theorem A (rooted, arrows kept; proved).** If the next root is the origin each time, every
+G_k is a binomial tree.
 Proof. Suppose every directed path from the root to v has the same length δ(v). Then
 D(v) = {δ(v)}, so U(G) is a copy of G with one new leaf (the stay) under each vertex. This
 graph again has the property. Start from one vertex. ∎
@@ -104,7 +107,7 @@ flowchart TD
   Def --> P1["parity, copy, doubling<br/>proved"]
   Def --> P2["birth node, projection<br/>proved"]
   Def --> P3["limit of 01^w<br/>proved"]
-  Def --> P4["lifts of symmetries<br/>proved, Lean (branch awaiting merge)"]
+  Def --> P4["lifts of symmetries<br/>proved, Lean"]
   Def --> K["gap-free<br/>checked to G5, conjectured"]
   K --> LR["letter rule: children from (e, l, M)<br/>proved if gap-free"]
   LR --> Gr["grammar: recursion for l<br/>idea"]
@@ -113,8 +116,8 @@ flowchart TD
   P4 --> S
 ```
 
-- **Proved:** everything in `findings.md` marked so, and Theorems A to C. Only the symmetry
-  lifts are formalised.
+- **Proved:** everything in `findings.md` marked so, and Theorems A to C. Formalised in Lean:
+  monotonicity, Theorems A to C with the growth corollary, and the symmetry lifts.
 - **Checked only:** gap-free (all (graph, root) pairs with graph G1…G5; G6 partly),
   longest paths 0, 1, 2, 7, 24, ≥357, the two symmetry conjectures, recovery of (G, r).
 - **Assumed:** gap-free, only where the letter rule is used. No other proved result needs

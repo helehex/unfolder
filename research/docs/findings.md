@@ -7,7 +7,8 @@
 | --- | --- |
 | Each G_k is two-colourable by depth; a node's distance from the origin is its depth | proved |
 | delta(v,d) is odd exactly for stays (G two-colourable) | proved |
-| The delay-0 nodes form a copy of G; size at least doubles | proved |
+| The delay-0 nodes form a copy of G (G two-colourable) | proved |
+| Size at least doubles at every step, for every root: (v, dist) and (v, dist+1) are both nodes | proved |
 | A delay of 3 or more needs a cycle | proved |
 | The longest common prefix of an edge's endpoints is the vertex that stayed to make it | proved; checked for all root choices to G5, and G6 of 0^w, 01^w |
 | Tree with n >= 2 vertices and L non-root leaves unfolds to cycle rank L-1 | proved |
@@ -21,10 +22,19 @@
 | Edges of U: (u,d)-(w,d+1) iff d in D(u), w in N[u] | proved |
 | P + L = delta_r + z(I+A)P | proved; node set checked to G5 |
 | U is a functor on root-keeping embeddings, not on all homomorphisms | proved |
-| (U, pi) is a copointed endofunctor, not a comonad | proved |
-| Phi (prepend a letter) is a root-keeping isometric embedding for 0^w, 01^w | proved by induction; checked to G5 |
+| (U, pi) is a copointed endofunctor | proved |
+| U(pi) is undefined, so the comonad law U(pi) o delta = id cannot be stated | by example (path lengths at G4 of 0^w) |
+| Phi (prepend a letter) is a root-keeping embedding that keeps distances from the root, for 0^w, 01^w | proved by induction |
+| Phi keeps all pairwise distances (is isometric) | checked to G5 only |
 | Endless words along pi form a Cantor set | short argument |
 | Twin swaps (new or inherited) generate the root-fixing automorphisms of G_2..G_5 of 0^w | checked; extended below |
+
+## Variants and growth (`plan.md`, `variants.md`)
+| Result | Status |
+| --- | --- |
+| Monotonicity: more arrows or starts give a larger U | proved; Lean |
+| Arrows kept: rooted gives binomial trees (0^w), rootless gives Catalan numbers | proved; Lean |
+| Rootless, arrows forgotten: a path of length L gives one of length (L+1)(floor(L/2)+1); growth is doubly exponential | proved; Lean |
 
 ## Symmetries (two-colourable G, automorphisms fixing the root)
 | Result | Status |

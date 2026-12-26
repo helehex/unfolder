@@ -105,5 +105,5 @@ def main():
     run(Rule("rootless, directed", True, True, True, 1), point, 8)
     run(Rule("rootless, undirected", False, True, True, 1), point, 3)
     run(Rule("no stays, from a point", False, False, False, 1), point, 5)
-    run(Rule("no stays, from an edge", False, False, False, 1), edge, 4)
+    run(Rule("no stays, from an edge", False, False, False, 1), edge, 5)
     run(Rule("stop at the second repeat of a vertex", False, False, True, 2), point, 3)

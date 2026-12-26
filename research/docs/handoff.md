@@ -20,13 +20,16 @@ Write-up with diagrams: https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt . Stat
 yet agreed.
 
 ## Suggested next steps
-1. Prove or refute the gap-free conjecture (`open-questions.md`, 1). Much rests on it.
+1. Prove or refute the gap-free conjecture (`open-questions.md`, 1). The letter rule, and any
+   way of building G7 from longest paths alone, rest on it; the other proved results do not.
 2. Find how the longest path l changes from a word to its children.
-3. Start the Mojo library with fast unfolding and path-length search (`../mojo-plan.md`).
-4. Formalise the basics in Lean (`../lean/README.md`).
+3. Add fast path-length search to the Mojo library (`../mojo/`, `../mojo-plan.md`).
+4. Formalise more of the basics in Lean (`../lean/README.md`).
+
+The current list of things to try is in `plan.md`.
 
 ## Loose ends
-- `findings.md` marks "proved" results. They are hand arguments, none formalised.
+- `findings.md` marks "proved" results. Those not marked "Lean" are hand arguments.
 - Some older results in the write-up were not re-run while preparing this repo;
   `make verify` covers only what `src/verify.py` asserts.
 - Figures in `figures/*.png` are the versions shown in the write-up. Some scripts in

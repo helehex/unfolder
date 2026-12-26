@@ -213,7 +213,7 @@ A node of Gk is at level k. A cause is always at an earlier level, or at the sam
 
 ## 9. The limit of 01^ω
 
-**The history `01^ω` settles to a limit around its moving origin (proved).** The new root is a dead end hanging off the old origin. A walk of R+1 steps from it therefore gets no farther than R from the old origin. So radius R+1 of the next graph depends only on radius R of this one, and each step fixes one more radius.
+**The history `01^ω` settles to a limit around its moving origin (proved).** The new root is a dead end hanging off the old origin. A walk of R+1 steps from it therefore gets no farther than R from the old origin. So radius R+1 of the next graph, with its new root marked, depends only on radius R of this one with its root marked, and each step fixes one more radius.
 
 ![The always-1 history from G2 to G6. The settled part is orange.](../figures/settle.png)
 
@@ -229,7 +229,7 @@ G_\infty &\cong U(G_\infty, \ell)
 
 - **Convergence (proved):** this is convergence in the local topology of rooted graphs, where two graphs are close when they agree on a large ball.
 - **Locally finite (proved):** every ball of G∞ is a ball of some finite Gk. The degrees are unbounded (proved): a copy node has all the neighbours its vertex had, plus its stay, and G∞ contains a copy of itself (below). Within radius 10, excluding the boundary, the largest degree is 43.
-- **Fixed point (proved):** unfolding G∞ about ℓ gives G∞ back, because both have the same ball of every radius.
+- **Fixed point (proved):** unfolding G∞ about ℓ gives G∞ back, because both are locally finite and have the same ball of every radius.
 - **Self-similar (proved):** so by the copy theorem G∞ contains a copy of itself, with ℓ at the copy’s origin and the old origin one depth later. Projecting along depth also maps G∞ onto itself.
 
 The number of nodes at each depth, checked by computer:
@@ -303,9 +303,9 @@ The equation relates paths to lassos. It does not by itself say which walks are 
 
 ### The letter rule
 
-For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. **Gap-free conjecture:** D(x) = {e, e+2, …, ℓ}. Let M be 1 plus the largest ℓ among the living neighbours of x.
+For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. It is never empty, because a shortest path reaches x. **Gap-free conjecture:** D(x) = {e, e+2, …, ℓ}. Let M be 1 plus the largest ℓ among the neighbours of x.
 
-**Then (proved from the conjecture)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. The second range is empty if x is dead. Proof: the second range is D(x) shifted by one. The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e.
+**Then (proved from the conjecture)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. Proof: the second range is D(x) shifted by one (walks that end by staying). The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e. At the root, d = 0 is the node itself.
 
 ![Node 0022 in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
@@ -368,7 +368,7 @@ include
 
 - U acts on embeddings that keep the root. It does not extend to all graph homomorphisms.
 - π commutes with those embeddings. ι does so when they also preserve distances.
-- (U, π) is a copointed endofunctor, not a comonad.
+- (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph below allows.
 - The tree of walks alone never creates a cycle when iterated. Every cycle comes from gluing.
 - For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; whether they are isomorphic is open. An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
 
