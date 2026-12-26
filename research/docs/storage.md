@@ -71,11 +71,12 @@ flowchart LR
 | --- | --- | --- |
 | nothing | 0 | search again, every time |
 | **D per step** (chosen) | 14 exact records up to the G6s: 2.3 KB | linear rebuild |
-| every graph | grows with G_(k+1): over 565,829 nodes at G7 of 0^ω | a read |
+| every graph | grows with G_(k+1): at least 566,182 nodes at G7 of 0^ω | a read |
 
 Up to G6 a search takes milliseconds, so the store gains little there. It matters for D on
 G6, which the plain search here does not finish: 300 million path extensions (4 s) give only
-8,245 ≤ |G7| ≤ 1,385,261 for 0^ω. A better engine can `save` its sets into the same records.
+8,245 ≤ |G7| ≤ 1,385,261 for 0^ω. The path-length engine saved better sets for that step into the store
+([`path-lengths.md`](path-lengths.md)): G7 has 566,182 to 566,198 nodes.
 
 ## Limits
 
