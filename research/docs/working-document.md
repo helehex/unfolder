@@ -349,9 +349,9 @@ Purple: image of Φ. Thick ring: the root used for the next unfolding.
 
 ### Where the difficulty goes
 
-The deepest letter in Gk+1 is 1 plus the longest path in Gk (proved). The longest paths in G1 … G6 are 0, 1, 2, 7, 24 and at least 357. So the rule is short, but its numbers are longest-path lengths, which we have no shortcut for. G7 therefore has depth at least 358, and at least 191,000 living nodes.
+The deepest letter in Gk+1 is 1 plus the longest path in Gk (proved). The longest paths in G1 … G6 are 0, 1, 2, 7, 24 and at least 352 (a longer path is being verified). So the rule is short, but its numbers are longest-path lengths, which we have no shortcut for. G7 therefore has depth at least 353, and at least 191,000 living nodes.
 
-For 01^ω the longest paths from the root in G1 … G6 are 0, 1, 3, 7, 17 and at least 137.
+For 01^ω the longest paths from the root in G1 … G6 are 0, 1, 3, 7, 17 and at least 141.
 
 ### Functorial facts
 
