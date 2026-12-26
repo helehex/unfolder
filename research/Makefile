@@ -30,6 +30,14 @@ figures:
 draw:
 	mojo run -I mojo mojo/draw.mojo $(H)
 
+# D on G6 of 0^w: rebuild every length from the saved paths, then check the
+# table of bounds (about 5 minutes; needs Mojo and networkx)
+lengths:
+	@mkdir -p build
+	gzip -dc witnesses/g6-stationary-ends.paths.gz > build/g6-ends.paths
+	mojo run -I mojo mojo/search_g6.mojo 60 0 5 build/g6-found.txt witnesses/*.txt build/g6-ends.paths
+	$(PY) lengths/table.py build/g6-found.txt
+
 check-docs:
 	mojo run mojo/check_docs.mojo
 
@@ -37,5 +45,6 @@ check: check-docs
 	mojo run -I mojo mojo/test_unfolding.mojo
 	mojo run -I mojo mojo/test_store.mojo
 	mojo run -I mojo mojo/test_figures.mojo
+	mojo run -I mojo mojo/test_lengths.mojo
 
-.PHONY: check check-docs verify gapfree witness figures draw
+.PHONY: check check-docs verify gapfree witness figures draw lengths

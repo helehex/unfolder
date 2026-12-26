@@ -5,7 +5,11 @@ Lower bounds come from the saved paths, each checked here against the reference
 unfolding. Upper bounds come from the certificates of upper.py. Outside the
 main block both are carried along the only way in: D(v) = D(c) + D_B(c, v).
 
-Usage, from research/: python3 lengths/table.py
+Usage, from research/: python3 lengths/table.py [FOUND]
+
+FOUND is the output of mojo/search_g6.mojo. With it, also check that every
+length from dist(v) to the lower bound was found, so that D(v) has no hole
+below it (`make lengths` does both steps).
 """
 import gzip
 import json
@@ -71,6 +75,13 @@ with open("lengths/g6-stationary.txt", "w") as f:
     f.write("# D(v) holds dist(v), dist(v)+2, ..., lower; nothing above upper.\n")
     for v in numbered:
         f.write(f"{v} {lower[v]} {upper[v]}\n")
+
+if len(sys.argv) > 1:
+    with open(sys.argv[1]) as f:
+        found = {a[0]: set(map(int, a[1:])) for a in map(str.split, f)}
+    missing = sum(len(set(range(dist[v], lower[v] + 1, 2)) - found[v]) for v in G)
+    assert not missing, f"{missing} lengths below the lower bounds were not found"
+    print("every length up to the lower bounds is witnessed")
 
 top = max(lower.values()), max(upper.values())
 print("longest path: at least", top[0], "at most", top[1])
