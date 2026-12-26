@@ -106,7 +106,7 @@ So all but the two nodes nearest the origin have ℓ(v) within 4 of the maximum.
 gaps there. In G4 there is no such concentration (ℓ from 0 to 7, ℓ_max = 7), so this is a
 fact about G5 only. G6 is out of reach of the present search.
 
-**Conjecture W (window).** From some k on, for every node v of G_k with e(v) ≥ 2 in 0^ω,
+**Question W (window), not an expectation.** The evidence is one graph (G5) of one history (0^ω), and G4 of the same history does not show it. It also relies on D having no gaps from the origin, which is open ([`gap-free.md`](gap-free.md), section 7). Does it hold that, from some k on, for every node v of G_k with e(v) ≥ 2 in 0^ω,
 ℓ(v) ≥ ℓ_max − c for a constant c, and D(v) is gap-free.
 
 **Consequence of W with gap-freeness, by hand.** The children of x are
@@ -126,7 +126,7 @@ exponential size and is not known to be computable fast. It does say where to lo
 | --- | --- |
 | roots as input | formalised (section 0); upper bound proved; hardness **not** shown. Blocks: the induced copy (Fact 1), D only grows along it, forgetting, and size mismatch |
 | explicit unfoldings | no reduction, no algorithm. Lead: gap-free unfoldings are solid, and solid grid graphs are easy |
-| easy vertices | observation in G5 only, Conjecture W, and what follows from it |
+| easy vertices | observation in G5 only, Question W, and what follows from it |
 
 Next, in order of value: ℓ_max for G6 by the merged-state search ([`structure.md`](structure.md)
 section 4), which tests W; a proof of the induced-subgraph claim for solid layered graphs or a
