@@ -6,12 +6,12 @@ from `layout.mojo`, and the result is a Scene that `render.save` writes out.
 
 from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.history import Step
-from figures.layout import Positions, columns, lex_order, span_order, spring
+from figures.layout import Positions, columns, lex_order, span_order, spring, max_span, row_height
 from figures.labels import Labeller
 
 comptime WIDEST_ROW = 1500.0
-comptime NAMED_UP_TO = 64
-"""Graphs larger than this have no node names unless asked."""
+comptime LARGE_UP_TO = 24
+"""Larger graphs get small nodes, named by their column and depth."""
 
 
 struct Style(Copyable, Movable):
@@ -22,7 +22,11 @@ struct Style(Copyable, Movable):
     var labels: String
     """Edge labels: none, birth (the node that made the edge) or signature."""
     var names: String
-    """Node names: auto, on or off."""
+    """Node names inside large nodes: auto, on or off."""
+    var size: String
+    """Node size: auto, large or small."""
+    var scale: Float64
+    """Stretches the spacing."""
     var dead: Bool
     var arrows: Bool
     var first: Int
@@ -35,6 +39,8 @@ struct Style(Copyable, Movable):
         self.colour = "copy"
         self.labels = "none"
         self.names = "auto"
+        self.size = "auto"
+        self.scale = 1.0
         self.dead = False
         self.arrows = True
         self.first = 1
@@ -83,18 +89,26 @@ def edge_label(g: Step, e: Int, kind: String) -> String:
     return out
 
 
-def _place(g: Step, style: Style, dx: Float64, dy: Float64) -> Positions:
-    if style.order == "spring":
-        return spring(g, dx * 1.2, dx - 4)
+def column_name(g: Step, v: Int) -> String:
+    """The vertex of the previous graph that v lies over."""
+    var out = String("")
+    for i in range(len(g.words[v]) - 1):
+        if i > 0 and g.height() > 10:
+            out += "."
+        out += String(g.words[v][i])
+    return out
+
+
+def ranks(g: Step, order: String) -> List[Int]:
+    """rank[c]: the place of column c."""
+    if order == "lex":
+        return lex_order(g)
+    if order == "span":
+        return span_order(g)
     var rank = List[Int]()
-    if style.order == "lex":
-        rank = lex_order(g)
-    elif style.order == "span":
-        rank = span_order(g)
-    else:
-        for c in range(g.width()):
-            rank.append(c)
-    return columns(g, rank, dx, dy)
+    for c in range(g.width()):
+        rank.append(c)
+    return rank^
 
 
 def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Picture:
@@ -112,32 +126,63 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
     var any_root = False
     var any_dead = False
     var born_to = 1
+    var any_headed = False
 
     for k in range(style.first - 1, len(h)):
         ref g = h[k]
-        var named = style.names == "on" or (style.names == "auto" and g.size() <= NAMED_UP_TO)
+        var small = style.size == "small" or (style.size == "auto" and g.size() > LARGE_UP_TO)
+        var named = style.names == "on" or (style.names == "auto" and not small)
         var letters = 0
+        for v in range(g.size()):
+            letters = max(letters, display_name(g, v).byte_length())
+        var r: Float64
+        var dx: Float64
+        var dy: Float64
         if named:
-            for v in range(g.size()):
-                letters = max(letters, display_name(g, v).byte_length())
-        var r = max(12.0, 3.6 * Float64(letters) + 4) if named else (9.0 if spread else 5.0)
-        var dx = 2 * r + (14.0 if named else 12.0)
-        var dy = 2 * r + 40
+            r = max(12.0, 3.6 * Float64(letters) + 4)
+            dx = 2 * r + 14
+            dy = 2 * r + 40
+        else:
+            r = 8.0 if spread else 4.0
+            # Room for the column headings, which are one letter shorter.
+            dx = max(34.0, 7.0 * Float64(letters - 1) + 12)
+            dy = 56.0
         if style.labels != "none":
             dx += 26 + 6 * Float64(k)
             dy += 36
-        var p = _place(g, style, dx, dy)
+        dx *= style.scale
+        dy *= style.scale
+
+        var headed = small and not named and not spread and k > 0
+        var p: Positions
+        if spread:
+            p = spring(g, dx * 1.2, max(dx - 4, 3 * r))
+        else:
+            var rank = ranks(g, style.order)
+            dy = max(dy, row_height(max_span(g, rank), dx, r + 3))
+            p = columns(g, rank, dx, dy)
+        any_headed = any_headed or headed
 
         var title = "G" + String(k + 1) + ": " + String(g.size()) + " node" + ("s" if g.size() != 1 else "")
         title += ", " + String(len(g.tail)) + " edge" + ("s" if len(g.tail) != 1 else "")
         var title_width = 7.2 * Float64(title.byte_length())
-        var wide = max(p.width + 2 * r, title_width)
+        var margin = 26.0 if headed else 0.0
+        var wide = max(p.width + 2 * r + 2 * margin + (dx if headed else 0.0), title_width)
         if x > left and x + wide > WIDEST_ROW:
             x = left
             top = row_bottom + 44
         var ox = x + wide / 2 - p.width / 2
         var oy = top + 30 + r
         s.text(x + wide / 2, top + 6, title, 14)
+        if headed:
+            oy += 22
+            var done = List[Bool](length=g.width(), fill=False)
+            for v in range(g.size()):
+                if not done[g.column[v]]:
+                    done[g.column[v]] = True
+                    s.text(ox + p.x[v], oy - 22, column_name(g, v), 12)
+            for d in range(g.height()):
+                s.text(ox - 22, oy + dy * Float64(d) + 4, String(d), 12, INK, "end")
 
         var labels = Labeller()
         for e in range(len(g.tail)):
@@ -156,7 +201,7 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
                 colour = born_colour(born)
                 width = 1.8
                 born_to = max(born_to, born)
-            var arrow = (9.0 if named else 7.0) if style.arrows else 0.0
+            var arrow = (9.0 if named else 6.0) if style.arrows else 0.0
             if style.labels == "none":
                 s.edge(labels.x1[e], labels.y1[e], labels.x2[e], labels.y2[e], r, colour, width, arrow)
             else:
@@ -173,10 +218,19 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
             found = found or is_root
             any_root = any_root or is_root
             var colour = String(PURPLE) if dead else String(INK)
-            s.circle(vx, vy, r, colour, 3.5 if is_root else (1.6 if dead else 1.2), "4 3" if dead else "")
+            var dash = String("")
+            if dead:
+                dash = "4 3" if named else "2.5 2"
+            var ring = 1.6 if dead else 1.2
+            if is_root and named:
+                ring = 3.5
+            s.circle(vx, vy, r, colour, ring, dash)
+            if is_root and not named:
+                s.circle(vx, vy, r + 4, INK, 2.5)
             if named:
                 s.text(vx, vy + 4, display_name(g, v), 12)
             elif spread:
+                # No columns to read the depth from.
                 s.text(vx, vy + 4, String(g.depth[v]), 12)
         if not found:
             raise Error("no node " + next_root + " in G" + String(k + 1))
@@ -195,6 +249,8 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
         notes.append("columns: vertices of the previous graph, reordered to shorten edges (not canonical)")
     else:
         notes.append("spring layout, not canonical; the last letter of a name (or the number) is the depth")
+    if any_headed:
+        notes.append("small nodes: a node's name is its column heading followed by its depth (left)")
     if style.arrows:
         notes.append("arrows: birth arrows, along which the first coordinate that differs increases")
     if style.labels == "birth":

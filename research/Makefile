@@ -21,6 +21,8 @@ witness: build/witness
 figures:
 	mojo run -I mojo mojo/draw_figures.mojo
 	mojo run -I mojo mojo/draw_picture.mojo
+	mojo run -I mojo mojo/draw_notes.mojo
+	mojo run -I mojo mojo/draw_shortcut.mojo
 
 # Draw a history: make draw H="0 00 011 0110"
 draw:

@@ -89,6 +89,46 @@ def columns(g: Step, rank: List[Int], dx: Float64, dy: Float64) -> Positions:
     return Positions(x^, y^, dx * Float64(g.width() - 1), dy * Float64(g.height() - 1))
 
 
+def max_span(g: Step, rank: List[Int]) -> Int:
+    """The most columns any edge crosses."""
+    var most = 0
+    for e in range(len(g.tail)):
+        most = max(most, abs(rank[g.column[g.tail[e]]] - rank[g.column[g.head[e]]]))
+    return most
+
+
+def row_height(span: Int, dx: Float64, clear: Float64) -> Float64:
+    """The least row height at which no edge passes within `clear` of a node it
+    does not join.
+
+    Every edge joins neighbouring depths, so only the other nodes of its two
+    rows can be near it, and the nearest is one column (dx) from an end. An edge
+    over s columns passes that node at distance dx h / sqrt(s^2 dx^2 + h^2),
+    which is at least `clear` when h >= clear s dx / sqrt(dx^2 - clear^2).
+    """
+    return clear * Float64(span) * dx / sqrt(dx * dx - clear * clear)
+
+
+def grazes(g: Step, p: Positions, clear: Float64) -> Int:
+    """The number of (edge, node) pairs closer than `clear` though not joined."""
+    var total = 0
+    for e in range(len(g.tail)):
+        var a = g.tail[e]
+        var b = g.head[e]
+        var ex = p.x[b] - p.x[a]
+        var ey = p.y[b] - p.y[a]
+        for v in range(g.size()):
+            if v == a or v == b:
+                continue
+            var t = ((p.x[v] - p.x[a]) * ex + (p.y[v] - p.y[a]) * ey) / (ex * ex + ey * ey)
+            t = max(0.0, min(1.0, t))
+            var ux = p.x[a] + t * ex - p.x[v]
+            var uy = p.y[a] + t * ey - p.y[v]
+            if ux * ux + uy * uy < clear * clear - 0.001:
+                total += 1
+    return total
+
+
 def spring(g: Step, length: Float64, apart: Float64, rounds: Int = 600) -> Positions:
     """Fruchterman-Reingold from a fixed start, so a graph always lands the same way."""
     var n = g.size()

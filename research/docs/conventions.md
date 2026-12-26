@@ -45,6 +45,11 @@ Colex is the default. A drawing that uses another order says so.
 A spring (force-directed) layout is another option. It has no columns and is not
 canonical, so say so on the drawing and show depth by number or colour.
 
+Arrows are birth arrows: the edges of this rule are undirected and depth already runs
+down, so an arrow shows which way the edge was born. Use arrows for anything else (the
+order of travel along a path, causes, a directed rule) only for a reason, and say it on the
+drawing. A graph that is not from a history has no birth order, so its edges are plain.
+
 Draw arrows unless there is a reason not to. A figure that departs from a convention
 says why on the drawing or in its caption. Figures are TikZ written by Mojo: `mojo/draw.mojo` draws any history, and
 `mojo/draw_figures.mojo` the figures of the notes (see `mojo/README.md`). The general

@@ -4,7 +4,7 @@ Run: mojo run -I mojo mojo/test_figures.mojo
 """
 
 from figures.history import history
-from figures.layout import lex_order, span_order, span, spring
+from figures.layout import lex_order, span_order, span, spring, max_span, row_height, columns, grazes
 from figures.scene import segments
 from figures.tikz import escape
 from figures.draw_history import Style, draw_history
@@ -31,6 +31,15 @@ def main() raises:
         for c in seen:
             check(c, "an order is a permutation of the columns")
     check(span(g, span_order(g)) <= span(g, colex), "span order is no longer than colex")
+
+    # Rows as tall as `row_height` says keep every edge off the other nodes.
+    for k in range(1, len(h)):
+        for rank in [lex_order(h[k]), span_order(h[k])]:
+            var dy = row_height(max_span(h[k], rank), 34.0, 7.0)
+            var q = columns(h[k], rank, 34.0, max(dy, 1.0))
+            check(grazes(h[k], q, 7.0) == 0, "no edge passes through another node")
+    var rank = lex_order(g)
+    check(grazes(g, columns(g, rank, 34.0, 12.0), 7.0) > 0, "with flat rows some do")
 
     var p = spring(g, 40.0, 20.0)
     check(len(p.x) == g.size() and p.width > 0, "spring places every node")

@@ -34,8 +34,6 @@ G∞ is one. ∎
 It is the same kind of definition as an infinite word fixed by a substitution: the rule is a
 contraction, and the object is its fixed point.
 
-![G∞ out to depth 6; the orange edges are a copy of G∞ one depth down](../figures/limit/ball.svg)
-
 ## 2. Terms
 
 Shell n is the set of nodes at distance n from the origin.
