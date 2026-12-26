@@ -304,9 +304,9 @@ The equation relates paths to lassos. It does not by itself say which walks are 
 
 ### The letter rule
 
-For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. It is never empty, because a shortest path reaches x. **Gap-free conjecture:** D(x) = {e, e+2, …, ℓ}. Let M be 1 plus the largest ℓ among the neighbours of x.
+For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and ℓ the largest. It is never empty, because a shortest path reaches x. **Gap-free:** D(x) = {e, e+2, …, ℓ}. This was conjectured for every graph and root; it is **false** in general from G6 on ([`gap-free.md`](gap-free.md)), and open for D measured from the origin. Let M be 1 plus the largest ℓ among the neighbours of x.
 
-**Then (proved from the conjecture)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. Proof: the second range is D(x) shifted by one (walks that end by staying). The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e. At the root, d = 0 is the node itself.
+**If D is gap-free, then (proved)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. Proof: the second range is D(x) shifted by one (walks that end by staying). The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e. At the root, d = 0 is the node itself.
 
 ![Node 0022 in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
@@ -323,7 +323,7 @@ Each circle d is the node 0022d in G5.
 
 - **Evidence:** no gaps in any of the 1457 (graph, root) pairs with graphs G1 to G5 of any history (all paths enumerated). In G6 of 0^ω and of 01^ω, none below length 320 among the lengths up to the longest path found (each has an explicit path).
 - **Special to this setting:** not every unfolding is gap-free. Unfolding a hexagon leaves a gap.
-- **Stronger guess:** unfolding preserves gap-freeness for connected two-colourable graphs. No counterexample in 2649 random tests on graphs of at most 8 vertices.
+- **False:** unfolding does not preserve gap-freeness (the domino), and G6 has gaps from some roots.
 
 ### Moving origin
 
@@ -388,6 +388,7 @@ include
 - [ ] Exactly which histories have a replay?
 - [ ] Which histories settle?
 - [ ] What survives if the stopping pattern changes (second repeat, no stays)?
-- [ ] Is every graph in every history gap-free from every node?
+- [x] Is every graph in every history gap-free from every node? No, from G6 on.
+- [ ] Is every graph of every history gap-free from its origin?
 - [ ] For 0^ω, are the colimits along ι and Φ isomorphic?
 - [ ] How does ℓ change from a word to its children?
