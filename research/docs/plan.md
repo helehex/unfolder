@@ -146,7 +146,7 @@ Candidates, from most to least within reach.
 
 | # | Task | Done when |
 | --- | --- | --- |
-| 1 | **Rooted growth theorem.** Conjecture: ℓ_{k+1} ≥ ℓ_k²/3 (data 1, 2, 7, 24, 357 agrees). Start from the snake; the difficulty is that a rooted path guarantees only one depth per vertex | proof of any super-exponential lower bound, or a named obstruction. Fallback: ℓ_{k+1} ≥ (2+c) ℓ_k |
+| 1 | ~~Rooted growth theorem.~~ **Done:** every history is doubly exponential, see [rooted-growth.md](rooted-growth.md) (hand proof, computer-checked starting case, not in Lean). The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open | |
 | 2 | **Lean core.** Define U for digraphs with a start set; prove monotonicity and Theorems A, B, C | **done** 2026-12-26, [`../lean/Unfolding/`](../lean/Unfolding/): no `sorry`. A needs the next root to be the origin (history 0^ω) |
 | 3 | **Gap-free: attack it.** Exhaustive test that U preserves gap-freeness on all connected bipartite graphs up to 10 or 11 vertices; in parallel look for a detour-by-2 lemma using the diamond rule | counterexample, or checked scope stated and a proof or the exact missing lemma |
 | 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |

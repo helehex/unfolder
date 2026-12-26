@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 240" width="650" font-family="system-ui, sans-serif" font-size="14" fill="none">
+<circle cx="40" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="40" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>0</tspan></text>
+<line x1="47.0" y1="120.0" x2="75.0" y2="120.0" stroke="#d2691e" stroke-width="2" opacity="1"/>
+<circle cx="82" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="82" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>1</tspan></text>
+<line x1="89.0" y1="120.0" x2="117.0" y2="120.0" stroke="#d2691e" stroke-width="2" opacity="1"/>
+<circle cx="124" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="124" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>2</tspan></text>
+<line x1="131.0" y1="120.0" x2="159.0" y2="120.0" stroke="#d2691e" stroke-width="2" opacity="1"/>
+<circle cx="166" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="166" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>3</tspan></text>
+<line x1="173.0" y1="120.0" x2="201.0" y2="120.0" stroke="#d2691e" stroke-width="2" opacity="1"/>
+<circle cx="208" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="208" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>4</tspan></text>
+<line x1="215.0" y1="120.0" x2="243.0" y2="120.0" stroke="#d2691e" stroke-width="2" opacity="1"/>
+<circle cx="250" cy="120" r="7" stroke="#d2691e" stroke-width="1.8"/>
+<text x="250" y="148" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>5</tspan></text>
+<text x="145" y="90" fill="#848a93" text-anchor="middle">a path in G</text>
+<text x="145" y="184" fill="#848a93" text-anchor="middle">each q has paths from the root</text>
+<text x="145" y="202" fill="#848a93" text-anchor="middle">of all lengths a … a+H−1</text>
+<text x="145" y="220" fill="#848a93" text-anchor="middle">(of its own parity)</text>
+<line x1="335.6" y1="54.2" x2="370.4" y2="79.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="330" cy="50" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="335.6" y1="122.2" x2="370.4" y2="147.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="335.6" y1="113.8" x2="370.4" y2="88.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="330" cy="118" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="335.6" y1="181.8" x2="370.4" y2="156.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="330" cy="186" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="381.6" y1="88.2" x2="416.4" y2="113.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="381.6" y1="79.8" x2="416.4" y2="54.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="376" cy="84" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="381.6" y1="156.2" x2="416.4" y2="181.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="381.6" y1="147.8" x2="416.4" y2="122.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="376" cy="152" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="427.6" y1="54.2" x2="462.4" y2="79.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="422" cy="50" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="427.6" y1="122.2" x2="462.4" y2="147.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="427.6" y1="113.8" x2="462.4" y2="88.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="422" cy="118" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="427.6" y1="181.8" x2="462.4" y2="156.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="422" cy="186" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="473.6" y1="88.2" x2="508.4" y2="113.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="473.6" y1="79.8" x2="508.4" y2="54.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="468" cy="84" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="473.6" y1="156.2" x2="508.4" y2="181.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="473.6" y1="147.8" x2="508.4" y2="122.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="468" cy="152" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="519.6" y1="54.2" x2="554.4" y2="79.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="514" cy="50" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="519.6" y1="122.2" x2="554.4" y2="147.8" stroke="#848a93" stroke-width="1" opacity="1"/>
+<line x1="519.6" y1="113.8" x2="554.4" y2="88.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="514" cy="118" r="7" stroke="#848a93" stroke-width="1"/>
+<line x1="519.6" y1="181.8" x2="554.4" y2="156.2" stroke="#848a93" stroke-width="1" opacity="1"/>
+<circle cx="514" cy="186" r="7" stroke="#848a93" stroke-width="1"/>
+<circle cx="560" cy="84" r="7" stroke="#848a93" stroke-width="1"/>
+<circle cx="560" cy="152" r="7" stroke="#848a93" stroke-width="1"/>
+<text x="330" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>0</tspan></text>
+<text x="376" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>1</tspan></text>
+<text x="422" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>2</tspan></text>
+<text x="468" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>3</tspan></text>
+<text x="514" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>4</tspan></text>
+<text x="560" y="25" fill="#d2691e" text-anchor="middle">q<tspan font-size='10' dy='3'>5</tspan></text>
+<text x="600" y="55" fill="#848a93" text-anchor="start">a</text>
+<text x="600" y="89" fill="#848a93" text-anchor="start">a+1</text>
+<text x="600" y="123" fill="#848a93" text-anchor="start">a+2</text>
+<text x="600" y="157" fill="#848a93" text-anchor="start">a+3</text>
+<text x="600" y="191" fill="#848a93" text-anchor="start">a+4</text>
+<text x="445.0" y="215" fill="#848a93" text-anchor="middle">L(5, 4) inside U(G, r): column = i, row = depth</text>
+</svg>
