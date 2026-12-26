@@ -9,20 +9,23 @@ G∞ grows.
 
 | Statement | Status |
 | --- | --- |
-| a(n), the number of nodes at depth n, is κ·2ⁿ·(1 + O(2^(−n/2))) with 0.401 < κ < 0.41082. So the growth rate is exactly 2 | proved below |
+| a(n), the number of nodes at depth n, is κ·2ⁿ·(1 + O(2^(−n/2))) with 0.401 < κ ≤ 631/1536 = 0.410807…. So the growth rate is exactly 2 | proved below; the bounds on κ use computed terms |
 | Detour lemma, the step everything rests on | proved, Lean ([`Detour.lean`](../lean/Unfolding/Detour.lean)) |
-| a(n) = a(0) + … + a(n−1) − 15 + [n even], that is a(n) = 2·a(n−1) + (−1)ⁿ, for n ≥ 11 | ≤ proved; equality **conjectured**, checked to n = 16 |
-| G∞ is the only connected, locally finite graph with a leaf root that unfolds to itself | proved |
+| a(n) = a(0) + … + a(n−1) − 15 + [n even] for n ≥ 9 | ≤ proved; equality **conjectured**, checked to n = 16 |
+| so a(n) = 2·a(n−1) + (−1)ⁿ for n ≥ 10 | **conjectured** (the ≤ above does not give an inequality here), checked to n = 16 |
+| G∞ is the only connected, locally finite graph with a leaf root ℓ that unfolds about ℓ to itself, with ℓ going to the stay leaf | proved |
 
 ![G∞ out to depth 8, spring layout](../figures/limit/spring.svg)
 
 ## 1. The object, without the limit
 
 G∞ is **the fixed point of unfolding**: the only connected, locally finite graph X with a leaf
-ℓ such that U(X, ℓ) ≅ X with ℓ going to the stay leaf. Proof. A walk of R steps from the new
-root (ℓ, 0) makes R − 1 steps from the neighbour o of ℓ after its first, so the ball of radius
-R of U(X, ℓ) about (ℓ, 0) is determined by the ball of radius R − 1 of X about o. By
-induction on R, any two fixed points have the same balls. G∞ is one. ∎
+ℓ such that U(X, ℓ) ≅ X with ℓ going to the stay leaf. Proof. A walk of R steps from ℓ first
+goes to its neighbour o, then makes R − 1 steps from there. So the ball of radius R of
+U(X, ℓ) about its origin (ℓ, 0), with the new root (ℓ, 1) marked, is determined by the ball of
+radius R − 1 of X about o, with ℓ marked. By induction on R, any two fixed points have the
+same balls. They are locally finite and connected, so by König's lemma they are isomorphic.
+G∞ is one. ∎
 
 It is the same kind of definition as an infinite word fixed by a substitution: the rule is a
 contraction, and the object is its fixed point.
@@ -112,8 +115,9 @@ S(n+1) = 2·S(n) − E(n), so x(n+1) = x(n) − E(n)/2^(n+1). The corrections ar
 so x(n) falls to a limit κ with x(n) − κ = O(2^(−n/2)), and
 a(n)/2ⁿ = x(n) − E(n)/2ⁿ → κ.
 
-For the constant: E(n) ≥ 14 (next section) and the computed x(16) = 26937/65536 give
-κ ≤ 26923/65536 < 0.41082. Summing S(h)/2^(n+1) over n ≥ 16, with the computed S(h) and then
+For the constant: κ = x(16) − Σ_{n≥16} E(n)/2^(n+1), and x(16) = 26937/65536 is computed.
+E(n) ≥ 14 + [n odd] (next section), so the sum is at least 43/(3·2^16), and κ ≤ 631/1536.
+Equality holds exactly when the conjecture of the next section does. In the other direction, summing S(h)/2^(n+1) over n ≥ 16, with the computed S(h) and then
 S(h) ≤ 0.425·2^h, gives κ > 0.401. ∎
 
 So growth is exponential with rate exactly 2, the largest possible for any shell sequence
@@ -121,13 +125,14 @@ obeying a(n) ≤ S(n).
 
 ## 6. What is missing from a shell: a finite seed and a gateway
 
-E(n) looks constant: 15 for odd n and 14 for even n, from n = 11 on.
+E(n) looks constant: 15 for odd n and 14 for even n, from n = 9 on.
 
 ![The finite part of G∞ and the gateway, with all path lengths](../figures/limit/seed.svg)
 
-**Proved.** One vertex of degree 8 at t = 4, the **gateway**, separates 14 vertices from the
-rest (the program checks this: their component stays inside the ball). Paths to those 14 are
-confined to a finite graph, so their lengths are bounded and they have no node in far shells.
+**Proved.** Remove one vertex of degree 8 at t = 4, the **gateway**. This cuts off 14 vertices:
+13 on the side of ℓ (ℓ included), and the gateway's own stay leaf (the program checks this:
+their components stay inside the ball). Paths to those 14 are confined to a finite graph, so
+their lengths are bounded and they have no node in far shells.
 The gateway's own paths have lengths 4 and 6 only. Its neighbours beyond have odd t, so walks
 that come back to it end at even depth. Hence
 
@@ -138,7 +143,7 @@ t, t+2, t+4, …. Then equality holds, a(n) = 2·a(n−1) + (−1)ⁿ, and
 
 a(n) = (631·2^(n−9) + (−1)ⁿ) / 3, κ = 631/1536 = 0.410807….
 
-Evidence: equality for n = 11 … 16; and a randomised search in the ball of radius 13 (a
+Evidence: equality for n = 9 … 16; and a randomised search in the ball of radius 13 (a
 throwaway script, not kept) found, for every such vertex with t ≤ 8, paths of every length of
 the right parity below 200.
 
