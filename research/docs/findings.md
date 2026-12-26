@@ -37,6 +37,8 @@
 | Rootless, arrows forgotten: a path of length L gives one of length (L+1)(floor(L/2)+1); growth is doubly exponential | proved; Lean |
 | Theorem D: the current rule, every history: G_k contains L(80x, 16x), x = 2^(2^(k-519)) | proved; Lean |
 | Theorem D from k >= 9: L(64x, 32x), x = 2^(2^(k-9)) | hand lemmas, start checked by computer (twice, separate code) |
+| Walks never stopping: G_k has nodes 0 = d_1 <= ... <= d_k, polynomial growth (`plan.md` 0.1) | proved by hand |
+| No merging: every G_k is a tree with (3^(k-1)+1)/2 nodes, for every history (`plan.md` 0.1) | proved by hand |
 
 ## Symmetries (two-colourable G, automorphisms fixing the root)
 | Result | Status |
