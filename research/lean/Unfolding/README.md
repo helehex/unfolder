@@ -105,6 +105,7 @@ flowchart LR
 | `lemma2` | from L(M, H) with M ≥ 3H + 8n + 8m to L(2mH, K) with K ≤ 2nH − 4n − 4m, for any root |
 | `starting_lattice` | every G_519 contains L(160, 32) |
 | `theorem_D` | Theorem D |
+| `slow_le`, `eventually_almost_square` | every history: log |G_{k+1}| / log |G_k| → 2 (`Rate.lean`) |
 
 ### The starting case by hand
 

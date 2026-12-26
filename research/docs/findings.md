@@ -25,6 +25,7 @@ flowchart LR
 | Automorphisms of (G, r) lift to U(G, r); the core of local lifts | `edge_lift`, `localLift_adj` | the step from orbits of pieces is by hand |
 | Detour lemma: each free neighbour along a path adds 2 | `detour` | [`limit.md`](limit.md) |
 | U-turn lemma: two paths that stay apart give a long path down one and up the other | `uturn` | [`limit.md`](limit.md) |
+| Current rule, every history: \|G_(k+1)\| = \|G_k\|^(2 - o(1)) | `eventually_almost_square`, `slow_le` | [`rooted-growth.md`](rooted-growth.md) |
 | Any memory that admits all self-avoiding paths: every history is at least doubly exponential | `theorem_E`, `Remembered.grows` | [`ingredients.md`](ingredients.md) |
 | Arrows forgotten on m steps (keeping steps about the origin): G_k contains the lattice of the m-th step | `theorem_F` | [`ingredients.md`](ingredients.md) |
 | No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
@@ -67,7 +68,7 @@ flowchart LR
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
-| Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b <= 0.618, the rest not yet checked ([`cuts.md`](cuts.md)) |
+| Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
 | Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
 | Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
