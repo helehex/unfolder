@@ -98,7 +98,7 @@ below 0.17 with them (each graph counted by its own index k). Both are upper bou
 Among all 4580 pairs (G'_5, root), 44 have a gap. None of the 260 earlier pairs does. With
 stays every root of every G5 is gap-free.
 
-The smallest example ends at the origin of G'_5:
+One of the smallest examples ends at the origin of G'_5:
 
 ![H = G'4 with the ringed root unfolds to G'5, where one node is reached in 4 and 8 steps from the origin but not 6](../figures/no-stay/gap.svg)
 
