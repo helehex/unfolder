@@ -20,6 +20,9 @@ flowchart TD
 origin. With another root and arrows kept, only what lies below that root is
 reached, so Theorem A needs this.
 
+`Detour.lean` has `detour`: each free neighbour along a path of X adds 2 to the length of a
+path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md).
+
 ## The snake of Theorem C
 
 Columns are the vertices v₀ … v_L of the path, rows are depths 0 … ⌊L/2⌋+1.
