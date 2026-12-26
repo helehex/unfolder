@@ -19,6 +19,8 @@ figures/history/0-00-011-0110.svg with its TikZ in figures/tex/history/.
     --no-arrows
     --next NODE                     outline the next root of the last graph
     --from K                        draw from G K on
+    --store DIR                     where computed length sets are kept (default
+                                    store; "" recomputes everything)
     --out figures/name.svg
     --png                           also write a transparent PNG beside the PDF
 """
@@ -45,6 +47,7 @@ def main() raises:
     var roots = List[String]()
     var out = String("")
     var png = False
+    var store = String("store")
     var i = 1
     while i < len(args):
         var a = String(args[i])
@@ -79,6 +82,8 @@ def main() raises:
                 style.next_root = v
             elif a == "--from":
                 style.first = Int(v)
+            elif a == "--store":
+                store = v
             elif a == "--out":
                 out = v
             else:
@@ -87,7 +92,7 @@ def main() raises:
     if len(roots) == 0:
         raise Error("name the root of each step, for example: 0 00 011 0110")
 
-    var h = history(roots)
+    var h = history(roots, store)
     var picture = draw_history(h, roots, style)
     if out == "":
         var name = String("")
