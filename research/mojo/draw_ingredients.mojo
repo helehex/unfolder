@@ -338,7 +338,7 @@ def rate_figure() raises:
     s.line(px(split), py(phi), px(1.0), py(phi), INK, 1.4, "4 3")
     s.circle(px(1.0), py(1.0), 4.0, ORANGE, 2.0)
     s.text(px(1.0) + 10, py(1.0) + 4, "no cut", 12, ORANGE, "start")
-    s.text(px(0.30), py(0.55), "log2(1 + b), proved", 12, ORANGE, "end")
+    s.text(px(0.30), py(0.55), "log2(1 + b), by hand", 12, ORANGE, "end")
     s.text(px(0.81), py(0.60), "between these", 12)
     save(s, "figures/ingredients/rate.svg", 600, 342)
 
