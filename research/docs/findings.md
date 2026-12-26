@@ -32,6 +32,8 @@ flowchart LR
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
 | The origin of an unfolding is never split | `origin_unsplit` | [`gap-origin.md`](gap-origin.md) |
 | `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
+| Without stays, every history from one edge has L(80x, 16x), x = 2^(2^j), in G'_(4130+j) | `theorem_G` | [`no-stay.md`](no-stay.md) |
+| On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -66,7 +68,8 @@ flowchart LR
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
 | Walks cut at C \|G\|^b steps, C large enough for b: doubly exponential for every b > 0, rate log2(1+b) for b <= 0.618. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit ([`cuts.md`](cuts.md)) |
-| Without stays, every history from one edge is doubly exponential: the pause only starts growth | starting case by computer ([`ingredients.md`](ingredients.md), section 2) |
+| Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
+| Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`plan.md`](plan.md) 0.1 |
@@ -86,6 +89,9 @@ flowchart LR
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
+
+Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
+the origin ([`no-stay.md`](no-stay.md)).
 
 Longest path from the root in G1..G6:
 
@@ -112,5 +118,7 @@ Also open:
 - Which histories settle (converge locally)? Answered for periodic histories with a leaf
   step whose roots are the origin or its stay leaf ([`structure.md`](structure.md)). Deeper
   roots are open.
-- What survives if the stopping rule changes (second repeat, no stays)?
+- What survives if the stopping rule changes (second repeat)?
+- Without stays: is log2|G'_k|/2^k strictly below the rule with stays? Does any history have a
+  locally finite limit?
 - Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?

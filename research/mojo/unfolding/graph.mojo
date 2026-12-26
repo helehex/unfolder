@@ -130,3 +130,46 @@ def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
             alive[i] = lengths[vertex[i]][depth[i]]
 
     return Unfolding(h^, vertex^, depth^, copy^, alive^)
+
+
+def unfold_without_stays(g: Graph, r: Int) -> Unfolding:
+    """U'(G, r), the rule without stays (docs/no-stay.md): edges ud - w(d+1)
+    for d in D(u) and w a neighbour of u. Numbered like `unfold`."""
+    var n = g.size()
+    var lengths = path_lengths(g, r)
+    var present = List[Bool](length=(n + 1) * n, fill=False)
+    present[r] = True
+    for u in range(n):
+        for d in range(n):
+            if lengths[u][d]:
+                for w in g.adj[u]:
+                    present[(d + 1) * n + w] = True
+
+    var index = List[Int](length=(n + 1) * n, fill=-1)
+    var vertex = List[Int]()
+    var depth = List[Int]()
+    for d in range(n + 1):
+        for v in range(n):
+            if present[d * n + v]:
+                index[d * n + v] = len(vertex)
+                vertex.append(v)
+                depth.append(d)
+
+    var h = Graph(len(vertex))
+    for u in range(n):
+        for d in range(n):
+            if lengths[u][d]:
+                for w in g.adj[u]:
+                    h.add_edge(index[d * n + u], index[(d + 1) * n + w])
+
+    var copy = List[Bool](length=len(vertex), fill=False)
+    var met = List[Bool](length=n, fill=False)
+    var alive = List[Bool](length=len(vertex), fill=False)
+    for i in range(len(vertex)):
+        if not met[vertex[i]]:
+            met[vertex[i]] = True
+            copy[i] = True
+        if depth[i] < n:
+            alive[i] = lengths[vertex[i]][depth[i]]
+
+    return Unfolding(h^, vertex^, depth^, copy^, alive^)

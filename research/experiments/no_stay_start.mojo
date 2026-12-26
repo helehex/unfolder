@@ -1,11 +1,11 @@
-"""Without the pause, from a single edge (../docs/ingredients.md).
+"""Without stays, from a single edge (../docs/no-stay.md).
 
 A walk must move at every step. This checks that every history from one edge
 still reaches the small lattice L(8, 4), which the root-independent chain
 L(8, 4) -> L(12, 8) -> L(40, 24) -> L(128, 64) of `rooted_growth.mojo` and the
 squaring lemma then grow doubly exponentially. None of those steps uses a stay.
 
-Run `mojo run -I experiments experiments/no_pause.mojo` from `research/`.
+Run `mojo run -I experiments experiments/no_stay_start.mojo` from `research/`.
 Tested with Mojo 1.3.0.
 """
 
