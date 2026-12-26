@@ -15,7 +15,10 @@ Status words: **proved** (argument written, by hand unless it says Lean), **chec
 4. In the rootless version this jump is a theorem: exponential becomes doubly exponential.
 5. The flagship goal is the same theorem for the rooted rule.
 
-## 1. Four worlds (new)
+## 1. Four worlds
+
+Reference notes, kept apart from this plan: [`variants.md`](variants.md). Max explored
+these variants before 2026-12-26.
 
 Two choices in the rule give four histories. **Arrows kept**: the next walk may only go
 deeper. **Rootless**: walks may start at every vertex, so D(v) is the set of lengths of all
