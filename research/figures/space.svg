@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" width="900" height="570" font-family="sans-serif">
 <circle cx="450.0" cy="30.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.3"/>
-<path d="M450.0 39.0L450.0 71.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
-<path d="M450.0 71.0L446.4 63.0L453.6 63.0z" fill="#848a93"/>
+<path d="M447.0 40.0L447.0 60.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<path d="M453.0 40.0L453.0 60.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<path d="M442.0 57.0L450.0 66.0L458.0 57.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
 <path d="M450.0 87.0L450.0 103.0" fill="none" stroke="#848a93" stroke-width="0.9"/>
 <path d="M450.0 103.0L447.3 97.0L452.7 97.0z" fill="#848a93"/>
 <circle cx="450.0" cy="80.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.3"/>
 <circle cx="450.0" cy="110.0" r="7.0" fill="none" stroke="#848a93" stroke-width="1.3"/>
-<path d="M450.0 118.0L450.0 154.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
-<path d="M450.0 154.0L446.4 146.0L453.6 146.0z" fill="#848a93"/>
+<path d="M447.0 123.0L447.0 142.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<path d="M453.0 123.0L453.0 142.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<path d="M442.0 139.0L450.0 148.0L458.0 139.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
 <path d="M437.0 169.0L437.0 189.0" fill="none" stroke="#848a93" stroke-width="0.9"/>
 <path d="M437.0 189.0L434.3 183.0L439.7 183.0z" fill="#848a93"/>
 <path d="M441.3 167.6L458.7 190.4" fill="none" stroke="#848a93" stroke-width="0.9"/>

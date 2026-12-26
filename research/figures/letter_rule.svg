@@ -1,20 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 192" width="740" height="192" font-family="sans-serif">
-<text x="20.0" y="24.0" font-size="14" fill="#848a93" text-anchor="start">Node 0022 of G4: e = 2, ℓ = 6, M = 8. Each circle d is the node 0022d of G5.</text>
-<circle cx="250.0" cy="70.0" r="18.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
-<text x="250.0" y="75.0" font-size="14" fill="#2f81f7" text-anchor="middle">2</text>
-<circle cx="326.0" cy="130.0" r="18.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
-<text x="326.0" y="135.0" font-size="14" fill="#d2691e" text-anchor="middle">3</text>
-<circle cx="402.0" cy="70.0" r="18.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
-<text x="402.0" y="75.0" font-size="14" fill="#2f81f7" text-anchor="middle">4</text>
-<circle cx="478.0" cy="130.0" r="18.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
-<text x="478.0" y="135.0" font-size="14" fill="#d2691e" text-anchor="middle">5</text>
-<circle cx="554.0" cy="70.0" r="18.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
-<text x="554.0" y="75.0" font-size="14" fill="#2f81f7" text-anchor="middle">6</text>
-<circle cx="630.0" cy="130.0" r="18.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
-<text x="630.0" y="135.0" font-size="14" fill="#d2691e" text-anchor="middle">7</text>
-<circle cx="706.0" cy="70.0" r="18.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
-<text x="706.0" y="75.0" font-size="14" fill="#2f81f7" text-anchor="middle">8</text>
-<text x="20.0" y="75.0" font-size="13" fill="#2f81f7" text-anchor="start">from neighbours: e, e+2 … M</text>
-<text x="20.0" y="135.0" font-size="13" fill="#d2691e" text-anchor="start">by a stay: e+1 … ℓ+1</text>
-<text x="20.0" y="176.0" font-size="13" fill="#848a93" text-anchor="start">Across is depth, to line up the two kinds: this is one column of a drawing of G5, laid on its side.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" font-family="sans-serif">
+<text x="20.0" y="22.0" font-size="14" fill="#848a93" text-anchor="start">Node 0022 of G4: e = 2, ℓ = 6, M = 8</text>
+<text x="20.0" y="40.0" font-size="13" fill="#848a93" text-anchor="start">Its column in G5 holds the nodes 0022d.</text>
+<text x="20.0" y="84.0" font-size="12" fill="#848a93" text-anchor="start">depth 2</text>
+<circle cx="180.0" cy="80.0" r="23.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="180.0" y="84.0" font-size="12" fill="#2f81f7" text-anchor="middle">00222</text>
+<text x="20.0" y="136.0" font-size="12" fill="#848a93" text-anchor="start">depth 3</text>
+<circle cx="180.0" cy="132.0" r="23.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
+<text x="180.0" y="136.0" font-size="12" fill="#d2691e" text-anchor="middle">00223</text>
+<text x="20.0" y="188.0" font-size="12" fill="#848a93" text-anchor="start">depth 4</text>
+<circle cx="180.0" cy="184.0" r="23.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="180.0" y="188.0" font-size="12" fill="#2f81f7" text-anchor="middle">00224</text>
+<text x="20.0" y="240.0" font-size="12" fill="#848a93" text-anchor="start">depth 5</text>
+<circle cx="180.0" cy="236.0" r="23.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
+<text x="180.0" y="240.0" font-size="12" fill="#d2691e" text-anchor="middle">00225</text>
+<text x="20.0" y="292.0" font-size="12" fill="#848a93" text-anchor="start">depth 6</text>
+<circle cx="180.0" cy="288.0" r="23.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="180.0" y="292.0" font-size="12" fill="#2f81f7" text-anchor="middle">00226</text>
+<text x="20.0" y="344.0" font-size="12" fill="#848a93" text-anchor="start">depth 7</text>
+<circle cx="180.0" cy="340.0" r="23.0" fill="none" stroke="#d2691e" stroke-width="2.0"/>
+<text x="180.0" y="344.0" font-size="12" fill="#d2691e" text-anchor="middle">00227</text>
+<text x="20.0" y="396.0" font-size="12" fill="#848a93" text-anchor="start">depth 8</text>
+<circle cx="180.0" cy="392.0" r="23.0" fill="none" stroke="#2f81f7" stroke-width="2.0"/>
+<text x="180.0" y="396.0" font-size="12" fill="#2f81f7" text-anchor="middle">00228</text>
+<text x="214.0" y="84.0" font-size="13" fill="#2f81f7" text-anchor="start">from neighbours: e, e+2, … M</text>
+<text x="214.0" y="136.0" font-size="13" fill="#d2691e" text-anchor="start">by a stay: e+1, … ℓ+1</text>
 </svg>

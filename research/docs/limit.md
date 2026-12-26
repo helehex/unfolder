@@ -15,7 +15,9 @@ G∞ grows.
 | so a(n) = 2·a(n−1) + (−1)ⁿ for n ≥ 10 | **conjectured** (the ≤ above does not give an inequality here), checked to n = 16 |
 | G∞ is the only connected, locally finite graph with a leaf root ℓ that unfolds about ℓ to itself, with ℓ going to the stay leaf | proved |
 
-![G∞ out to depth 8, one ring per depth; the orange part is a copy of the ball of radius 7](../figures/limit/rings.svg)
+![The ball of radius 4 of G∞, and the ball of radius 5 with a copy of it in orange](../figures/limit/copy.svg)
+
+![Nodes at each depth: each count is close to twice the one above](../figures/limit/doubling.svg)
 
 ## 1. The object, without the limit
 
@@ -178,4 +180,4 @@ length at least **2L − 4**.
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
    about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.
 
-Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.
+Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first two; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.
