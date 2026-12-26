@@ -8,6 +8,9 @@ Tested with Mojo 1.3.0.
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
+| `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
+| `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
+| `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
@@ -45,7 +48,7 @@ texlive-fonts-recommended poppler-utils`).
 | `render.mojo` | writes the TikZ and runs LaTeX |
 
 A new rule adds a way to build a `Step`; a new order goes in `layout.mojo`; a new format
-reads a `Scene`. A stored format for computed results would load into `Step` (not built).
+reads a `Scene`. `history(roots, store)` reads computed results from the store.
 Beyond 20,000 primitives or 14,000 bp a drawing is written straight to SVG, since TeX
 runs out of room.
 

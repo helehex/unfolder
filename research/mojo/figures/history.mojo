@@ -5,7 +5,8 @@ numbers vertices by depth and then by column, so columns come in colex order.
 Arrows are birth arrows: the first letter that differs increases.
 """
 
-from unfolding.graph import Graph, unfold
+from unfolding.graph import Graph, Unfolding, unfold, unfold_from
+from unfolding.store import MOST_NODES, lengths_for, next_size, parse_word, word_text
 
 
 struct Step(Copyable, Movable):
@@ -51,10 +52,17 @@ struct Step(Copyable, Movable):
         return g^
 
     def find(self, name: String) raises -> Int:
+        """The node with this name: "0110", or dotted as "0.1.1.0"."""
+        var dotted = "." in name
+        var found = -1
         for i in range(self.size()):
-            if self.names[i] == name:
-                return i
-        raise Error("no node " + name)
+            if (word_text(self.words[i]) if dotted else self.names[i]) == name:
+                if found >= 0:
+                    raise Error(name + " names two nodes; put dots between the letters")
+                found = i
+        if found < 0:
+            raise Error("no node " + name)
+        return found
 
     def is_copy_edge(self, e: Int) -> Bool:
         return self.copied[self.tail[e]] and self.copied[self.head[e]]
@@ -89,7 +97,11 @@ def _before(a: List[Int], b: List[Int]) -> Bool:
 
 
 def next_step(g: Step, root: Int) -> Step:
-    var u = unfold(g.graph(), root)
+    return _named(g, unfold(g.graph(), root))
+
+
+def _named(g: Step, u: Unfolding) -> Step:
+    """The unfolding u of g with its words and birth arrows."""
     var s = Step()
     s.words = List[List[Int]]()
     s.names = List[String]()
@@ -111,13 +123,31 @@ def next_step(g: Step, root: Int) -> Step:
     return s^
 
 
-def history(roots: List[String]) raises -> List[Step]:
-    """G1 and then one graph for each named root."""
+def history(roots: List[String], store: String = "") raises -> List[Step]:
+    """G1 and then one graph for each named root.
+
+    With a store, paths are searched for only where it has no record, and a
+    graph above the size limit is refused before it is built.
+    """
     var out = List[Step]()
     out.append(Step())
+    var so_far = List[String]()
     for r in roots:
         var last = out[len(out) - 1].copy()
-        out.append(next_step(last, last.find(r)))
+        var root = last.find(r)
+        if store == "":
+            out.append(next_step(last, root))
+            continue
+        so_far.append(word_text(last.words[root]))
+        var g = last.graph()
+        var lengths = lengths_for(store, so_far, g, root)
+        var size = next_size(g, lengths)
+        if not lengths.exact() or size.nodes > MOST_NODES:
+            raise Error(
+                "G" + String(len(so_far) + 1) + " cannot be drawn: it is "
+                + ("not known exactly" if not lengths.exact() else "too large")
+            )
+        out.append(_named(last, unfold_from(g, root, lengths.table())))
     return out^
 
 

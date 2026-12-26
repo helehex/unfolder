@@ -75,8 +75,16 @@ def path_lengths(g: Graph, r: Int) -> List[List[Bool]]:
 
 def unfold(g: Graph, r: Int) -> Unfolding:
     """U(G, r), for a connected graph G."""
+    return unfold_from(g, r, path_lengths(g, r))
+
+
+def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
+    """U(G, r) from the sets D(v) already known, in time linear in the result.
+
+    `lengths` is what `path_lengths(g, r)` returns, for example read from the
+    store. No path is searched.
+    """
     var n = g.size()
-    var lengths = path_lengths(g, r)
 
     # present[d * n + v]: (v, d) is a node.
     var present = List[Bool](length=(n + 1) * n, fill=False)
