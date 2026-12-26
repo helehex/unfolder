@@ -103,4 +103,13 @@ Longest path from the root in G1..G6:
 | Window question: in G_k of 0^w every far node has a longest path within a constant of the maximum | G5 only |
 | Is there a shortcut for "is this word a node?" | nothing either way for any history |
 
-More open questions are in [`open-questions.md`](open-questions.md).
+Also open:
+
+- How does the longest path l change from a word to its children?
+- Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
+- Exactly which histories have a replay?
+- Which histories settle (converge locally)? Answered for periodic histories with a leaf
+  step whose roots are the origin or its stay leaf ([`structure.md`](structure.md)). Deeper
+  roots are open.
+- What survives if the stopping rule changes (second repeat, no stays)?
+- Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?

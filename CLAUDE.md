@@ -1,21 +1,56 @@
 # Graph unfolding
 
-Read `research/docs/handoff.md` first. It says where the work stands.
-
-Layout: `research/` (notes, reference code, searches) is the active work.
-`legacy/` holds the old Mojo library and the Godot unfolder, kept as reference material.
-
-Reading and searching `legacy/` is fine. Never write, edit, move or remove anything
-under it, by file tool or shell. `.claude/settings.json` denies edits and the common
-removal commands, but that is only a backstop: cloud project threads do not apply it,
-and a shell script can get round it. The Mojo code there is outdated (2024, old syntax):
-read it for ideas, and write new code in `research/mojo/`.
-
-## Project brief
 Explore the computational universe: how complexity emerges from a single vertex.
-Mathematics, computer science and physics. Prefer logical and mathematical
-analysis, and use computation to check results. Give diagrams with the reasoning
-at every step.
+Mathematics, computer science and physics. Prefer logical and mathematical analysis, use
+computation to check results, and give diagrams with the reasoning at every step.
+
+The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), and merges
+equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
+
+## Where to look
+
+Work is on the branch `research-notes`, under `research/`. Read only what the task needs.
+
+| Task | Read |
+| --- | --- |
+| what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
+| choosing what to do next | [plan](research/docs/plan.md), section 5 |
+| terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
+| growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [ingredients](research/docs/ingredients.md) |
+| gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
+| limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
+| computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md) |
+| the other three variants | [variants](research/docs/variants.md) |
+| related work | [literature](research/docs/literature.md) |
+| computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
+| Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
+| the long write-up | [working-document](research/docs/working-document.md) |
+
+Code and folder map: [research/README.md](research/README.md).
+
+## Commands (run inside `research/`)
+- `make check`      docs links and index, then the Mojo tests
+- `make verify`     quick re-check of the main claims (Python 3, standard library)
+- `make figures`    redraw the figures of the notes (needs LaTeX, see the Mojo README)
+- `cd lean && lake build`   check the proofs
+
+Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install mojo`
+(tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
+leanprover/lean4 release on GitHub.
+
+## Keeping it tidy
+- A new result goes in `findings.md`, under the weakest link of its proof.
+- A new note goes in `research/docs/` and in the table above; a new Mojo program goes in
+  `research/mojo/README.md`. `make check-docs` fails otherwise.
+- Correct or remove a statement a result has overtaken. Do not add a second note on it.
+- `research/archive/` and `legacy/` are old material, skipped by the search tool
+  (`.ignore`). Search them only by naming the folder.
+
+## legacy/
+It holds the old Mojo library and the Godot unfolder. Reading is fine. Never write, edit,
+move or remove anything under it, by file tool or shell. `.claude/settings.json` denies
+edits and the common removal commands, but that is only a backstop: cloud project threads
+do not apply it. The code is outdated (2024 syntax): write new code in `research/mojo/`.
 
 ## How to work with the author
 - The author is very familiar with Mojo. Ask instead of doing unnecessary work.
@@ -25,12 +60,3 @@ at every step.
 - Use existing terminology and connect to similar ideas wherever possible.
 - Convey ideas in the simplest way possible.
 - Say how each claim is known: proved, checked by computer (with scope), or conjectured.
-
-## Conventions
-See `research/docs/conventions.md`. In short: U(G, r); walks under this rule are "paths"
-and "lassos"; time runs down the page; say earlier/later, not lower/higher.
-
-## Commands (run inside `research/`)
-- `make verify`   quick re-check of the main claims (Python 3, standard library)
-- `make gapfree`  exhaustive gap-free test for all histories up to G5 (needs networkx, a C compiler)
-- `make witness`  randomised search on G6 of 0^w (a few minutes)
