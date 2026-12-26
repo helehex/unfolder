@@ -29,3 +29,13 @@
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. Thick ring: next root.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
+
+Columns are the vertices of the previous graph, in one of these orders:
+
+| Order | Rule |
+| --- | --- |
+| lexicographic (lex) | compare labels from the first digit; keeps nodes over the same vertex together |
+| colexicographic (colex) | compare labels from the last digit; keeps nodes at the same depth together |
+| span-minimizing | reorder to shorten edges; depends on the edges and the search, so not canonical |
+
+Colex is the default. A drawing that uses another order says so.
