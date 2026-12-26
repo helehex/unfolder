@@ -61,8 +61,6 @@ def escape(s: String) raises -> String:
             out += "\\dots{}"
         elif ch == "–":
             out += "--"
-        elif ch == "∈":
-            out += "$\\in$"
         elif ch == "⟨":
             out += "$\\langle$"
         elif ch == "⟩":
