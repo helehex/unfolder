@@ -145,7 +145,7 @@ Candidates, from most to least within reach.
 | 3 | **Gap-free: attack it.** Exhaustive test that U preserves gap-freeness on all connected bipartite graphs up to 10 or 11 vertices; in parallel look for a detour-by-2 lemma using the diamond rule | counterexample, or checked scope stated and a proof or the exact missing lemma |
 | 4 | **Fast path-length engine in Mojo.** D(v) by bitmask search with orbit pruning; witness search | exact D(v) wherever enumeration is feasible, G6 of 0^w settled or its open lengths listed; matches the Python oracle |
 | 5 | **The 01^w limit.** Compute more shells; test growth rate 2; look for a recursion | terms beyond radius 10 with a reproducible program, and a proof of bounds on the rate or a falsification |
-| 6 | **Literature.** Is U, or Theorems A to C, known? Graph dynamics, path trees, event structures | a note with sources and exact overlaps |
+| 6 | ~~**Literature.**~~ Done 2026-12-26: U not found; A classical, B matches action graphs ([`literature.md`](literature.md)) | done |
 
 ### Next, after the above
 
@@ -172,17 +172,29 @@ Candidates, from most to least within reach.
 
 ## 6. Connections
 
+Sources, exact overlaps and reading depth: [`literature.md`](literature.md).
+
+```mermaid
+flowchart LR
+  T["self-avoiding walk tree<br/>(known)"] --> M["fuse equal (end, depth)<br/>(cf. merged processes)"]
+  M --> I["iterate<br/>(graph dynamics)"]
+  I --> R["this rule and sequence<br/>(not found elsewhere)"]
+```
+
 | Ours | Known as |
 | --- | --- |
-| tree of paths and lassos | [Weitz's self-avoiding walk tree](https://arxiv.org/pdf/1306.0431) (same tree; Weitz labels the cycle leaves), [Godsil's path tree](https://arxiv.org/pdf/1807.06577) (paths only) |
-| rootless, arrows kept | cousins of [action graphs](https://arxiv.org/pdf/1503.00044) (Álvarez, Bergner, Lopez), which also count Catalan numbers from paths |
-| iterating a graph operator | [graph dynamics](https://arxiv.org/pdf/1601.01041): divergence of line, clique, forest graph operators |
-| gap-free | a rooted form of [bipanconnectivity](https://en.wikipedia.org/wiki/Panconnectivity) |
+| tree of paths and lassos | [self-avoiding walk tree](https://arxiv.org/pdf/1306.0431) (Weitz, with cycle-closing leaves); Godsil's path tree (paths only) |
+| merging (vertex, depth) | close to [merged processes](https://link.springer.com/chapter/10.1007/11539452_27) of Petri net unfoldings |
+| rooted, arrows kept (Theorem A) | iterated corona with K1: binomial trees |
+| rootless, arrows kept (Theorem B) | same generating tree as [action graphs](https://arxiv.org/pdf/1503.00044): G_k matches the label-k vertices |
+| iterating a graph operator | [graph dynamics](https://arxiv.org/pdf/1601.01041) (Prisner); faster-growing operators exist |
+| longest path length l | detour distance |
+| gap-free | a rooted cousin of [bipanconnectivity](https://ir.lib.nycu.edu.tw/bitstream/11536/7599/1/000263945000014.pdf); false for general bipartite graphs |
 | succession rules | [generating trees](https://fpsac-archive.github.io/FPSAC94/ARTICLES/51West.pdf) (West) |
-| the sequence | [OEIS A376148](https://oeis.org/A376148) |
+| the sequence | [OEIS A376148](https://oeis.org/A376148), this project's own entry |
 
-A search on 2026-12-26 found no earlier treatment of the merged, iterated unfolding. That
-search was short; task 6 should treat the question as open.
+A search on 2026-12-26 found no earlier treatment of the merged, iterated unfolding, and no
+gap-free theorem or conjecture. Not finding them does not show they are new.
 
 ## 7. What would be worth showing the world
 

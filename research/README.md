@@ -8,6 +8,7 @@
 | `docs/open-questions.md` | open problems |
 | `docs/conventions.md` | notation, terms, diagram style |
 | `docs/references.md` | related work |
+| `docs/literature.md` | what is already known, with sources and overlaps |
 | `src/` | small Python reference implementation and checks |
 | `search/` | C tools for path-length searches |
 | `mojo-plan.md`, `lean/` | plans (no code yet) |
