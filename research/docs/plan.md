@@ -122,10 +122,9 @@ flowchart TD
 Candidates, from most to least within reach.
 
 1. **Growth.** log log |G_k| = Θ(k). Proved rootless; conjectured rooted.
-2. **No simple succession rule.** A generating tree whose labels are integer tuples of size
-   at most exponential in the level gives at most exp(poly(k)) nodes. Doubly exponential
-   growth therefore rules all of them out: a precise sense in which the arrow-free history
-   is beyond the Catalan and binomial world.
+2. **No simple succession rule.** In a generating tree where a node at level j has at most
+   c^j children, level k has at most c^(k²) nodes. Doubly exponential growth rules all such
+   trees out: a precise sense in which that history is beyond the binomial and Catalan world.
 3. **Language.** Depth words: binary-step words (regular), Dyck-like words (context-free),
    then the current rule's words (no grammar known). Make the third step a theorem.
 4. **Computation.** How hard is "is this word a node?" as a function of the word's length?
