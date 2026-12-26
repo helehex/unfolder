@@ -3,10 +3,11 @@
 A lasting reference for the variants of the unfolding rule. Plans and open tasks are in
 [`plan.md`](plan.md).
 
-Max explored these exact variants before this note was written (Max, 2026-12-26). The
-theorems in the table further down were written and checked on 2026-12-26; this note does
-not say whether any were known from the earlier work. What the repository shows of that
-work is in [Earlier work](#earlier-work-in-legacy) at the end.
+Max explored these exact variants before this note was written, and does not think they
+were ever added to the repository (Max, 2026-12-26). The theorems in the table further
+down were written and checked on 2026-12-26; this note does not say whether any were known
+from the earlier work. Related things the repository does hold are listed in
+[Earlier work](#earlier-work-in-legacy).
 
 ## Definitions
 
@@ -137,3 +138,44 @@ flowchart LR
 
 [`../experiments/loop_rule.mojo`](../experiments/loop_rule.mojo), a fresh reimplementation,
 gives these sizes for every history up to G6 (4420 of them).
+
+### Is it still asynchronous?
+
+**Yes, as long as arrows are followed forwards** (proof by hand). The
+[asynchronous property](../../README.md) says that step k+2 can start once step k+1 has
+built the next root r, say at depth d₀, and can then run one substep behind it.
+
+Substep t of a step extends the walks to length t. So it builds the arrows (w,t−1) → (u,t),
+and for a lasso the return arrow from (u,t) back down.
+
+1. Every arrow (v,d) → (u,e) has e ≤ d+1: a walk arrow goes one deeper, and a return arrow
+   goes shallower.
+2. So a walk of s steps from r is at depth at most d₀+s.
+3. All arrows leaving a node of depth d are built by substep d+1.
+4. So at its substep s+1, step k+2 only follows arrows built by substep d₀+s+1 of step
+   k+1, which has happened by then. ∎
+
+This holds for any input graph and any choice of root. It also holds if the return arrow
+goes to the **copy node** (the node whose depth is the distance from the root) instead of
+the first visit: the copy node is the shallowest node over its vertex, so it is built no
+later. In a history the two are the same node, because there is only one path to each
+vertex.
+
+**It fails if arrows are walked both ways.** A shallow node then gains a neighbour only
+when the deeper repeat is reached. This already happens in G3, at its origin:
+
+![G3 with the substep that builds each arrow](../figures/loop-substeps.svg)
+
+**What the rule does give up**, compared with the current one:
+
+| Current rule | Loop-closing rule |
+| --- | --- |
+| every edge joins neighbouring depths | a return arrow can jump up many levels |
+| two-colourable by the parity of depth | not so: G3 has a directed 3-cycle |
+| arrows by depth have no cycles, so they can be read as time | every arrow lies on a cycle |
+
+[`../experiments/loop_async.mojo`](../experiments/loop_async.mojo) checks, for every root of
+the next step, that no arrow is needed before it is built. Scope: every history's G2 to G6
+(4563 unfoldings) and U of 20,000 random directed graphs with up to 6 vertices, returning
+to the first visit and to the copy node. There are no late arrows when followed forwards,
+and many when walked both ways.
