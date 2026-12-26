@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="sans-serif" font-size="14"><rect width="760" height="290" fill="white"/><text x="100" y="24" text-anchor="middle">G1</text><text x="270" y="24" text-anchor="middle">G2</text><text x="540" y="24" text-anchor="middle">G3</text><path d="M270 82L270 128M518 82L482 128M542 82L578 128M572 172L544 218M598 172L626 218" fill="none" stroke="black" /><circle cx="100" cy="60" r="22" fill="none" stroke="black" stroke-width="3.5"/><text x="100" y="65" text-anchor="middle">0</text><circle cx="270" cy="60" r="22" fill="none" stroke="black" stroke-width="3.5"/><text x="270" y="65" text-anchor="middle">00</text><circle cx="270" cy="150" r="22" fill="none" stroke="black" stroke-width="3.5"/><text x="270" y="155" text-anchor="middle">01</text><circle cx="530" cy="60" r="22" fill="none" stroke="black" stroke-width="3.5"/><text x="530" y="65" text-anchor="middle">000</text><circle cx="470" cy="150" r="22" fill="none" stroke="black" stroke-width="1.2"/><text x="470" y="155" text-anchor="middle">001</text><circle cx="590" cy="150" r="22" fill="none" stroke="black" stroke-width="3.5"/><text x="590" y="155" text-anchor="middle">011</text><circle cx="535" cy="240" r="22" fill="none" stroke="black" stroke-width="1.2"/><text x="535" y="245" text-anchor="middle">002</text><circle cx="635" cy="240" r="22" fill="none" stroke="black" stroke-width="1.2"/><text x="635" y="245" text-anchor="middle">012</text><text x="24" y="64" text-anchor="start">depth 0</text><text x="24" y="154" text-anchor="start">depth 1</text><text x="24" y="244" text-anchor="start">depth 2</text><text x="24" y="280" text-anchor="start">Thick ring: in the image of ι (last letter repeated). π deletes the last letter.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 284" width="620" height="284" font-family="sans-serif">
+<text x="110.0" y="22.0" font-size="15" fill="#848a93" text-anchor="middle">G1</text>
+<circle cx="110.0" cy="56.0" r="21.0" fill="none" stroke="#848a93" stroke-width="3.5"/>
+<text x="110.0" y="60.0" font-size="12" fill="#848a93" text-anchor="middle">0</text>
+<text x="240.0" y="22.0" font-size="15" fill="#848a93" text-anchor="middle">G2</text>
+<path d="M240.0 77.0L240.0 117.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M240.0 117.0L236.0 108.0L244.1 108.0z" fill="#848a93"/>
+<circle cx="240.0" cy="56.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="3.5"/>
+<text x="240.0" y="60.0" font-size="12" fill="#848a93" text-anchor="middle">00</text>
+<circle cx="240.0" cy="138.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="240.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">01</text>
+<text x="410.0" y="22.0" font-size="15" fill="#848a93" text-anchor="middle">G3</text>
+<path d="M370.0 77.0L370.0 117.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M370.0 117.0L366.0 108.0L374.1 108.0z" fill="#848a93"/>
+<path d="M384.7 71.0L435.3 123.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M435.3 123.0L426.2 119.4L431.9 113.7z" fill="#d2691e"/>
+<path d="M450.0 159.0L450.0 199.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M450.0 199.0L446.0 190.0L454.1 190.0z" fill="#848a93"/>
+<path d="M384.7 205.0L435.3 153.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M435.3 153.0L431.9 162.3L426.2 156.6z" fill="#848a93"/>
+<circle cx="370.0" cy="56.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="3.5"/>
+<text x="370.0" y="60.0" font-size="12" fill="#848a93" text-anchor="middle">000</text>
+<circle cx="370.0" cy="138.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="370.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">001</text>
+<circle cx="450.0" cy="138.0" r="21.0" fill="none" stroke="#d2691e" stroke-width="1.4"/>
+<text x="450.0" y="142.0" font-size="12" fill="#848a93" text-anchor="middle">011</text>
+<circle cx="370.0" cy="220.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="370.0" y="224.0" font-size="12" fill="#848a93" text-anchor="middle">002</text>
+<circle cx="450.0" cy="220.0" r="21.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<text x="450.0" y="224.0" font-size="12" fill="#848a93" text-anchor="middle">012</text>
+<text x="20.0" y="60.0" font-size="13" fill="#848a93" text-anchor="start">depth 0</text>
+<text x="20.0" y="142.0" font-size="13" fill="#848a93" text-anchor="start">depth 1</text>
+<text x="20.0" y="224.0" font-size="13" fill="#848a93" text-anchor="start">depth 2</text>
+<path d="M20.0 264.0L46.0 264.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<text x="54.0" y="268.0" font-size="13" fill="#848a93" text-anchor="start">image of ι, the copy (last letter repeated); π deletes the last letter</text>
+<circle cx="508.0" cy="264.0" r="8.0" fill="none" stroke="#848a93" stroke-width="3.5"/>
+<text x="522.0" y="268.0" font-size="13" fill="#848a93" text-anchor="start">next root</text>
+</svg>

@@ -45,6 +45,10 @@ Colex is the default. A drawing that uses another order says so.
 A spring (force-directed) layout is another option. It has no columns and is not
 canonical, so say so on the drawing and show depth by number or colour.
 
+Draw arrows unless there is a reason not to. A figure that departs from a convention
+says why on the drawing or in its caption. `mojo/draw_figures.mojo` draws the figures of
+the working document, and those added since for other notes.
+
 ### Colours
 Diagrams have a transparent background and must read on both light and dark pages
 (checked on `#ffffff` and `#0d1117`). One fixed palette, with no theme switching:

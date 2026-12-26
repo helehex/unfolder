@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="sans-serif">
+<text x="190.0" y="24.0" font-size="15" fill="#848a93" text-anchor="middle">G with root r</text>
+<text x="590.0" y="24.0" font-size="15" fill="#848a93" text-anchor="middle">U(G, r)</text>
+<text x="20.0" y="64.0" font-size="13" fill="#848a93" text-anchor="start">depth 0</text>
+<text x="20.0" y="144.0" font-size="13" fill="#848a93" text-anchor="start">depth 1</text>
+<text x="20.0" y="224.0" font-size="13" fill="#848a93" text-anchor="start">depth 2</text>
+<path d="M185.2 67.6L144.8 132.4" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M144.8 132.4L146.0 123.7L152.1 127.5z" fill="#848a93"/>
+<path d="M194.8 67.6L235.2 132.4" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M235.2 132.4L227.9 127.5L234.0 123.7z" fill="#848a93"/>
+<circle cx="190.0" cy="60.0" r="9.0" fill="none" stroke="#848a93" stroke-width="1.4"/>
+<circle cx="190.0" cy="60.0" r="14.0" fill="none" stroke="#848a93" stroke-width="3.5"/>
+<circle cx="140.0" cy="140.0" r="9.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<circle cx="240.0" cy="140.0" r="9.0" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<text x="216.0" y="58.0" font-size="14" fill="#848a93" text-anchor="middle">r</text>
+<text x="120.0" y="145.0" font-size="14" fill="#848a93" text-anchor="middle">a</text>
+<text x="261.0" y="145.0" font-size="14" fill="#848a93" text-anchor="middle">b</text>
+<path d="M300.0 140.0L370.0 140.0" fill="none" stroke="#848a93" stroke-width="1.6"/>
+<path d="M370.0 140.0L360.0 144.5L360.0 135.5z" fill="#848a93"/>
+<text x="335.0" y="130.0" font-size="14" fill="#848a93" text-anchor="middle">U</text>
+<path d="M583.6 66.4L516.4 133.6" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M516.4 133.6L519.5 125.4L524.6 130.5z" fill="#d2691e"/>
+<path d="M596.4 66.4L663.6 133.6" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<path d="M663.6 133.6L655.4 130.5L660.5 125.4z" fill="#d2691e"/>
+<path d="M598.3 63.5L771.7 136.5" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M771.7 136.5L762.9 136.7L765.7 130.1z" fill="#848a93"/>
+<path d="M504.6 147.2L455.4 212.8" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M455.4 212.8L457.3 204.2L463.1 208.6z" fill="#848a93"/>
+<path d="M675.4 147.2L724.6 212.8" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M724.6 212.8L716.9 208.6L722.7 204.2z" fill="#848a93"/>
+<path d="M516.4 146.4L583.6 213.6" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M583.6 213.6L575.4 210.5L580.5 205.4z" fill="#848a93"/>
+<path d="M663.6 146.4L596.4 213.6" fill="none" stroke="#848a93" stroke-width="1.2"/>
+<path d="M596.4 213.6L599.5 205.4L604.6 210.5z" fill="#848a93"/>
+<circle cx="590.0" cy="60.0" r="9.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<circle cx="510.0" cy="140.0" r="9.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<circle cx="670.0" cy="140.0" r="9.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<circle cx="780.0" cy="140.0" r="9.0" fill="none" stroke="#848a93" stroke-width="2.2"/>
+<circle cx="450.0" cy="220.0" r="9.0" fill="none" stroke="#848a93" stroke-width="2.2"/>
+<circle cx="590.0" cy="220.0" r="9.0" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<circle cx="730.0" cy="220.0" r="9.0" fill="none" stroke="#848a93" stroke-width="2.2"/>
+<circle cx="590.0" cy="220.0" r="15.0" fill="none" stroke="#a371f7" stroke-width="2.0"/>
+<text x="606.0" y="56.0" font-size="14" fill="#d2691e" text-anchor="start">copy of r</text>
+<text x="494.0" y="145.0" font-size="14" fill="#d2691e" text-anchor="end">copy of a</text>
+<text x="686.0" y="145.0" font-size="14" fill="#d2691e" text-anchor="start">copy of b</text>
+<text x="796.0" y="145.0" font-size="14" fill="#848a93" text-anchor="start">stay of r</text>
+<text x="450.0" y="250.0" font-size="14" fill="#848a93" text-anchor="middle">stay of a</text>
+<text x="590.0" y="250.0" font-size="14" fill="#2f81f7" text-anchor="middle">echo of r</text>
+<text x="730.0" y="250.0" font-size="14" fill="#848a93" text-anchor="middle">stay of b</text>
+<circle cx="38.0" cy="296.0" r="8.0" fill="none" stroke="#d2691e" stroke-width="2.2"/>
+<text x="52.0" y="300.0" font-size="13" fill="#848a93" text-anchor="start">delay 0: copy</text>
+<circle cx="188.0" cy="296.0" r="8.0" fill="none" stroke="#848a93" stroke-width="2.2"/>
+<text x="202.0" y="300.0" font-size="13" fill="#848a93" text-anchor="start">delay 1: stay</text>
+<circle cx="338.0" cy="296.0" r="8.0" fill="none" stroke="#2f81f7" stroke-width="2.2"/>
+<text x="352.0" y="300.0" font-size="13" fill="#848a93" text-anchor="start">delay 2: echo</text>
+<circle cx="488.0" cy="296.0" r="8.0" fill="none" stroke="#a371f7" stroke-width="2.0"/>
+<text x="502.0" y="300.0" font-size="13" fill="#848a93" text-anchor="start">merge</text>
+<circle cx="588.0" cy="296.0" r="8.0" fill="none" stroke="#848a93" stroke-width="3.5"/>
+<text x="602.0" y="300.0" font-size="13" fill="#848a93" text-anchor="start">chosen root</text>
+<text x="30.0" y="328.0" font-size="13" fill="#848a93" text-anchor="start">Node colour shows delay, which this figure defines. G is not from a history, so arrows run the way U makes them: down.</text>
+</svg>
