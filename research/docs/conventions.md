@@ -44,3 +44,20 @@ Colex is the default. A drawing that uses another order says so.
 
 A spring (force-directed) layout is another option. It has no columns and is not
 canonical, so say so on the drawing and show depth by number or colour.
+
+### Colours
+Diagrams have a transparent background and must read on both light and dark pages
+(checked on `#ffffff` and `#0d1117`). One fixed palette, with no theme switching:
+
+| Use | Colour | Contrast on light / dark |
+| --- | --- | --- |
+| ink: text, node outlines, edges | `#848a93` grey | 3.5 / 5.4 |
+| first accent: copy edges, a highlighted path | `#d2691e` orange | 3.6 / 5.2 |
+| further accents, in this order | `#2f81f7` blue, `#a371f7` purple, `#2da44e` green | at least 3.2 on both |
+
+- No background rectangle. Nodes have `fill="none"`, so edges stop at the circle's rim.
+- Faint context edges are the ink grey at opacity 0.45.
+- Do not use black, white or pale colours: each disappears on one of the two pages.
+- A colour cannot reach more than about 4.4 on both pages at once, so keep text at
+  12 px or larger.
+- Mermaid blocks follow GitHub's theme by themselves; leave their colours unset.
