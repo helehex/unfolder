@@ -9,8 +9,8 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Basic.lean` | the definitions: `Graph`, `unfold`, `forget`, `everywhere`. Start here |
 | `Growth.lean` | histories; Theorems A to C |
 | `Lattice.lean` | the lattice L(M, H); Lemmas 0 to 2 |
-| `Rooted.lean` | Theorem D, given one starting lattice |
-| `Start.lean` | that starting lattice, by hand |
+| `Rooted.lean` | `at_` and `grow` (one rooted step); Theorem D, given one starting lattice |
+| `Start.lean` | that starting lattice, by hand; `TwoColoured`, `Rooted.twoColoured` |
 | `Rate.lean` | each step almost squares the size |
 | `Criterion.lean`, `Tame.lean` | what growth uses; the tame cases |
 | `NoStay.lean` | unfolding without stays |

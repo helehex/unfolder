@@ -6,6 +6,7 @@ computation to check results, and give diagrams with the reasoning at every step
 
 The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), and merges
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
+Notes write 0^ω and 0^w for the same history; search for both.
 
 ## Where to look
 
@@ -56,7 +57,10 @@ Every figure, including a copy sent to the author, follows this list
 Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install mojo`
 (tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
 leanprover/lean4 release on GitHub.
+Put it on PATH (`export PATH=/tmp/mojo/bin:$PATH`): the Makefile calls `mojo`.
 Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
+Rendering a figure (also `draw.mojo --png`): `apt-get install texlive-latex-recommended
+texlive-pictures texlive-fonts-recommended poppler-utils`.
 
 ## Keeping it tidy
 - A new result goes in `findings.md`, under the weakest link of its proof.

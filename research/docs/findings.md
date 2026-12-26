@@ -1,6 +1,6 @@
 # Findings, by how each is known
 
-One list, checked through on 2026-12-26 (PR 26 and earlier). A result sits under the weakest
+One list, checked through on 2026-12-26. A result sits under the weakest
 link of its proof. Details and proofs are in the linked notes.
 
 ```mermaid
@@ -12,6 +12,15 @@ flowchart LR
 ```
 
 "Current rule" means rooted, edges undirected, stays allowed.
+
+## Gap-free at a glance
+
+| Where | Root | Gap-free? | How known |
+| --- | --- | --- | --- |
+| G1 to G5, every history | every | yes | computer, all paths |
+| G6 | some | **no**, so false in general | Lean, `native_decide` |
+| G6 of 0^ω | origin | yes | computer ([`path-lengths.md`](path-lengths.md)) |
+| every 0/1 history | next root | open; yes if `Missing` holds | Lean reduction ([`gap-origin.md`](gap-origin.md)) |
 
 ## 1. Proved in Lean (standard axioms only)
 
@@ -49,7 +58,7 @@ flowchart LR
 
 | Result | Also uses |
 | --- | --- |
-| Depth two-colours every G_k; a node's distance from the origin is its depth | |
+| Depth two-colours every G_k; a node's distance from the origin is its depth | two-colouring also in Lean, `Rooted.twoColoured` |
 | Delta(v,d) is odd exactly for stays; the delay-0 nodes are a copy of G; a delay of 3 or more needs a cycle | |
 | Size at least doubles at every step, for every root | |
 | The longest common prefix of an edge's endpoints is the vertex that stayed to make it | also checked to G5, and G6 of 0^w, 01^w |
@@ -87,7 +96,7 @@ flowchart LR
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
 | (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked |
 | G6 of 0^w from its origin: D(v) has no gaps at any node; exact at 1180 of 1189 nodes; longest path 493 ([`path-lengths.md`](path-lengths.md)) | paths saved; upper bounds by integer certificates |
-| G7 of 0^w has 566,182 to 566,198 nodes | same |
+| G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
@@ -110,7 +119,7 @@ Longest path from the root in G1..G6:
 | a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |
 | Twin swaps and local lifts generate Aut U; every automorphism preserves the copy of G | 1457 history cases, 490089 labelled rooted graphs up to 7 vertices, 100000 random graphs on 8 to 12. The second is false with odd cycles; swaps with lifts alone are not enough (square) |
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
-| Window question: in G_k of 0^w every far node has a longest path within a constant of the maximum | G5 only |
+| Window question: in G_k of 0^w every far node has a longest path within a constant of the maximum | G5 and G6 ([`window.md`](window.md)) |
 | Is there a shortcut for "is this word a node?" | nothing either way for any history |
 
 Also open:

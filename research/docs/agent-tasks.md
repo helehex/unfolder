@@ -21,3 +21,4 @@ Add a task when a real thread failed to find something.
 | Date | Method | Found | Fixed |
 | --- | --- | --- | --- |
 | 2026-12-26 | by hand, by an agent that already knew the repo (weak evidence) | task 2 met an old G7 bound in `storage.md` and `no-stay.md`; task 4 met a Lean target list that stopped at Theorem C, and no map of the Lean files; `plan.md` listed the result store as not built | all four; `make check-docs` now also requires the Lean file map |
+| 2026-12-26 | six fresh agents, one task each, about 340k tokens in all, at most 80 s each | all six succeeded (14 to 31 KB read). Friction: gap-free answer spread over four sections; thin G7 row; "G5 only" after G6 was done; no TeX packages in the toolchain lines; Lean files and two-colouring mislabelled; no pointer to the history function; a done task listed as in progress | all of these. Left: the plan has no single ranked list of next tasks (a research choice) |

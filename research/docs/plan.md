@@ -239,7 +239,6 @@ Task numbers are kept from the first version of this list.
 
 | Task | Done when |
 | --- | --- |
-| 4. **Fast path-length engine in Mojo.** D(v) on G6 of 0^w settled or its open lengths listed; matches the Python oracle | **done** (2026-12-26, [`path-lengths.md`](path-lengths.md)): longest path 493, no gaps, 9 lengths open, G7 to within 16 nodes |
 | 7. **Gap-free from the origin** (0^ω and 01^ω) | **open, reduced** (2026-12-26, [`gap-origin.md`](gap-origin.md)): prove `Missing`, one unfolding step, tested without a counterexample |
 
 ### Ready now, in order of what they would unlock
@@ -269,6 +268,7 @@ U(G, r); replay and settling criteria; whether a gap survives in later graphs
 | --- | --- |
 | 1. Rooted growth | every history is doubly exponential ([`rooted-growth.md`](rooted-growth.md)): in Lean from k = 519, and from k = 9 with a computer-checked start. The sharper ℓ_{k+1} ≥ ℓ_k²/3 is still open |
 | 2. Lean core | U, monotonicity, Theorems A to C, no `sorry` ([`../lean/Unfolding/`](../lean/Unfolding/)). A needs the history 0^ω |
+| 4. Path-length engine | longest path of G6 of 0^ω is 493, no gaps, 9 lengths open, G7 to within 16 nodes ([`path-lengths.md`](path-lengths.md)) |
 | 3. Gap-free | **false**, first in G6; U does not preserve it ([`gap-free.md`](gap-free.md)). The origin version is task 7 |
 | 5. The 01^ω limit | growth rate exactly 2, terms to depth 16 ([`limit.md`](limit.md)) |
 | Categorical and functional forms | history as a fold of H₀, H₁; unfolding forgets its seed (Lean); [`structure.md`](structure.md) |
