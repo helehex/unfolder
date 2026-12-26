@@ -2,15 +2,30 @@
 
 2026-12-26. This settles task 1 of the [plan](plan.md) for the growth rate.
 
-**Theorem D.** Take any history: any choice of the roots r_1, r_2, … Then for every
-k ≥ 9, with x = 2^(2^(k−9)), the graph G_k contains the lattice L(64x, 32x). So G_k has
-a path of length at least 64x and at least 1024x² nodes.
+**Theorem D.** Take any history: any choice of the roots r_1, r_2, … Then G_k contains
+large lattices L(M, H) whose sides are doubly exponential in k. So log₂ log₂ |G_k| grows
+linearly in k, since also |G_(k+1)| ≤ |G_k| (|G_k| + 1).
 
-Together with |G_(k+1)| ≤ |G_k| (|G_k| + 1), this gives log log |G_k| = Θ(k).
+It comes with two sets of constants. They differ only in where the induction starts.
 
-**How it is known.** Lemmas 0 to 2 are proved by hand below (not in Lean). The starting
-case is a finite computer check, [`../experiments/rooted_growth.mojo`](../experiments/rooted_growth.mojo).
-The gap-free conjecture is not used.
+| Version | From | G_k contains | with x = | Nodes at least | Starting case | How it is known |
+| --- | --- | --- | --- | --- | --- | --- |
+| **main** | k ≥ 519 | L(80x, 16x) | 2^(2^(k−519)) | 640x² | by hand | proved, all of it in Lean |
+| early start | k ≥ 9 | L(64x, 32x) | 2^(2^(k−9)) | 1024x² | computer search | Lemmas 0 to 2 by hand, starting case checked by computer |
+
+The main proof is `theorem_D` and `theorem_D_size` in
+[`../lean/Unfolding/`](../lean/Unfolding/README.md). It needs no search, and its only axioms
+are `propext`, `Classical.choice` and `Quot.sound`. The early start is not in Lean. The
+gap-free conjecture is used in neither.
+
+```mermaid
+flowchart TD
+  L0["Lemma 0: lengths along a path give a lattice"] --> L2
+  L1["Lemma 1: paths of every even length"] --> L2["Lemma 2: a lattice builds a larger one, from any root"]
+  H["by hand: binary trees give L(160, 32) in G_519"] --> L2
+  C["by computer: L(128, 64) in G_9"] --> L2
+  L2 --> D["Theorem D"]
+```
 
 ## The object: a lattice
 
@@ -75,7 +90,44 @@ Lemma 0, applied to q′, gives L(64x², 32x²) in U(G, r). ∎
 
 For x ≥ 2 the lattice grows, and x is squared at each step.
 
-## The starting case
+## The main proof: from k = 519
+
+**Squaring.** Lemma 2 also holds in a general form. Let H ≥ 2 and M be even,
+M ≥ 3H + 8n + 8m and 1 ≤ K ≤ 2nH − 4n − 4m. If G contains L(M, H), then U(G, r) contains
+L(2mH, K) for every root r. The proof is the one above with three changes: turn the lattice
+so that z is in its first quarter and walk from z down to row 0, give Lemma 1 the full
+height H, and make the target columns 4m wide. With M = 80x, H = 16x, n = x and m = 3x this
+gives L(96x², 16x²), which contains L(80x², 16x²). So L(160, 32) at x = 2 is enough to
+start.
+
+**Starting case, by hand.**
+
+1. **Trees are everywhere.** G_k is connected and two-coloured. So for any root, the nodes
+   (v, dist v) carry a copy of G_k, and the nodes (v, dist v + 1) add a new leaf at every
+   vertex. Adding a leaf at every vertex builds the binomial trees, which contain the binary
+   trees. So G_517 contains a binary tree of depth 258.
+2. **Enter at the top.** A tree one level deeper than needed holds two disjoint copies, so a
+   root's path into it can be continued to the top of a copy it has not touched.
+3. **One unfolding doubles the tree.** Stepping back from a child w·a gives a second copy w′
+   of w, two steps deeper, joined to all the children of w. So G_518 contains a doubled tree.
+4. **The doubled tree has many lengths.** Going down one level takes 1 step (w → w0), or 3
+   steps (w → w1 → w′ → w0). So the vertex at depth n on the branch 000… is reached with
+   every length n, n+2, …, 3n.
+5. **So there is a lattice.** The vertices at depths 96 to 256 on that branch form a path,
+   all reached with the lengths of the right parity from 256 to 288. Lemma 0 gives L(160, 32)
+   in G_519.
+
+```mermaid
+flowchart TD
+  w["w"] --- a["w0"]
+  w --- b["w1"]
+  w2["w′ (second copy of w)"] --- a
+  w2 --- b
+  a --- aa["w00"]
+  a --- ab["w01"]
+```
+
+## The early start: from k = 9, by computer
 
 Lemma 0 and the entering step work for any lattice, so small lattices can be grown by
 search where Lemma 2 does not yet apply. All paths found are explicit.
@@ -99,7 +151,11 @@ flowchart LR
   310,282 of them (a sample of targets and the two ends of the window).
 
 Run `mojo run experiments/rooted_growth.mojo` from `research/`; it takes about three
-minutes with Mojo 1.3.0. ∎
+minutes with Mojo 1.3.0.
+
+**Independent check** (2026-12-26). Separately written code repeated A to D on all 5948,
+8, 18 and 137 cases. For each it wrote down the path q and one path for every length Lemma 0
+needs, then verified them edge by edge. No case failed. That code is not in the repository. ∎
 
 ## What this covers, and what it does not
 
@@ -108,11 +164,11 @@ minutes with Mojo 1.3.0. ∎
 - **Not proved:** the sharper guess ℓ_(k+1) ≥ ℓ_k²/3 about longest paths. Theorem D
   squares the side of a lattice inside G_k. That side can be much smaller than the longest
   path, so the theorem says nothing about the ratio ℓ_(k+1) / ℓ_k².
-- **Constants:** k ≥ 9 and 64 are what the search and the lemma happen to give. The
-  lattices surely appear much earlier.
-- **Not formalised:** Lemmas 0 to 2 are short and finite, and would be a natural next
-  step for the [Lean library](../lean/Unfolding/README.md). Checking A to D in Lean would
-  need the program to write out its paths as certificates.
+- **Constants:** 519, 9, 80 and 64 are what the arguments happen to give. The lattices
+  surely appear much earlier.
+- **Not formalised:** the early start. Checking A to D in Lean would need the program to
+  write out its paths as certificates. The half-height form of Lemma 2 that it feeds is not
+  in Lean either.
 
 ## Connections
 

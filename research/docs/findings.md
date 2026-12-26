@@ -35,6 +35,8 @@
 | Monotonicity: more arrows or starts give a larger U | proved; Lean |
 | Arrows kept: rooted gives binomial trees (0^w), rootless gives Catalan numbers | proved; Lean |
 | Rootless, arrows forgotten: a path of length L gives one of length (L+1)(floor(L/2)+1); growth is doubly exponential | proved; Lean |
+| Theorem D: the current rule, every history: G_k contains L(80x, 16x), x = 2^(2^(k-519)) | proved; Lean |
+| Theorem D from k >= 9: L(64x, 32x), x = 2^(2^(k-9)) | hand lemmas, start checked by computer (twice, separate code) |
 
 ## Symmetries (two-colourable G, automorphisms fixing the root)
 | Result | Status |
