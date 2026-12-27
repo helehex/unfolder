@@ -48,7 +48,7 @@ Three letters have two meanings at present. Until that is settled, say which one
 | Letter | Meanings | Suggested |
 | --- | --- | --- |
 | δ | δ(v, d) delay; δ_k depth of a root ([`causal.md`](causal.md)); δ(v) degree ([`walks.md`](walks.md)) | keep the first two, write deg v for degree |
-| τ | first repeat ([`walks.md`](walks.md)); earliest tick τ(x) ([`causal.md`](causal.md)) | keep the first, write t(x) for the tick |
+| τ | first repeat ([`walks.md`](walks.md)); earliest tick τ(x) ([`causal.md`](causal.md)); the depth map τ(v, d) = d ([`geometry.md`](geometry.md)) | keep the first; write t(x) for the tick and depth for the map |
 | ℓ | detour distance ℓ(x) = max D(x); a length | keep ℓ(x) for the detour distance |
 
 ## Diagrams
