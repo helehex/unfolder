@@ -87,8 +87,17 @@ D(v) = D(c) + the lengths from the cut vertex c.
 | 0.1.1.3.3.3, 0.1.1.3.3.23 | 487 | 489 |
 | five nodes hanging from these | one step short likewise | |
 
-Longer searches did not find these paths and a few hundred case splits did not exclude
-them. They account for the whole uncertainty in the size of G7.
+Longer searches did not find these paths. They account for the whole uncertainty in the
+size of G7.
+
+One further attempt, limited to an hour on 4 cores, closed none of the four. At each the
+linear program converges to exactly 489. That is one step above the longest path found at
+0.1.1.3.3.x, and above the next possible length (488) at the other two. An integer solve with
+every cut found by then ran 10 minutes without an answer. About 30 minutes of certified case
+splits, with `twin` inequalities to break symmetry, still had cases above the goal at depth
+40. So a proof probably needs a new family of inequalities (combs are the natural next
+one), not more splitting. The merged-state search of [`structure.md`](structure.md) was not
+tried here.
 
 ## Reproduce
 

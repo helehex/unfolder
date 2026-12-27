@@ -15,7 +15,9 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Criterion.lean`, `Tame.lean` | what growth uses; the tame cases |
 | `NoStay.lean` | unfolding without stays |
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
+| `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
+| `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks.md)) |
 | `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |
 
 ```mermaid

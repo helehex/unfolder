@@ -1,164 +1,167 @@
 import Unfolding.Basic
 
 /-!
-**Paths and lassos are orbits** (`docs/notation.md`).
+Every path and lasso is the orbit of the root under one choice function.
 
-A `Choice` picks, at every vertex, one next vertex: itself or a neighbour along an
-arrow. Following it from a start gives an orbit. `unfold_adj_iff` says that the
-arrows of U(G) are exactly the steps of all such orbits, each taken up to and
-including the first repeat. So U(G) can also be written
-
-    U(G) = { f^d r · d → f^(d+1) r · (d+1) : f a choice, r a start, d < τ },
-
-with τ the time of the first repeat. It covers every variant with stays: directed
-or not, and any set of starts.
+A *choice function* `f` sends each vertex `v` to a member of `N⁺[v]`. With one start
+`r`, the edges of U(G) are exactly the steps `f^d r → f^(d+1) r` taken before the orbit
+of `r` first repeats, over all `f`. Written up in `docs/walks.md`.
 -/
 
 namespace Unfolding
+
 namespace Graph
 
 variable {G : Graph}
 
-/-- One next vertex for every vertex: itself or an out-neighbour. -/
-structure Choice (G : Graph) where
-  f : G.V → G.V
-  step : ∀ v, G.Next v (f v)
+/-- `f` chooses, at every vertex, to stay or to follow an arrow. -/
+def Choice (G : Graph) (f : G.V → G.V) : Prop := ∀ v, G.Next v (f v)
 
-/-- `orbit c r d` is f^d r. -/
-def orbit (c : Choice G) (r : G.V) : Nat → G.V
+/-- `f^d r`. -/
+def orbit {α : Type} (f : α → α) (r : α) : Nat → α
   | 0 => r
-  | d + 1 => c.f (orbit c r d)
+  | d + 1 => f (orbit f r d)
 
-/-- No vertex repeats up to time `d`, that is, d < τ. -/
-def Fresh (c : Choice G) (r : G.V) (d : Nat) : Prop :=
-  ∀ i j, i ≤ d → j ≤ d → orbit c r i = orbit c r j → i = j
+/-- The first `m + 1` points of the orbit are distinct. -/
+def Fresh {α : Type} (f : α → α) (r : α) (m : Nat) : Prop :=
+  ∀ i j, i ≤ m → j ≤ m → orbit f r i = orbit f r j → i = j
 
-/-- A fresh orbit is a path. -/
-theorem hasPath_orbit (c : Choice G) {r : G.V} (s : G.start r) {d} (h : Fresh c r d) :
-    G.HasPath (orbit c r d) d := by
-  refine hasPath_of_seq (orbit c r) d s (fun i hi => ?_) h
-  rcases c.step (orbit c r i) with e | a
-  · have := h (i + 1) i (by omega) (by omega) e
-    omega
-  · exact a
+theorem orbit_congr {α : Type} {f g : α → α} {r : α} :
+    ∀ n, (∀ i, i < n → g (orbit f r i) = f (orbit f r i)) → orbit g r n = orbit f r n
+  | 0, _ => rfl
+  | n + 1, h => by
+      have ih := orbit_congr n (fun i hi => h i (by omega))
+      show g (orbit g r n) = f (orbit f r n)
+      rw [ih]
+      exact h n (by omega)
 
-/-- Every path is a fresh orbit of some choice. -/
-theorem exists_orbit {l} (p : G.IsPath l) :
-    ∀ v t, l = v :: t → ∃ (c : Choice G) (r : G.V), G.start r ∧ Fresh c r t.length ∧
-      orbit c r t.length = v ∧ ∀ i, i ≤ t.length → orbit c r i ∈ l := by
-  classical
+open Classical in
+/-- Every path of a graph with one start is an initial piece of an orbit. -/
+theorem path_is_orbit {r : G.V} (hr : ∀ v, G.start v → v = r) {l : List G.V}
+    (p : G.IsPath l) :
+    ∀ u t, l = u :: t → ∃ f, G.Choice f ∧ Fresh f r t.length ∧ orbit f r t.length = u ∧
+      ∀ i, i ≤ t.length → orbit f r i ∈ l := by
   induction p with
   | @start v s =>
-    intro v' t e
+    intro u t e
     cases e
-    refine ⟨⟨fun x => x, fun _ => Or.inl rfl⟩, v, s, fun i j hi hj _ => ?_, rfl, fun i hi => ?_⟩
-    · simp at hi hj; omega
-    · have : i = 0 := by simpa using hi
-      subst this
-      exact List.mem_singleton.mpr rfl
-  | @step u w l p a new ih =>
-    intro v' t e
-    cases e
-    obtain ⟨c, r, s, fresh, last, mem⟩ := ih u l rfl
-    -- send u to w and leave every other choice alone
-    let c' : Choice G := ⟨fun x => if x = u then w else c.f x, fun x => by
-      by_cases h : x = u
-      · simp only [h, ite_true]; exact Or.inr a
-      · simp only [h, ite_false]; exact c.step x⟩
-    have same : ∀ i, i ≤ l.length → orbit c' r i = orbit c r i := by
-      intro i
-      induction i with
-      | zero => intro _; rfl
-      | succ i ih =>
-        intro hi
-        have ne : orbit c r i ≠ u := by
-          intro e
-          have := fresh i l.length (by omega) (Nat.le_refl _) (e.trans last.symm)
-          omega
-        show c'.f (orbit c' r i) = c.f (orbit c r i)
-        rw [ih (by omega)]
-        exact if_neg ne
-    have top : orbit c' r (l.length + 1) = w := by
-      show c'.f (orbit c' r l.length) = w
-      rw [same _ (Nat.le_refl _), last]
-      exact if_pos rfl
-    have old : ∀ i, i ≤ l.length → orbit c' r i ≠ w := by
-      intro i hi e
-      rw [same i hi] at e
-      exact new (e ▸ mem i hi)
-    have len : (u :: l).length = l.length + 1 := rfl
-    refine ⟨c', r, s, ?_, ?_, ?_⟩
-    · intro i j hi hj e
-      rw [len] at hi hj
-      by_cases hi' : i ≤ l.length <;> by_cases hj' : j ≤ l.length
-      · rw [same i hi', same j hj'] at e
-        exact fresh i j hi' hj' e
-      · have : j = l.length + 1 := by omega
-        rw [this, top] at e
-        exact absurd e (old i hi')
-      · have : i = l.length + 1 := by omega
-        rw [this, top] at e
-        exact absurd e.symm (old j hj')
-      · omega
-    · exact top
+    refine ⟨fun x => x, fun _ => Or.inl rfl, ?_, (hr _ s).symm, ?_⟩
+    · intro i j hi hj _
+      simp only [List.length_nil] at hi hj
+      omega
     · intro i hi
-      rw [len] at hi
-      by_cases hi' : i ≤ l.length
-      · rw [same i hi']
-        exact List.mem_cons_of_mem _ (mem i hi')
-      · have : i = l.length + 1 := by omega
-        rw [this, top]
-        exact List.mem_cons_self ..
-
-/-- The paths are the fresh orbits. -/
-theorem hasPath_iff_orbit (v : G.V) (d : Nat) :
-    G.HasPath v d ↔
-      ∃ (c : Choice G) (r : G.V), G.start r ∧ Fresh c r d ∧ orbit c r d = v := by
-  constructor
-  · rintro ⟨l, p, rfl⟩
-    obtain ⟨c, r, s, fresh, last, _⟩ := exists_orbit p v l rfl
-    exact ⟨c, r, s, fresh, last⟩
-  · rintro ⟨c, r, s, fresh, rfl⟩
-    exact hasPath_orbit c s fresh
-
-/-- **The arrows of U(G) are the steps of orbits up to their first repeat.** -/
-theorem unfold_adj_iff (x y : G.unfold.V) :
-    G.unfold.adj x y ↔ y.val.2 = x.val.2 + 1 ∧
-      ∃ (c : Choice G) (r : G.V), G.start r ∧ Fresh c r x.val.2 ∧
-        orbit c r x.val.2 = x.val.1 ∧ orbit c r (x.val.2 + 1) = y.val.1 := by
-  classical
-  constructor
-  · rintro ⟨depth, path, next⟩
-    obtain ⟨c, r, s, fresh, last⟩ := (hasPath_iff_orbit _ _).mp path
-    -- redirect the end of the path to y
-    let c' : Choice G := ⟨fun z => if z = x.val.1 then y.val.1 else c.f z, fun z => by
-      by_cases h : z = x.val.1
-      · simp only [h, ite_true]; exact next
-      · simp only [h, ite_false]; exact c.step z⟩
-    have same : ∀ i, i ≤ x.val.2 → orbit c' r i = orbit c r i := by
-      intro i
-      induction i with
-      | zero => intro _; rfl
-      | succ i ih =>
-        intro hi
-        have ne : orbit c r i ≠ x.val.1 := by
-          intro e
-          have := fresh i x.val.2 (by omega) (Nat.le_refl _) (e.trans last.symm)
-          omega
-        show c'.f (orbit c' r i) = c.f (orbit c r i)
-        rw [ih (by omega)]
-        exact if_neg ne
-    refine ⟨depth, c', r, s, fun i j hi hj e => ?_, ?_, ?_⟩
-    · rw [same i hi, same j hj] at e
-      exact fresh i j hi hj e
-    · rw [same _ (Nat.le_refl _), last]
-    · show c'.f (orbit c' r x.val.2) = y.val.1
+      have : i = 0 := by simpa using hi
+      subst this
+      simp [orbit, hr _ s]
+  | @step u w t _ a new ih =>
+    intro x y e
+    cases e
+    obtain ⟨f, hf, fresh, last, mem⟩ := ih u t rfl
+    let g : G.V → G.V := fun x => if x = u then w else f x
+    have same : ∀ n, n ≤ t.length → orbit g r n = orbit f r n := by
+      intro n hn
+      refine orbit_congr n (fun i hi => ?_)
+      have ne : orbit f r i ≠ u := by
+        intro h
+        have := fresh i t.length (by omega) (Nat.le_refl _) (h.trans last.symm)
+        omega
+      simp [g, ne]
+    have top : orbit g r (t.length + 1) = w := by
+      show g (orbit g r t.length) = w
       rw [same _ (Nat.le_refl _), last]
-      exact if_pos rfl
-  · rintro ⟨depth, c, r, s, fresh, ex, ey⟩
-    refine ⟨depth, ex ▸ hasPath_orbit c s fresh, ?_⟩
-    rw [← ex, ← ey]
-    exact c.step _
+      simp [g]
+    have below : ∀ n, n ≤ t.length → orbit g r n ≠ w := by
+      intro n hn h
+      rw [same n hn] at h
+      exact new (h ▸ mem n hn)
+    refine ⟨g, ?_, ?_, top, ?_⟩
+    · intro v
+      by_cases h : v = u
+      · subst h
+        show G.Next v (g v)
+        have e : g v = w := by simp [g]
+        rw [e]
+        exact Or.inr a
+      · simpa [g, h] using hf v
+    · intro i j hi hj h
+      simp only [List.length_cons] at hi hj
+      by_cases ci : i ≤ t.length <;> by_cases cj : j ≤ t.length
+      · exact fresh i j ci cj (by rwa [same i ci, same j cj] at h)
+      · have : j = t.length + 1 := by omega
+        subst this
+        exact absurd (h.trans top) (below i ci)
+      · have : i = t.length + 1 := by omega
+        subst this
+        exact absurd (h.symm.trans top) (below j cj)
+      · omega
+    · intro i hi
+      simp only [List.length_cons] at hi
+      by_cases ci : i ≤ t.length
+      · rw [same i ci]
+        exact List.mem_cons_of_mem _ (mem i ci)
+      · have : i = t.length + 1 := by omega
+        subst this
+        rw [top]
+        exact List.mem_cons_self
+
+/-- `d ∈ D(u)` exactly when some choice function walks from `r` to `u` in `d` steps
+without a repeat. -/
+theorem hasPath_iff_orbit {r : G.V} (hs : G.start r) (hr : ∀ v, G.start v → v = r)
+    (u : G.V) (d : Nat) :
+    G.HasPath u d ↔ ∃ f, G.Choice f ∧ Fresh f r d ∧ orbit f r d = u := by
+  constructor
+  · rintro ⟨t, p, rfl⟩
+    obtain ⟨f, hf, fresh, last, _⟩ := path_is_orbit hr p u t rfl
+    exact ⟨f, hf, fresh, last⟩
+  · rintro ⟨f, hf, fresh, rfl⟩
+    refine hasPath_of_seq (orbit f r) d hs (fun i hi => ?_) fresh
+    rcases hf (orbit f r i) with h | h
+    · have := fresh (i + 1) i (by omega) (by omega) h
+      omega
+    · exact h
+
+/-- **The edges of U(G) are the orbit steps.** `(u, d) → (w, d + 1)` exactly when some
+choice function reaches `u` at time `d` without a repeat and goes on to `w`. -/
+theorem unfold_adj_iff_orbit {r : G.V} (hs : G.start r) (hr : ∀ v, G.start v → v = r)
+    (a b : G.unfold.V) :
+    G.unfold.adj a b ↔ ∃ f, G.Choice f ∧ b.val.2 = a.val.2 + 1 ∧ Fresh f r a.val.2 ∧
+      orbit f r a.val.2 = a.val.1 ∧ orbit f r b.val.2 = b.val.1 := by
+  constructor
+  · rintro ⟨e, hp, hn⟩
+    obtain ⟨f, hf, fresh, last⟩ := (hasPath_iff_orbit hs hr _ _).mp hp
+    -- Redirect the last vertex of the path; the path itself does not move.
+    classical
+    let g : G.V → G.V := fun x => if x = a.val.1 then b.val.1 else f x
+    have same : ∀ n, n ≤ a.val.2 → orbit g r n = orbit f r n := by
+      intro n hn'
+      refine orbit_congr n (fun i hi => ?_)
+      have ne : orbit f r i ≠ a.val.1 := by
+        intro h
+        have := fresh i a.val.2 (by omega) (Nat.le_refl _) (h.trans last.symm)
+        omega
+      simp [g, ne]
+    refine ⟨g, ?_, e, ?_, (same _ (Nat.le_refl _)).trans last, ?_⟩
+    · intro v
+      by_cases h : v = a.val.1
+      · subst h
+        show G.Next a.val.1 (g a.val.1)
+        have e' : g a.val.1 = b.val.1 := by simp [g]
+        rw [e']
+        exact hn
+      · simpa [g, h] using hf v
+    · intro i j hi hj h
+      exact fresh i j hi hj (by rwa [same i hi, same j hj] at h)
+    · rw [e]
+      show g (orbit g r a.val.2) = b.val.1
+      rw [same _ (Nat.le_refl _), last]
+      simp [g]
+  · rintro ⟨f, hf, e, fresh, ha, hb⟩
+    refine ⟨e, (hasPath_iff_orbit hs hr _ _).mpr ⟨f, hf, fresh, ha⟩, ?_⟩
+    rw [e] at hb
+    show G.Next a.val.1 b.val.1
+    rw [← ha, ← hb]
+    exact hf _
 
 end Graph
+
 end Unfolding
