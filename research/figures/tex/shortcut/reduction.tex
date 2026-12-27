@@ -17,7 +17,7 @@
 \begin{tikzpicture}[x=1bp,y=-1bp]
 \useasboundingbox (0,0) rectangle (940,430);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (30.0,28.0) {G' = G + pendant t'};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (30.0,46.0) {G is the graph K; r = 0, t = 4, n = 5 vertices};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (30.0,46.0) {K = vertices 0 to 4, r = 0, t = 4; G' has n = 6};
 \draw[accent1,line width=2.4bp] (61.0,120.0) -- (91.0,120.0);
 \draw[accent1,line width=2.4bp] (113.0,120.0) -- (143.0,120.0);
 \draw[accent1,line width=2.4bp] (165.0,120.0) -- (195.0,120.0);
@@ -59,10 +59,12 @@
 \draw[accent1,line width=2.0bp] (576.0,200.0) circle[radius=11.0bp];
 \draw[accent1,line width=2.0bp] (628.0,246.0) circle[radius=11.0bp];
 \draw[accent2,line width=2.0bp] (680.0,292.0) circle[radius=11.0bp];
-\draw[accent1,line width=2.0bp] (680.0,292.0) circle[radius=11.0bp];
-\draw[accent1,line width=2.0bp] (680.0,292.0) circle[radius=11.0bp];
-\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (700.0,296.0) {(t', 6) is a node};
-\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (700.0,312.0) {iff K has a Hamiltonian path};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (400.0,378.0) {arrows: the direction of the lifted path};
+\draw[accent2,line width=2.4bp,-{Triangle[length=8.0bp,width=7.2bp]}] (680.0,303.0) -- (680.0,327.0);
+\draw[accent2,line width=2.0bp,dash pattern=on 4bp off 3bp] (680.0,338.0) circle[radius=11.0bp];
+\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (700.0,334.0) {(t', 6), after a stay at t', is a node};
+\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (700.0,350.0) {iff K has a Hamiltonian path r -> t};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (400.0,378.0) {arrows: the order of travel along the walk};
+\draw[ink,line width=1.4bp,dash pattern=on 4bp off 3bp] (408.0,396.0) circle[radius=8.0bp];
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (422.0,400.0) {dead: only lassos end there};
 \end{tikzpicture}
 \end{document}

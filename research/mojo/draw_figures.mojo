@@ -156,7 +156,7 @@ def replay() raises:
             var next_root = g.names[v] == roots[k]
             node(s, g, p, v, INK, 3.5 if next_root else 1.2, True)
             if g.merge(v):
-                s.circle(p.x(g, v), p.y(g, v), p.r + 5, PURPLE, 2)
+                s.circle(p.x(g, v), p.y(g, v), p.r, PURPLE, 2.5, "", not g.alive[v])
         x += p.dx * f(g.width() - 1) + 84
     var y = 62 + 4 * 70 + 52.0
     legend_line(s, 30, y, ORANGE, "copy (shortest paths)")
@@ -223,7 +223,7 @@ def rank(g: Step) -> Int:
     return len(g.tail) - g.size() + 1
 
 
-def space_and_gallery() raises:
+def space() raises:
     var h = history(strings("0", "00"))
     var g3 = h[2].copy()
     var kinds = List[Step]()
@@ -267,7 +267,7 @@ def space_and_gallery() raises:
     thumb(s, g3, mid - 13, 162, 26, 40, 6, INK, 6)
     var p3 = Layout(mid - 13, 162, 26, 40, 6)
     for r in range(g3.size()):
-        s.circle(p3.x(g3, r), p3.y(g3, r), 10, colors[kind_of[r]], 2.2)
+        s.circle(p3.x(g3, r), p3.y(g3, r), 6, colors[kind_of[r]], 3.0, "", not g3.alive[r])
     for k in range(1, 4):
         s.text(30, [0.0, 68.0, 200.0, 360.0][k], "G" + String(k + 1), 15)
     s.text(30, 34, "G1", 15)
@@ -278,41 +278,9 @@ def space_and_gallery() raises:
         thumb(s, g, cx - 13.0 * f(g.width() - 1), 322, 26, 46, 4, colors[i], 6)
         s.text(cx, 540, String(g.size()) + " nodes, cycle rank " + String(rank(g)), 13, colors[i])
         s.text(cx, 558, String(len(fives[i])) + " new G5", 13, colors[i])
-    s.text(450, 586, "Every root choice. Ring colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
+    s.text(450, 586, "Every root choice. Outline colour on G3: which G4 that root gives (equal colour, isomorphic result).", 13)
     s.dead_key(30, 610)
     save(s, "figures/space.svg", 900, 624)
-
-    var t = Scene()
-    var y = 58.0
-    var wide = 0.0
-    var across = 5
-    t.text(14, 20, "All " + String(len(seen)) + " distinct G5, grouped by their G4 (left). Purple: merge nodes. Dashed: dead nodes. Arrows are birth arrows; names are left out.", 13, INK, "start")
-    for i in range(len(kinds)):
-        thumb(t, kinds[i], 14, y, 12, 24, 2.5, colors[i], 4)
-        var from_x = 14 + 12 * f(kinds[i].width() - 1) + 8
-        t.edge(from_x, y + 36, from_x + 30, y + 36, 0, colors[i], 1.6, 8)
-        var x0 = 14 + 12 * 5 + 56.0
-        var x = x0
-        var tall = 0
-        var on_line = 0
-        for g in fives[i]:
-            if on_line == across:
-                x = x0
-                y += 24 * f(tall) + 20
-                tall = 0
-                on_line = 0
-            var p = Layout(x, y, 12, 24, 2.5)
-            for e in range(len(g.tail)):
-                edge(t, g, p, e, INK, 0.7, 4)
-            for v in range(g.size()):
-                var m = g.merge(v)
-                node(t, g, p, v, PURPLE if m else INK, 2.0 if m else 1.0, False)
-            x += 12 * f(g.width() - 1) + 40
-            wide = max(wide, x)
-            tall = max(tall, g.height())
-            on_line += 1
-        y += 24 * f(tall) + 44
-    save(t, "figures/gallery.svg", Int(wide), Int(y))
 
 
 def place(h: List[Step], k: Int, v: Int, mut xs: List[List[Float64]], mut slot: Float64):
@@ -385,8 +353,7 @@ def glossary() raises:
         s.text(20, ys[d] + 4, "depth " + String(d), 13, INK, "start")
     s.edge(190, 60, 140, 140, 9, INK, 1.2, 0)
     s.edge(190, 60, 240, 140, 9, INK, 1.2, 0)
-    s.circle(190, 60, 9, INK, 1.4)
-    s.circle(190, 60, 14, INK, 3.5)
+    s.circle(190, 60, 9, INK, 3.5)
     s.circle(140, 140, 9)
     s.circle(240, 140, 9)
     s.text(216, 58, "r", 14)
@@ -406,19 +373,17 @@ def glossary() raises:
     for v in range(7):
         # Only the copy is alive: a stay or an echo is where a lasso ends.
         s.circle(px[v], ys[pd[v]], 9, color[v], 2.2, "", color[v] != ORANGE)
-    s.circle(590, 220, 15, PURPLE, 2)
     s.text(606, 56, "copy of r", 14, ORANGE, "start")
     s.text(494, 145, "copy of a", 14, ORANGE, "end")
     s.text(686, 145, "copy of b", 14, ORANGE, "start")
     s.text(796, 145, "stay of r", 14, INK, "start")
     s.text(450, 250, "stay of a", 14)
-    s.text(590, 250, "echo of r", 14, BLUE)
+    s.text(590, 250, "echo of r, a merge", 14, BLUE)
     s.text(730, 250, "stay of b", 14)
     legend_ring(s, 30, 300, ORANGE, 2.2, "delay 0: copy")
     legend_ring(s, 180, 300, INK, 2.2, "delay 1: stay")
     legend_ring(s, 330, 300, BLUE, 2.2, "delay 2: echo")
-    legend_ring(s, 480, 300, PURPLE, 2, "merge")
-    legend_ring(s, 580, 300, INK, 3.5, "chosen root")
+    legend_ring(s, 480, 300, INK, 3.5, "chosen root")
     s.text(30, 328, "Node colour shows delay, which this figure defines. G is not from a history, so no edge has a birth direction: no arrows.", 13, INK, "start")
     s.dead_key(30, 352)
     save(s, "figures/glossary.svg", 870, 366)
@@ -444,7 +409,7 @@ def lassos() raises:
         for v in range(4):
             s.circle(vx[v], vy[v], 7)
             s.text(lx[v], ly[v], names[v], 14)
-        s.circle(x, 55, 13, INK, 3)
+        s.circle(x, 55, 7, INK, 3.5)
         if k == 0:
             s.edge(x, 55, x + 90, 55, 10, INK, 2, 9)
             s.path("M" + num(x + 97) + " 51C" + num(x + 140) + " 28 " + num(x + 140) + " 92 " + num(x + 97) + " 60", INK, 2)
@@ -549,7 +514,7 @@ def rule() raises:
     for v in range(4):
         s.circle(gx[v], gy[v], NODE, colors[v], 2)
         s.text(gx[v], gy[v] + 4, names[v], 13, colors[v])
-    s.circle(110, 52, 16, INK, 3)
+    s.circle(110, 52, NODE, colors[0], 3.5)
 
     var mid = 40 + 37 * (t.slot - 1) / 2
     s.text(mid + 40, 162, "2. Grow every walk until it first repeats: " + String(len(t.end)) + " walks.", 15, INK, "middle", True)
@@ -778,29 +743,7 @@ def uturn() raises:
 # Small figures of section 11.
 
 
-def words_and_phi() raises:
-    var h = history(strings("0", "00"))
-    var s = Scene()
-    var x = 110.0
-    var roots = strings("0", "00", "000")
-    for k in range(3):
-        ref g = h[k]
-        var p = Layout(x, 56, 80, 82, NODE)
-        s.text(x + 40 * f(g.width() - 1), 22, "G" + String(k + 1), 15)
-        for e in range(len(g.tail)):
-            var c = k > 0 and g.is_copy_edge(e)
-            edge(s, g, p, e, ORANGE if c else INK, 2.2 if c else 1.2, 9)
-        for v in range(g.size()):
-            var c = k > 0 and g.copied[v]
-            node(s, g, p, v, ORANGE if c else INK, 3.5 if g.names[v] == roots[k] else 1.4, True)
-        x += 80 * f(g.width() - 1) + 130
-    for d in range(3):
-        s.text(20, 60 + 82 * f(d), "depth " + String(d), 13, INK, "start")
-    legend_line(s, 20, 268, ORANGE, "image of ι, the copy (last letter repeated); π deletes the last letter")
-    legend_ring(s, 500, 268, INK, 3.5, "next root")
-    s.dead_key(20, 292)
-    save(s, "figures/words.svg", 620, 308)
-
+def phi() raises:
     var h2 = history(strings("0", "01"))
     var t = Scene()
     var a = Layout(90, 56, 90, 82, NODE)
@@ -1006,7 +949,7 @@ def main() raises:
     labelled_g4(True)
     replay()
     settle()
-    space_and_gallery()
+    space()
     causes()
     glossary()
     lassos()
@@ -1015,5 +958,5 @@ def main() raises:
     limit_copy()
     limit_doubling()
     uturn()
-    words_and_phi()
+    phi()
     letter_rule()

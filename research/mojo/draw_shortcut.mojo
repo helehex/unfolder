@@ -24,7 +24,7 @@ def reduction() raises:
         gy.append(120.0)
     var edges: List[List[Int]] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 3]]
     s.text(30, 28, "G' = G + pendant t'", 14, INK, "start", True)
-    s.text(30, 46, "G is the graph K; r = 0, t = 4, n = 5 vertices", 12, INK, "start")
+    s.text(30, 46, "K = vertices 0 to 4, r = 0, t = 4; G' has n = 6", 12, INK, "start")
     for e in edges:
         var a = e[0]
         var b = e[1]
@@ -61,11 +61,14 @@ def reduction() raises:
         s.edge(xa, ya, xb, yb, 11, ORANGE, 2.4, 8)
     for d in range(6):
         s.circle(x0 + 52.0 * f(d), y0 + 46.0 * f(d), 11, ORANGE if d < 5 else BLUE, 2.0)
-    s.circle(x0 + 52.0 * 5, y0 + 46.0 * 5, 11, ORANGE, 2.0)
-    s.circle(x0 + 52.0 * 5, y0 + 46.0 * 5, 11, ORANGE, 2.0)
-    s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 4, "(t', 6) is a node", 12, BLUE, "start")
-    s.text(x0 + 52.0 * 5 + 20, y0 + 46.0 * 5 + 20, "iff K has a Hamiltonian path", 12, BLUE, "start")
-    s.text(x0 - 20, y0 + 46.0 * 6 + 40, "arrows: the direction of the lifted path", 12, INK, "start")
+    # One more step, a stay at t', ends the walk: a dead node at depth 6.
+    var end_x = x0 + 52.0 * 5
+    s.edge(end_x, y0 + 46.0 * 5, end_x, y0 + 46.0 * 6, 11, BLUE, 2.4, 8)
+    s.circle(end_x, y0 + 46.0 * 6, 11, BLUE, 2.0, "", True)
+    s.text(end_x + 20, y0 + 46.0 * 6 - 4, "(t', 6), after a stay at t', is a node", 12, BLUE, "start")
+    s.text(end_x + 20, y0 + 46.0 * 6 + 12, "iff K has a Hamiltonian path r -> t", 12, BLUE, "start")
+    s.text(x0 - 20, y0 + 46.0 * 6 + 40, "arrows: the order of travel along the walk", 12, INK, "start")
+    s.dead_key(x0 - 20, y0 + 46.0 * 6 + 62, "dead: only lassos end there", 12)
     save(s, "figures/shortcut/reduction.svg", 940, 430)
 
 

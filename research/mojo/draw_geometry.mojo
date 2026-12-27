@@ -7,7 +7,9 @@ Columns are the vertices of G in colex order, rows are depths.
 
 from figures.history import Step, history
 from figures.render import save
-from figures.scene import Scene, NODE, INK, ORANGE, BLUE
+from std.math import sqrt
+
+from figures.scene import Scene, NODE, INK, ORANGE, BLUE, num
 from unfolding.graph import Graph, Unfolding, path_lengths, unfold
 
 
@@ -80,8 +82,16 @@ def flat() raises:
         var x1 = x(a)
         var x2 = x(b)
         s.edge(x1, by(g.depth[a]), x2, by(g.depth[b]), r, ORANGE, 2.0, 7)
+        # Beside the edge, on its upper side.
+        var run = x2 - x1
+        var rise = by(g.depth[b]) - by(g.depth[a])
+        var long = sqrt(run * run + rise * rise)
+        var side = 1.0 if run > 0 else -1.0
+        if rise > 0.4 * long or rise < -0.4 * long:
+            side = -side  # a steep edge has another edge above it
         s.text(
-            (x1 + x2) / 2 + 8, (by(g.depth[a]) + by(g.depth[b])) / 2 - 14,
+            (x1 + x2) / 2 + 13 * side * rise / long,
+            (by(g.depth[a]) + by(g.depth[b])) / 2 - 13 * side * run / long + 4,
             String(size[a] + size[b]), 13,
         )
     for v in range(g.size()):
@@ -99,6 +109,19 @@ def flat() raises:
     s.text(x(2), below + 20, "Numbers under π: edges of G4 lying over each edge, |D(a)|+|D(b)|, and loop, 2|D(a)|.", 13)
     s.dead_key(x(1), below + 46)
     save(s, "figures/geometry/flat.svg", Int(x(g.size() - 1)) + 90, Int(below) + 62)
+
+
+def half(mut s: Scene, x: Float64, y: Float64, r: Float64, side: Int, color: String):
+    """The left (side -1) or right (side 1) half of a node's outline."""
+    var w = f(side) * r
+    var k = 0.5523  # the Bezier handle of a quarter circle
+    s.path(
+        "M" + num(x) + " " + num(y - r)
+        + "C" + num(x + k * w) + " " + num(y - r) + " " + num(x + w) + " " + num(y - k * r) + " " + num(x + w) + " " + num(y)
+        + "C" + num(x + w) + " " + num(y + k * r) + " " + num(x + k * w) + " " + num(y + r) + " " + num(x) + " " + num(y + r),
+        color,
+        3.0,
+    )
 
 
 def surfaces() raises:
@@ -134,12 +157,15 @@ def surfaces() raises:
     for i in range(u.size()):
         var v = u.column[i]
         var d = u.depth[i]
-        s.circle(x(v), y(d), r, INK, 1.2, dead=not u.alive[i])
+        var e = d == low[v]
+        var l = d == high[v]
+        if e and l:
+            half(s, x(v), y(d), r, -1, ORANGE)
+            half(s, x(v), y(d), r, 1, BLUE)
+        else:
+            var color = ORANGE if e else (BLUE if l else INK)
+            s.circle(x(v), y(d), r, color, 3.0 if e or l else 1.2, dead=not u.alive[i])
         s.label(x(v), y(d), u.names[i], r)
-        if d == low[v]:
-            s.circle(x(v), y(d), r + 4, ORANGE, 2.2)
-        if d == high[v]:
-            s.circle(x(v), y(d), r + 8, BLUE, 2.2)
     for v in range(n):
         s.text(x(v), 30, g.names[v], 12)
     s.text(78, 30, "vertex", 12, INK, "end")
@@ -225,7 +251,7 @@ def ring() raises:
         for j in range(4):
             k += 1 if total[j] < total[i] else 0
         at[k] = i
-        py[i] = 60 + 108 * f(k)
+        py[i] = 72 + 124 * f(k)
     for k in range(3):
         var i = at[k]
         var j = at[k + 1]
@@ -234,21 +260,30 @@ def ring() raises:
             if found[i][v] > found[j][v]:
                 raise Error("not a chain")
             flip += 1 if found[i][v] < found[j][v] else 0
-        s.line(px[i], py[i] + 30, px[j], py[j] - 30, INK, 1.2)
+        s.line(px[i] - 15, py[i] + 45, px[j] - 15, py[j] - 45, INK, 1.2)
         var words = String(flip) + " vertex moves" if flip == 1 else String(flip) + " vertices move"
-        s.text(px[i] + 10, (py[i] + py[j]) / 2 + 4, words, 12, INK, "start")
+        s.text(px[i] - 5, (py[i] + py[j]) / 2 + 4, words, 12, INK, "start")
     for i in range(4):
-        # A small picture of the section: its heights over the four columns.
-        for v in range(4):
-            for w in g.adj[v]:
-                if column[v] < column[w]:
-                    s.line(
-                        px[i] - 45 + 30 * f(column[v]), py[i] - 20 + 9 * f(found[i][v]),
-                        px[i] - 45 + 30 * f(column[w]), py[i] - 20 + 9 * f(found[i][w]),
-                        ORANGE, 2.0,
+        # U again, small and faint, with the section on it.
+        def sx(v: Int) {imm column, imm px, imm i} -> Float64:
+            return px[i] - 60 + 30 * f(column[v])
+
+        def sy(d: Int) {imm py, imm i} -> Float64:
+            return py[i] - 40 + 20 * f(d)
+
+        for a in range(u.graph.size()):
+            for b in u.graph.adj[a]:
+                if a < b:
+                    s.edge(
+                        sx(u.vertex[a]), sy(u.depth[a]), sx(u.vertex[b]), sy(u.depth[b]),
+                        0, INK, 0.8, 0, "", 0.4,
                     )
         for v in range(4):
-            s.circle(px[i] - 45 + 30 * f(column[v]), py[i] - 20 + 9 * f(found[i][v]), 3, ORANGE, 1.6)
+            for w in g.adj[v]:
+                if v < w:
+                    s.edge(sx(v), sy(found[i][v]), sx(w), sy(found[i][w]), 3, ORANGE, 2.2, 0)
+        for v in range(4):
+            s.circle(sx(v), sy(found[i][v]), 3, ORANGE, 1.8)
         var text = String("h = ")
         for c in range(4):
             var v = 0
@@ -256,9 +291,9 @@ def ring() raises:
                 if column[w] == c:
                     v = w
             text += String(found[i][v])
-        s.text(px[i] + 58, py[i] + 4, text, 12, INK, "start")
-    s.text(580, 436, "the four flat copies, a chain: the distance first", 13)
-    var height = max(Int(y(deepest)) + 70, 456)
+        s.text(px[i] + 52, py[i] + 4, text, 12, INK, "start")
+    s.text(575, 510, "the four flat copies, a chain: the distance first", 13)
+    var height = max(Int(y(deepest)) + 70, 526)
     save(s, "figures/geometry/ring.svg", 760, height)
 
 

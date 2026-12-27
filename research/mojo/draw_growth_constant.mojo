@@ -95,6 +95,7 @@ def bounds() raises:
         var names: List[String] = ["0", "0.04", "0.08", "0.12", "0.16"]
         s.text(at(c), axis + 20, names[i], 12)
     s.line(at(0.119), 30, at(0.119), axis, GREEN, 1.2, "4 3")
+    s.text(at(0.119), 18, "0.119 separates two histories", 12, GREEN)
     s.text(at(0.08), axis + 40, "c, the limit of log2 |G_k| / 2^k", 13)
     save(s, "figures/growth-constant/bounds.svg", 830, 220)
 
