@@ -99,6 +99,52 @@ N_(k+1) ≤ 1 + Σ_u (max ℓ(N[u]) − min e(N[u]) + 1) (proved: C(x) lies in t
 sharp at G4 (12) but overshoots at G5 (61 against 59) and G6 (1201 against 1189), because some
 depths of the right range are skipped. So the exact count needs more than ℓ and e.
 
+## What bounds the core: an independent set (proved bound, checked sets)
+
+2026-12-27. R1 says the longest path leaves the core only at its very end, so the longest
+path has at most (core nodes on a path) + 3 nodes beyond the core. The loss inside the
+core, 584 nodes against at most 491 on a path, has a plain cause.
+
+**Lemma (proved).** If I is an independent set of a graph on m nodes, a path has at most
+|N(I)| + 1 nodes of I, so at most m − |I| + |N(I)| + 1 nodes.
+*Proof.* After each node of I on the path, except the last, the path steps to a neighbour of
+it; these steps are different nodes of N(I). ∎
+
+The best I is a Hall violator of a maximum matching in the bipartite double cover of the core
+(Kőnig). [`check_core_obstruction.mojo`](../mojo/check_core_obstruction.mojo) finds it, and
+then checks directly, without the matching code, that I is independent and counts N(I).
+
+| | core | classes | I | N(I) | path nodes in the core, at most | known |
+| --- | --- | --- | --- | --- | --- | --- |
+| G5 | 28 | 14, 14 | 15 | 11 | 25 | 24 |
+| G6 | 584 | 303, 281 | 335 | 249 | 499 | 491 |
+
+**Checked, G5 and G6 of 0^ω.** So at least 85 of the 584 core nodes of G6 are missed by every
+path, and the bound is within 8 of the best path found, from a certificate that one reads in
+a few lines. The longest path of G6 is then at most 498 + 3 = 501 edges (it is 493).
+
+I is not an accident of the search: by depth d = last letter, |I| is 18, 16, 18, 16, … and
+|N(I)| is 10, 14, 10, 14, … for **every** depth from 7 to 21, so each layer loses about 5
+nodes, and the loss is the depth range times a fixed number. Nodes of I are mostly alive
+(only 13 of 335 are dead), so this is not the leaf-like behaviour of dead nodes alone.
+
+**Obstructions that do not work** (checked, G2 to G6, the same program set):
+
+- *Parity.* The two-colouring is almost balanced: classes 1/1, 3/2, 6/6, 30/29, 600/589, so
+  2 min + 1 is no bound near ℓ. In the core it is 303/281, bound 563.
+- *Independent sets of the whole graph, and the dead nodes.* Dead nodes are independent (an
+  edge (x, e)—(y, e+1) needs e ∈ D(x), so a dead node has edges only to alive nodes below), but
+  their bound is 1150 for G6, and any independent set of the whole graph is no better
+  (greedy: 1151). The 586 leaves cost almost nothing in this count, because a path may use
+  only two of them, which is the leaf rule, n − (leaves) + 2 = 605.
+  [`check_dead.mojo`](../mojo/check_dead.mojo).
+
+What is still open: why I has this shape in every depth (a statement about columns of
+G_(k−1), where the same columns would recur at each depth), and whether the bound stays
+within a constant of the longest path for k ≥ 7. If the loss per layer is a fixed
+number s_k of the columns, then ℓ_k + 1 ≥ (core) − s_k · (depth range) − c is the thing to
+prove from below, and the Hall bound is the matching upper side.
+
 ## A recursion for ℓ_max
 
 | k | 2 | 3 | 4 | 5 | 6 |

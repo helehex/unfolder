@@ -21,6 +21,8 @@ Tested with Mojo 1.3.0.
 | `check_paths.mojo` | saved witness paths are self-avoiding paths of the unfolding |
 | `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
 | `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
+| `check_core_obstruction.mojo` | an independent set in the core of G5, G6 that bounds the longest path ([`../docs/window.md`](../docs/window.md)) |
+| `check_dead.mojo` | dead nodes are independent; their bound on the longest path ([`../docs/window.md`](../docs/window.md)) |
 | `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
 | `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
