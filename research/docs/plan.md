@@ -131,6 +131,8 @@ Not a checklist. Follow what connects, and add better ones.
 | path lengths and limits ([`gap-origin.md`](gap-origin.md), [`path-lengths.md`](path-lengths.md), [`limit.md`](limit.md)) | gaps in general **[Lean]**; G₇ has 566,182 to 566,198 nodes; the 01^ω limit grows at rate 2 | gap-free from the origin (`Missing`); the exact size of G₇, which needs a new inequality; a(n) = 2a(n−1) + (−1)ⁿ; longest paths ℓ₍ₖ₊₁₎ ≥ ℓ_k²/3 |
 | what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md)) | sizes and merges by rule; shared memory gives Pell numbers | the edge rule's constant and shortcut; longer windows; no repeat at all |
 | grammar | hyperedge and confluent vertex replacement are ruled out **[proved]** | a grammar with memory |
+| other objects and weights | nothing yet **[idea]** | unfolding hypergraphs or matrices; complex weights on walks in place of probabilities |
+| limits and dimension ([`limit.md`](limit.md)) | the 01^ω limit's shells grow like 2ⁿ, so it has no finite dimension | graphon limits; some other notion of spacetime dimension |
 
 ### Higher-order rules
 
