@@ -4,7 +4,7 @@ For S independent in a two-coloured G, I_S = the live nodes (u, d), u in S, d in
 independent in U, and each has a leaf (u, d + 1), the stay. Without these leaves, a path of U
 has at most |L| + 1 nodes of I_S in U minus its leaves (L = the other neighbours of I_S), so
 at most (|U| - leaves) - |I_S| + |L| + 1 nodes there, and two leaves more at the ends. This compares that bound for two choices of S against the
-longest path of G_(k+1) of 0^w (known: 2, 7, 24, 493 edges for G4..G6 from G3..G5 as input).
+longest path of G_(k+1) of 0^w (known: 7, 24, 493 edges for G4, G5, G6).
 
 Run from research/: mojo run -I mojo mojo/check_lift.mojo
 """

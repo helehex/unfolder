@@ -7,6 +7,10 @@ most |N(dead)| + 1 dead nodes, so at most n - |dead| + |N(dead)| + 1 nodes.
 
 Prints this bound for G_(k+1) = U(G_k, r) of 0^w against the longest path known:
 0, 1, 2, 7, 24, 493 edges for G1 .. G6.
+
+Then the best any independent set gives, 2 m + 1 nodes with m the largest matching (the graph
+is bipartite): on the whole graph, where the dead nodes reach it from G4 on, and on the graph
+without its leaves, where a path gets two more nodes for its ends.
 Run from research/: mojo run -I mojo mojo/check_dead.mojo
 """
 
@@ -14,6 +18,7 @@ from std.testing import assert_true
 
 from unfolding.graph import unfold
 from unfolding.histories import stationary
+from unfolding.hall import hall_set, surplus
 
 
 def main() raises:
@@ -39,3 +44,20 @@ def main() raises:
         print("G" + String(k + 1), "nodes", n, "dead", dead, "N(dead)", nb,
               "| longest path (edges) <=", bound_edges, "known", longest[k])
         assert_true(bound_edges >= longest[k])
+        var every = List[Bool](length=n, fill=True)
+        var whole = surplus(u.graph, every, hall_set(u.graph, every))
+        var best_edges = n - whole[0] + whole[1]
+        if k >= 3:
+            assert_true(best_edges == bound_edges)
+        var inner = List[Bool](length=n, fill=True)
+        var size = n
+        for v in range(n):
+            if len(u.graph.adj[v]) == 1:
+                inner[v] = False
+                size -= 1
+        # hall_set works inside `inner`; a leaf has one neighbour, so none is left in I.
+        var cut = surplus(u.graph, inner, hall_set(u.graph, inner))
+        assert_true(cut[2])
+        var cut_edges = size - cut[0] + cut[1] + 2
+        assert_true(cut_edges >= longest[k])
+        print("    best independent set: edges <=", best_edges, "| without leaves <=", cut_edges)

@@ -142,6 +142,14 @@ Near the root it is the opposite: unfolding forgets its seed ([`structure.md`](s
 Continue both with leaf steps: their balls of every radius come to agree, while their sizes
 stay this far apart.
 
+**A sharper upper bound after six origin roots (by hand, with checked numbers).** Every
+length d ∈ D(u) gives the next graph the leaf (u, d+1) ([`window.md`](window.md), Lifting). A
+path uses at most two leaves. The table of D on G₆ gives G₇ at least 282,669 leaves, so with
+|G₇| ≤ 566,198 the longest path of G₇ has at most 283,530 edges, whatever r₇ is. Then
+|G₈| ≤ |G₇| · 283,531 + 1, and **c ≤ 0.1455** instead of the 0.1494 that |G₇| alone gives
+([`check_leaf_bound.mojo`](../mojo/check_leaf_bound.mojo)). The leaf step is in Lean
+(`stay_leaf`).
+
 **The range.** c ≤ c₆ ≤ log₂(1285)/64 < 0.1614 for every history, since no sixth graph has
 more than 1284 nodes. Below, every G₉ contains L(128, 64)
 ([`rooted-growth.md`](rooted-growth.md), computer start), so c ≥ 0.0195. With only the
@@ -165,7 +173,7 @@ Along the always-origin history without stays (G′₁ one edge), write c′ for
 | --- | --- |
 | c′ ≤ 0.0928 | \|G′₇\| ≤ 3751 |
 | c′ ≥ 0.0816 | G′₈ contains L(3080, 2599): a long path found in G′₇ whose vertices share a window of lengths |
-| 0.1219 ≤ c ≤ 0.1494 | the lattice above, and \|G₇\| ≤ 566,198 |
+| 0.1219 ≤ c ≤ 0.1455 | the lattice above, and the bound of section 3 |
 
 Hence c/2 < c′ < c, and for all large k
 
