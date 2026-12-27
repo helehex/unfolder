@@ -16,6 +16,9 @@ edge was born; walks ignore them.
 
 ![One step, from G3 to G4](../figures/notation/one-line.svg)
 
+All histories at once, with nodes named by lists of times, are the
+[total unfolding](total-unfolding.md).
+
 It is the part of the time-expanded graph (G × the path 0 → 1 → 2 → …) whose edges leave u
 at a time in D(u). It is also the definition already in Lean.
 

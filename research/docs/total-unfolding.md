@@ -1,4 +1,4 @@
-# The total unfolding
+# The total unfolding of a single vertex
 
 Max's name (2026-12-26) for the infinite set of infinite walks that the lasso rule allows,
 starting from nothing. It is the standard unfolder, U, with one change: a walk that would

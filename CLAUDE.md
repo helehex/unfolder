@@ -8,6 +8,9 @@ The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), 
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
+**Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
+vertex, every infinite walk that jumps one graph further instead of repeating.
+
 ## Where to look
 
 Work is on `main`, under `research/`: one pull request for each piece of work. Open it,
