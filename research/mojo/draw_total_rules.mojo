@@ -3,7 +3,9 @@
     mojo run -I mojo -I experiments mojo/draw_total_rules.mojo
 
 Down is time, the same in every panel. A node's column is the node of the
-previous level that it is named after, so a jump goes straight down.
+previous level that it is named after, so a jump goes straight down. Above each
+panel: what a walk may do, and the size of the k-th graph G_k of the rule's
+history rooted at the origin (docs/total-unfolding-rules.md has the sources).
 """
 
 from figures.scene import Scene, INK, BLUE
@@ -13,7 +15,8 @@ from total_rules import total, total_no_stay, KEPT, VERTEX, LOOPS, EDGE, ARC
 
 comptime WIDE = 34.0
 comptime TALL = 40.0
-comptime TOP = 70.0
+comptime TOP = 160.0
+comptime SLOT = 188.0
 comptime R = 4.0
 
 
@@ -24,8 +27,12 @@ def born_back(a: List[Int], b: List[Int]) -> Bool:
     return False
 
 
-def panel(mut s: Scene, levels: List[Level], first: Int, left: Float64, title: String) raises -> Float64:
-    """Levels `first` .. 2 from x = left. Returns the right-hand edge."""
+def panel(mut s: Scene, levels: List[Level], first: Int, middle: Float64) raises:
+    """Levels `first` .. 2, centred on x = middle."""
+    var columns_in_all = 1 + (levels[1].size() if len(levels) > 2 else 0)
+    if first == 0:
+        columns_in_all += 1
+    var left = middle - WIDE * Float64(columns_in_all - 1) / 2
     var x = List[List[Float64]]()
     var y = List[List[Float64]]()
     var at = left
@@ -61,7 +68,6 @@ def panel(mut s: Scene, levels: List[Level], first: Int, left: Float64, title: S
         if level.size():
             at += WIDE * Float64(columns - 1) + WIDE
 
-    var right = at - WIDE
     for k in range(len(levels)):
         for e in range(len(levels[k].from_) if k + 1 < len(levels) else 0):
             var a = levels[k].from_[e]
@@ -76,8 +82,6 @@ def panel(mut s: Scene, levels: List[Level], first: Int, left: Float64, title: S
     for k in range(len(levels)):
         for a in range(levels[k].size()):
             s.circle(x[k][a], y[k][a], R, INK, 2.6 if k == first and time(levels[k].words[a]) == first else 1.2)
-    s.text((left + right) / 2, 44, title, 12)
-    return right
 
 
 def main() raises:
@@ -89,16 +93,38 @@ def main() raises:
     var titles: List[String] = [
         "arrows kept", "current rule", "no stays", "loops closed", "no edge twice", "no arrow twice",
     ]
+    # what a walk may do: two lines each
+    var may: List[String] = [
+        "follows arrows only,", "no node twice",
+        "any edge, either way,", "no node twice",
+        "as the current rule, but", "it may not stay put",
+        "arrows kept; a repeat also", "adds an arrow back",
+        "nodes may repeat,", "no edge twice",
+        "nodes may repeat, each", "edge once each way",
+    ]
+    # the size of G_k, and how that is known
+    var size: List[String] = [
+        "|G_k| = 2^(k−1)", "proved, Lean",
+        "0.121 ≤ c ≤ 0.150", "computed and by hand",
+        "0.081 ≤ c ≤ 0.093", "computed and by hand",
+        "|G_k| = F(2k−1)", "proved by hand",
+        "0.121 ≤ c < 1", "by inclusion",
+        "c ≈ 0.97345", "0.95 < c < 1 proved",
+    ]
     var deepest = 0
     for p in panels:
         for level in p:
             for w in level.words:
                 deepest = max(deepest, time(w))
-    var left = 72.0
+    var width = 60 + SLOT * Float64(len(panels))
     for i in range(len(panels)):
-        var right = panel(s, panels[i], 1 if i == 2 else 0, left, titles[i])
-        left = right + 74
-    var width = left - 40
+        var middle = 60 + SLOT * (Float64(i) + 0.5)
+        panel(s, panels[i], 1 if i == 2 else 0, middle)
+        s.text(middle, 52, titles[i], 13, INK, "middle", True)
+        s.text(middle, 70, may[2 * i], 11)
+        s.text(middle, 84, may[2 * i + 1], 11)
+        s.text(middle, 108, size[2 * i], 12, BLUE)
+        s.text(middle, 123, size[2 * i + 1], 10)
     for t in range(deepest + 1):
         var h = TOP + TALL * Float64(t)
         s.line(44, h, width, h, INK, 0.4, "1 5", 0.35)
@@ -109,4 +135,6 @@ def main() raises:
     s.text(48, foot + 4, "a step along the graph (arrow: birth)", 11, INK, "start")
     s.line(270, foot, 296, foot, BLUE, 1.3)
     s.text(304, foot + 4, "a jump, in place of a repeat", 11, INK, "start")
-    save(s, "figures/total/rules.svg", Int(max(width + 10, 520.0)), Int(foot + 20))
+    s.text(14, foot + 24, "Every walk starts at the root; unless said, it may also stay at a node (a stay is then a repeat or a used edge).", 11, INK, "start")
+    s.text(14, foot + 40, "|G_k|: nodes of the k-th graph, rooted at the origin. c = lim log2 |G_k| / 2^k, so c > 0 means doubly exponential. F: Fibonacci numbers.", 11, INK, "start")
+    save(s, "figures/total/rules.svg", Int(max(width + 10, 520.0)), Int(foot + 56))

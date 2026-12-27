@@ -35,6 +35,12 @@ def escape(s: String) raises -> String:
             out += "\\textasciitilde{}"
         elif ch == "ℓ":
             out += "$\\ell$"
+        elif ch == "|" or ch == "<" or ch == ">":
+            out += "$" + ch + "$"
+        elif ch == "≤":
+            out += "$\\leq$"
+        elif ch == "≈":
+            out += "$\\approx$"
         elif ch == "ω":
             out += "$\\omega$"
         elif ch == "Φ":
