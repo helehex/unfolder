@@ -25,6 +25,7 @@ Read only what the task needs.
 | random walks, pairs of walks, motion | [walks](research/docs/walks.md) |
 | causal order, the asynchronous property, edge signatures, birth order | [causal](research/docs/causal.md) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
+| projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | related work | [literature](research/docs/literature.md) |
