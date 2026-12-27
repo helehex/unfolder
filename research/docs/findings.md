@@ -46,6 +46,7 @@ flowchart LR
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](geometry.md) |
 | Without stays, every history from one edge has L(80x, 16x), x = 2^(2^j), in G'_(4130+j) | `theorem_G` | [`no-stay.md`](no-stay.md) |
 | On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
+| "No edge twice" and "no directed edge twice" are memories, so Theorem E covers them; a directed trail absorbs any unused stay or two-way edge it touches | `edgeTrails`, `arcTrails`, `trail_add_loop`, `trail_add_edge` | [`memories.md`](memories.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
 
@@ -100,6 +101,11 @@ flowchart LR
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
 | A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`plan.md`](plan.md) 3.2 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
+| Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
+| No m vertices in a row twice (m fixed), or no edge twice: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
+| No directed edge twice: D(u) = all of [dist, A - dist], A = 2\|E\| + \|V\|, so the longest walk needs no search; along 0^w a succession rule with one number per level, and 0.95 < c < 1 | exact sizes to G6 by computer for c ([`memories.md`](memories.md)) |
+| One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
+| Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
 
 ## 4. Checked by computer only
 
@@ -110,7 +116,7 @@ flowchart LR
 | Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
 | Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
-| (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked |
+| (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked; all 481 connected rooted graphs up to 6 ([`memories.md`](memories.md)) |
 | G6 of 0^w from its origin: D(v) has no gaps at any node; exact at 1180 of 1189 nodes; longest path 493 ([`path-lengths.md`](path-lengths.md)) | paths saved; upper bounds by integer certificates |
 | G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |

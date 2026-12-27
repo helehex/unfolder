@@ -1,0 +1,162 @@
+"""Figures of docs/memories.md.
+
+Run from research/:
+
+    mojo run -I mojo -I experiments mojo/draw_memories.mojo
+"""
+
+from figures.scene import Scene, INK, ORANGE, BLUE
+from figures.render import save
+from memories import Search, unfold, distances, Adj, TRAIL
+
+
+def f(x: Int) -> Float64:
+    return Float64(x)
+
+
+# ----------------------------------------------------- G3 under three memories
+
+
+def panel(mut s: Scene, memory: Int, x0: Float64, title: String, note: String) raises:
+    """G3 of the origin history: columns are the vertices of G2, rows depths."""
+    var point: Adj = [List[Int]()]
+    var two = unfold(point, 0, memory)
+    var three = unfold(two.graph, 0, memory)
+    var search = Search(len(two.graph), memory)
+    search.visit(two.graph, 0)
+    var width = len(two.graph)
+    var r = 4.0
+    var dx = 58.0
+    var dy = 46.0
+
+    def px(a: Int) {imm x0, imm dx} -> Float64:
+        return x0 + dx * f(a)
+
+    def py(d: Int) {imm dy} -> Float64:
+        return 122.0 + dy * f(d)
+
+    var mid = x0 + dx * f(width - 1) / 2
+    s.text(mid, 46, title, 14, INK, "middle", True)
+    s.text(mid, 66, note, 12)
+    for a in range(width):
+        s.text(px(a), 98, String(a), 12)
+    var n = len(three.graph)
+    for i in range(n):
+        var a = three.vertex[i]
+        var d = three.depth[i]
+        var alive = d < len(search.seen[a]) and search.seen[a][d]
+        s.circle(px(a), py(d), r, INK, 2.8 if d == 0 else 1.4, "", not alive)
+        for j in three.graph[i]:
+            var b = three.vertex[j]
+            var e = three.depth[j]
+            # birth arrow: from the smaller word to the larger one
+            if a < b or (a == b and d < e):
+                s.edge(px(a), py(d), px(b), py(e), r, INK, 1.1, 5.5)
+
+
+def worlds() raises:
+    var s = Scene()
+    s.text(20, 22, "G3 under three memories", 16, INK, "start", True)
+    panel(s, 1, 62, "no vertex twice", "5 nodes, 4 edges")
+    panel(s, TRAIL, 214, "no edge twice", "16 nodes, 21 edges")
+    panel(s, 2, 430, "no directed edge twice", "23 nodes, 42 edges")
+    for d in range(9):
+        s.text(26, 126 + 46.0 * f(d), String(d), 12)
+    s.text(20, 98, "depth", 12, INK, "start")
+    s.text(20, 530, "Columns are vertices of G2 (two of them on the left, three in the others).", 12, INK, "start")
+    s.text(20, 550, "On the right, column u holds every length from dist(u) to A - dist(u), with A = 7.", 12, INK, "start")
+    s.dead_key(20, 574, "dead: no walk that could go on ends there", 12)
+    save(s, "figures/memories/worlds.svg", 600, 588)
+
+
+# ------------------------------------------------------- macro steps joined
+
+
+def joined(mut s: Scene, copy: Bool, x0: Float64, title: String, note: String) raises:
+    """H3 of the tower: H2 on top, U(H2) below, joined to it."""
+    # H2 is the point 0 and U(point), the edge 1 - 2, joined by 0 - 1 (copy)
+    # or by both 0 - 1 and 0 - 2 (projection). Its new root is 1.
+    var root = 1
+    var h: Adj = [[1], [0, 2], [1]]
+    if not copy:
+        h = [[1, 2], [0, 2], [0, 1]]
+    var next = unfold(h, root, 1)
+    var r = 4.0
+    var dx = 110.0
+    var order: List[Int] = [0, 1, 2]
+
+    def px(a: Int) {imm x0, imm dx} -> Float64:
+        return x0 + dx * f(a)
+
+    def py(d: Int) -> Float64:
+        return 200.0 + 64.0 * f(d)
+
+    s.text(px(1), 46, title, 14, INK, "middle", True)
+    s.text(px(1), 66, note, 12)
+    var top = 112.0
+    for a in order:
+        s.circle(px(a), top, r, BLUE, 2.8 if a == root else 1.4)
+    s.text(px(0), top - 14, "H1", 12, BLUE)
+    s.text(px(1), top - 14, "root", 12, BLUE)
+    for a in order:
+        for b in h[a]:
+            if a < b:
+                if b == a + 1:
+                    s.edge(px(a), top, px(b), top, r, BLUE, 1.2, 6.0)
+                else:
+                    s.path(
+                        "M " + String(px(a) + 2) + " " + String(top - 5) + " Q " + String(px(1))
+                        + " " + String(top - 44) + " " + String(px(b) - 2) + " " + String(top - 5),
+                        BLUE, 1.2,
+                    )
+                    var tx = px(b) - px(1)
+                    var ty = 39.0
+                    var length = (tx * tx + ty * ty) ** 0.5
+                    s.head(px(b) - 2, top - 5, tx / length, ty / length, BLUE, 6.0)
+    var search = Search(3, 1)
+    search.visit(h, root)
+    var n = len(next.graph)
+    var first = List[Bool](length=3, fill=True)
+    for i in range(n):
+        var a = next.vertex[i]
+        var d = next.depth[i]
+        var alive = d < len(search.seen[a]) and search.seen[a][d]
+        s.circle(px(a), py(d), r, INK, 2.8 if d == 0 else 1.4, "", not alive)
+        var join = True
+        if copy:
+            join = first[a]
+            first[a] = False
+        if join:
+            # a bow to the left of the column, wider for deeper nodes
+            var bow = 0.0 if d == 0 else 20.0 + 20.0 * f(d)
+            s.path(
+                "M " + String(px(a)) + " " + String(top + 5) + " Q " + String(px(a) - bow)
+                + " " + String((top + py(d)) / 2) + " " + String(px(a) - (0.0 if d == 0 else 4.0))
+                + " " + String(py(d) - (5.0 if d == 0 else 3.0)),
+                ORANGE, 1.1, "4 3",
+            )
+        for j in next.graph[i]:
+            var b = next.vertex[j]
+            var e = next.depth[j]
+            if a < b or (a == b and d < e):
+                s.edge(px(a), py(d), px(b), py(e), r, INK, 1.1, 5.5)
+
+
+def ladders() raises:
+    var s = Scene()
+    s.text(20, 22, "Two ways to join a graph to its unfolding (third graph of each tower)", 16, INK, "start", True)
+    joined(s, True, 90, "by the copy", "10 nodes, 12 edges")
+    joined(s, False, 420, "by the projection", "13 nodes, 28 edges")
+    s.line(20, 426, 52, 426, BLUE, 1.2)
+    s.text(60, 430, "the graph before", 12, INK, "start")
+    s.line(190, 426, 222, 426, INK, 1.2)
+    s.text(230, 430, "its unfolding, depth downwards", 12, INK, "start")
+    s.line(440, 426, 472, 426, ORANGE, 1.1, "4 3")
+    s.text(480, 430, "joins", 12, INK, "start")
+    s.dead_key(20, 456, "dead: no walk that could go on ends there", 12)
+    save(s, "figures/memories/towers.svg", 690, 470)
+
+
+def main() raises:
+    worlds()
+    ladders()
