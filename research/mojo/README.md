@@ -15,7 +15,14 @@ Tested with Mojo 1.3.0.
 | `unfolding/witness.mojo` | search for long paths in graphs too large to enumerate |
 | `search_g6.mojo` | every length of G6 of 0^w from saved paths ([`../docs/path-lengths.md`](../docs/path-lengths.md)) |
 | `save_g6.mojo` | puts the G6 bounds into the store and sizes G7 |
-| `lengths_of.mojo` | exact D(v) for a file of graphs, for `src/check_lengths.py` |
+| `check_lengths.mojo` | the same on every history to G5 and 5,000 random graphs |
+| `check_claims.mojo` | a second, plain implementation of U: sizes, longest paths, letter rule to G5, and it agrees with the library |
+| `check_gapfree.mojo` | every path of every history to G5: no gaps |
+| `check_paths.mojo` | saved witness paths are self-avoiding paths of the unfolding |
+| `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
+| `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
+| `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
+| `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
 | `bench.mojo` | times the slow parts on fixed work (below) |

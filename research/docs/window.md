@@ -2,7 +2,7 @@
 
 2026-12-26. Follows [`shortcut-histories.md`](shortcut-histories.md), Question W, and uses the
 exact table of [`path-lengths.md`](path-lengths.md). The script is
-[`../lengths/core_pendant.py`](../lengths/core_pendant.py) (about a second; needs networkx).
+[`../mojo/core_pendant.mojo`](../mojo/core_pendant.mojo) (seconds).
 Status words as in [findings](findings.md). Table values are the stored lower bounds; they are
 exact at 1180 of 1189 nodes, and the other 9 are open at one length each.
 

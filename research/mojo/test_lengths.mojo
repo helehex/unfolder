@@ -1,7 +1,7 @@
 """The fast exact solver agrees with plain enumeration on two histories to G5.
 
 Run from research/: mojo run -I mojo mojo/test_lengths.mojo
-src/check_lengths.py compares on many more graphs, against the Python reference.
+check_lengths.mojo compares on many more graphs.
 """
 
 from std.testing import assert_equal
