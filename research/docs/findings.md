@@ -111,7 +111,7 @@ flowchart LR
 
 ## 4. Checked by computer only
 
-[`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under "no column twice" and without repeats. Proved there by hand: "no depth twice" gives the Pell numbers, and walking the union contains it.
+[`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under "no column twice" and without repeats. Proved there by hand: "no depth twice" gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5).
 
 | Result | Scope |
 | --- | --- |
