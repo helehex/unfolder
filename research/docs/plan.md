@@ -99,6 +99,15 @@ Signs that D is irregular: it has no gaps up to G5 and has one in G6
 **[Lean, `native_decide`]** ([`gap-free.md`](gap-free.md)); and the longest length jumps by
 up to 21 across a single edge of G5, where the shortest always changes by 1 **[checked]**.
 
+What the longest walks look like, so far: a path has at most 2ν + 1 nodes, ν the size of a
+largest matching, and in the core of G6 that is 499 nodes against the 491 found, because 335
+nodes (34 whole columns of G5) have only 249 neighbours. The same independent set lifts from
+each G_k to G_(k+1), every path length gives the next graph a leaf, and a path uses two leaves
+at most. So the longest walks lose a fixed amount per layer, **[proved]** by hand and in Lean
+for the lemmas, **[checked]** for the numbers in G5 and G6 ([`window.md`](window.md)). One
+consequence for growth: c ≤ 0.1455 instead of 0.1494 ([`growth-constant.md`](growth-constant.md)).
+It is no shortcut: it bounds the longest walk and does not find it.
+
 This is the best question we have, not a boundary. It is one reading of "complexity";
 others are in [`complexity.md`](complexity.md).
 

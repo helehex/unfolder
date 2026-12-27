@@ -84,7 +84,7 @@ def bar(mut s: Scene, row: Int, low: Float64, high: Float64, name: String, color
 def bounds() raises:
     var s = Scene()
     bar(s, 0, 0.0196, 0.1614, "every history", INK)
-    bar(s, 1, 0.1219, 0.1494, "roots: origin, 6 times", BLUE)
+    bar(s, 1, 0.1219, 0.1455, "roots: origin, 6 times", BLUE)
     bar(s, 2, 0.0196, 0.1157, "another choice of 7 roots", ORANGE)
     bar(s, 3, 0.0816, 0.0928, "no stays, from the origin", PURPLE)
     var axis = 170.0

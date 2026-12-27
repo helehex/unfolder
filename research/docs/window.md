@@ -99,6 +99,113 @@ N_(k+1) ≤ 1 + Σ_u (max ℓ(N[u]) − min e(N[u]) + 1) (proved: C(x) lies in t
 sharp at G4 (12) but overshoots at G5 (61 against 59) and G6 (1201 against 1189), because some
 depths of the right range are skipped. So the exact count needs more than ℓ and e.
 
+## What bounds the core: a small matching
+
+2026-12-27. By R1 a path from the origin leaves the core only at its very end, so it has at
+most 3 nodes beyond the core. The loss inside the core, 584 nodes against at most 491 on a
+path, has a plain cause.
+
+**The bound (proved).** A path on p nodes contains ⌊p/2⌋ disjoint edges. So p ≤ 2ν + 1,
+where ν is the size of a [largest matching](https://en.wikipedia.org/wiki/Matching_(graph_theory)).
+Every G_k is bipartite, so by [Kőnig's theorem](https://en.wikipedia.org/wiki/K%C5%91nig%27s_theorem_(graph_theory))
+ν is the size of a smallest vertex cover C, and the nodes outside C are a largest independent
+set I, with every neighbour of I in C.
+
+| | core | colour classes | ν = \|C\| | \|I\| | path nodes in the core, at most | known |
+| --- | --- | --- | --- | --- | --- | --- |
+| G5 | 28 | 14, 14 | 12 | 16 | 25 | 24 |
+| G6 | 584 | 303, 281 | 249 | 335 | 499 | 491 |
+
+**Checked, G5 and G6 of 0^ω**
+([`check_core_obstruction.mojo`](../mojo/check_core_obstruction.mojo), which finds a set I,
+checks directly that it is independent, and counts its neighbours N(I); in G6, N(I) is the
+whole of C). So every path misses at least 85 of the 584 core nodes of G6, and a path from
+the origin has at most 498 + 3 = 501 edges (the longest has 493).
+
+The same count for a set I that is not a largest one is the form used below. For any
+independent I, a path has at most (nodes outside I) + |N(I)| + 1 nodes, because each node of
+I on it, except the last, is followed by its own node of N(I) (Lean,
+`IsPath.length_le_independent` in [`Cover.lean`](../lean/Unfolding/Cover.lean)).
+
+By depth d = last letter, |I| is 18, 16, 18, 16, … and |N(I)| is 10, 14, 10, 14, … for every
+depth from 7 to 21, so two layers together lose 10. Only 13 of the 335 nodes of I are dead,
+so this is not the leaf-like behaviour of dead nodes alone.
+
+![The independent set I of the core of G6 and its neighbours, by depth](../figures/core/profile.svg)
+
+**What does not explain it** (checked, G2 to G6):
+
+- *Colour classes.* They are almost balanced: 1/1, 3/2, 6/6, 30/29, 600/589, so twice the
+  smaller class plus 1 is no bound near ℓ. In the core it gives 563 against 499.
+- *The whole graph.* Its matching gives no more than the dead nodes do: from G4 to G6 the
+  dead nodes are an independent set that attains 2ν + 1, which for G6 is 1150 edges. Dead
+  nodes are independent because an edge (x, e)—(y, e+1) needs e ∈ D(x), so a dead node has
+  edges only to live nodes one layer shallower ([`check_dead.mojo`](../mojo/check_dead.mojo)).
+- The leaves are what spoil it. A path uses at most two of the 586 leaves of G6. Removing
+  them all and allowing two back, the matching gives at most 8, 26, 516 edges for G4, G5, G6,
+  against 7, 24, 493 (checked, same program).
+
+### I is a set of whole columns of G5
+
+**Checked** (`check_core_obstruction.mojo`). I is exactly the core nodes of **34 whole
+columns** of G5: a column that meets I lies in it. These 34 nodes of G5 are independent and
+have 25 neighbours, so they are a largest independent set of G5 (59 − 25). It is not the only one.
+The dead nodes of G5 are also 34 in
+number, and agree with these columns on 39 of the 59 nodes of G5.
+
+**Lemma (lifting).** Let G be connected, two-coloured, with at least one edge, and root r.
+Let S be independent in G, and let I_S = {(u, d) : u ∈ S, d ∈ D(u)}, the live nodes of
+U = U(G, r) over S.
+
+1. I_S is independent in U. An edge (x, e)—(y, e+1) has y ∈ N[x]; with both ends over S,
+   y = x since S is independent, and then e and e+1 are both in D(x), which parity forbids
+   (Lean, `lift_independent`).
+2. For each (u, d) ∈ I_S the node (u, d+1), made by staying, is a leaf: its one neighbour is
+   (u, d). Edges from it downwards need d+1 ∈ D(u), which parity forbids. Edges from it
+   upwards go to (x, d) with u ∈ N[x] and d ∈ D(x); a neighbour x of u has the other colour,
+   so d ∉ D(x). So x = u (Lean, `stay_leaf`).
+3. Let U° be U without its leaves, which still holds I_S, and L the neighbours of I_S in U°.
+   A path of U has at most two leaves, at its ends, and the rest is a path of U°. By the
+   bound above, it has at most |U°| − |I_S| + |L| + 1 nodes there, so at most that plus 2
+   in U. ∎
+
+The lemma needs D on G, but no path search on U.
+
+**Checked** ([`check_lift.mojo`](../mojo/check_lift.mojo)), with S the dead nodes of G_k or
+the set that `hall_set` returns on G_k. Longest path (edges) of G_(k+1) of 0^ω at most:
+
+| | dead(G_k) | hall_set(G_k) | matching on G_(k+1) | known |
+| --- | --- | --- | --- | --- |
+| G4 | 10 | 9 | 8 | 7 |
+| G5 | 32 | 31 | 26 | 24 |
+| G6 | 535 | 531 | 516 | 493 |
+
+The matching column is the best this kind of count can do, and needs G_(k+1) itself. The
+lifted bound over the known value goes 1.29, 1.29, 1.08 (hall_set column), while the
+difference goes 2, 7, 38. Three points do not show a trend.
+
+Heuristic, not proved: |I_S| = Σ_{u∈S} |D(u)|, while each w in N(S) puts about as many nodes
+in L as the union of D(u) over its neighbours u in S. Where those sets have one parity and
+about the same range, the loss is about |D| times |S| − |N(S)|, minus a boundary term. A
+column has a node in every other layer, so **two layers together lose |S| − |N(S)|**: 9 for a
+largest independent set of G5, against 10 in the middle of the core of G6.
+
+What this does and does not say.
+
+- **The window.** A path of U° misses at least |I_S| − |L| − 1 of the nodes of I_S (from the
+  34 columns: 330 − 260 − 1 = 69 in G6). Which ones depends on the path. The core bound
+  misses 85 and the longest path known misses 93. This says why a path cannot use the whole
+  core, not why the ends of longest paths cover every other column: that is still W.
+- **Not proved:** that |S| > |N(S)| is possible in every G_k, or that the loss stays a fixed
+  fraction. Both are statements about G_k, not about the lift.
+- **The growth constant.** It does improve the upper bound a little, through the leaves
+  alone: c ≤ 0.1455 along the always-origin history, from 0.1494
+  ([`growth-constant.md`](growth-constant.md), section 3).
+
+Open: whether the lifted bound stays within a constant factor of the longest path for
+k ≥ 7, and whether G_k has an independent set larger than its neighbourhood for every
+k ≥ 5.
+
 ## A recursion for ℓ_max
 
 | k | 2 | 3 | 4 | 5 | 6 |

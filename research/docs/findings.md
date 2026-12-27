@@ -48,6 +48,7 @@ flowchart LR
 | On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
 | Repeated directed edge rule, every finite connected graph and root: D(u) is every length from dist to A - dist and no other (A = directed edges and stays) | `arcLengths_iff` | [`memories.md`](memories.md) |
 | The repeated edge and repeated directed edge rules are memories, so Theorem E covers them; a directed trail absorbs any unused stay or two-way edge it touches | `edgeTrails`, `arcTrails`, `trail_add_loop`, `trail_add_edge` | [`memories.md`](memories.md) |
+| A path has at most (nodes outside I) + (neighbours of I) + 1 nodes; on a two-coloured graph, I independent lifts to an independent set of U(G, r), and every path length gives U(G, r) a leaf | `IsPath.length_le_independent`, `lift_independent`, `stay_leaf` | [`window.md`](window.md) |
 | Any graph whose nodes have times one apart along edges: the values t(root) + length of paths to v are every other number from t(v) to the largest, over all roots | `every_other_time_of_roots` | [`join.md`](join.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
@@ -68,6 +69,7 @@ flowchart LR
 
 | Result | Also uses |
 | --- | --- |
+| c <= 0.1455 after six origin roots: every path length of G_k gives G_(k+1) a leaf, and a path uses two leaves at most | the table of D on G6 and the bound on \|G7\|; [`growth-constant.md`](growth-constant.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](causal.md) |
 | A history's labels (lists of times) are its depth words plus one vector per graph, so edges, signatures, birth nodes and orders agree; merged over histories they are the total unfolding | the merge checked to label length 3, [`notation.md`](notation.md) |
@@ -136,6 +138,7 @@ flowchart LR
 | Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
 | (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked; all 481 connected rooted graphs up to 6 ([`memories.md`](memories.md)) |
+| The largest matching of the core of G6 (584 nodes) has 249 edges, so a path in the core has at most 499 nodes (known: 491); G5: 25 against 24. The nodes outside its cover are the core nodes of 34 whole columns of G5. Lifting an independent set of G_k bounds the longest path of G_(k+1) by 9, 31, 531 edges against 7, 24, 493 (lemma by hand, two steps in Lean) | G5 and G6 of 0^w ([`window.md`](window.md), section "What bounds the core") |
 | G6 of 0^w from its origin: D(v) has no gaps at any node; exact at 1180 of 1189 nodes; longest path 493 ([`path-lengths.md`](path-lengths.md)) | paths saved; upper bounds by integer certificates |
 | G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
