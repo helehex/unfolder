@@ -47,6 +47,9 @@ the last and keep the older letters as depths.
 name at different times come apart, so the merge is larger and sparser, and no single G_k
 holds it: the largest have 5, 13 and 60 nodes.
 
+The causal-clock union with every letter shifted is the merge of the total unfolding; what
+walks on it do is in [`join.md`](join.md).
+
 ```mermaid
 flowchart LR
   A["all G_k"] -->|"union by name"| H["H_k"]

@@ -142,6 +142,8 @@ reference: say what a rule adds to it or takes away.
 | Rule | First cases ([`higher-order.md`](higher-order.md)) |
 | --- | --- |
 | histories joined where labels agree | the union nearly fills the lattice **[checked]**; walking it goes beyond every history |
+| every root at once, merged by time | no gap in any column of arrows, so one number per edge describes the join **[proved]**; on an arbitrary graph that number is NP-hard **[proved]** ([`join.md`](join.md)) |
+| the join iterated from one vertex, with no root to choose | contains every history and c_W = lim log₂\|W_k\| / 2^k exists, 0.1219 ≤ c_W < 0.340 **[proved]**, with computed constants; is c_W above every history's? |
 | walks step back through macro steps, or macro steps merge | some variants reduce to the current rule **[proved]**; the growth exponent with free depth is between 2 and 3 |
 | granular walks across levels | contains U, so doubly exponential **[proved]**; sizes 1, 5, 40 |
 | never repeat at all | nothing grows from a vertex under the vertex rule; trail rules do **[checked]** |
