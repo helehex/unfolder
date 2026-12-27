@@ -1,1 +1,2 @@
-Original scratch scripts, kept for provenance. Run from this folder; several exec() each other and some expect local paths.
+TikZ sources kept from the earliest scratch work, unmaintained. The scripts that wrote them are
+in the git history (`research/archive/scripts/`, removed 2026-12-27).

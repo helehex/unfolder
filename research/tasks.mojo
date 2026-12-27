@@ -8,9 +8,6 @@
     mojo run tasks.mojo lengths               D on G6 of 0^w from the saved paths (5 minutes)
     mojo run tasks.mojo verify                quick re-check of the main claims
     mojo run tasks.mojo gapfree               every history, for gaps in path lengths
-    mojo run tasks.mojo witness               long paths in G6 of 0^w (a quarter hour)
-
-The last four still use the Python and C in src/, search/ and lengths/.
 """
 
 from std.ffi import external_call
@@ -52,13 +49,28 @@ def figures() raises:
 
 
 def verify() raises:
-    sh("python3 src/verify.py")
+    mojo("check_claims")
+
+
+def unpack() raises:
+    """The saved paths and per-node certificates, into build/."""
+    sh("mkdir -p build && gzip -dc witnesses/g6-stationary-ends.paths.gz > build/g6-ends.paths")
+    sh("gzip -dc lengths/upper-nodes.txt.gz > build/upper-nodes.txt")
+
+
+def table(found: String = "") raises:
+    """Lower and upper bounds on every node of G6, from the saved proofs."""
+    unpack()
+    mojo("table", " build/g6-ends.paths build/upper-nodes.txt" + found)
 
 
 def check_all() raises:
     check()
     verify()
+    table()
+    mojo("check_paths", " witnesses/*.txt")
     for name in [
+        "check_lengths", "check_gapfree", "core_pendant",
         "check_gaps", "check_symmetry", "check_gauge", "check_roots",
         "check_shortcut", "check_geometry", "limit_shells", "walks",
         "walk_length", "observer",
@@ -111,10 +123,6 @@ def bench_compare(base: String) raises:
         raise Error("bench-compare: a result changed or a workload got slower")
 
 
-def c_tool(name: String) raises:
-    sh("mkdir -p build && cc -O3 -march=native search/" + name + ".c -o build/" + name)
-
-
 def main() raises:
     var args = argv()
     var task = String(args[1]) if len(args) > 1 else String("")
@@ -131,14 +139,10 @@ def main() raises:
     elif task == "bench-compare":
         bench_compare(String(args[2]) if len(args) > 2 else String("origin/main"))
     elif task == "lengths":
-        sh("mkdir -p build && gzip -dc witnesses/g6-stationary-ends.paths.gz > build/g6-ends.paths")
+        unpack()
         mojo("search_g6", " 60 0 5 build/g6-found.txt witnesses/*.txt build/g6-ends.paths")
-        sh("python3 lengths/table.py build/g6-found.txt")
+        table(" build/g6-found.txt")
     elif task == "gapfree":
-        c_tool("gapfree")
-        sh("python3 src/all_histories.py build/all.txt && build/gapfree build/all.txt")
-    elif task == "witness":
-        c_tool("witness")
-        sh("python3 src/export_history.py 000000 build/g6.txt && build/witness build/g6.txt 150")
+        mojo("check_gapfree")
     else:
-        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree, witness")
+        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree")

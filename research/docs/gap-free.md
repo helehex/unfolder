@@ -86,8 +86,8 @@ test says nothing about which lengths occur.
 `Gap.lean` defines a finite computed unfolding and **proves** that it models `Graph.unfold`
 (`Models.grow`) and that its depth-first search finds exactly the paths (`search_spec`).
 The last step, evaluating them on G6, uses `native_decide`, so it also trusts the Lean
-compiler. Separately, the Python code in `src/` finds, from the neighbouring node 0,1,2,3,4,25 to
-t, one path of length 3, 82 of length 9 and none of length 5 or 7.
+compiler. Separately, `check_gaps.mojo` finds, from the node 0,1,2,3,4,25 to t (another gap, not
+along an edge), one path of length 3, 82 of length 9 and none of length 5 or 7.
 
 The Lean statements say that *some* rooted sixth graph has such an edge. That it is the
 always-0 history is visible in the proof, not in the statement.

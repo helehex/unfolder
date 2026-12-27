@@ -245,4 +245,4 @@ length at least **2L − 4**.
 3. Geometry at infinity: how many ends G∞ has, and whether it is hyperbolic. Balls of size
    about 2ⁿ rule out any finite dimension, and the lattices rule out bounded treewidth.
 
-Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first two and the U-turn; [`../archive/scripts/limit_figs.py`](../archive/scripts/limit_figs.py) the others.
+Figures: [`../mojo/draw_figures.mojo`](../mojo/draw_figures.mojo) draws the first two and the U-turn; [`../mojo/draw_notes.mojo`](../mojo/draw_notes.mojo) the others.

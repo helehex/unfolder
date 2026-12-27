@@ -11,7 +11,7 @@ Run from research/: mojo run -I mojo mojo/check_gaps.mojo
 from std.testing import assert_equal
 
 from unfolding.graph import Graph, unfold
-from unfolding.symmetry import isomorphic, vertex_orbits
+from unfolding.histories import next_level, stationary
 
 
 def detour(g: Graph, u: Int, v: Int) -> Int:
@@ -66,36 +66,47 @@ def check_history(name: String, letters: List[Int], edges: Int) raises:
     assert_equal(found, edges)
 
 
+def _count(g: Graph, v: Int, t: Int, d: Int, mut used: List[Bool], mut found: List[Int]):
+    if v == t:
+        found[d] += 1
+        return
+    if d + 1 < len(found):
+        for w in g.adj[v]:
+            if not used[w]:
+                used[w] = True
+                _count(g, w, t, d + 1, used, found)
+                used[w] = False
+
+
+def check_neighbour() raises:
+    """The paths u -> t of length at most 9, with u = 0.1.2.3.4.25 and
+    t = 0.1.2.2.4.24 in G6 of 0^w (docs/gap-free.md, section 6)."""
+    var words = List[String]()
+    var built = stationary(6, words)
+    var ids = Dict[String, Int]()
+    for i in range(len(words)):
+        ids[words[i]] = i
+    var u = ids["0.1.2.3.4.25"]
+    var t = ids["0.1.2.2.4.24"]
+    ref g = built[0]
+    var used = List[Bool](length=g.size(), fill=False)
+    used[u] = True
+    var found = List[Int](length=10, fill=0)
+    _count(g, u, t, 0, used, found)
+    print("paths from 0.1.2.3.4.25 to t: length 3:", found[3], " 5:", found[5], " 7:", found[7], " 9:", found[9])
+    assert_equal(found[3], 1)
+    assert_equal(found[5], 0)
+    assert_equal(found[7], 0)
+    assert_equal(found[9], 82)
+
+
 def main() raises:
     var graphs: List[Int] = [1, 1, 4, 39, 1412]
     var with_gap: List[Int] = [0, 0, 0, 0, 595]
     var level = List[Graph]()
     level.append(Graph(1))
     for k in range(5):
-        var next_level = List[Graph]()
-        # Only graphs with the same sizes and degrees can be isomorphic.
-        var buckets = Dict[String, List[Int]]()
-        for g in level:
-            for r in vertex_orbits(g):
-                var h = unfold(g, r).graph.copy()
-                var degrees = List[Int]()
-                for v in range(h.size()):
-                    degrees.append(len(h.adj[v]))
-                sort(degrees)
-                var key = String(h.size())
-                for d in degrees:
-                    key += "," + String(d)
-                if key not in buckets:
-                    buckets[key] = List[Int]()
-                var new = True
-                for i in buckets[key]:
-                    if isomorphic(next_level[i], h):
-                        new = False
-                        break
-                if new:
-                    buckets[key].append(len(next_level))
-                    next_level.append(h^)
-        level = next_level^
+        level = next_level(level)
 
         var bad = 0
         var six = 0
@@ -121,4 +132,5 @@ def main() raises:
     check_history("0^w   ", [0, 0, 0, 0, 0], 2)
     check_history("01^w  ", [1, 1, 1, 1, 1], 0)
     check_history("(01)^w", [1, 0, 1, 0, 1], 2)
+    check_neighbour()
     print("all checks passed")

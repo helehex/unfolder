@@ -1,5 +1,5 @@
 # A self-avoiding path of length 439 from the root in G6 of the history 0^w.
-# One node per line, as its depth word, root first. Check: python3 src/check_path.py <this file>
+# One node per line, as its depth word, root first. Check: mojo run -I mojo mojo/check_paths.mojo <this file>
 0.0.0.0.0.0
 0.0.0.0.1.1
 0.0.0.0.0.2
