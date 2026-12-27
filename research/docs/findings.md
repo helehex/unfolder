@@ -107,6 +107,7 @@ flowchart LR
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
 | No m vertices in a row twice (m fixed), or no edge twice: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
 | No directed edge twice along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
+| Total unfolding with arrows kept: the names are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; total unfoldings nest as their rules do | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
 | Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
@@ -114,6 +115,8 @@ flowchart LR
 ## 4. Checked by computer only
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3. That their steps carry signatures is proved there by hand.
+
+[`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the total unfoldings of the other rules.
 
 [`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under "no column twice" and without repeats. Proved there by hand: "no depth twice" gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).
 

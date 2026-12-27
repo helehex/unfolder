@@ -36,6 +36,7 @@ Read only what the task needs.
 | other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
+| total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
 | union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
