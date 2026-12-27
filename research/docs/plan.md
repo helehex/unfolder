@@ -14,6 +14,9 @@ complexity: one small change to the rule keeps the explosion and makes every gra
 checkable from names alone. What we cannot yet explain is in the longest self-avoiding
 walks, which a random walker never takes. **[guess]** That is where the complexity is.
 
+**Reference structure:** the [total unfolding](total-unfolding.md) of a single vertex holds
+every walk of every history in one object.
+
 ## The argument
 
 The rule: from a graph and a root, take every walk that stops at its first repeat (a walk

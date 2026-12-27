@@ -200,29 +200,6 @@ A fourth does not show on a point or an edge: a walk that steps down onto a node
 visited may either stop (above) or carry on below. From the 5-node tree this gives 40 or 52
 nodes (checked).
 
-## 6. Walks that jump up
-
-A label is a list, and in this section **each number is a time**: the step of the walk at which
-that much of the label was reached. A walk runs along its graph G without repeating a node. When
-it would repeat w, by staying on it or stepping back to it, it goes instead to [w, t], the root
-of U(G, w), where t is its own step count. There, node (v, d) of U(G, w) is labelled [v, t + d].
-
-    [0] → [0, 1] → [0, 2] → [0, 2, 3] → [0, 2, 4] → …
-
-So [0, 1, 2] can follow [0, 1] at once, but [0, 2, 3] comes only after [0, 2]. Every arrow,
-along a graph or jumping up, takes one step: drawn with time downwards, each goes one row down.
-
-**The union of all these walks, merged by label**, has 1, 2, 7, 41 nodes at label lengths 1 to 4
-(checked), with 0, 1, 10, 109 arrows inside each length. Every node can jump, so none is dead.
-
-![walks that jump up, to label length 3](../figures/higher/jumps.svg)
-
-![the same to label length 4](../figures/higher/jumps4.svg)
-
-This is the union over histories on the causal clock (section 1, every letter shifted: 7 and 39
-nodes), except that a walk may also return to w later than the step after reaching it. The
-later roots give the extra nodes at length 4.
-
 ## Open
 
 - Is H_k the lattice with a simple list of missing edges? What is its size for large k?
@@ -236,5 +213,4 @@ From `research/`: `mojo run experiments/higher.mojo` (searches stop at 50,000,00
 `mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000), `mojo run -I mojo -I experiments mojo/draw_higher.mojo`
 `mojo run -I mojo -I experiments mojo/draw_step_back.mojo`,
 `mojo run -I mojo -I experiments experiments/granular.mojo` and `mojo run -I mojo -I experiments mojo/draw_granular.mojo`,
-`mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo`,
-`mojo run -I mojo mojo/draw_jumps.mojo`.
+`mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo`.

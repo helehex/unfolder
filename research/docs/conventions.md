@@ -13,6 +13,7 @@
 | stay, echo | dead via a loop of length 1 / longer loops only |
 | merge | node with two or more neighbours one depth earlier |
 | copy, replay | the two reappearances of the old graph |
+| total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history | sequence of root choices; anchored if each root is the old root plus one letter |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 

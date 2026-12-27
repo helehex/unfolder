@@ -14,6 +14,8 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 | `figures/` | generated diagrams; do not edit by hand |
 | `archive/` | scratch scripts and TikZ sources, unmaintained |
 
+**Reference structure:** the [total unfolding](docs/total-unfolding.md) of a single vertex.
+
 ## The framework in five lines
 1. A node of G_k is a word of depths. pi deletes the last letter.
 2. One step satisfies P + L = delta_r + z (I + A) P (paths P, lassos L).

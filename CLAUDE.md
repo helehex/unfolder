@@ -8,9 +8,14 @@ The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), 
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
+**Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
+vertex, every infinite walk that jumps one graph further instead of repeating.
+
 ## Where to look
 
-Work is on `main`, under `research/`: a branch and a pull request for each finished piece.
+Work is on `main`, under `research/`: one pull request for each piece of work. Open it,
+push the author's corrections and follow-ups to it, and leave it open while they are still
+giving feedback; merge once the piece has settled. Do not open a new one for each revision.
 Read only what the task needs.
 
 | Task | Read |
@@ -30,6 +35,7 @@ Read only what the task needs.
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
+| the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
 | union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
