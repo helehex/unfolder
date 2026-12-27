@@ -43,16 +43,16 @@ def axes() raises:
     s.text(20, 445, "exponential", 14, INK, "start", True)
 
     entry(s, left + 25, 101, "walks never stop", "no memory")
-    entry(s, left + 25, 237, "no directed edge twice", "c is about 0.973 (origin history)", BLUE)
-    entry(s, mid + 25, 180, "no edge twice", "trails")
-    entry(s, mid + 25, 237, "no vertex twice", "the current rule, c below 0.15", ORANGE)
-    entry(s, mid + 25, 294, "no 3 vertices in a row twice", "and any longer window")
+    entry(s, left + 25, 237, "repeated directed edge", "c is about 0.973 (origin history)", BLUE)
+    entry(s, mid + 25, 180, "repeated edge", "trails")
+    entry(s, mid + 25, 237, "repeated vertex", "the current rule, c below 0.15", ORANGE)
+    entry(s, mid + 25, 294, "repeated run of 3 vertices", "and any longer window")
     entry(s, left + 25, 375, "one memory for all walks", "Pell numbers", PURPLE)
     entry(s, left + 25, 420, "arrows kept", "binomial trees, Catalan numbers")
     entry(s, left + 25, 465, "no merging", "trees of (3^(k-1)+1)/2 nodes")
     s.text((mid + right) / 2, 432, "empty", 14, INK, "middle", True)
     s.text((mid + right) / 2, 450, "is slow but opaque possible?", 12, INK)
-    s.text(20, 545, "c = lim log2 |G_k| / 2^k. Blue and orange differ only in what a walk may not repeat.", 12, INK, "start")
+    s.text(20, 545, "c = lim log2 |G_k| / 2^k. Blue and orange differ only in what counts as the repeat.", 12, INK, "start")
     save(s, "figures/plan/axes.svg", 910, 562)
 
 
