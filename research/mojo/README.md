@@ -63,6 +63,7 @@ Tested with Mojo 1.3.0.
 | `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
+| `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |

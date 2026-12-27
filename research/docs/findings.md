@@ -49,6 +49,7 @@ flowchart LR
 | Repeated directed edge rule, every finite connected graph and root: D(u) is every length from dist to A - dist and no other (A = directed edges and stays) | `arcLengths_iff` | [`memories.md`](memories.md) |
 | The repeated edge and repeated directed edge rules are memories, so Theorem E covers them; a directed trail absorbs any unused stay or two-way edge it touches | `edgeTrails`, `arcTrails`, `trail_add_loop`, `trail_add_edge` | [`memories.md`](memories.md) |
 | A path has at most (nodes outside I) + (neighbours of I) + 1 nodes; on a two-coloured graph, I independent lifts to an independent set of U(G, r), and every path length gives U(G, r) a leaf | `IsPath.length_le_independent`, `lift_independent`, `stay_leaf` | [`window.md`](window.md) |
+| Any graph whose nodes have times one apart along edges: the values t(root) + length of paths to v are every other number from t(v) to the largest, over all roots | `every_other_time_of_roots` | [`join.md`](join.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
 
@@ -115,6 +116,8 @@ flowchart LR
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
 | Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
+| The join of all roots of a graph, and of all histories at one label length, has its arrows from v at every other time from t(v) + 1 to a largest one: no gaps; finding that largest is NP-hard on arbitrary graphs | [`join.md`](join.md) |
+| Φ (every root, merged by time) iterated from one vertex contains every history and is doubly exponential, \|W_(k+1)\| ≤ 3 \|W_k\|², so c_W = lim log₂\|W_k\| / 2^k exists, with 0.1219 ≤ c_W < 0.340 (the range uses computed lattices and sizes) | [`join.md`](join.md) |
 
 ## 4. Checked by computer only
 
@@ -154,6 +157,9 @@ Longest path from the root in G1..G6:
 - 0^w: 0, 1, 2, 7, 24, 493 ([`path-lengths.md`](path-lengths.md))
 - 01^w: 0, 1, 3, 7, 17, >= 141
 - (01)^w, G1..G5: 0, 1, 2, 8, 23
+- The joined histories ([`join.md`](join.md)): the times over every node of the merge have no
+  holes up to label length 5; walking the merge gives 7, 43, 816 nodes against 7, 39, 386;
+  W_k has 1, 2, 7, 43, 1051 nodes
 
 ## 5. Conjectured or open
 
