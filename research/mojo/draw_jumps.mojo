@@ -1,43 +1,27 @@
-"""The union of walks that jump up a level (docs/higher-order.md, section 6).
+"""The union of walks that jump up, in time (docs/higher-order.md, section 6).
 
     mojo run -I mojo mojo/draw_jumps.mojo
+
+Down is time, so every arrow goes exactly one row down. Levels stand side by
+side; within a level a column holds the labels with the same prefix.
 """
 
-from std.math import sqrt
 from figures.scene import Scene, INK, ORANGE, BLUE
 from figures.render import save
 from figures.levels import Level, jump_union, list_text
 
 
-def before(a: List[Int], b: List[Int], col: List[Int]) -> Bool:
-    """Reading order: by depth, then by column."""
-    var da = a[len(a) - 1]
-    var db = b[len(b) - 1]
-    return da < db or (da == db and col[0] < col[1])
-
-
-def main() raises:
-    var levels = jump_union(4)
-    var edges: List[Int] = [0, 1, 8, 76]
-    var sizes: List[Int] = [1, 2, 6, 30]
-    for k in range(4):
-        print("level", k + 1, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
-        if levels[k].size() != sizes[k] or len(levels[k].tail) != edges[k]:
-            raise Error("not the union of all histories")
-
-    var dx: List[Float64] = [90, 90, 150, 150]
-    var dy: List[Float64] = [46, 56, 62, 66]
+def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
+    var tall = 58.0
+    var top = 96.0
     var x = List[List[Float64]]()
     var y = List[List[Float64]]()
-    var rank = List[List[Int]]()  # place in reading order
-    var top = 90.0
-    var width = 960.0
-    var s = Scene()
-    var tops = List[Float64]()
-    for k in range(4):
+    var order = List[List[Int]]()  # place in reading order: time, then column
+    var heads = List[Float64]()  # the middle of each level
+    var left = 90.0
+    var deepest = 0
+    for k in range(depth):
         ref level = levels[k]
-        var n = level.size()
-        # a column is the prefix, placed in the reading order of the level above
         var col = List[Int]()
         var columns = 1
         for w in level.words:
@@ -46,75 +30,85 @@ def main() raises:
                 continue
             var prefix = w.copy()
             _ = prefix.pop()
-            col.append(rank[k - 1][levels[k - 1].find(prefix)])
+            col.append(order[k - 1][levels[k - 1].find(prefix)])
             columns = levels[k - 1].size()
-        var order = List[Int](length=n, fill=0)
-        var deepest = 0
-        for a in range(n):
-            deepest = max(deepest, level.words[a][k])
-            for b in range(n):
-                var pair: List[Int] = [col[b], col[a]]
-                if before(level.words[b], level.words[a], pair):
-                    order[a] += 1
-        rank.append(order^)
+        var rank = List[Int]()
         var xs = List[Float64]()
         var ys = List[Float64]()
-        var left = width / 2 - dx[k] * Float64(columns - 1) / 2
-        for a in range(n):
-            xs.append(left + dx[k] * Float64(col[a]))
-            ys.append(top + dy[k] * Float64(level.words[a][k]))
+        for a in range(level.size()):
+            var t = level.words[a][k]
+            deepest = max(deepest, t)
+            var before = 0
+            for b in range(level.size()):
+                var s = level.words[b][k]
+                if s < t or (s == t and col[b] < col[a]):
+                    before += 1
+            rank.append(before)
+            xs.append(left + wide * Float64(col[a]))
+            ys.append(top + tall * Float64(t))
+        order.append(rank^)
         x.append(xs^)
         y.append(ys^)
-        tops.append(top)
-        top += dy[k] * Float64(deepest) + 90
+        heads.append(left + wide * Float64(columns - 1) / 2)
+        left += wide * Float64(columns - 1) + 130
 
-    # Max's walk, drawn over the rest
-    var walk: List[List[Int]] = [[0], [0, 0], [0, 1], [0, 1, 0], [0, 1, 1]]
+    var s = Scene()
+    var width = left - 40
+    var foot = top + tall * Float64(deepest) + 36
+    s.text(20, 24, "All walks that jump up, merged by label. Down is time.", 16, INK, "start", True)
+    for t in range(deepest + 1):
+        s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
+        s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
+    for k in range(depth):
+        s.text(heads[k], 56, String("length ", k + 1), 12)
+        s.text(heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
 
-    for k in range(3):  # jumps x -> [x, 0]
-        for a in range(levels[k].size()):
-            var up = levels[k].words[a].copy()
-            up.append(0)
-            var b = levels[k + 1].find(up)
-            if k < 2 or levels[k].words[a][k] == 0:
-                s.edge(x[k][a], y[k][a], x[k + 1][b], y[k + 1][b], 5, BLUE, 0.8, 6.0, "", 0.6)
-                continue
-            # bow outwards, clear of the nodes below in the same column
-            var side = -1.0 if x[k][a] < width / 2 else 1.0
-            var cx = x[k][a] + side * 90
-            var cy = (y[k][a] + y[k + 1][b]) / 2
-            var x2 = x[k + 1][b]
-            var y2 = y[k + 1][b]
-            var n = sqrt((x2 - cx) * (x2 - cx) + (y2 - cy) * (y2 - cy))
-            var ux = (x2 - cx) / n
-            var uy = (y2 - cy) / n
-            s.path(
-                String("M ", x[k][a] + side * 5, " ", y[k][a], " Q ", cx, " ", cy, " ", x2 - 5 * ux, " ", y2 - 5 * uy),
-                BLUE, 0.8, "", 0.6,
-            )
-            s.head(x2 - 5 * ux, y2 - 5 * uy, ux, uy, BLUE, 6.0)
-    for k in range(4):
+    for k in range(depth - 1):
+        for e in range(len(levels[k].from_)):
+            var a = levels[k].from_[e]
+            var b = levels[k].to[e]
+            s.edge(x[k][a], y[k][a], x[k + 1][b], y[k + 1][b], 5, BLUE, 0.8, 6.0, "", 0.55)
+    for k in range(depth):
         for e in range(len(levels[k].tail)):
             var a = levels[k].tail[e]
             var b = levels[k].head[e]
             s.edge(x[k][a], y[k][a], x[k][b], y[k][b], 5, INK, 0.8, 5.0, "", 0.75)
+
+    var walk: List[List[Int]] = [[0], [0, 1], [0, 2], [0, 2, 3], [0, 2, 4]]
     for i in range(len(walk) - 1):
         var ka = len(walk[i]) - 1
         var kb = len(walk[i + 1]) - 1
         var a = levels[ka].find(walk[i])
         var b = levels[kb].find(walk[i + 1])
+        var found = False
+        var tails = levels[ka].from_.copy() if kb > ka else levels[ka].tail.copy()
+        var ends = levels[ka].to.copy() if kb > ka else levels[ka].head.copy()
+        for e in range(len(tails)):
+            if tails[e] == a and ends[e] == b:
+                found = True
+        if not found:
+            raise Error("the example walk uses an arrow that is not there")
         s.edge(x[ka][a], y[ka][a], x[kb][b], y[kb][b], 5, ORANGE, 2.4, 8.0)
-    for k in range(4):
+    for k in range(depth):
         for a in range(levels[k].size()):
             s.circle(x[k][a], y[k][a], 5, INK, 2.6 if k == 0 else 1.2)
-            s.text(x[k][a] + 7, y[k][a] + 12, list_text(levels[k].words[a]), 9, INK, "start")
-        s.text(20, tops[k] + 4, String("level ", k + 1), 12, INK, "start")
-        s.text(20, tops[k] + 20, String(levels[k].size(), " nodes" if levels[k].size() > 1 else " node"), 10, INK, "start")
+            s.text(x[k][a] + 7, y[k][a] - 5, list_text(levels[k].words[a]), 8, INK, "start")
 
-    s.text(20, 24, "All walks that jump up a level, merged by label (levels 1 to 4)", 16, INK, "start", True)
-    s.text(20, 46, "Within a level: birth arrows, row = last depth, column = the node above it in the list.", 12, INK, "start")
-    s.line(20, top - 40, 52, top - 40, BLUE, 1.2)
-    s.text(60, top - 36, "jump: x to [x, 0], in place of a repeat", 12, INK, "start")
-    s.line(20, top - 18, 52, top - 18, ORANGE, 2.4)
-    s.text(60, top - 14, "your walk [0], [0, 0], [0, 1], [0, 1, 0], [0, 1, 1]", 12, INK, "start")
-    save(s, "figures/higher/jumps.svg", Int(width) + 40, Int(top))
+    s.line(20, foot, 52, foot, INK, 1.0)
+    s.text(60, foot + 4, "a step along the graph", 12, INK, "start")
+    s.line(20, foot + 20, 52, foot + 20, BLUE, 1.2)
+    s.text(60, foot + 24, "a jump, in place of a repeat", 12, INK, "start")
+    s.line(20, foot + 40, 52, foot + 40, ORANGE, 2.4)
+    s.text(60, foot + 44, "your walk", 12, INK, "start")
+    save(s, path, Int(max(width + 30, 520.0)), Int(foot + 60))
+
+
+def main() raises:
+    var levels = jump_union(4)
+    var sizes: List[Int] = [1, 2, 7, 41]
+    for k in range(4):
+        print("length", k + 1, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
+        if levels[k].size() != sizes[k]:
+            raise Error("sizes changed")
+    figure(levels, 3, 120, "figures/higher/jumps.svg")
+    figure(levels, 4, 96, "figures/higher/jumps4.svg")

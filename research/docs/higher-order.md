@@ -200,26 +200,28 @@ A fourth does not show on a point or an edge: a walk that steps down onto a node
 visited may either stop (above) or carry on below. From the 5-node tree this gives 40 or 52
 nodes (checked).
 
-## 6. Walks that jump up a level
+## 6. Walks that jump up
 
-A node's label is its list of depths, [0, 1, 0]; its length is the node's level. (The words
-`010` of the other notes are these lists, and stop working at depth 10.) A walk runs along the
-graph of its level without repeating a node. In place of a repeat it jumps from x to [x, 0],
-the root of U(G, x), one level up:
+A label is a list, and in this section **each number is a time**: the step of the walk at which
+that much of the label was reached. A walk runs along its graph G without repeating a node. When
+it would repeat w, by staying on it or stepping back to it, it goes instead to [w, t], the root
+of U(G, w), where t is its own step count. There, node (v, d) of U(G, w) is labelled [v, t + d].
 
-    [0] → [0, 0] → [0, 1] → [0, 1, 0] → [0, 1, 1] → …
+    [0] → [0, 1] → [0, 2] → [0, 2, 3] → [0, 2, 4] → …
 
-**The union of all these walks, merged by label.**
+So [0, 1, 2] can follow [0, 1] at once, but [0, 2, 3] comes only after [0, 2]. Every arrow,
+along a graph or jumping up, takes one step: drawn with time downwards, each goes one row down.
 
-- **Level k is H_k**, the union of G<history> over every history (section 1): 1, 2, 6, 30, 278
-  nodes (by hand, sizes checked). A walk can jump from any node, so it can choose any root, and
-  every edge of a connected graph lies on a path from the root.
-- **Each node x has one jump**, to [x, 0]. So no node is dead: a walk can always go on, upwards.
+**The union of all these walks, merged by label**, has 1, 2, 7, 41 nodes at label lengths 1 to 4
+(checked), with 0, 1, 10, 109 arrows inside each length. Every node can jump, so none is dead.
 
-![the union of walks that jump up a level, to level 4](../figures/higher/jumps.svg)
+![walks that jump up, to label length 3](../figures/higher/jumps.svg)
 
-Only a stay is read as the repeat that jumps. If a return to an earlier node w also jumps, to
-[w, 0], the nodes are the same and there are more arrows between levels.
+![the same to label length 4](../figures/higher/jumps4.svg)
+
+This is the union over histories on the causal clock (section 1, every letter shifted: 7 and 39
+nodes), except that a walk may also return to w later than the step after reaching it. The
+later roots give the extra nodes at length 4.
 
 ## Open
 
