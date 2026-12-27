@@ -157,6 +157,63 @@ def ladders() raises:
     save(s, "figures/memories/towers.svg", 690, 470)
 
 
+# ------------------------------------------- the lengths on one small graph
+
+
+def lengths() raises:
+    """D(u) on the 2 x 3 grid from a corner, under three memories."""
+    var g: Adj = [[1, 3], [0, 2, 4], [1, 5], [0, 4], [1, 3, 5], [2, 4]]
+    var s = Scene()
+    s.text(20, 22, "Which lengths reach each vertex u, from r = 0", 16, INK, "start", True)
+
+    # the graph
+    var at_x: List[Float64] = [40, 100, 160, 40, 100, 160]
+    var at_y: List[Float64] = [56, 56, 56, 108, 108, 108]
+    for u in range(6):
+        for w in g[u]:
+            if u < w:
+                s.edge(at_x[u], at_y[u], at_x[w], at_y[w], 10, INK, 1.2, 0.0)
+    for u in range(6):
+        s.circle(at_x[u], at_y[u], 10, INK, 2.8 if u == 0 else 1.4)
+        s.label(at_x[u], at_y[u], "r" if u == 0 else String(u), 10)
+
+    var memories: List[Int] = [1, TRAIL, 2]
+    var names: List[String] = ["no vertex twice", "no edge twice", "no directed edge twice"]
+    var colors: List[String] = [ORANGE, BLUE, INK]
+    for i in range(3):
+        var y = 56.0 + 24.0 * f(i)
+        s.circle(218, y, 4, colors[i], 2.0)
+        s.text(230, y + 4, names[i], 12, colors[i], "start")
+
+    var x0 = 70.0
+    var dx = 24.0
+    var total = 20  # A = 2 |E| + |V|
+    for d in range(total + 1):
+        s.text(x0 + dx * f(d), 146, String(d), 11)
+    s.text(28, 146, "u", 12)
+    var dist = distances(g, 0)
+    var searches = List[Search]()
+    for memory in memories:
+        var search = Search(6, memory)
+        search.visit(g, 0)
+        searches.append(search^)
+    for u in range(6):
+        var top = 164.0 + 40.0 * f(u)
+        s.text(28, top + 14, "r" if u == 0 else String(u), 12)
+        s.line(48, top + 30, x0 + dx * f(total) + 12, top + 30, INK, 0.8, "1 3", 0.5)
+        for i in range(3):
+            var y = top + 10.0 * f(i)
+            for d in range(total + 1):
+                var found = d < len(searches[i].seen[u]) and searches[i].seen[u][d]
+                if found:
+                    s.circle(x0 + dx * f(d), y, 3.5, colors[i], 2.0)
+                if i == 2 and found != (dist[u] <= d and d <= total - dist[u]):
+                    raise Error("the drawing contradicts the theorem")
+    s.text(20, 424, "Directed edges: every length from dist(u) to A - dist(u), here A = 20. Paths keep parity; edge trails miss 2 and 3 at r.", 12, INK, "start")
+    save(s, "figures/memories/lengths.svg", 610, 440)
+
+
 def main() raises:
+    lengths()
     worlds()
     ladders()

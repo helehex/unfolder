@@ -14,7 +14,7 @@ numbers.**
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
 | it repeats an edge | 1, 3, 16, 369, then at least 17787 | → c, between the lines above and below | by hand |
-| it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, 0.95 < c < 1 | by hand from exact counts |
+| it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
 | it repeats m vertices in a row, m = 3 | 1, 4, 104, then at least 24332 | → c | by hand |
 | never | 1, then infinite | | Lean |
 
@@ -72,6 +72,8 @@ upper bound is not in Lean.
 
 Let A = 2|E| + |V|, the number of directed edges, stays included.
 
+![The lengths on one small graph, under three rules](../figures/memories/lengths.svg)
+
 **Theorem.** D(u) is every integer from dist(r, u) to A − dist(r, u).
 
 *Proof.* **Short enough.** A walk used at most once each of the A edges. The unused ones have
@@ -84,7 +86,8 @@ what is there already: all can be reached because G is connected. Add one stay f
 keep it or not to fix the parity, and add the other stays at the end. This reaches every
 length up to A − dist(r, u). ∎
 
-The two splices are Lean (`trail_add_loop`, `trail_add_edge`).
+Both directions are Lean, for every finite connected graph and every root
+([`Trails.lean`](../lean/Unfolding/Trails.lean), `arcLengths_iff`).
 
 ```mermaid
 flowchart LR
@@ -98,28 +101,102 @@ So **the longest walk needs no search**, where the longest path is NP-hard. This
 [Euler's theorem](https://en.wikipedia.org/wiki/Eulerian_path) at work: with both directions
 of every edge available, the graph is Eulerian.
 
-**The whole history follows from distances.** Along the origin history dist is the depth,
-the last letter. So with a = last letter of x, and A_k the number for G_k:
+### 3.1 The history from distances
+
+Along the origin history dist is the depth, the last letter. So with a = last letter of x, and
+A_k the number for G_k:
 
 | x | letters that may follow |
 | --- | --- |
 | all zeros (the root) | 0 … A_k + 1 |
 | any other | a … A_k + 2 − a |
 
-This is a succession rule with **one unknown number per level**, A_k = 2|E_k| + |G_k|. It
-reads D from the name, like the tame variants of [`notation.md`](notation.md), and still
-grows doubly exponentially, because the number does. And
+This is a succession rule with **one unknown number per level**. It reads D from the name,
+like the tame variants of [`notation.md`](notation.md), and still grows doubly exponentially,
+because the number does.
 
-- |G_(k+1)| = |G_k| (A_k + 3) − 2 Σ_u dist(u) − 1,
-- |E_(k+1)| = A_k (A_k + 1) − 2 Σ_u dist(u) (deg u + 1).
+```mermaid
+flowchart LR
+  S["sums over G_k<br/>of dist and degree"] -->|"one sum per letter"| T["sums over G_(k+1),<br/>one order lower"]
+  T --> A["A_(k+1) = 2|E| + |V|"]
+  A --> W["which words are nodes of G_(k+2)"]
+```
 
-**The constant.** Exact counts: |E| = 0, 2, 42, 10686, 559293766, 1377290944506497358.
-From G4 on, |E_(k+1)| ≥ 2 |E_k|²: by the second formula |E_(k+1)| ≥ A_k (A_k − 2 A_(k−1) − 1),
-since no dist in G_k exceeds A_(k−1) + 1, and |E_k| ≥ 2 A_(k−1) + 1 by induction. Also
-|E_(k+1)| ≤ A_k² ≤ (3 |E_k| + 1)², because 2 Σ dist (deg + 1) ≥ A_k. So log₂(2|E_k|)/2^k rises and log₂(10|E_k|)/2^k falls,
-which puts their common limit between 0.95 and 1. The nodes have the same limit, since
+### 3.2 Sizes without graphs
+
+Let a = dist(v), and let (a choose j) be the binomial coefficient. Put
+
+N_j = Σ_v (a choose j), M_j = Σ_v (a choose j)(deg v + 1),
+
+so |G_k| = N_0 and A_k = M_0. Writing each node of G_(k+1) as a vertex and a length, and each
+edge as u, a length in D(u) and a neighbour, gives
+
+- N′_j = Σ_v [(A+3−a choose j+1) − (a choose j+1)] − (A+2 choose j),
+- M′_j = N′_j + Σ_v (deg v + 1) [(A+1−a choose j+1) + (A+2−a choose j+1) − 2 (a choose j+1) − (a choose j)].
+
+(A−a+c choose m) is an integer combination of the (a choose l) with l ≤ m, so the right
+sides are sums N_0 … N_(j+1), M_0 … M_(j+1). Degrees enter only linearly, because each edge
+is counted once from u.
+
+**No finite list of sums closes.** Each step adds up over a range of lengths, which raises the
+order by one. But the list is small: G_k needs orders below k at G1, below k−1 at G2, and so
+on. So |G_k| and |E_k| come from O(k²) numbers of O(2^k) bits, in time polynomial in
+log |G_k|. [`arc_sizes.mojo`](../experiments/arc_sizes.mojo) reaches G16 in seconds; |G_16|
+has 19200 digits. It agrees with the graphs built up to G4.
+
+| k | 6 | 8 | 10 | 12 | 14 | 16 |
+| --- | --- | --- | --- | --- | --- | --- |
+| log₂(2\|E_k\|) / 2^k | 0.95716 | 0.96950 | 0.97247 | 0.97321 | 0.97339 | 0.97344 |
+
+**The constant is between 0.95 and 1** (proved). From G4 on |E_(k+1)| ≥ 2 |E_k|²: by section
+3.1, |E_(k+1)| ≥ A_k (A_k − 2 A_(k−1) − 1), since no dist in G_k exceeds A_(k−1) + 1, and
+|E_k| ≥ 2 A_(k−1) + 1 by induction. Also |E_(k+1)| ≤ A_k² ≤ (3 |E_k| + 1)². So
+log₂(2|E_k|)/2^k rises and log₂(10|E_k|)/2^k falls. The nodes have the same limit, since
 |G_(k+1)| ≥ |G_k| |E_k| from k = 4 on, and |G_(k+1)| ≤ |E_(k+1)| + 1. The current rule has
 c < 0.15.
+
+### 3.3 A shortcut for membership
+
+**Theorem.** "Is this word a node of G_k?" takes time polynomial in the number of bits of
+the word.
+
+*Proof.* The word 0 d_2 … d_k is a node when each letter lies in the range of 3.1 after the
+one before. The lower end needs no number. For the upper end, A_j ≥ 2^(0.89·2^j) from j = 4.
+So a letter with fewer bits than that passes without computing A_j. The other levels have
+2^j at most about the size of the word, and 3.2 gives their A_j in time polynomial in 2^j. ∎
+
+A word of k small letters is checked in time polynomial in k, about a graph with 2^(c·2^k)
+nodes. Edges are as easy: compare the two words letter by letter. This is the
+[shortcut](shortcut.md) that is unknown for the current rule. It is for the origin history;
+other roots need distances that are not written in the name.
+
+### 3.4 Where the argument breaks
+
+Under each rule a walk is a connected set of edges with a condition at each vertex. What
+differs is the smallest closed piece that can be added to a walk.
+
+| May not repeat | Pieces that can be added | D(u) | Longest walk |
+| --- | --- | --- | --- |
+| directed edge | a stay (1 step), there and back (2), at any visited vertex | an interval | A − dist(r, u) |
+| edge | a stay, or an unused cycle of G | can have holes: a 4-cycle misses 2 and 3 at the root | NP-hard in general |
+| vertex | none: a piece through a visited vertex visits it again | holes | NP-hard in general |
+| m ≥ 3 vertices in a row | open | open | open |
+
+**Edges, without direction.** The unused edges must give each vertex the right parity, so they
+form a [T-join](https://en.wikipedia.org/wiki/T-join), with T the odd vertices changed at r
+and u. So a walk has at most |E| + |V| − t steps, t the size of a smallest T-join, which
+matching finds in polynomial time. But the used edges must also be connected, and usually
+removing the join disconnects them: the bound is not reached at 1187 of 2183 ends on small
+graphs, and at 18 of 20 on G1 to G3 of the edge history
+([`edge_lengths.mojo`](../experiments/edge_lengths.mojo)). With directions, removing one
+shortest way back never disconnects, since each of its edges keeps its other direction.
+
+**Vertices.** A path is a connected set with at most two edges at each vertex. The degree
+condition alone is matching again. But two pieces that share a vertex cannot be joined,
+which is exactly what the proof above does at every step.
+
+So the rules keep the same growth class while the difficulty changes: **explosive does not
+mean unpredictable.** Whether the edge rule has a shortcut on its own histories is open.
 
 ## 4. One memory for all walks: Pell numbers
 
@@ -172,8 +249,8 @@ or 12 (projection), against 2 on G3.
 ## Open
 
 - Is U injective on rooted graphs?
-- The constant for edge trails. The longest trail is NP-hard in general (in a cubic graph a
-  closed trail is a cycle), so no formula like section 3 is expected.
+- The constant for edge trails, and whether their own histories have a shortcut. The longest
+  trail is NP-hard in general (in a cubic graph a closed trail is a cycle).
 - Does a tower with the projection join have a larger constant than the current rule?
 - A window of 3 or more has no formula yet: line digraphs of irregular graphs are not
   Eulerian.
@@ -181,5 +258,7 @@ or 12 (projection), against 2 on G3.
 ## Reproduce
 
 From `research/`: `mojo run -I mojo experiments/memories.mojo` (searches stop at 100,000,000
-walk steps, histories at 3000 vertices) and
-`mojo run -I mojo -I experiments mojo/draw_memories.mojo`.
+walk steps, histories at 3000 vertices),
+`mojo run -I mojo -I experiments experiments/arc_sizes.mojo`,
+`mojo run -I mojo -I experiments experiments/edge_lengths.mojo` and
+`mojo run -I mojo -I experiments mojo/draw_memories.mojo`. `lake build` in `lean/`.
