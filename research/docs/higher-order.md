@@ -156,6 +156,31 @@ In [`memories.md`](memories.md), statements about **D(u)** (the interval theorem
 test's ranges) concern walks that may go on, and hold in both columns. Statements about
 **graph sizes**, growth and the Pell numbers are for the left column.
 
+## 3. Unfolding a zigzag
+
+Max's walks 0 → 00 ← 0 and 0 → 00 → 01 ← 0: up from G1 into G2 and back. Read G_k → G_(k+1) ← G_k
+as one graph Z, with each node of G_k joined to the nodes over it, unfold Z from the origin,
+and merge walks by (name, length). The second G_k can be read two ways:
+
+- **the same nodes**: a walk that comes back closes there, as a lasso does. This is U(Z), the
+  ordinary unfolding of a tower.
+- **a fresh copy**: it carries the same names but none of the walk's memory, and the two copies
+  merge in the result.
+
+Walks move freely over Z (the arrows fix its shape, not the direction of a walk). The second walk
+above needs every node over v to be joined to v; joining only the copy (v, dist v) leaves 01 out.
+
+| Sizes from G1 | join the copy | join every node over v |
+| --- | --- | --- |
+| same nodes | 1, 8, 381 | 1, 10, ≥ 1613 |
+| fresh copy | 1, 9, 1134 | 1, 13, ≥ 1943 |
+| (current rule) | 1, 2, 5 | 1, 2, 5 |
+
+![the zigzag G1 G2 G1 and its unfolding](../figures/higher/zigzag.svg)
+
+Both contain U of the previous graph (walks that stay below), so Theorem E makes them at least
+doubly exponential (by hand). The sizes are checked by computer. The exact exponent is open.
+
 ## Open
 
 - Is H_k the lattice with a simple list of missing edges? What is its size for large k?
@@ -167,4 +192,5 @@ test's ranges) concern walks that may go on, and hold in both columns. Statement
 
 From `research/`: `mojo run experiments/higher.mojo` (searches stop at 50,000,000 walk steps),
 `mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000), `mojo run -I mojo -I experiments mojo/draw_higher.mojo`
-and `mojo run -I mojo -I experiments mojo/draw_step_back.mojo`.
+`mojo run -I mojo -I experiments mojo/draw_step_back.mojo`,
+`mojo run -I mojo -I experiments experiments/zigzag.mojo` and `mojo run -I mojo -I experiments mojo/draw_zigzag.mojo`.
