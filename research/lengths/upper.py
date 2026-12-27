@@ -85,6 +85,26 @@ class Model:
         cols, vals, rhs, cut = row[:4]
         self.h.addRow(rhs, highspy.kHighsInf if cut else rhs, len(cols),
                       np.array(cols, dtype=np.int32), np.array(vals, dtype=float))
+        # Costly slack, so a case with no path at all still has a solution, whose
+        # duals certify a very low bound. The certificate never sees the slack.
+        i = self.h.getNumRow() - 1
+        for sign in (1.0,) if cut else (1.0, -1.0):
+            self.h.addCol(-1000.0, 0.0, highspy.kHighsInf, 1,
+                          np.array([i], dtype=np.int32), np.array([sign]))
+
+    def break_twins(self, t):
+        """Twins (same neighbours, neither r nor t) may be swapped in any path,
+        so we may ask y[a] >= y[b] for them."""
+        near = {}
+        for v in self.V:
+            if v != t:
+                key = frozenset(a if b == v else b for a, b in (self.E[i] for i in self.inc[v]) if T not in (a, b))
+                near.setdefault(key, []).append(v)
+        for group in near.values():
+            for a, b in zip(group, group[1:]):
+                row = ([self.y[a], self.y[b]], [1, -1], 0, True, ["twin", a, b])
+                self.rows.append(row)
+                self._add(row)
 
     def set_target(self, t):
         """Paths must end at t (None: anywhere)."""
@@ -105,6 +125,8 @@ class Model:
         u, rows = self.bound(20, goal=goal, stall=12)
         if count is not None:
             count[0] += 1
+            if count[0] % 25 == 0:
+                print("cases", count[0], "depth", depth, "bound", u, "goal", goal, flush=True)
         if u <= goal:
             return u, ["leaf", rows]
         if time.time() > seconds or depth > 40:
@@ -112,9 +134,12 @@ class Model:
         solution = self.h.getSolution().col_value
         if not solution:
             return u, ["leaf", rows]
-        x = np.array(solution)
+        x = np.array(solution)[: self.n]
         # Split at the two ends of the path first, then on the least integral.
         score = np.abs(x - 0.5)
+        # A decision about a node is worth more than one about an edge.
+        y = score[self.m:]
+        y[y < 0.49] -= 0.5
         for end in (self.r, self.target):
             for i in self.inc.get(end, []):
                 if score[i] < 0.49 and self.E[i][1] != T:
@@ -314,6 +339,7 @@ def branch(goals, out, seconds=300):
         M = Model(H, r)
         M.bound(120)
         M.set_target(t)
+        M.break_twins(t)
         count = [0]
         u, tree = M.split(w + 1, time.time() + seconds, count=count)
         edges = M.E[: M.m - len(M.V)]
