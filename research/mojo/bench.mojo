@@ -3,7 +3,7 @@
     mojo run -I mojo mojo/bench.mojo      (from research/)
 
 One line per workload: name, milliseconds (best of 3) and a result that must
-not change, separated by tabs. `make bench-compare` runs it against an earlier
+not change, separated by tabs. `tasks.mojo bench-compare` runs it against an earlier
 commit on the same machine.
 """
 

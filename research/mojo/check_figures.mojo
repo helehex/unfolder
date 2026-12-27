@@ -1,7 +1,7 @@
 """Fails if any figure of the notes has an opaque background.
 
 Run from research/: `mojo run -I mojo mojo/check_figures.mojo [folder]`
-(or `make check-figures`). Every SVG and PNG under the folder (default figures)
+Every SVG and PNG under the folder (default figures)
 is looked at.
 """
 

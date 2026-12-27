@@ -118,7 +118,7 @@ says why on the drawing or in its caption. `draw.mojo` dashes dead nodes unless 
   draws any history; `mojo/README.md` lists the figure programs). No diagram is drawn
   directly as SVG or PNG.
 - **Render only when needed:** an SVG for a figure that a note shows (GitHub does not render
-  TikZ), a transparent PNG for chat, nothing for a draft. `make figures` runs LaTeX only for
+  TikZ), a transparent PNG for chat, nothing for a draft. `mojo run tasks.mojo figures` runs LaTeX only for
   figures whose TikZ changed.
 - **The `.tex` of a note's figure is committed** beside its SVG (in `figures/tex/`), so a
   paper can use it without Mojo and a change shows which SVGs are stale. Drafts stay in

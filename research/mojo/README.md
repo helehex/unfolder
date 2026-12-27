@@ -42,7 +42,7 @@ Tested with Mojo 1.3.0.
 | `draw_walks.mojo` | figures of that note |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_figures.mojo` | no figure in `../figures/` has an opaque background |
-| `export_png.mojo` | the transparent PNG of a figure (`make png F=... OUT=...`) |
+| `export_png.mojo` | the transparent PNG of a figure (`mojo run -I mojo mojo/export_png.mojo figure.svg out.png`) |
 | `check_roots.mojo` | checks for [`../docs/shortcut-histories.md`](../docs/shortcut-histories.md) |
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
@@ -70,8 +70,8 @@ Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 ## Checks and timings
 
-`make check` after any change (seconds). `make check-all` adds the slower checks and the Lean
-build. `make bench-compare BASE=<commit>` runs today's `bench.mojo` against the library of
+`mojo run tasks.mojo check` after any change (seconds). `mojo run tasks.mojo check-all` adds the slower checks and the Lean
+build. `mojo run tasks.mojo bench-compare <commit>` runs today's `bench.mojo` against the library of
 an earlier commit on the same machine, and fails on a changed result or a slowdown. The
 workloads must compile against that commit, so add one only for functions it already has.
 
@@ -117,7 +117,7 @@ reads a `Scene`. `history(roots, store)` reads computed results from the store.
 Beyond 20,000 primitives or 14,000 bp pdflatex runs out of room, so the SVG is written
 from the scene; the TikZ is still written.
 
-`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
+`mojo run tasks.mojo figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
 `draw_walks.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
 
