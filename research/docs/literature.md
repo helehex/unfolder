@@ -1,6 +1,7 @@
 # Is the unfolding already known?
 
-Literature check, 2026-12-26 (plan task 6).
+Literature check, 2026-12-26 (plan task 6), with a second pass on 2026-12-27 on
+[connections to other areas](#connections-to-other-areas).
 
 ## Verdict
 
@@ -8,8 +9,8 @@ Literature check, 2026-12-26 (plan task 6).
   Each ingredient is known. This is a web search, not proof of novelty.
 - **Theorem A** is classical in substance. **Theorem B** has the same generating tree as
   action graphs. **Theorem C** is elementary; we found no statement of it.
-- **Gap-free** was not found, as a theorem or as a conjecture. It is false for general
-  bipartite graphs, so any proof has to use how unfoldings are built.
+- **Gap-free** was not found, as a theorem or as a conjecture. It has since been
+  disproved for our graphs too ([`findings.md`](findings.md)).
 - **Explosive growth of an iterated graph operator is not new.** What could be new is
   *which* rule produces it.
 
@@ -107,6 +108,169 @@ flowchart LR
 
 So "doubly exponential" alone will not impress. The point of Theorems C and D is that *forgetting arrows* turns a binomial or Catalan rule into such growth.
 
+## Connections to other areas
+
+Second pass, 2026-12-27. "Read" means the same as above. Each entry says what the
+published statement gives us and where it stops.
+
+```mermaid
+flowchart LR
+  L["paths and lassos"] --> RT["reachability tree<br/>(Petri nets)"]
+  L --> RM["orbits of random<br/>choice functions"]
+  L --> PT["path trees<br/>(Godsil)"]
+  U["U(G, r): fused"] --> AM["or-causality<br/>(antimatroids)"]
+  U --> CS["causal sets"]
+  K["sizes |G_k|"] --> AS["x → x², growth constant"]
+```
+
+### 1. The reachability tree of a Petri net: the closest match
+
+Make G° a Petri net with one place per vertex, one transition per step, and one token.
+A marking is then a vertex, and a firing sequence is a walk.
+
+- **Published** (read: extract of [course notes](https://users.cs.fiu.edu/~hex/CEN6075/PetriNets/Reachability.pdf)
+  giving the reachability tree algorithm, step 2.2): "If M is identical to a marking on the
+  path from the root to M, then tag M \"old\"", and do not extend it.
+- **So** the tree of paths and lassos **is** the reachability tree of this net. The lasso
+  rule is the textbook stopping rule.
+- **Published** ([Esparza, Römer, Vogler](https://link.springer.com/content/pdf/10.1007/3-540-61042-1_40.pdf),
+  Def. 3.5; extract): an event e is a cut-off if **some** local configuration [e'],
+  on any branch, has Mark([e]) = Mark([e']) and [e'] ≺ [e]. With a total order, at most one
+  non-cut-off event per reachable marking is left
+  ([restated here](https://arxiv.org/pdf/2311.11443), extract).
+- **So** moving the cut from the walk's own branch to anywhere turns an exponential tree
+  into one with 1 + n + 2m nodes on a graph with n vertices and m edges.
+
+![The square with stays, cut on the own branch and cut anywhere](../figures/connections/cutoffs.svg)
+
+**What it gives.** Our growth comes from the cut being local. **Proved:** iterate the
+global cut, fusing as before, and nodes and edges go to at most 1 + n + 2m and n + 2m, so
+sizes grow at most singly exponentially. It also places the rule in a
+studied family of unfoldings and names the alternative.
+
+**Where it stops.** Model checkers want the small prefix, which keeps *which* vertices are
+reachable and forgets the set D(v) of path lengths, the thing U is built from. A one-token
+net has no concurrency, which is what unfolding theory is mostly about. We found nobody
+who iterates either tree.
+
+### 2. Lassos are orbits of random choice functions
+
+Choose f(v) in N[v] for every v, uniformly and independently. Follow r, f(r), f(f(r)), …
+up to the first repeat.
+
+**Proved (two lines).** The result is the lasso v₀ … vₙ with probability
+∏_(i<n) 1/(deg(vᵢ) + 1). Until the first repeat every vertex asked is new, so its choice
+is still unused: the orbit has the law of the walk that stays or steps at random until it
+revisits. Every such walk ends, so **these weights sum to 1 over all lassos**.
+
+That is a natural measure on U(G, r): the chance that the walk is at v at time d is
+positive exactly on the nodes (v, d).
+
+- **Published** ([Flajolet, Odlyzko, *Random mapping statistics*](https://scispace.com/pdf/random-mapping-statistics-yjuqfvoh87.pdf),
+  Theorem 3; extract): for a random point of a random mapping on n points, the expected
+  tail and cycle are each ~ √(πn/8), so the rho length is ~ √(πn/2).
+- **What it gives.** That is our lasso when G is the complete graph.
+- **Where it stops.** G_k is sparse, and the theorem uses the complete graph. We found no
+  statement for a general graph.
+- **Next door:** [Wilson's cycle popping](https://sites.math.rutgers.edu/~zeilberg/akherim/WilsonSpanningTree.pdf)
+  (Theorem 4, extract) follows the same stacks of random choices. It removes each cycle and
+  goes on, and the order of removal does not matter. Our walk stops at the first cycle. So
+  the loop-erased walk is a second rule worth trying on the same choices.
+
+### 3. Or-causality and antimatroids
+
+In U(G, r) a node is born from **any one** of its earlier neighbours. A prime event
+structure cannot say that: an event there depends on one fixed set of earlier events.
+Winskel's *general* event structures can
+([de Visme, Winskel](https://www.cl.cam.ac.uk/~gw104/csl2017.pdf), extract).
+
+Call a set of non-origin nodes **buildable** if each has an earlier neighbour in the set,
+or the origin as one.
+
+**Proved (two lines).** A union of buildable sets is buildable. A nonempty one stays
+buildable after removing a deepest node. These two properties are the definition of an
+**antimatroid** ([Cardinal, Doignon, Merckx](https://arxiv.org/pdf/1512.06073), extract).
+
+**What it gives.** An answer about asynchrony inside one step: bear the nodes one at a
+time in any order that respects "some parent first", and no choice ever blocks another.
+Gunawardena ties confluence to AND and OR causality
+([report](https://shiftleft.com/mirrors//www.hpl.hp.com/techreports/91/HPL-91-119.pdf),
+extract).
+
+**Where it stops.** It says nothing about the order of **macro** steps, where roots do not
+commute. Also, each edge is the last step of a real walk, but a chain of edges need not be
+one walk.
+
+### 4. Sequences that nearly square
+
+- **Published** ([Aho, Sloane, *Some doubly exponential sequences*](https://www.mathstat.dal.ca/FQ/Scanned/11-4/aho-a.pdf),
+  1973; extract of a poor scan, so the bound on g is our reading): if
+  x_(n+1) = x_n² + g_n with x_n ≥ 1 and |g_n| < x_n/4, and the errors shrink, then x_n is
+  the nearest integer to k^(2^n) for large n.
+- **What it gives.** The method: take logarithms and telescope. That is how
+  [`growth-constant.md`](growth-constant.md) gets c = lim log₂|G_k| / 2^k, and 2^c is
+  their k.
+- **Where it stops.** Our error is nowhere near small: 59² = 3481 against |G_6| = 1189.
+  So there is c, but no integer formula to expect.
+
+### 5. Path trees and the matching polynomial
+
+Stays never occur in a path, so our tree of paths is Godsil's path tree T_r(G).
+
+- **Published** (Godsil, in [Spielman's notes](https://www.cs.yale.edu/homes/spielman/561/lect25-15.pdf),
+  Theorems 25.4.1 and 25.4.2; extract): μ[G − r] / μ[G] = μ[T_r − r] / μ[T_r], and μ[G]
+  divides μ[T_r], where μ is the matching polynomial.
+- **What it gives.** For a tree μ is the characteristic polynomial. So the matching
+  polynomial of G_k divides the characteristic polynomial of its path tree, the tree of
+  paths behind G_(k+1). This is an algebraic handle not yet tried.
+- **Where it stops.** It is about the tree. Fusing changes the spectrum.
+
+### 6. Walks with finite memory
+
+Max's higher-order rules have a classical ladder. A memory-τ walk forbids
+ω(i) = ω(j) for 0 < |i − j| ≤ τ ([Liu](https://arxiv.org/pdf/0911.5163), extract).
+τ = 2 gives non-backtracking walks, so the universal cover; unbounded τ gives
+self-avoiding walks.
+
+- **Published:** the growth rate μ_τ decreases as τ grows, and tends to that of
+  self-avoiding walks on Z^d ([via this paper](https://arxiv.org/html/2306.13936), extract,
+  citing Madras and Slade, Lemma 1.2.3).
+- **What it gives.** A family between "universal cover" and ours, with a finite automaton
+  for each τ.
+- **Where it stops.** It is about one lattice, not an iterated graph. A bounded τ does not
+  admit every path of an ever larger G_k, so Theorem E does not apply to it.
+- **Edges instead of vertices** (memory, one line): in a *directed* graph, walks that
+  repeat no arc are exactly the paths of the line digraph, so that rule is ours on another
+  graph. Undirected it fails: the line graph of a star with three edges has a path through
+  all three, but no trail of the star uses all three.
+
+### 7. Causal sets and rewriting: mostly limits
+
+- **Published** ([Bombelli, Henson, Sorkin](https://arxiv.org/pdf/gr-qc/0605006), extract):
+  "no finite valency graph can be associated to a sprinkling of Minkowski space
+  consistently with Lorentz invariance."
+  So the locally finite limit G∞ cannot be read as a Lorentz-invariant discretisation in
+  that sense.
+- **Published** (Kleitman and Rothschild, as in
+  [this review](https://arxiv.org/html/2405.14059v3), extract): almost all large finite
+  orders have three layers. A rule that generates deep orders is therefore very special,
+  which is not by itself evidence of geometry. Shells of G∞ roughly double, so its balls
+  do not grow like any fixed power of the radius.
+- **Published critique** ([Aaronson's review of *A New Kind of
+  Science*](https://arxiv.org/pdf/quant-ph/0206089), extract): argues that causal
+  invariance, relativity, Bell violation and a definite evolving graph cannot all hold.
+  It concerns local rewriting. U is not local (a birth depends on a whole path), so it
+  neither applies nor gets us out.
+
+### Looked at, weak for now
+
+| Topic | Why |
+| --- | --- |
+| Growing and "true" self-avoiding walks ([Slade's survey](https://personal.math.ubc.ca/~slade/spa_proceedings.pdf), extract) | other measures on walks; no iteration. Our walk is the lazy walk stopped at its first repeat |
+| Time-expanded networks (memory) | U is the part of G° × N reachable along paths; flow theory does not use that restriction |
+| Pósa rotations (memory, not searched) | needs expansion of end sets; our graphs keep many low-degree nodes |
+| Kenyon's cycle-rooted spanning forests (search) | counts all choice functions at once by a determinant; a possible route from section 2 to algebra |
+
 ## Names to adopt
 
 | Ours | Established name |
@@ -117,6 +281,9 @@ So "doubly exponential" alone will not impress. The point of Theorems C and D is
 | merging (vertex, depth) | **fusion** or merging, as in merged processes |
 | arrows kept, rooted | **iterated corona with K1** |
 | gap-free | no standard name; "path lengths form a parity interval" says it |
+| tree of paths and lassos, as a construction | **reachability tree** |
+| the lasso cut against the branch | ancestor **cut-off** |
+| birth from any parent | **or-causality** (disjunctive causality) |
 
 Detour literature usually writes D(u, v) for the longest path, which clashes with our D(v)
 for the *set* of lengths.
@@ -126,7 +293,8 @@ for the *set* of lengths.
 - **Admissible paths** (Liu and Ma, above; later work by Gao, Huo, Liu, Ma): the only tool
   found that produces runs of lengths in steps of 2. It needs degrees that our graphs have
   only on parts.
-- **Nothing found** that bounds the longest path of the rooted unfolding.
+- **Nothing found** that bounds the longest path of the rooted unfolding. The growth
+  theorem was since proved directly ([`rooted-growth.md`](rooted-growth.md)).
 
 ## Searched without a hit
 
