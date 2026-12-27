@@ -9,7 +9,7 @@ root `r_k` in `G_k`.
 | Result | How known |
 | --- | --- |
 | The earliest time a node can be built is `depth + Σ (δ_j + 1)`, for every history | proof below; the inequality in Lean (`Traced.later`); times checked |
-| At causal time `t` at most `2^(t−1)` nodes are built, in every history | by hand from `Traced.later` |
+| At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | by hand from `Traced.later` |
 | Birth arrows are graded: each raises an integer height `h` by exactly 1 | Lean (`Traced.diagonal`) |
 | So every `G_k` maps edge to edge into the square lattice, by `(h, depth)` | follows |
 | Birth order is not determined by the graph | the two leaves of `G3` |
@@ -41,7 +41,9 @@ that statement leaves open: the order between graphs.
 
 ## 2. The clock
 
-Let one walk grow by one step per tick.
+**The timing.** The vertex of `G1` is built at tick 0. Every other node is built one tick
+after the last of its causes (section 1), and any number of nodes can be built in the same
+tick. So each walk grows by one step per tick, and `(r, 0)` comes one tick after `r`.
 
 **Theorem.** The earliest tick at which node `x` of `G_{k+1}` exists is
 
@@ -101,8 +103,8 @@ Give each node `x = (v, d)` its **gap** `g = t(x) − t(v)`, the ticks since the
 it. By the theorem `g ≥ 1`. The gaps along a word add up to `t(x)`, and with the history
 fixed they name the node (each gives the next letter: `d = depth(v) + g − δ − 1`).
 
-**So a node built at tick `t` is a composition of `t`, and at most `2^(t−1)` nodes are
-built at tick `t`, in every history.** ∎
+**So a node built at tick `t` is a composition of `t`. In every history, at most `2^(t−1)`
+nodes are built at tick `t ≥ 1`, over all the graphs `G_1, G_2, …` together.** ∎
 
 The graphs are doubly exponential in their number `k`
 ([`rooted-growth.md`](rooted-growth.md)), but in causal time the universe only doubles.

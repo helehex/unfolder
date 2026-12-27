@@ -204,13 +204,15 @@ may pass a vertex of G twice and keep going:
 
 This is the discrete form of Gyöngy's mimicking theorem (1986): a Markov process with the
 same one-time laws as a process with memory. **U(G, r) is the state space of that process.**
-The share of its walks that are no lasso (10⁶ samples each, standard error below 0.0003):
+The share of its walks that are no lasso (10⁶ samples each, standard error below 0.0004).
+A lasso stops exactly when it first repeats. About half of these walks go on after a repeat,
+and the other half stop before one.
 
 | walk down G_(k+1), read on G_k | G3 | G4 | G5 | G6 |
 | --- | --- | --- | --- | --- |
-| 0^w | 0 | 0.035 | 0.064 | 0.088 |
-| 01^w | 0 | 0.0007 | 0.0013 | 0.0014 |
-| (01)^w | 0 | 0.017 | 0.011 | 0.021 |
+| 0^w | 0 | 0.066 | 0.118 | 0.165 |
+| 01^w | 0 | 0.0013 | 0.0025 | 0.0027 |
+| (01)^w | 0 | 0.033 | 0.021 | 0.039 |
 
 ## 5. Motion
 

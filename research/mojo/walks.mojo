@@ -231,8 +231,9 @@ def degrees_and_depth(g: Graph, depth: List[Int], alive: List[Bool]) raises:
 
 def merged(g: Graph, r: Int, law: Law, samples: Int) -> Float64:
     """The walk on U that at (v, d) is still going with chance q/p, then steps
-    uniformly in N[v]. Returns the share of runs that visit some vertex of G
-    twice before stopping at least one step later, so are no lasso of G."""
+    uniformly in N[v]. Returns the share of runs that are no lasso of G: a lasso
+    stops exactly when it first repeats a vertex, and these runs go on after a
+    repeat or stop before one."""
     var n = g.size()
     var bad = 0
     for _ in range(samples):
@@ -244,6 +245,8 @@ def merged(g: Graph, r: Int, law: Law, samples: Int) -> Float64:
         while True:
             var i = d * n + v
             if law.p[i] <= 0 or random_float64() * law.p[i] >= law.q[i]:
+                if not repeated:
+                    bad += 1
                 break
             if repeated:
                 bad += 1
