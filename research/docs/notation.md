@@ -24,7 +24,7 @@ A node has two names, one for each way of counting.
 | Name | Entries | Example | Used in |
 | --- | --- | --- | --- |
 | **label** | the time at which each level of the node is reached | [2, 3, 4] | the standard name, as in the [total unfolding](total-unfolding.md) |
-| **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`, figures where depth is the point |
+| **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`'s root arguments and `--words`, figures where depth is the point |
 
 The root of G1 is [], at time 0. A walk that reaches the root r_k at time T jumps there, so
 the root of G_{k+1} is [r_k, T+1], and its node `vd` is [label of v, T+1+d].

@@ -20,6 +20,7 @@ build/history/0-00-011-0110.tex. Nothing is rendered unless asked:
                                     named by column heading and depth (auto:
                                     small past 80 nodes or 6 letters)
     --scale X                       stretch the spacing, for example 1.5
+    --words                         name nodes by depth words, not lists of times
     --names auto|on|off             names inside the nodes
     --no-dead                       do not dash the nodes where only lassos end
     --no-arrows
@@ -60,6 +61,8 @@ def main() raises:
             roots.append(a)
         elif a == "--no-dead":
             style.dead = False
+        elif a == "--words":
+            style.words = True
         elif a == "--no-arrows":
             style.arrows = False
         elif a == "--png" or a == "--svg":
@@ -115,6 +118,8 @@ def main() raises:
             name += "_" + style.size
         if style.scale != 1.0:
             name += "_x" + String(style.scale)
+        if style.words:
+            name += "_words"
         if style.first > 1:
             name += "_from" + String(style.first)
         var folder = String("figures/history/" if kind == ".svg" else "build/history/")

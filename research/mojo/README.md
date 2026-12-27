@@ -21,7 +21,7 @@ Tested with Mojo 1.3.0.
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
-| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
+| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
