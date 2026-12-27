@@ -211,7 +211,7 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 
 ![Causes across G1 to G4 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level plus depth.](../figures/causes.svg)
 
-A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level + depth puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories this clock can fail: when the root r is not the origin, the node (r,0) built from it has a t no later than r’s.
+A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level + depth puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
 
 ## 9. The limit of 01^ω
 

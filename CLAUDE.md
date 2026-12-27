@@ -23,6 +23,7 @@ Read only what the task needs.
 | gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
 | limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
 | random walks, pairs of walks, motion | [walks](research/docs/walks.md) |
+| causal order, the asynchronous property, edge signatures, birth order | [causal](research/docs/causal.md) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |

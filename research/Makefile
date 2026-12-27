@@ -29,6 +29,7 @@ figures:
 	mojo run -I mojo mojo/draw_geometry.mojo
 	mojo run -I mojo mojo/draw_walks.mojo
 	mojo run -I mojo mojo/draw_cutoffs.mojo
+	mojo run -I mojo mojo/draw_causal.mojo
 	mojo run -I mojo mojo/draw_growth_constant.mojo
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
 
