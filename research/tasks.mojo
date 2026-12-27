@@ -8,19 +8,10 @@
     mojo run tasks.mojo lengths               D on G6 of 0^w from the saved paths (5 minutes)
     mojo run tasks.mojo verify                quick re-check of the main claims
     mojo run tasks.mojo gapfree               every history, for gaps in path lengths
-    mojo run tasks.mojo highs                 fetches the HiGHS solver into build/ (once)
-    mojo run tasks.mojo upper                 the certificate that no path in G6 is longer than 490
-    mojo run tasks.mojo bounds                re-derives the per-node upper bounds (minutes)
-
-upper and bounds need HiGHS. Every other task needs Mojo and Lean only, besides
-the usual shell tools.
 """
 
 from std.ffi import external_call
 from std.sys import argv
-
-comptime HIGHS_URL = "https://conda.anaconda.org/conda-forge/linux-64/highs-1.15.1-h171cf75_1.conda"
-comptime HIGHS_SHA256 = "5c3890538f4c893c83f01672faff0c3a479521f307a91944aa80840f62a01d7f"
 
 # Each slow run gets a time and a memory limit (kB).
 comptime LIMIT = "ulimit -d 8000000; timeout 900 "
@@ -61,29 +52,23 @@ def verify() raises:
     mojo("check_claims")
 
 
-def unpack_paths() raises:
+def unpack() raises:
+    """The saved paths and per-node certificates, into build/."""
     sh("mkdir -p build && gzip -dc witnesses/g6-stationary-ends.paths.gz > build/g6-ends.paths")
+    sh("gzip -dc lengths/upper-nodes.txt.gz > build/upper-nodes.txt")
 
 
-def table() raises:
+def table(found: String = "") raises:
     """Lower and upper bounds on every node of G6, from the saved proofs."""
-    unpack_paths()
-    mojo("table", " build/g6-ends.paths")
-    mojo("check_paths", " witnesses/*.txt")
-
-
-def highs() raises:
-    """The HiGHS library (MIT licence) as packaged by conda-forge, Linux x86-64.
-    Elsewhere, set HIGHS_LIB to your own libhighs."""
-    sh("mkdir -p build/highs && curl -sSfL -o build/highs/highs.conda " + HIGHS_URL)
-    sh("echo '" + HIGHS_SHA256 + "  build/highs/highs.conda' | sha256sum -c -")
-    sh("cd build/highs && unzip -oq highs.conda && tar --zstd -xf pkg-*.tar.zst")
+    unpack()
+    mojo("table", " build/g6-ends.paths build/upper-nodes.txt" + found)
 
 
 def check_all() raises:
     check()
     verify()
     table()
+    mojo("check_paths", " witnesses/*.txt")
     for name in [
         "check_lengths", "check_gapfree", "core_pendant",
         "check_gaps", "check_symmetry", "check_gauge", "check_roots",
@@ -154,16 +139,10 @@ def main() raises:
     elif task == "bench-compare":
         bench_compare(String(args[2]) if len(args) > 2 else String("origin/main"))
     elif task == "lengths":
-        unpack_paths()
+        unpack()
         mojo("search_g6", " 60 0 5 build/g6-found.txt witnesses/*.txt build/g6-ends.paths")
-        mojo("table", " build/g6-ends.paths build/g6-found.txt")
+        table(" build/g6-found.txt")
     elif task == "gapfree":
         mojo("check_gapfree")
-    elif task == "highs":
-        highs()
-    elif task == "upper":
-        mojo("upper", " certify build/upper-global.txt")
-    elif task == "bounds":
-        mojo("upper", " bounds")
     else:
-        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree, highs, upper, bounds")
+        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree")

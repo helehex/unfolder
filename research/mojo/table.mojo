@@ -2,13 +2,14 @@
 path from the root to every node of G6 (history 0^w).
 
 Lower bounds come from the saved paths, each checked here against the unfolding.
-Upper bounds come from the certificates of upper.mojo: the global one is checked
-here, the per-node ones are listed. Outside the main block both are carried
-along the only way in: D(v) = D(c) + D_B(c, v).
+Upper bounds come from the saved certificates, one global and the rest per node,
+all checked here. Outside the main block both are carried along the only way in:
+D(v) = D(c) + D_B(c, v).
 
-    mojo run -I mojo mojo/table.mojo PATHS [FOUND]      (from research/)
+    mojo run -I mojo mojo/table.mojo PATHS PROOFS [FOUND]      (from research/)
 
-PATHS is witnesses/g6-stationary-ends.paths.gz, unpacked. FOUND is the output of
+PATHS is witnesses/g6-stationary-ends.paths.gz and PROOFS is
+lengths/upper-nodes.txt.gz, both unpacked. FOUND is the output of
 search_g6.mojo. With it, also check that every length from dist(v) to the lower
 bound was found, so that D(v) has no hole below it
 (`mojo run tasks.mojo lengths` does all the steps).
@@ -17,7 +18,7 @@ bound was found, so that D(v) has no hole below it
 from std.sys import argv
 from std.testing import assert_equal, assert_true
 
-from unfolding.certificate import T, Checker, load_certificate, read
+from unfolding.certificate import T, Checker, load_certificate, load_proofs, read
 from unfolding.graph import Graph
 from unfolding.histories import stationary
 from unfolding.lengths import blocks
@@ -111,8 +112,12 @@ def main() raises:
     assert_equal(everywhere, proof.bound)
 
     var single = List[Int](length=n, fill=-1)
-    for parts in lines("lengths/g6-stationary-node-bounds.txt"):
-        single[ids[parts[0]]] = atol(parts[1])
+    for proof_of in load_proofs(String(args[2]), ids):
+        for v in proof_of.targets:
+            var fixed = Dict[Int, Int]()
+            var u = checker.check_tree(v, proof.K, proof_of.cases, proof_of.top, fixed)
+            if single[v] < 0 or u < single[v]:
+                single[v] = u
     var upper = List[Int](length=n, fill=-1)
     for v in range(n):
         if in_block[v]:
@@ -170,9 +175,9 @@ def main() raises:
     with open("lengths/g6-stationary.txt", "w") as f:
         f.write(out)
 
-    if len(args) > 2:
+    if len(args) > 3:
         var found = List[List[Bool]](length=n, fill=List[Bool](length=n, fill=False))
-        for parts in lines(String(args[2])):
+        for parts in lines(String(args[3])):
             var v = ids[parts[0]]
             for i in range(1, len(parts)):
                 found[v][atol(parts[i])] = True

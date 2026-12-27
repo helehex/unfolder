@@ -24,7 +24,7 @@ path is [`../witnesses/g6-stationary-493.txt`](../witnesses/g6-stationary-493.tx
 ```mermaid
 flowchart LR
   S["local moves on a path<br/>(mojo/search_g6.mojo)"] -->|"paths: length exists"| T["lower ≤ max D(v) ≤ upper"]
-  U["linear program + cuts<br/>(mojo/upper.mojo)"] -->|"integer multipliers: nothing longer"| C["unfolding/certificate.mojo"]
+  U["linear program + cuts<br/>(solver, not kept)"] -->|"integer multipliers: nothing longer"| C["unfolding/certificate.mojo"]
   C --> T
   T -->|"store record"| G7["size of G7"]
 ```
@@ -104,14 +104,13 @@ tried here.
 From `research/`:
 
 ```
-mojo run tasks.mojo lengths   # rebuild every length from saved paths, check the table (5 min)
-mojo run tasks.mojo highs     # once: fetch the HiGHS solver
-mojo run tasks.mojo upper     # certify the bound 490 on the main block (seconds)
-mojo run tasks.mojo bounds    # re-derive every per-node bound (minutes)
+mojo run tasks.mojo check-all   # check every certificate and saved path, and rebuild the table
+mojo run tasks.mojo lengths     # also re-find every length from the saved paths (5 min)
 ```
 
-The global certificate is stored ([`upper-global.txt`](../lengths/upper-global.txt)) and
-checking it needs no solver. The per-node bounds are listed in
-`g6-stationary-node-bounds.txt`; their certificates are not stored, and `bounds` finds and
-checks them again. The solver is [HiGHS](https://highs.dev), which only proposes the
-multipliers.
+All certificates are stored and checking them needs no solver: the global one in
+[`upper-global.txt`](../lengths/upper-global.txt), the per-node ones in
+`upper-nodes.txt.gz` (128 trees, each shared by the nodes it proves). They were found with
+the [HiGHS](https://highs.dev) linear-programming library. The program that called it was
+removed to keep the project free of outside solvers; it is in the git history
+(`research/mojo/upper.mojo`, pull request 79).

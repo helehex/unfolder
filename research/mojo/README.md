@@ -20,11 +20,8 @@ Tested with Mojo 1.3.0.
 | `check_gapfree.mojo` | every path of every history to G5: no gaps |
 | `check_paths.mojo` | saved witness paths are self-avoiding paths of the unfolding |
 | `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
-| `upper.mojo` | finds upper-bound certificates for the longest paths of G6 (needs HiGHS) |
 | `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
-| `unfolding/certificate.mojo` | upper-bound certificates and their exact checker |
-| `unfolding/cuts.mojo` | the linear program with cutting planes that proposes them |
-| `unfolding/highs.mojo`, `unfolding/flow.mojo` | the HiGHS library through its C interface; maximum flow and cut trees |
+| `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
 | `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |

@@ -1,6 +1,7 @@
 """Upper-bound certificates for longest paths, and their checker.
 
-The checker shares no code with the programs that make certificates (cuts.mojo).
+It needs no solver: the saved certificates are in lengths/ (docs/path-lengths.md
+says how they were found).
 A certificate lists valid linear inequalities with integer multipliers. Each
 inequality is rebuilt here from its description, so only the multipliers and the
 choice of sets come from outside, and any choice gives a true bound.
@@ -288,93 +289,126 @@ struct Certificate(Movable):
     var rows: List[Row]
 
 
-def _name(names: List[String], v: Int) -> String:
-    if v == T:
-        return "T"
-    if v == CLOSING:
-        return "closing"
-    return names[v]
-
-
 def read(path: String) raises -> String:
     with open(path, "r") as f:
         return f.read()
 
 
-def save_certificate(path: String, c: Certificate, names: List[String]) raises:
-    var kinds: List[String] = ["node", "end", "connect", "twin", "parity"]
-    var out = String("K ", c.K, "\nroot ", names[c.root], "\nbound ", c.bound, "\n")
-    for e in c.edges:
-        out += "edge " + names[e[0]] + " " + names[e[1]] + "\n"
-    for row in c.rows:
-        out += kinds[row.kind] + " " + String(row.mult)
-        if row.kind == NODE or row.kind == END or row.kind == CONNECT:
-            out += " " + _name(names, row.a)
-        if row.kind == TWIN:
-            out += " " + _name(names, row.a) + " " + _name(names, row.b)
-        for v in row.set:
-            out += " " + _name(names, v)
-        if row.kind == PARITY:
-            out += " |"
-            for e in row.chosen:
-                out += " closing" if e[0] == CLOSING else " " + _name(names, e[0]) + ":" + _name(names, e[1])
-        out += "\n"
-    with open(path, "w") as f:
-        f.write(out)
+def _node(word: String, ids: Dict[String, Int]) raises -> Int:
+    return T if word == "T" else ids[word]
+
+
+def parse_row(parts: List[String], ids: Dict[String, Int]) raises -> Row:
+    var head = parts[0]
+    var row = Row(NODE, T, T, List[Int](), List[Tuple[Int, Int]](), atol(parts[1]))
+    if head == "node" or head == "end":
+        row.kind = NODE if head == "node" else END
+        row.a = _node(parts[2], ids)
+    elif head == "connect":
+        row.kind = CONNECT
+        row.a = _node(parts[2], ids)
+        for i in range(3, len(parts)):
+            row.set.append(_node(parts[i], ids))
+    elif head == "twin":
+        row.kind = TWIN
+        row.a = _node(parts[2], ids)
+        row.b = _node(parts[3], ids)
+    else:
+        require(head == "parity", "unknown row " + head)
+        row.kind = PARITY
+        var after = False
+        for i in range(2, len(parts)):
+            if parts[i] == "|":
+                after = True
+            elif not after:
+                row.set.append(_node(parts[i], ids))
+            elif parts[i] == "closing":
+                row.chosen.append((CLOSING, CLOSING))
+            else:
+                var ends = parts[i].split(":")
+                row.chosen.append((_node(String(ends[0]), ids), _node(String(ends[1]), ids)))
+    return row^
+
+
+def fields(line: String) -> List[String]:
+    var parts = List[String]()
+    for p in line.split(" "):
+        if p:
+            parts.append(String(p))
+    return parts^
 
 
 def load_certificate(path: String, ids: Dict[String, Int]) raises -> Certificate:
-    def node(word: String) raises {ids} -> Int:
-        return T if word == "T" else ids[word]
-
     var K = 0
     var root = -1
     var bound = -1
     var edges = List[Tuple[Int, Int]]()
     var rows = List[Row]()
     for line in read(path).split("\n"):
-        var parts = List[String]()
-        for p in line.split(" "):
-            if p:
-                parts.append(String(p))
+        var parts = fields(String(line))
         if not parts:
             continue
         var head = parts[0]
         if head == "K":
             K = atol(parts[1])
         elif head == "root":
-            root = node(parts[1])
+            root = _node(parts[1], ids)
         elif head == "bound":
             bound = atol(parts[1])
         elif head == "edge":
-            edges.append((node(parts[1]), node(parts[2])))
+            edges.append((_node(parts[1], ids), _node(parts[2], ids)))
         else:
-            var row = Row(NODE, T, T, List[Int](), List[Tuple[Int, Int]](), atol(parts[1]))
-            if head == "node" or head == "end":
-                row.kind = NODE if head == "node" else END
-                row.a = node(parts[2])
-            elif head == "connect":
-                row.kind = CONNECT
-                row.a = node(parts[2])
-                for i in range(3, len(parts)):
-                    row.set.append(node(parts[i]))
-            elif head == "twin":
-                row.kind = TWIN
-                row.a = node(parts[2])
-                row.b = node(parts[3])
-            else:
-                require(head == "parity", "unknown row " + head)
-                row.kind = PARITY
-                var after = False
-                for i in range(2, len(parts)):
-                    if parts[i] == "|":
-                        after = True
-                    elif not after:
-                        row.set.append(node(parts[i]))
-                    elif parts[i] == "closing":
-                        row.chosen.append((CLOSING, CLOSING))
-                    else:
-                        var ends = parts[i].split(":")
-                        row.chosen.append((node(String(ends[0])), node(String(ends[1]))))
-            rows.append(row^)
+            rows.append(parse_row(parts, ids))
     return Certificate(K, root, bound, edges^, rows^)
+
+
+@fieldwise_init
+struct Proof(Copyable, Movable):
+    """A tree of case splits and the end nodes it is applied to."""
+
+    var cases: List[Case]
+    var top: Int
+    var targets: List[Int]
+
+
+def _tree(lines: List[List[String]], mut at: Int, ids: Dict[String, Int], mut cases: List[Case]) raises -> Int:
+    require(at < len(lines), "a tree cut short")
+    var head = lines[at][0]
+    if head == "split":
+        var u = _node(lines[at][1], ids)
+        var v = Y if lines[at][2] == "y" else _node(lines[at][2], ids)
+        at += 1
+        var zero = _tree(lines, at, ids, cases)
+        var one = _tree(lines, at, ids, cases)
+        cases.append(Case(u, v, zero, one, List[Row]()))
+    else:
+        require(head == "leaf", "expected a leaf or a split")
+        at += 1
+        var rows = List[Row]()
+        while at < len(lines) and lines[at][0] != "leaf" and lines[at][0] != "split" and lines[at][0] != "for":
+            rows.append(parse_row(lines[at], ids))
+            at += 1
+        cases.append(Case(T, T, -1, -1, rows^))
+    return len(cases) - 1
+
+
+def load_proofs(path: String, ids: Dict[String, Int]) raises -> List[Proof]:
+    """A file of trees, each followed by `for` and the end nodes. K is that of
+    the global certificate."""
+    var lines = List[List[String]]()
+    for line in read(path).split("\n"):
+        var parts = fields(String(line))
+        if parts and not parts[0].startswith("#"):
+            lines.append(parts^)
+    var out = List[Proof]()
+    var at = 0
+    while at < len(lines):
+        var cases = List[Case]()
+        var top = _tree(lines, at, ids, cases)
+        require(at < len(lines) and lines[at][0] == "for", "a tree without its nodes")
+        var targets = List[Int]()
+        for i in range(1, len(lines[at])):
+            targets.append(_node(lines[at][i], ids))
+        at += 1
+        out.append(Proof(cases^, top, targets^))
+    return out^

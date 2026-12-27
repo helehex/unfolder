@@ -9,7 +9,7 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 | `lean/` | Lean proofs ([README](lean/README.md)) |
 | `tasks.mojo` | the project's commands: `mojo run tasks.mojo check` |
 | `experiments/` | programs behind particular claims, named in the notes |
-| `lengths/` | bounds on the longest paths of G6 and the certificate for them |
+| `lengths/` | bounds on the longest paths of G6 and the certificates for them |
 | `witnesses/` | saved paths that prove lengths exist |
 | `store/` | computed path-length sets ([format](docs/storage.md)) |
 | `figures/` | generated diagrams; do not edit by hand |
@@ -34,7 +34,7 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
   the two do not sync, so edit one. A `.tex` version is wanted eventually. Deferred by the
   author: whether definitions go in one section or near first use.
 - The symmetry results also have a [write-up with diagrams](https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt).
-- The code is Mojo and Lean. The one outside library is [HiGHS](https://highs.dev), used only to
-  find upper-bound certificates, never to check them.
+- The code is Mojo and Lean. The upper bounds of G6 are checked from saved certificates; the
+  solver that found them is not kept.
 - `../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one
   more than the deepest depth; its history labels are its own).
