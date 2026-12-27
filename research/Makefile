@@ -67,7 +67,7 @@ check: check-docs check-figures
 	mojo run -I mojo mojo/test_figures.mojo
 	mojo run -I mojo mojo/test_lengths.mojo
 	mojo run -I mojo mojo/test_symmetry.mojo
-	mojo run -I mojo mojo/test_times.mojo
+	mojo run -I mojo mojo/test_total.mojo
 
 # The slower checks behind claims in the notes (a few minutes). Each run has a
 # time and a memory limit (kB).

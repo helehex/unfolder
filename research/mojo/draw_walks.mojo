@@ -8,7 +8,7 @@ depths, and grey arrows are birth arrows.
 
 from std.math import sqrt
 
-from figures.scene import SMALL, Scene, INK, ORANGE, BLUE, PURPLE, GREEN
+from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
 from figures.history import Step, history, next_step
 from figures.layout import Positions, columns, row_height, max_span
@@ -67,13 +67,13 @@ def draw(mut s: Scene, g: Step, p: Panel, r: Float64, named: Bool, path: List[In
         var color = ORANGE if onto else INK
         s.circle(p.x[v], p.y[v], r, color, 1.4, "", not g.alive[v])
         if named:
-            s.name(p.x[v], p.y[v], g.label(v))
+            s.label(p.x[v], p.y[v], g.names[v], r)
 
 
 def heads(mut s: Scene, g: Step, of: Step, p: Panel, dx: Float64, left: Float64, top: Float64):
     """Column names (vertices of the graph before) and depth numbers."""
     for c in range(g.width()):
-        s.text(left + dx * Float64(c), top - 18, of.label(c), 12)
+        s.text(left + dx * Float64(c), top - 18, of.names[c], 12)
     var deepest = List[Bool](length=g.height(), fill=False)
     for v in range(g.size()):
         if not deepest[g.depth[v]]:
@@ -134,21 +134,21 @@ def choices(h: List[Step]) raises:
     var s = Scene()
     var dx = 46.0
     var left = 60.0
-    var a = Panel(g, left, 96, 56, 66, SMALL)
+    var a = Panel(g, left, 96, 56, 66, 13)
     var x2 = a.right + 110
     var b = Panel(h[4], x2, 96, dx, 62, 4)
     s.text((left + a.right) / 2, 26, "a lasso on G4", 15)
     s.text((x2 + b.right) / 2, 26, "the same walk in G5 = U(G4): node (vertex, step)", 15)
     heads(s, g, h[2], a, 56, left, 96)
     heads(s, h[4], g, b, dx, x2, 96)
-    draw(s, g, a, SMALL, True, best)
+    draw(s, g, a, 13, True, best)
     draw(s, h[4], b, 4, False, down)
     var bottom = max(a.bottom, b.bottom)
     var text = String("orange: the orbit of the root under one choice function, arrowed as walked:")
     s.text(left - 30, bottom + 40, text, 13, INK, "start")
     var names = String("")
     for i in range(len(best)):
-        names += (" \u2192 " if i > 0 else "") + g.label(best[i])
+        names += (" \u2192 " if i > 0 else "") + g.names[best[i]]
     s.text(left - 30, bottom + 60, names, 13, ORANGE, "start")
     s.text(left - 30, bottom + 80, "grey: birth arrows. It stops at the first repeat; in G5 it only goes down.", 13, INK, "start")
     s.dead_key(left - 30, bottom + 102)
@@ -240,21 +240,21 @@ def merged_walk(h: List[Step]) raises:
 
     var s = Scene()
     var left = 60.0
-    var a = Panel(g, left, 96, 56, 66, SMALL)
+    var a = Panel(g, left, 96, 56, 66, 13)
     var x2 = a.right + 120
     var b = Panel(h[4], x2, 96, 46, 62, 4)
     s.text((left + a.right) / 2, 26, "G4", 15)
     s.text((x2 + b.right) / 2, 26, "G5 = U(G4): a walk down that no lasso makes", 15)
     heads(s, g, h[2], a, 56, left, 96)
     heads(s, h[4], g, b, 46, x2, 96)
-    draw(s, g, a, SMALL, True, List[Int]())
+    draw(s, g, a, 13, True, List[Int]())
     draw(s, h[4], b, 4, False, down)
     var bottom = max(a.bottom, b.bottom)
     var names = String("orange, read on G4: ")
     for i in range(len(best)):
-        names += (" \u2192 " if i > 0 else "") + g.label(best[i])
+        names += (" \u2192 " if i > 0 else "") + g.names[best[i]]
     s.text(left - 30, bottom + 40, names, 13, ORANGE, "start")
-    s.text(left - 30, bottom + 60, "Back at [1, 2, 4], a lasso would stop. At the node ([1, 2, 4], step 3) it takes over a path's history and goes on.", 13, INK, "start")
+    s.text(left - 30, bottom + 60, "Back at 0011, a lasso would stop. At the node (0011, step 3) it takes over a path's history and goes on.", 13, INK, "start")
     s.text(left - 30, bottom + 80, "grey: birth arrows; orange: order of travel", 13, INK, "start")
     s.dead_key(left - 30, bottom + 102)
     save(s, "figures/walks/spliced.svg", Int(max(b.right + 50, left + 520)), Int(bottom + 118))
@@ -277,9 +277,9 @@ def state(mut s: Scene, g: Step, of: Step, root: Int, left: Float64, top: Float6
     it is the next root. Returns the lower edge."""
     var graph = g.graph()
     var law = law_of(graph, root, 0.0)
-    var p = Panel(g, left, top, 140, 72, SMALL)
-    draw(s, g, p, SMALL, True, List[Int]())
-    s.circle(p.x[root], p.y[root], SMALL, ORANGE, 3.5)
+    var p = Panel(g, left, top, 140, 72, 13)
+    draw(s, g, p, 13, True, List[Int]())
+    s.circle(p.x[root], p.y[root], 13, ORANGE, 3.5)
     var next = unfolded(g, root)
     for x in range(next.size()):
         var i = next.depth[x] * law.n + next.column[x]
@@ -292,7 +292,7 @@ def state(mut s: Scene, g: Step, of: Step, root: Int, left: Float64, top: Float6
                 var j = next.depth[y] * law.n + next.column[y]
                 if next.column[y] == v and law.p[j] - law.q[j] > 1e-12:
                     row += 1
-            s.text(p.x[v] + 7, p.y[v] + 10 + 13.0 * Float64(row), next.label(x) + " " + percent(stop), 11, ORANGE, "start")
+            s.text(p.x[v] + 17, p.y[v] + 2 + 13.0 * Float64(row), next.names[x] + " " + percent(stop), 11, ORANGE, "start")
     s.text((left + p.right) / 2, top - 30, title, 14)
     return p.bottom
 
@@ -302,10 +302,10 @@ def observer() raises:
     var s = Scene()
     var h2 = history(["0"])
     var h3 = history(["0", "01"])
-    s.text(20, 24, "Thick outline: the observer r_k. Orange: the next observer (a node of the next graph) and its chance,", 13, INK, "start")
+    s.text(20, 24, "ring: the observer r_k. Orange: the next observer (a node of the next graph) and its chance,", 13, INK, "start")
     s.text(20, 42, "written at the vertex where the walk ends. Grey arrows are birth arrows.", 13, INK, "start")
     var low = state(s, h2[1], h2[0], h2[1].find("01"), 60, 104, "G2, probability 1")
-    low = max(low, state(s, h3[2], h3[1], h3[2].find("011"), 400, 104, "G3 with r3 = " + h3[2].label(h3[2].find("011")) + ": 50%"))
+    low = max(low, state(s, h3[2], h3[1], h3[2].find("011"), 400, 104, "G3 with r3 = 011: 50%"))
     var top = low + 90
     var below = top
     var roots: List[String] = ["011", "002", "012"]
@@ -315,9 +315,9 @@ def observer() raises:
         ref g = h[3]
         var left = 60 + 420.0 * Float64(i)
         var law = law_of(h[2].graph(), h[2].find(roots[i]), 0.0)
-        var p = Panel(g, left, top, 50, 62, SMALL)
-        draw(s, g, p, SMALL, True, List[Int]())
-        s.text((left + p.right) / 2, top - 30, "G4 after r3 = " + h[2].label(h[2].find(roots[i])) + ": " + shares[i], 14)
+        var p = Panel(g, left, top, 50, 62, 13)
+        draw(s, g, p, 13, True, List[Int]())
+        s.text((left + p.right) / 2, top - 30, "G4 after r3 = " + roots[i] + ": " + shares[i], 14)
         below = max(below, p.bottom)
     s.dead_key(20, below + 44)
     save(s, "figures/walks/observer.svg", 1330, Int(below + 62))

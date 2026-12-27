@@ -23,8 +23,8 @@ A node has two names, one for each way of counting.
 
 | Name | Entries | Example | Used in |
 | --- | --- | --- | --- |
-| **label** | the time at which each level of the node is reached | [2, 3, 4] | names in figures and text, the [total unfolding](total-unfolding.md) |
-| **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`'s root arguments |
+| **label** | the time at which each level of the node is reached | [2, 3, 4] | the standard name, as in the [total unfolding](total-unfolding.md) |
+| **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`, figures where depth is the point |
 
 The root of G1 is [], at time 0. A walk that reaches the root r_k at time T jumps there, so
 the root of G_{k+1} is [r_k, T+1], and its node `vd` is [label of v, T+1+d].
@@ -51,7 +51,7 @@ orders. A birth node's label is the entries the two ends share. No theorem chang
 For an anchored history the gap between two jumps is the root's letter plus 1. The names
 0^ω, 01^ω and (01)^ω stay: they say how far each walk goes before it jumps.
 
-**Checked** ([`test_times.mojo`](../mojo/test_times.mojo)): every history to G4 has labels
+**Checked** ([`test_total.mojo`](../mojo/test_total.mojo)): every history to G4 has labels
 that are its depth words plus one vector, and merged by label the 14 graphs are exactly the
 total unfolding to label length 3 (1, 2, 7, 39 nodes, with the same arrows).
 

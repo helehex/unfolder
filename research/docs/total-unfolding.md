@@ -49,5 +49,7 @@ increases), so some point back up in time.
 
 ## Reproduce
 
-From `research/`: `mojo run -I mojo mojo/draw_jumps.mojo` (`mojo/figures/levels.mojo` builds
-the union).
+The structure is built by [`total.mojo`](../mojo/unfolding/total.mojo): `total_unfolding(n)`
+gives the labels of length below n, the arrows between them and the jumps.
+[`test_total.mojo`](../mojo/test_total.mojo) checks it. To redraw, from `research/`:
+`mojo run -I mojo mojo/draw_jumps.mojo`.

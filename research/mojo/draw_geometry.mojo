@@ -7,7 +7,7 @@ Columns are the vertices of G in colex order, rows are depths.
 
 from figures.history import Step, history
 from figures.render import save
-from figures.scene import SMALL, Scene, NODE, INK, ORANGE, BLUE, PURPLE
+from figures.scene import Scene, NODE, INK, ORANGE, BLUE
 from unfolding.graph import Graph, Unfolding, path_lengths, unfold
 
 
@@ -33,7 +33,7 @@ def flat() raises:
     var s = Scene()
     var dx = 108.0
     var dy = 84.0
-    var r = SMALL
+    var r = 15.0
 
     def x(v: Int) {imm dx} -> Float64:
         return 130 + dx * f(v)
@@ -67,7 +67,7 @@ def flat() raises:
         s.edge(x(u.column[a]), y(u.depth[a]), x(u.column[b]), y(u.depth[b]), r, color, width, 7)
     for i in range(u.size()):
         s.circle(x(u.column[i]), y(u.depth[i]), r, INK, 1.3, dead=not u.alive[i])
-        s.name(x(u.column[i]), y(u.depth[i]), u.label(i))
+        s.label(x(u.column[i]), y(u.depth[i]), u.names[i], r)
 
     var size = List[Int](length=g.size(), fill=0)
     var lengths = path_lengths(g.graph(), 0)
@@ -86,7 +86,7 @@ def flat() raises:
         )
     for v in range(g.size()):
         s.circle(x(v), by(g.depth[v]), r, INK, 1.3)
-        s.name(x(v), by(g.depth[v]), g.label(v))
+        s.label(x(v), by(g.depth[v]), g.names[v], r)
         s.text(x(v), by(g.depth[v]) + 32, "2·" + String(size[v]), 12)
 
     for d in range(rows):
@@ -119,7 +119,7 @@ def surfaces() raises:
     var s = Scene()
     var dx = 82.0
     var dy = 92.0
-    var r = SMALL
+    var r = 15.0
 
     def x(v: Int) {imm dx} -> Float64:
         return 120 + dx * f(v)
@@ -134,15 +134,14 @@ def surfaces() raises:
     for i in range(u.size()):
         var v = u.column[i]
         var d = u.depth[i]
-        var color = INK
+        s.circle(x(v), y(d), r, INK, 1.2, dead=not u.alive[i])
+        s.label(x(v), y(d), u.names[i], r)
         if d == low[v]:
-            color = PURPLE if d == high[v] else ORANGE
-        elif d == high[v]:
-            color = BLUE
-        s.circle(x(v), y(d), r, color, 1.2 if color == INK else 3.0, dead=not u.alive[i])
-        s.name(x(v), y(d), u.label(i))
+            s.circle(x(v), y(d), r + 4, ORANGE, 2.2)
+        if d == high[v]:
+            s.circle(x(v), y(d), r + 8, BLUE, 2.2)
     for v in range(n):
-        s.text(x(v), 30, g.label(v), 12)
+        s.text(x(v), 30, g.names[v], 12)
     s.text(78, 30, "vertex", 12, INK, "end")
     var rows = u.height()
     for d in range(rows):
@@ -150,7 +149,7 @@ def surfaces() raises:
     var below = y(rows - 1) + 52
     var mid = x(n // 2)
     s.text(mid, below, "orange: e, the shortest path length (changes by 1 across every edge of G4).", 13)
-    s.text(mid, below + 20, "blue: l, the longest (jumps by up to 3); purple: both. Live nodes of a column are e, e+2, ..., l.", 13)
+    s.text(mid, below + 20, "blue: l, the longest (jumps by up to 3). Live nodes of a column are e, e+2, ..., l.", 13)
     s.dead_key(mid - 90, below + 46)
     save(s, "figures/geometry/surfaces.svg", Int(x(n - 1)) + 60, Int(below) + 62)
 

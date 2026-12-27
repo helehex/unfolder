@@ -3,7 +3,7 @@
 Run from research/: mojo run -I mojo mojo/draw_causal.mojo
 """
 
-from figures.scene import SMALL, Scene, INK, ORANGE, BLUE, PURPLE
+from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE
 from figures.render import save
 from figures.history import Step, history, next_step
 
@@ -37,15 +37,6 @@ def has_word(h: List[Step], w: List[Int]) -> Bool:
     return False
 
 
-def times_of(w: List[Int]) -> String:
-    """The list of times of a depth word of the origin history, where the root of
-    step i is reached at tick i - 1."""
-    var out = String("[")
-    for i in range(1, len(w)):
-        out += (", " if i > 1 else "") + String(i + w[i])
-    return out + "]"
-
-
 def grow_tree(
     mut s: Scene, h: List[Step], w: List[Int], t: Int, last: Int,
     left: Float64, width: Float64, top: Float64,
@@ -75,15 +66,15 @@ def grow_tree(
         var dash = "" if real else "3 3"
         var faint = 1.0 if real else 0.45
         if gap < 3:
-            s.edge(x, y, cx, cy, SMALL, colour, 1.4, 0.0, dash, faint)
+            s.edge(x, y, cx, cy, 14, colour, 1.4, 0.0, dash, faint)
         else:
             # Arched, so that it clears the nodes of the smaller gaps.
             s.path(
-                String("M ", x + SMALL, " ", y, " Q ", cx, " ", y + 6, " ", cx, " ", cy - SMALL),
+                String("M ", x + 14, " ", y, " Q ", cx, " ", y + 6, " ", cx, " ", cy - 14),
                 colour, 1.4, dash, faint,
             )
-        s.circle(cx, cy, SMALL, INK, 1.2, "" if real else "3 3")
-        s.name(cx, cy, times_of(child))
+        s.circle(cx, cy, 14, INK, 1.2, "" if real else "3 3")
+        s.label(cx, cy, text_of(child), 14)
         if real:
             grow_tree(s, h, child, t + gap, last, at, share, top)
         at += share
@@ -95,7 +86,7 @@ def causal_tree() raises:
     var last = 5
     var s = Scene()
     var left = 70.0
-    var width = 16 * 72.0
+    var width = 16 * 46.0
     var top = 62.0
     s.text(16, 24, "Causal time t: each node of each graph, under the vertex it projects to", 13, INK, "start")
     for t in range(last + 1):
@@ -103,8 +94,8 @@ def causal_tree() raises:
         s.line(58, y, left + width + 8, y, INK, 0.6, "1 5", 0.45)
         s.text(16, y + 4, "t = " + String(t), 13, INK, "start")
     var root: List[Int] = [0]
-    s.circle(left + width / 2, top, SMALL)
-    s.name(left + width / 2, top, "[]")
+    s.circle(left + width / 2, top, 14)
+    s.label(left + width / 2, top, "0", 14)
     grow_tree(s, h, root, 0, last, left, width, top)
     var y = top + 66 * f(last) + 44
     s.line(16, y - 4, 40, y - 4, ORANGE, 1.6)
@@ -140,7 +131,7 @@ def diagonal() raises:
     # G4, node by node.
     var g = hist[3].copy()
     var h = heights(g)
-    var dx = 178.0
+    var dx = 132.0
     var dy = 104.0
     var x = List[Float64]()
     var y = List[Float64]()
@@ -152,24 +143,24 @@ def diagonal() raises:
                 same += 1
                 if u < v:
                     before += 1
-        x.append(92 + dx * f(h[v]) + 52 * (f(before) - f(same - 1) / 2))
+        x.append(76 + dx * f(h[v]) + 34 * (f(before) - f(same - 1) / 2))
         y.append(96 + dy * f(g.depth[v]) + 0.0)
     s.text(16, 24, "G4: birth arrows go right, depth goes down", 13, INK, "start")
     for k in range(4):
-        s.text(92 + dx * f(k), 56, "h = " + String(k), 12)
+        s.text(76 + dx * f(k), 56, "h = " + String(k), 12)
         s.text(14, 100 + dy * f(k), "d = " + String(k), 12, INK, "start")
     for e in range(len(g.tail)):
         var a = g.tail[e]
         var b = g.head[e]
-        s.edge(x[a], y[a], x[b], y[b], SMALL, INK if g.depth[b] > g.depth[a] else PURPLE, 1.3, 7.0)
+        s.edge(x[a], y[a], x[b], y[b], 14, INK if g.depth[b] > g.depth[a] else PURPLE, 1.3, 7.0)
     for v in range(g.size()):
-        s.circle(x[v], y[v], SMALL, INK, 1.2, "", not g.alive[v])
-        s.name(x[v], y[v], g.label(v))
+        s.circle(x[v], y[v], 14, INK, 1.2, "", not g.alive[v])
+        s.label(x[v], y[v], g.names[v], 14)
 
     # G5, folded onto the lattice.
     var big = hist[4].copy()
     var bh = heights(big)
-    var x0 = 766.0
+    var x0 = 596.0
     var ux = 74.0
     var uy = 52.0
     s.text(x0 - 40, 24, "G5 folded: the number of nodes at each (h, d)", 13, INK, "start")
@@ -206,7 +197,7 @@ def diagonal() raises:
     s.line(230, bottom - 4, 254, bottom - 4, PURPLE, 1.6)
     s.text(260, bottom, "birth arrow goes shallower", 13, INK, "start")
     s.dead_key(456, bottom)
-    save(s, "figures/causal/diagonal.svg", 1100, Int(bottom) + 16)
+    save(s, "figures/causal/diagonal.svg", 930, Int(bottom) + 16)
 
 
 def twins() raises:
@@ -219,12 +210,12 @@ def twins() raises:
     for e in range(len(g.tail)):
         var a = g.tail[e]
         var b = g.head[e]
-        s.edge(x[a], y[a], x[b], y[b], SMALL, INK, 1.3, 8.0)
+        s.edge(x[a], y[a], x[b], y[b], 14, INK, 1.3, 8.0)
     for v in range(g.size()):
         var twin = g.names[v] == "002" or g.names[v] == "012"
-        s.circle(x[v], y[v], SMALL, ORANGE if twin else INK, 1.4, "", not g.alive[v])
-        s.name(x[v], y[v], g.label(v), INK, 12)
-    s.text(16, 24, "G3: swapping [1, 4] and [2, 4] keeps every edge", 13, INK, "start")
+        s.circle(x[v], y[v], 14, ORANGE if twin else INK, 1.4, "", not g.alive[v])
+        s.label(x[v], y[v], g.names[v], 14)
+    s.text(16, 24, "G3: swapping 002 and 012 keeps every edge", 13, INK, "start")
     s.text(16, 252, "but reverses a birth arrow", 13, INK, "start")
     s.dead_key(16, 278)
     save(s, "figures/causal/twins.svg", 340, 294)

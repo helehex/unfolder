@@ -20,6 +20,6 @@ You can find this rule on OEIS: https://oeis.org/A376148
 
 ### Examples:
 
-![Image of a step 6 variant](/res/images/example_0.png)
+The first graphs, each unfolded at its origin (more in [research](research/README.md)):
 
-![Image of a step 6 variant](/res/images/example_1.png)
+![G1 to G4, each unfolded at the origin of the one before](research/figures/stationary.svg)
