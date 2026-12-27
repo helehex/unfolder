@@ -13,29 +13,11 @@ Writes to OUT one line per node: its depth word, then every length found.
 from std.sys import argv
 from std.time import perf_counter_ns
 
-from unfolding.graph import Graph, unfold
+from unfolding.graph import Graph
+from unfolding.histories import stationary
 from unfolding.lengths import compose
 from unfolding.symmetry import lift_generators, symmetry
 from unfolding.witness import Search
-
-
-def stationary(steps: Int, mut words: List[String]) raises -> Tuple[Graph, Int]:
-    """(G_steps, r) of 0^w, filling words[i] with the depth word of node i."""
-    var g = Graph(1)
-    var r = 0
-    words = ["0"]
-    for _ in range(steps - 1):
-        var u = unfold(g, r)
-        var next = List[String]()
-        for i in range(u.graph.size()):
-            next.append(words[u.vertex[i]] + "." + String(u.depth[i]))
-        for i in range(u.graph.size()):
-            if u.vertex[i] == r and u.depth[i] == 0:
-                r = i
-                break
-        words = next^
-        g = u.graph.copy()
-    return (g^, r)
 
 
 def read_path(name: String, ids: Dict[String, Int]) raises -> List[Int]:

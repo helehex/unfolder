@@ -3,7 +3,7 @@
     mojo run -I mojo mojo/save_g6.mojo      (from research/)
 
 Every length from dist(v) to the lower bound is witnessed (search_g6.mojo); the
-upper bound is certified (lengths/upper.py). The lengths between are open.
+upper bound is certified (upper.mojo). The lengths between are open.
 """
 
 from unfolding.store import Lengths, Size, distances, find_word, history_graph, next_size, parse_word, save

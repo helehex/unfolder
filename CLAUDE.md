@@ -63,9 +63,10 @@ Every figure, including a copy sent to the author, follows this list
 ## Commands (run inside `research/`)
 `mojo run tasks.mojo <task>`:
 - `check`       docs links and index, figure backgrounds, then the Mojo tests
-- `check-all`   adds the slower claim checks and the Lean build (about 4 minutes)
+- `check-all`   adds the slower claim checks and the Lean build (about 6 minutes)
 - `bench-compare <commit>`  time the slow paths against an earlier commit
-- `verify`      quick re-check of the main claims (Python 3, standard library)
+- `verify`      quick re-check of the main claims, by a second plain implementation
+- `highs`, `upper`, `bounds`  fetch the HiGHS solver, then find the upper-bound certificates
 - `figures`     redraw the figures of the notes (needs LaTeX, see the Mojo README)
 
 `cd lean && lake build` checks the proofs.
@@ -74,6 +75,7 @@ Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install 
 (tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
 leanprover/lean4 release on GitHub.
 Put it on PATH (`export PATH=/tmp/mojo/bin:$PATH`): `tasks.mojo` calls `mojo`.
+The code is Mojo and Lean: add no Python, C or make. `highs` needs `curl unzip zstd`.
 Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
 Rendering a figure (also `draw.mojo --png`): `apt-get install texlive-latex-recommended
 texlive-pictures texlive-fonts-recommended poppler-utils`.

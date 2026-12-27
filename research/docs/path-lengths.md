@@ -15,7 +15,7 @@ G6 of 0^ω (1189 nodes, 2115 edges) and r is its next root, so D is exactly what
 | 282,669 to 282,678 nodes of G7 are alive | Σ \|D(v)\| |
 
 "Computer" means two different things here. A length that **exists** was walked as a path,
-and the path is checked against the reference `src/unfolding.py`. A length that **does not**
+and the path is checked against the unfolding by code that does not search. A length that **does not**
 is excluded by exact integer arithmetic (below). Nothing rests on gap-freeness.
 
 The table is [`../lengths/g6-stationary.txt`](../lengths/g6-stationary.txt). The longest
@@ -24,7 +24,7 @@ path is [`../witnesses/g6-stationary-493.txt`](../witnesses/g6-stationary-493.tx
 ```mermaid
 flowchart LR
   S["local moves on a path<br/>(mojo/search_g6.mojo)"] -->|"paths: length exists"| T["lower ≤ max D(v) ≤ upper"]
-  U["linear program + cuts<br/>(lengths/upper.py)"] -->|"integer multipliers: nothing longer"| C["lengths/check_upper.py"]
+  U["linear program + cuts<br/>(mojo/upper.mojo)"] -->|"integer multipliers: nothing longer"| C["unfolding/certificate.mojo"]
   C --> T
   T -->|"store record"| G7["size of G7"]
 ```
@@ -71,7 +71,7 @@ whole graph the program converged far more slowly.
 **Why no rounding error matters.** For any integers π (one per equation) and λ ≥ 0 (one
 per inequality C x ≥ d), every path satisfies
 K·length ≤ π·b − λ·d + Σ_variables max(0, K c + λC − πA).
-The solver only proposes π and λ. `check_upper.py` rebuilds every inequality from its set
+The solver only proposes π and λ. [`certificate.mojo`](../mojo/unfolding/certificate.mojo) rebuilds every inequality from its set
 S and F and adds this up in integers. Where one program does not suffice, it splits on a
 variable being 0 or 1 and certifies both halves.
 
@@ -104,11 +104,14 @@ tried here.
 From `research/`:
 
 ```
-mojo run tasks.mojo lengths                   # rebuild every length from saved paths, check the table (5 min)
-cd lengths && python3 upper.py certify        # certify the bound 490 on the main block (1 min)
-python3 upper.py targets GOALS 0 4 out.txt    # per-node bounds; GOALS lines: node, longest found
+mojo run tasks.mojo lengths   # rebuild every length from saved paths, check the table (5 min)
+mojo run tasks.mojo highs     # once: fetch the HiGHS solver
+mojo run tasks.mojo upper     # certify the bound 490 on the main block (seconds)
+mojo run tasks.mojo bounds    # re-derive every per-node bound (minutes)
 ```
 
-Needs Mojo, and Python with networkx, numpy and highspy. The global certificate is stored
-(`upper-global.json`); the per-node bounds are listed in `g6-stationary-node-bounds.txt`
-and their certificates are recomputed and checked by `upper.py`, not stored.
+The global certificate is stored ([`upper-global.txt`](../lengths/upper-global.txt)) and
+checking it needs no solver. The per-node bounds are listed in
+`g6-stationary-node-bounds.txt`; their certificates are not stored, and `bounds` finds and
+checks them again. The solver is [HiGHS](https://highs.dev), which only proposes the
+multipliers.
