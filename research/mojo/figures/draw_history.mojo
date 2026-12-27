@@ -13,7 +13,7 @@ comptime WIDEST_ROW = 1100.0
 """Wider pictures are scaled down when shown, and their text with them."""
 comptime NAMED_UP_TO = 80
 comptime LONGEST_NAME = 6
-"""Past either, the nodes of a picture shrink to dots named by column and depth."""
+"""Past either, the nodes of a picture shrink to dots named by column and time."""
 
 
 struct Style(Copyable, Movable):
@@ -57,15 +57,8 @@ struct Picture(Movable):
 
 
 def display_name(g: Step, v: Int) -> String:
-    """The depth word; with dots once a depth has two digits."""
-    if g.height() <= 10:
-        return g.names[v]
-    var out = String("")
-    for i in range(len(g.words[v])):
-        if i > 0:
-            out += "."
-        out += String(g.words[v][i])
-    return out
+    """The node's list of times."""
+    return g.label(v)
 
 
 def born_colour(born: Int) -> String:
@@ -83,22 +76,20 @@ def edge_label(g: Step, e: Int, kind: String) -> String:
             var d = g.words[b][i] - g.words[a][i]
             out += "0" if d == 0 else ("+" if d > 0 else "−")
     else:
-        var k = g.common(e)
-        for i in range(k):
-            if i > 0 and g.height() > 10:
-                out += "."
-            out += String(g.words[a][i])
+        # The birth node: the times the two ends share.
+        out = "["
+        for i in range(g.common(e) - 1):
+            out += ("," if i > 0 else "") + String(g.times[a][i])
+        out += "]"
     return out
 
 
 def column_name(g: Step, v: Int) -> String:
     """The vertex of the previous graph that v lies over."""
-    var out = String("")
-    for i in range(len(g.words[v]) - 1):
-        if i > 0 and g.height() > 10:
-            out += "."
-        out += String(g.words[v][i])
-    return out
+    var out = String("[")
+    for i in range(len(g.times[v]) - 1):
+        out += ("," if i > 0 else "") + String(g.times[v][i])
+    return out + "]"
 
 
 def ranks(g: Step, order: String) -> List[Int]:
@@ -191,7 +182,9 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
                     done[g.column[v]] = True
                     s.text(ox + p.x[v], oy - 22, column_name(g, v), 12)
             for d in range(g.height()):
-                s.text(ox - 22, oy + dy * Float64(d) + 4, String(d), 12, INK, "end")
+                # Every node of a graph is the same number of ticks after its depth.
+                var tick = g.time(0) - g.depth[0] + d
+                s.text(ox - 22, oy + dy * Float64(d) + 4, String(tick), 12, INK, "end")
 
         var labels = Labeller()
         for e in range(len(g.tail)):
@@ -234,7 +227,7 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
                 s.label(vx, vy, display_name(g, v), r)
             elif spread:
                 # No columns to read the depth from.
-                s.label(vx, vy, String(g.depth[v]), r)
+                s.label(vx, vy, String(g.time(v)), r)
         if not found:
             raise Error("no node " + next_root + " in G" + String(k + 1))
 
@@ -245,21 +238,21 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
     # Legend and the notes a reader needs.
     var notes = List[String]()
     if style.order == "colex":
-        notes.append("columns: vertices of the previous graph, colex order; depth runs down")
+        notes.append("columns: vertices of the previous graph, colex order; time runs down")
     elif style.order == "lex":
-        notes.append("columns: vertices of the previous graph, lex order; depth runs down")
+        notes.append("columns: vertices of the previous graph, lex order; time runs down")
     elif style.order == "span":
         notes.append("columns: vertices of the previous graph, reordered to shorten edges (not canonical)")
     else:
-        notes.append("spring layout, not canonical; the last letter of a name (or the number) is the depth")
+        notes.append("spring layout, not canonical; the last entry of a name (or the number) is its time")
     if any_headed:
-        notes.append("small nodes: a node's name is its column heading followed by its depth (left)")
+        notes.append("small nodes: a node's name is its column heading followed by its time (left)")
     if style.arrows:
-        notes.append("arrows: birth arrows, along which the first coordinate that differs increases")
+        notes.append("arrows: birth arrows, along which the first entry that differs increases")
     if style.labels == "birth":
         notes.append("edge labels: the node that made the edge by staying")
     elif style.labels == "signature":
-        notes.append("edge labels: how each later coordinate changes along the edge")
+        notes.append("edge labels: how each entry changes along the edge")
 
     var y = row_bottom + 34
     var lx = left

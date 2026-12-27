@@ -11,7 +11,13 @@ from unfolding.store import MOST_NODES, lengths_for, next_size, parse_word, word
 
 struct Step(Copyable, Movable):
     var words: List[List[Int]]
+    """Depth words, one depth for each graph of the history. Proofs, the store
+    and Lean use these."""
+    var times: List[List[Int]]
+    """The same nodes as lists of times, as in the total unfolding
+    (docs/notation.md): the root is [] and each entry is a clock tick."""
     var names: List[String]
+    """The depth words as text, to pick nodes by."""
     var column: List[Int]
     var depth: List[Int]
     var copied: List[Bool]
@@ -22,6 +28,7 @@ struct Step(Copyable, Movable):
     def __init__(out self):
         """G1."""
         self.words = [[0]]
+        self.times = [List[Int]()]
         self.names = [String("0")]
         self.column = [0]
         self.depth = [0]
@@ -56,13 +63,27 @@ struct Step(Copyable, Movable):
         var dotted = "." in name
         var found = -1
         for i in range(self.size()):
-            if (word_text(self.words[i]) if dotted else self.names[i]) == name:
+            var mine = self.label(i) if name.startswith("[") else (
+                word_text(self.words[i]) if dotted else self.names[i]
+            )
+            if mine == name:
                 if found >= 0:
                     raise Error(name + " names two nodes; put dots between the letters")
                 found = i
         if found < 0:
             raise Error("no node " + name)
         return found
+
+    def label(self, v: Int) -> String:
+        """The node as a list of times, such as [2,3,4]."""
+        var out = String("[")
+        for i in range(len(self.times[v])):
+            out += ("," if i > 0 else "") + String(self.times[v][i])
+        return out + "]"
+
+    def time(self, v: Int) -> Int:
+        """The tick at which the node is reached: its label's last entry."""
+        return self.times[v][len(self.times[v]) - 1] if len(self.times[v]) else 0
 
     def is_copy_edge(self, e: Int) -> Bool:
         return self.copied[self.tail[e]] and self.copied[self.head[e]]
@@ -104,12 +125,21 @@ def _named(g: Step, u: Unfolding) -> Step:
     """The unfolding u of g with its words and birth arrows."""
     var s = Step()
     s.words = List[List[Int]]()
+    s.times = List[List[Int]]()
     s.names = List[String]()
     s.column = u.vertex.copy()
     s.depth = u.depth.copy()
     s.copied = u.copy.copy()
     s.alive = u.alive.copy()
+    # The new graph starts one tick after the walk reaches its root.
+    var start = 0
     for i in range(len(u.depth)):
+        if u.depth[i] == 0:
+            start = g.time(u.vertex[i]) + 1
+    for i in range(len(u.depth)):
+        var t = g.times[u.vertex[i]].copy()
+        t.append(start + u.depth[i])
+        s.times.append(t^)
         var w = g.words[u.vertex[i]].copy()
         w.append(u.depth[i])
         s.words.append(w^)
@@ -158,6 +188,7 @@ def within(g: Step, radius: Int) -> Step:
     """
     var s = Step()
     s.words = List[List[Int]]()
+    s.times = List[List[Int]]()
     s.names = List[String]()
     s.column = List[Int]()
     s.depth = List[Int]()
@@ -168,6 +199,7 @@ def within(g: Step, radius: Int) -> Step:
         if g.depth[v] <= radius:
             index[v] = s.size()
             s.words.append(g.words[v].copy())
+            s.times.append(g.times[v].copy())
             s.names.append(g.names[v])
             s.column.append(g.column[v])
             s.depth.append(g.depth[v])
