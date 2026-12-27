@@ -10,7 +10,9 @@ Notes write 0^ω and 0^w for the same history; search for both.
 
 ## Where to look
 
-Work is on `main`, under `research/`: a branch and a pull request for each finished piece.
+Work is on `main`, under `research/`: one pull request for each piece of work. Open it,
+push the author's corrections and follow-ups to it, and leave it open while they are still
+giving feedback; merge once the piece has settled. Do not open a new one for each revision.
 Read only what the task needs.
 
 | Task | Read |

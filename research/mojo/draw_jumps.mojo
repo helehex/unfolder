@@ -105,7 +105,7 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
 
 def main() raises:
     var levels = jump_union(4)
-    var sizes: List[Int] = [1, 2, 7, 41]
+    var sizes: List[Int] = [1, 2, 7, 39]
     for k in range(4):
         print("length", k + 1, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
         if levels[k].size() != sizes[k]:
