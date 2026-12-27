@@ -1,4 +1,4 @@
-"""The total unfolding of six rules, side by side (docs/total-unfolding-rules.md).
+"""The merged total unfoldings of six rules, side by side (docs/total-unfolding-rules.md).
 
     mojo run -I mojo -I experiments mojo/draw_total_rules.mojo
 
@@ -130,7 +130,7 @@ def main() raises:
         s.line(44, h, width, h, INK, 0.4, "1 5", 0.35)
         s.text(14, h + 4, String("t = ", t), 10, INK, "start")
     var foot = TOP + TALL * Float64(deepest) + 34
-    s.text(14, 22, "Total unfoldings from one vertex, names of up to two times. Down is time.", 14, INK, "start", True)
+    s.text(14, 22, "Total unfoldings from one vertex, their walks merged by label (up to two times). Down is time.", 14, INK, "start", True)
     s.line(14, foot, 40, foot, INK, 1.0)
     s.text(48, foot + 4, "a step along the graph (arrow: birth)", 11, INK, "start")
     s.line(270, foot, 296, foot, BLUE, 1.3)

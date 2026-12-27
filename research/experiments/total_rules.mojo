@@ -1,8 +1,8 @@
-"""The total unfolding of each rule (docs/total-unfolding-rules.md).
+"""The merged total unfolding of each rule (docs/total-unfolding-rules.md).
 
-One rule is one function (G, u) -> U(G, u). The total unfolding is the union of
-all its histories on the causal clock: nodes are named by lists of times, and a
-jump from u starts U(G, u) one tick after u. From research/:
+One rule is one function (G, u) -> U(G, u). A rule's total unfolding is its set
+of infinite walks. What is built here is their merge by label, as the union of
+all histories on the causal clock: a jump from u starts U(G, u) one tick after u. From research/:
 
     mojo run -I mojo -I experiments experiments/total_rules.mojo
 

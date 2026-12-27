@@ -4,6 +4,18 @@
 This is the same object for the other rules of [`variants.md`](variants.md),
 [`no-stay.md`](no-stay.md) and [`memories.md`](memories.md).
 
+## Definition
+
+As for the current rule, a rule's **total unfolding** is the infinite set of its infinite walks
+from one vertex. A walk starts at [], takes one step per tick, and runs along its graph G as
+the rule allows. **In place of a step that breaks the rule**, it jumps from the node x where it
+stands to the root of U(G, x). Only the rule changes from one total unfolding to the next.
+
+Drawing the walks at once, with one node for each label (a list of times), gives their
+**merge**. The merge drawn here, as by `draw_jumps.mojo`, is the union of all the rule's
+histories on the causal clock: a jump from x is labelled t(x) + 1, where t(x) is the label's
+last time. The merge has paths that no single walk takes.
+
 ## The rules
 
 Start with a graph G and a root r. A **walk** starts at r and moves along edges. It may also
@@ -37,25 +49,15 @@ c = lim log₂|G_k| / 2^k, along the history rooted at the origin. c > 0 means d
 | three in a row | c exists, 0.95 < c | exists: by hand; lower bound by inclusion. No formula |
 | one memory for all walks | Pell numbers 1, 2, 5, 12, 29, 70, so c = 0 | by hand |
 
-**The total unfolding is as large** (by hand). Let T_k be the number of names of length k under
-the current rule. Every node of G_(k+1) in every history is such a name, so
-T_k ≥ |G_(k+1)|. A name is a shorter name followed by a time. No time at length k exceeds
+**The merge is as large** (by hand). Let T_k be the number of its labels of length k under the
+current rule. Every node of G_(k+1) in every history is such a label, so
+T_k ≥ |G_(k+1)|. A label is a shorter label followed by a time. No time at length k exceeds
 M_k ≤ M_(k−1) + 1 + max |G_k| ≤ 2^(2^(k−1)+1), since a walk in G_k has at most |G_k| steps and
 |G_k| < 2^(2^(k−1)). So T_k ≤ M_1 ⋯ M_k ≤ 2^(2^k+k−1). Hence log₂ log₂ T_k = k + O(1). ∎
 
-## Definition
+![the merges of six total unfoldings, to labels of length 2](../figures/total/rules.svg)
 
-A rule is a map (G, u) → U(G, u). Its **total unfolding** is the union of all its histories
-from one vertex on the causal clock: a node is a list of times, the root is [], and a jump
-from x starts U(G, x) one tick after x. A step along a graph or a jump takes one tick. Only
-the map U changes from rule to rule. For the current rule this is the graph that
-`draw_jumps.mojo` draws.
-
-A jump stands **in place of a repeat**: what may not repeat is what tells the rules apart.
-
-![six total unfoldings to names of length 2](../figures/total/rules.svg)
-
-| Rule: a walk may not repeat | Names of length 0, 1, 2, 3, … | How known |
+| Rule: a walk may not repeat | Nodes of the merge at label length 0, 1, 2, 3, … | How known |
 | --- | --- | --- |
 | a vertex, arrows kept | 1, 2, 4, 8, … = 2^k | proved |
 | a vertex (current) | 1, 2, 7, 39 | checked |
@@ -66,8 +68,8 @@ A jump stands **in place of a repeat**: what may not repeat is what tells the ru
 | a vertex, one memory for all walks | 1, 2, 7, 39, 326 | checked |
 | a vertex, no stays (from an edge) | –, 2, 4, 11 | checked |
 
-**They nest** (proved, by monotonicity; checked on the short names): a rule that allows more
-walks has a total unfolding that contains the other's, name for name.
+**The merges nest** (proved, by monotonicity; checked on short labels): when a rule allows every
+walk of another, its merge contains the other's, label for label.
 
     no stays ⊂ current ⊂ no edge twice ⊂ no directed edge twice ⊂ three in a row
     arrows kept ⊂ current,  arrows kept ⊂ loops closed
@@ -76,11 +78,11 @@ walks has a total unfolding that contains the other's, name for name.
 
 Here a walk can only repeat by staying, and every graph is a tree below its root.
 
-- **Every name with steps of 1 or 2 occurs, and no other** (proved). A node x of some graph,
+- **Every label with steps of 1 or 2 occurs, and no other** (proved). A node x of some graph,
   at time t, can be jumped from. That gives x followed by t+1, the new root, and by t+2, its
   stay. Conversely a node of U(G, u) lies over some v below u, and t(u) + dist(u, v) = t(v),
-  so its name is v followed by t(v)+1 or t(v)+2. ∎
-- So there are 2^k names of length k, and the number of names at time t is the
+  so its label is v followed by t(v)+1 or t(v)+2. ∎
+- So there are 2^k labels of length k, and the number of labels at time t is the
   **Fibonacci number** F(t+1): 1, 1, 2, 3, 5, 8, … (compositions of t into 1s and 2s).
 - The walks themselves, not merged, are counted by the
   **[Motzkin numbers](https://oeis.org/A001006)**: 1, 1, 2, 4, 9, 21, 51, … (proved). Each
@@ -100,13 +102,13 @@ flowchart LR
   leads back to a node the walk has used. A walk never follows one: it jumps instead. The
   return arrows still matter, because they are followed after a jump to a node inside a cycle.
 - **No stays.** One vertex has no step and nothing to repeat, so it has no total unfolding.
-  From the edge [1] — [2] it is the part of the current one without the stay leaves.
+  Its walks can start on the edge [1] — [2], and their merge lies inside the current rule's.
 - **Edges, directed edges, windows.** A stay is now used once before it counts as a repeat,
   so the graphs fill in far sooner: the figure's last two panels.
-- **One memory for all walks.** Only shortest walks go on. The names match the current rule
+- **One memory for all walks.** Only shortest walks go on. The merge matches the current rule's
   through length 3, where the graphs walked are trees.
 
-## Rules without a natural one
+## Rules without a natural total unfolding
 
 | Rule | Why |
 | --- | --- |
@@ -116,14 +118,23 @@ flowchart LR
 The higher-order rules ([`higher-order.md`](higher-order.md)) are also maps (G, u) → graph,
 so the definition applies. They are not computed here: that work is paused.
 
-## Walks against histories
+## Walks and merge
 
-"Union of histories" and "every infinite walk" agree when a walk can only go deeper in its
-graph: arrows kept, loops closed, one shared memory. When edges go both ways, a walk can
-reach x **later** than t(x), by a detour. If its jump is then named by its own step count, it
-makes names that the union does not have, from length 4 on (for the current rule, since
-U(G4, r) has nodes deeper than any copy or stay). This note takes the union, where a jump
-from x is always named t(x) + 1, as the code of the current reference does.
+The two differ in more than the extra paths. In the merge a jump from x is always labelled
+t(x) + 1. A walk that reaches x later, by a detour, jumps at a later step.
+
+- With arrows kept, loops closed or one shared memory, every step along a graph goes one
+  deeper, so no walk is late.
+- With edges that go both ways a walk can be late. Under the current rule U(G4, r) has nodes
+  deeper than any copy or stay, so from label length 4 on, walks that count their own steps
+  have labels that the merge lacks.
+- Under the edge rules a stay is a step that goes no deeper, so a walk can be late sooner.
+
+```mermaid
+flowchart LR
+  x["x, labelled t(x)"] -->|"in the merge"| a["jump labelled t(x) + 1"]
+  x -.->|"a walk that arrives at step s > t(x)"| b["jumps at step s + 1"]
+```
 
 ## Reproduce
 
