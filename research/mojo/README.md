@@ -26,7 +26,7 @@ Tested with Mojo 1.3.0.
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
 | `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
-| `draw_plan.mojo` | the map of questions and the walk figure of [`../docs/plan.md`](../docs/plan.md) |
+| `draw_plan.mojo` | figures of [`../docs/plan.md`](../docs/plan.md) and [`../docs/complexity.md`](../docs/complexity.md) |
 | `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth-constant.md) |
 | `growth_constants.mojo` | bounds on the growth constant of histories, with and without stays |
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |

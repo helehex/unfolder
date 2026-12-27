@@ -7,7 +7,7 @@ exactly what the question means for G_k, and lists what is known and unknown.
 Under "no directed edge twice" the answer is yes, with the same doubly exponential growth
 ([`memories.md`](memories.md), section 3). This note is about the current rule.
 
-Status words as in the [plan](plan.md): **proved**, **checked** (computer, stated scope),
+Status words as in [findings](findings.md): **proved**, **checked** (computer, stated scope),
 **conjectured**.
 
 ## 1. What "shortcut" can mean

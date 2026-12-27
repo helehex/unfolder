@@ -101,7 +101,7 @@ flowchart LR
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Pushed down to G, the edges of U(G, r) are weighted by Δ(I+A) + (I+A)Δ, Δ = diag\|D(v)\|; spectra of G_k and G_(k+1) interlace | [`geometry.md`](geometry.md) |
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
-| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`plan.md`](plan.md) 3.2 |
+| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](complexity.md) 3 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
 | No m vertices in a row twice (m fixed), or no edge twice: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
@@ -124,7 +124,7 @@ flowchart LR
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | No automorphism of U(G, r) moves the origin, except when U is one edge | all 1457 steps to G6, and 0^w, 01^w to G6 ([`geometry.md`](geometry.md)) |
-| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`plan.md`](plan.md) 3) |
+| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`complexity.md`](complexity.md) 3) |
 | Stable colour-refinement classes of G_k are its vertex orbits | G1..G6 of 0^w and 01^w |
 | Birth order is not determined by (G, origin): automorphisms reverse birth arrows | G3 to G6 of 0^w, 01^w ([`causal.md`](causal.md)) |
 | Walks backwards only on edges born in the latest graph: 5 2^(k-3) nodes; latest two: 2792, 9328 at G9, G10 | to G10 |
@@ -157,7 +157,7 @@ Longest path from the root in G1..G6:
 Also open:
 
 - Does a random node's neighbourhood in G_k converge in law? Does the walk's law converge along
-  01^w ([`plan.md`](plan.md) 3)? For that: is the random lasso on the limit graph finite with
+  01^w ([`complexity.md`](complexity.md) 3)? For that: is the random lasso on the limit graph finite with
   probability 1? Along 0^w, does tau/k converge in law ([`walks.md`](walks.md))?
 - When each root is the end of a random lasso, does the ball about the root converge in law?
   Is the growth constant almost surely the same ([`walks.md`](walks.md))?

@@ -16,7 +16,7 @@ Read only what the task needs.
 | Task | Read |
 | --- | --- |
 | what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
-| choosing what to do next | [plan](research/docs/plan.md), sections 2 and 5 |
+| choosing what to do next | [plan](research/docs/plan.md): the argument so far, open questions ranked |
 | terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
 | growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [growth-constant](research/docs/growth-constant.md) (how it depends on the history), [ingredients](research/docs/ingredients.md), [cuts](research/docs/cuts.md) |
 | longest paths, the size of G7 | [path-lengths](research/docs/path-lengths.md) |
@@ -29,6 +29,7 @@ Read only what the task needs.
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
+| what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |

@@ -5,7 +5,7 @@ arbitrary G is NP-hard; G_k has unbounded treewidth). That result is mostly "lon
 hard". This note goes at the rule itself. **Result: no theorem about histories in either
 direction. Exact blocks for each route, three small proved facts, and one lead worth a proof.**
 
-Status words as in the [plan](plan.md).
+Status words as in [findings](findings.md).
 
 ## 0. Fixing the question
 

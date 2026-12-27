@@ -1,5 +1,6 @@
-"""Figures of docs/plan.md: the map of the questions, and what a random walk
-sees of the next graph (numbers from ../experiments/complexity.mojo).
+"""Figures of docs/plan.md and docs/complexity.md: the rules placed by growth and
+by how they can be checked, and what a random walk sees of the next graph
+(numbers from ../experiments/complexity.mojo).
 
 Run from research/: mojo run -I mojo mojo/draw_plan.mojo
 """
@@ -10,57 +11,49 @@ from figures.scene import Scene, num, INK, ORANGE, BLUE, GREEN, PURPLE
 from figures.render import save
 
 
-def box(mut s: Scene, cx: Float64, cy: Float64, w: Float64, lines: List[String], color: String = INK):
-    """A rounded box: a bold first line, then plain ones."""
-    var h = 14.0 + 17.0 * Float64(len(lines))
-    var x0 = cx - w / 2
-    var x1 = cx + w / 2
-    var y0 = cy - h / 2
-    var y1 = cy + h / 2
-    var r = 8.0
-    s.path(
-        "M" + num(x0 + r) + " " + num(y0) + "L" + num(x1 - r) + " " + num(y0)
-        + "Q" + num(x1) + " " + num(y0) + " " + num(x1) + " " + num(y0 + r)
-        + "L" + num(x1) + " " + num(y1 - r)
-        + "Q" + num(x1) + " " + num(y1) + " " + num(x1 - r) + " " + num(y1)
-        + "L" + num(x0 + r) + " " + num(y1)
-        + "Q" + num(x0) + " " + num(y1) + " " + num(x0) + " " + num(y1 - r)
-        + "L" + num(x0) + " " + num(y0 + r)
-        + "Q" + num(x0) + " " + num(y0) + " " + num(x0 + r) + " " + num(y0) + " z",
-        color,
-        1.6,
-    )
-    for i in range(len(lines)):
-        s.text(cx, y0 + 20.0 + 17.0 * Float64(i), lines[i], 14 if i == 0 else 12, color if i == 0 else INK, "middle", i == 0)
+def entry(mut s: Scene, x: Float64, y: Float64, name: String, detail: String, color: String = INK):
+    """One rule: a dot, its name, and what is known of it."""
+    s.circle(x, y - 4, 4.0, color, 2.0)
+    s.text(x + 14, y, name, 14, color, "start", True)
+    s.text(x + 14, y + 17, detail, 12, INK, "start")
 
 
-def arrow(mut s: Scene, x1: Float64, y1: Float64, x2: Float64, y2: Float64, color: String = INK):
-    var dx = x2 - x1
-    var dy = y2 - y1
-    var length = (dx * dx + dy * dy) ** 0.5
-    s.line(x1, y1, x2, y2, color, 1.3)
-    s.head(x2, y2, dx / length, dy / length, color, 8)
-
-
-def question_map() raises:
+def axes() raises:
+    """Rules placed by how fast they grow and whether a node can be checked from
+    its word without building the graph."""
     var s = Scene()
-    box(s, 450, 45, 300, ["the rule U(G, r)", "from one vertex: what emerges?"], ORANGE)
-    var xs = [120.0, 340.0, 560.0, 780.0]
-    box(s, xs[0], 185, 190, ["order and birth", "which edge makes which?", "does the order matter?"], BLUE)
-    box(s, xs[1], 185, 190, ["walks and motion", "where does chance go?", "when do two walks meet?"], BLUE)
-    box(s, xs[2], 185, 190, ["shape and algebra", "what is preserved?", "can one step be computed?"], BLUE)
-    box(s, xs[3], 185, 190, ["other rules", "what else starts from", "nothing and grows?"], BLUE)
-    for i in range(4):
-        arrow(s, 450 + (xs[i] - 450) * 0.3, 70, xs[i], 150)
-    box(s, 450, 340, 360, ["what is complex here?", "more than growth: structured and", "not predictable without building it"], PURPLE)
-    for i in range(4):
-        arrow(s, xs[i], 220, 450 + (xs[i] - 450) * 0.36, 303)
-    box(s, 140, 450, 230, ["notation", "one line for every rule"], GREEN)
-    box(s, 760, 450, 230, ["published work", "which theorem already applies?"], GREEN)
-    arrow(s, 255, 440, 350, 377, GREEN)
-    arrow(s, 645, 440, 550, 377, GREEN)
-    s.text(450, 455, "arrows: feeds into", 12, INK)
-    save(s, "figures/plan/map.svg", 900, 485)
+    var left = 190.0
+    var mid = 540.0
+    var right = 890.0
+    var tops: List[Float64] = [70.0, 140.0, 350.0, 520.0]
+    s.text((left + mid) / 2, 30, "a quick check is known", 14, INK, "middle", True)
+    s.text((left + mid) / 2, 50, "in time polynomial in the word", 12, INK)
+    s.text((mid + right) / 2, 30, "no quick check known", 14, INK, "middle", True)
+    s.text((mid + right) / 2, 50, "the obvious way is to build the graph", 12, INK)
+    for y in tops:
+        s.line(20, y, right, y, INK, 1.0, "", 0.45)
+    s.line(left, 16, left, tops[3], INK, 1.0, "", 0.45)
+    s.line(mid, 16, mid, tops[3], INK, 1.0, "", 0.45)
+    s.text(20, 101, "infinite", 14, INK, "start", True)
+    s.text(20, 119, "from G2 on", 12, INK, "start")
+    s.text(20, 237, "doubly", 14, INK, "start", True)
+    s.text(20, 255, "exponential", 14, INK, "start", True)
+    s.text(20, 273, "in the step k", 12, INK, "start")
+    s.text(20, 427, "at most", 14, INK, "start", True)
+    s.text(20, 445, "exponential", 14, INK, "start", True)
+
+    entry(s, left + 25, 101, "walks never stop", "no memory")
+    entry(s, left + 25, 237, "no directed edge twice", "c is about 0.973 (origin history)", BLUE)
+    entry(s, mid + 25, 180, "no edge twice", "trails")
+    entry(s, mid + 25, 237, "no vertex twice", "the current rule, c below 0.15", ORANGE)
+    entry(s, mid + 25, 294, "no 3 vertices in a row twice", "and any longer window")
+    entry(s, left + 25, 375, "one memory for all walks", "Pell numbers", PURPLE)
+    entry(s, left + 25, 420, "arrows kept", "binomial trees, Catalan numbers")
+    entry(s, left + 25, 465, "no merging", "trees of (3^(k-1)+1)/2 nodes")
+    s.text((mid + right) / 2, 432, "empty", 14, INK, "middle", True)
+    s.text((mid + right) / 2, 450, "is slow but opaque possible?", 12, INK)
+    s.text(20, 545, "c = lim log2 |G_k| / 2^k. Blue and orange differ only in what a walk may not repeat.", 12, INK, "start")
+    save(s, "figures/plan/axes.svg", 910, 562)
 
 
 def walk_sees() raises:
@@ -103,5 +96,5 @@ def walk_sees() raises:
 
 
 def main() raises:
-    question_map()
+    axes()
     walk_sees()
