@@ -151,7 +151,7 @@ def next_ball(b: Ball, radius: Int, mut steps: Int) -> Ball:
 
 
 def causal_time(last: Int):
-    """Count e(t) = nodes of all graphs of the origin history at height t: the nodes
+    """Count e(t) = nodes of all graphs of the always-origin history at height t: the nodes
     of G_L at depth t - L + 1, over L = 1 .. t + 1."""
     var events = List[Int](length=last + 1, fill=0)
     var ball = Ball()  # B_last(G1)
@@ -285,7 +285,7 @@ def _limited(
 
 
 def restricted(rule: Int, m: Int, last: Int):
-    """Origin history where an edge can be walked against its birth arrow only
+    """Always-origin history where an edge can be walked against its birth arrow only
     if it is young (rule 0: age < m) or old (rule 1: born in G2 .. G(m+1))."""
     # The graph as a Step, so words, depths and birth arrows come with it.
     var g = Step()
@@ -408,7 +408,7 @@ def main() raises:
                         break
         print("  G6 of", "01^w" if one else "0^w", ":", bad, "nodes or edges off the formulas")
 
-    print("2. nodes by causal time, origin history")
+    print("2. nodes by causal time, always-origin history")
     causal_time(16)
 
     print("3. signatures")

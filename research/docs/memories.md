@@ -106,7 +106,7 @@ of every edge available, the graph is Eulerian.
 
 ### 3.1 The history from distances
 
-Along the origin history dist is the depth, the last letter. So with a = last letter of x, and
+Along the always-origin history dist is the depth, the last letter. So with a = last letter of x, and
 A_k the number for G_k:
 
 | x | letters that may follow |
@@ -173,7 +173,7 @@ A word of k small letters is checked in time polynomial in k, about a graph with
 nodes. Edges are as easy. Two nodes xd and y(d+1) are joined when d ∈ D(x), so
 d ≤ A_j − dist(x), and x = y or x and y are joined, which is the same question one level
 down. This is the
-[shortcut](shortcut.md) that is unknown for the current rule. It is for the origin history;
+[shortcut](shortcut.md) that is unknown for the current rule. It is for the always-origin history;
 other roots need distances that are not written in the name.
 
 ### 3.4 Where the argument breaks
@@ -243,7 +243,7 @@ Now a walk stops when **any** walk has already gone on from its vertex, as in th
 [cut-offs of Petri net unfoldings](https://doi.org/10.1023/A:1014746130920). Only shortest
 walks go on: D(u) = {dist(u)}. This rule forbids some paths, so Theorem E does not apply.
 
-**Theorem.** |G_(k+1)| = 2|G_k| + |G_(k−1)| along the origin history: 1, 2, 5, 12, 29, 70,
+**Theorem.** |G_(k+1)| = 2|G_k| + |G_(k−1)| along the always-origin history: 1, 2, 5, 12, 29, 70,
 [Pell numbers](https://oeis.org/A000129), growth (1 + √2)^k.
 
 *Proof.* A vertex w gets the lengths 1 + dist(u) for u = w or a neighbour: dist(w) and

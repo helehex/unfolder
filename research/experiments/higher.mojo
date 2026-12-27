@@ -169,7 +169,7 @@ def unfold(g: Graph, r: Int, rule: Int, repeat: Bool, mut out: Graph) raises -> 
 
 
 def history(rule: Int, repeat: Bool, label: String) raises:
-    """Sizes along the origin history."""
+    """Sizes along the always-origin history."""
     var g = point()
     var line = label + ": 1"
     for _ in range(2, 9):
@@ -420,7 +420,7 @@ def main() raises:
     unions()
     towers(True)
     towers(False)
-    print("sizes along the origin history")
+    print("sizes along the always-origin history")
     history(PATH, True, "vertex, may end on a repeat (current)")
     history(PATH, False, "vertex, no repeats")
     history(EDGE, True, "edge, may end on a repeat")

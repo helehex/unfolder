@@ -113,7 +113,7 @@ def causal_tree() raises:
 
 
 def heights(g: Step) -> List[Int]:
-    """The number of odd steps along each word (origin history)."""
+    """The number of odd steps along each word (always-origin history)."""
     var out = List[Int]()
     for w in g.words:
         var n = 0

@@ -107,7 +107,7 @@ def main() raises:
         check(g, history, String("G", k))
         if k < 3:
             g = unfold(g, 0, TRAIL).graph.copy()
-    report(history, "origin history, G1 to G3")
+    report(history, "always-origin history, G1 to G3")
     var all = Tally()
     for graph in rooted_graphs(6):
         if edges(graph) <= 9:

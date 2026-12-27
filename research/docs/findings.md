@@ -94,10 +94,10 @@ flowchart LR
 | Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
 | **The growth constant c = lim log2\|G_k\|/2^k depends on the history**: >= 0.1219 after six origin roots, <= 0.1157 after another choice of seven; >= 0.0195 always | computed lattices and size bounds; computer start for 0.0195 ([`growth-constant.md`](growth-constant.md)) |
 | A lattice L(M, H) in G gives L(~MH/2, ~MH/2) in U(G, r), every root | paths checked by program ([`growth-constant.md`](growth-constant.md)) |
-| Along the origin history c/2 < c' < c, so \|G_(k-1)\| < \|G'_k\| < \|G_k\| for large k (G' without stays) | computed lattices ([`growth-constant.md`](growth-constant.md)) |
+| Along the always-origin history c/2 < c' < c, so \|G_(k-1)\| < \|G'_k\| < \|G_k\| for large k (G' without stays) | computed lattices ([`growth-constant.md`](growth-constant.md)) |
 | Every node of G_k starts a path of \|G_k\|^(1-o(1)) edges; c is upper semicontinuous | `eventually_almost_square` ([`growth-constant.md`](growth-constant.md)) |
 | Without stays, from k >= 10: \|G_(k-9)\| <= \|G'_k\| <= \|G_(k+1)\| | lower bound uses a computed start ([`no-stay.md`](no-stay.md)) |
-| Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
+| Without stays, the always-origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Pushed down to G, the edges of U(G, r) are weighted by Δ(I+A) + (I+A)Δ, Δ = diag\|D(v)\|; spectra of G_k and G_(k+1) interlace | [`geometry.md`](geometry.md) |
@@ -156,7 +156,7 @@ Longest path from the root in G1..G6:
 
 | Statement | Evidence |
 | --- | --- |
-| Nodes of the origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
+| Nodes of the always-origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
 | `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
 | a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |
 | For G with an edge, U(G, r) has exactly two flat copies of G if and only if r is on a bridge ([`geometry.md`](geometry.md)) | every step to G6; 4-cycle has four |

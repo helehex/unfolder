@@ -86,7 +86,7 @@ sees only what lies below it, and the graph can shrink. Keeping a fraction of th
 
 ## 2. No stays
 
-From one vertex nothing happens. From one edge, without stays, the sizes along the origin
+From one vertex nothing happens. From one edge, without stays, the sizes along the always-origin
 history are 2, 3, 5, 8, 18, 91.
 
 **Every history from one edge is doubly exponential.** So the stay is needed only to get off
@@ -126,7 +126,7 @@ tree, and a step adds a leaf under each of its vertices.
 ### A correction
 
 Section 0.1 of the plan said that without memory a ball of radius R in G_k has at most
-(R+1)^(k−1) nodes, whatever the roots. That holds along the origin history but not in
+(R+1)^(k−1) nodes, whatever the roots. That holds along the always-origin history but not in
 general. Take r = (10, 20) in G3, far from its sides: the ball of radius 5 about the origin
 of U(G3, r) has 256 nodes, more than 6³ = 216
 ([`../mojo/draw_ingredients.mojo`](../mojo/draw_ingredients.mojo)). The right bound is

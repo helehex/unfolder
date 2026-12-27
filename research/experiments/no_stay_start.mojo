@@ -83,7 +83,7 @@ def main() raises:
     for _ in range(5):
         g = unfold_without_stays(g, 0)
         sizes += " " + String(len(g))
-    print("sizes along the origin history:", sizes)
+    print("sizes along the always-origin history:", sizes)
 
     var checked = 0
     var deepest = 0

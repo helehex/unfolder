@@ -43,7 +43,7 @@ def axes() raises:
     s.text(20, 445, "exponential", 14, INK, "start", True)
 
     entry(s, left + 25, 101, "walks never stop", "no memory")
-    entry(s, left + 25, 237, "repeated directed edge", "c is about 0.973 (origin history)", BLUE)
+    entry(s, left + 25, 237, "repeated directed edge", "c is about 0.973 (always-origin history)", BLUE)
     entry(s, mid + 25, 180, "repeated edge", "trails")
     entry(s, mid + 25, 237, "repeated vertex", "the current rule, c below 0.15", ORANGE)
     entry(s, mid + 25, 294, "repeated run of 3 vertices", "and any longer window")
