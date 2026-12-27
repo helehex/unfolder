@@ -7,11 +7,12 @@ repeat goes on, one graph further, instead of ending.
 ## The walks
 
 A node's label is a list of **times**. A walk starts at [], at time 0, and takes one step per
-tick, for ever. It runs along its graph G without repeating a node. When it would repeat one,
+tick, for ever. It runs along its graph G without repeating a node, crossing edges either way. When it would repeat one,
 by staying or by stepping back, it jumps instead from the node u where it stands to [u, t], the
 root of U(G, u), where t is one more than the last entry of u. There, node (v, d) of U(G, u) is
 labelled [v, t + d]. For a walk that only steps away from roots, these times are its own step
-counts: each entry is the step at which that much of the label was reached.
+counts: each entry is the step at which that much of the label was reached. A walk that
+steps back towards a root goes to an earlier time, so for it the two differ (below).
 
     [] → [1] → [2] → [2, 3] → [2, 4] → …
 
@@ -20,13 +21,41 @@ A stay is always open, so no walk has to stop, and no node is dead.
 ## The walks merged by label
 
 Drawing all the walks at once, with one node for each label, gives a graph with 1, 2, 7, 39
-nodes at label lengths 0 to 3 (checked). Every step goes one tick later, so it is a
+nodes at label lengths 0 to 3 (checked). Every arrow goes one tick later, so it is a
 [Bratteli diagram](https://en.wikipedia.org/wiki/Bratteli_diagram). It is the union over
 histories on the causal clock ([`higher-order.md`](higher-order.md), section 1): a jump from u
 starts U(G, u) at c_(k+1) = t(u) + 1.
 
 It has more paths than there are walks: [1, 2] → [2, 3] → [1, 4] → [1, 5] is a
-path, but its first and last steps lie in no one graph. "Total unfolding" means the walks.
+path, but its first and last steps lie in no one graph, and no walk takes it (Lean,
+`merged_path` and `no_walk`). "Total unfolding" means the walks.
+
+## A walk can step back in time
+
+In G4 a walk can go to depth 2 and then up again, so its sixth step ends at time 4:
+
+![A walk whose last step goes back in time](../figures/higher/walk_back.svg)
+
+This changes nothing in the merge. Walks that only ever step later already give every
+label and every arrow (`label_forward`, `Edge.forward`). Only the set of walks is larger
+than "one tick a step" would suggest. The time of a walk's label is at most its number of
+steps, with the same parity (`After.time`).
+
+## In Lean
+
+[`Total.lean`](../lean/Unfolding/Total.lean), standard axioms only. A history is any choice
+of roots, and its graphs are those of the existing core, `Rooted`.
+
+| Result | Lean |
+| --- | --- |
+| the states of the walks are exactly the self-avoiding paths from the roots of the graphs of all histories | `reach_iff` |
+| every finite walk goes on for ever | `Reach.infinite` |
+| the labels of length k are the nodes of the graphs G(k+1) of all histories, and in one graph the label names the node | `label_iff`, `Hist.injective` |
+| the arrows of the merge are the edges of those graphs, pointed forward in time, and the jumps | `arrow_iff` |
+| every edge and every step carries a signature, and a jump reads `0…0+` | `Hist.signature`, `Step.signature`, `jump_signature` |
+| at most 2^(t−1) labels end at time t ≥ 1 | `labels_at_time` |
+| the merge has a path that no walk takes | `merged_path`, `no_walk` |
+| a walk can step back in time | `walk_steps_back` |
 
 ## Signatures
 

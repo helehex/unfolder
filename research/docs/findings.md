@@ -51,6 +51,9 @@ flowchart LR
 | Any graph whose nodes have times one apart along edges: the values t(root) + length of paths to v are every other number from t(v) to the largest, over all roots | `every_other_time_of_roots` | [`join.md`](join.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
+| Total unfolding: its walks are the self-avoiding paths of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](total-unfolding.md) |
+| At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](total-unfolding.md) |
+| The merge has a path that no walk takes; a walk can step back in time, but forward walks already give every label and arrow | `no_walk`, `walk_steps_back`, `Edge.forward` | [`total-unfolding.md`](total-unfolding.md) |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -119,7 +122,7 @@ flowchart LR
 
 ## 4. Checked by computer only
 
-[`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3. That their steps carry signatures is proved there by hand.
+[`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 

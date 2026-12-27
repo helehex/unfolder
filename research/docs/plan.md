@@ -157,7 +157,7 @@ reference: say what a rule adds to it or takes away.
 | Best definition of U | join ud to w(d+1) for d in D(u), w = u or a neighbour ([`notation.md`](notation.md)), with the function form beside it | theorems that get shorter in one form |
 | Labels | lists of times; proofs, Lean and the store use depth words | one convention that serves both, or a clean translation |
 | One definition for every rule | total unfoldings: only what counts as the repeat changes | the same for higher-order rules |
-| Lean coverage | growth, ingredients, retract, the directed-edge shortcut | the total unfolding itself |
+| Lean coverage | growth, ingredients, retract, the directed-edge shortcut, the total unfolding | Theorem E on granular walks; the join's bounds |
 
 A change of core definition or main notation is Max's to decide.
 
