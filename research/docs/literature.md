@@ -143,7 +143,9 @@ A marking is then a vertex, and a firing sequence is a walk.
 
 ![The square with stays, cut on the own branch and cut anywhere](../figures/connections/cutoffs.svg)
 
-**What it gives.** Our growth comes from the cut being local. It also places the rule in a
+**What it gives.** Our growth comes from the cut being local. **Proved:** iterate the
+global cut, fusing as before, and nodes and edges go to at most 1 + n + 2m and n + 2m, so
+sizes grow at most singly exponentially. It also places the rule in a
 studied family of unfoldings and names the alternative.
 
 **Where it stops.** Model checkers want the small prefix, which keeps *which* vertices are
@@ -219,8 +221,8 @@ Stays never occur in a path, so our tree of paths is Godsil's path tree T_r(G).
   Theorems 25.4.1 and 25.4.2; extract): μ[G − r] / μ[G] = μ[T_r − r] / μ[T_r], and μ[G]
   divides μ[T_r], where μ is the matching polynomial.
 - **What it gives.** For a tree μ is the characteristic polynomial. So the matching
-  polynomial of G_k divides the characteristic polynomial of the path tree that G_(k+1) is
-  fused from. This is an algebraic handle not yet tried.
+  polynomial of G_k divides the characteristic polynomial of its path tree, the tree of
+  paths behind G_(k+1). This is an algebraic handle not yet tried.
 - **Where it stops.** It is about the tree. Fusing changes the spectrum.
 
 ### 6. Walks with finite memory
