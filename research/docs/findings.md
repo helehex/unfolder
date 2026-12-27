@@ -96,6 +96,10 @@ flowchart LR
 | Along 0^w a random lasso gets arbitrarily long: P(tau > m on G_k) -> 1 for every m, so E[tau] is unbounded | [`walks.md`](walks.md) |
 | Merging walks by (end, time) keeps the law at each time (a Markov projection) | [`walks.md`](walks.md) |
 | At an alive non-origin node of G_(k+1), children >= parents; a dead node has no child | [`walks.md`](walks.md) |
+| Every computable history: description-length measures of G_k (Kolmogorov, sophistication, effective complexity) are O(log k) | [`complexity.md`](complexity.md) 2 |
+| The current rule along 0^w: "is d in D(u)?" is in NE, so P = NP would make G_k buildable in time polynomial in its size; proving it cannot be proves E != NE, hence P != NP | squaring theorem ([`complexity.md`](complexity.md) 2) |
+| IF almost every D(u) holds every length of its parity up to the maximum (unproved), a random node's neighbourhood in G_k converges in law; its degree is 2^(j+1) - 1 with probability 2^-(j+1) | [`complexity.md`](complexity.md) 3 |
+| Repeated directed edge along 0^w: the degree of a random node tends to infinity, so there is no local limit | `arcLengths_iff` ([`complexity.md`](complexity.md) 3) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
 | Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
 | **The growth constant c = lim log2\|G_k\|/2^k depends on the history**: >= 0.1219 after six origin roots, <= 0.1157 after another choice of seven; >= 0.0195 always | computed lattices and size bounds; computer start for 0.0195 ([`growth-constant.md`](growth-constant.md)) |
@@ -108,11 +112,12 @@ flowchart LR
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Pushed down to G, the edges of U(G, r) are weighted by Δ(I+A) + (I+A)Δ, Δ = diag\|D(v)\|; spectra of G_k and G_(k+1) interlace | [`geometry.md`](geometry.md) |
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
-| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](complexity.md) 3 |
+| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](complexity.md) 4 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
 | Each vertex-rule length l puts [l, 2l+1] into the trail rules' D(u); on a cycle the three rules' D(u) are explicit | [`memories.md`](memories.md) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
 | Repeated run of m vertices (m fixed), or repeated edge: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
+| Repeated edge: in a band of levels of U(G, r), longest walks are Z − level (\|G\| even) or Z + level (\|G\| odd), one number Z, when the extra cost of the join is small beside the band (seen on G5, not proved for every k); along 0^w, c < 0.731 | theorem by hand, checked exactly on small prisms; the bound on c uses the computed G4 ([`edge-rule.md`](edge-rule.md)) |
 | Repeated directed edge along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
 | Total unfolding with arrows kept: the labels are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; their merges nest as the rules do | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
 | The merged total unfolding of the current rule is doubly exponential in the label length k: \|G_(k+1)\| <= T_k <= 2^(2^k+k-1) | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
@@ -144,7 +149,7 @@ flowchart LR
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | No automorphism of U(G, r) moves the origin, except when U is one edge | all 1457 steps to G6, and 0^w, 01^w to G6 ([`geometry.md`](geometry.md)) |
-| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`complexity.md`](complexity.md) 3) |
+| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`complexity.md`](complexity.md) 4) |
 | Stable colour-refinement classes of G_k are its vertex orbits | G1..G6 of 0^w and 01^w |
 | Birth order is not determined by (G, origin): automorphisms reverse birth arrows | G3 to G6 of 0^w, 01^w ([`causal.md`](causal.md)) |
 | Walks backwards only on edges born in the latest graph: 5 2^(k-3) nodes; latest two: 2792, 9328 at G9, G10 | to G10 |
@@ -176,11 +181,12 @@ Longest path from the root in G1..G6:
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
 | Window question: in G_k of 0^w every far node has a longest path within a constant of the maximum | G5 and G6 ([`window.md`](window.md)) |
 | Is there a shortcut for "is this word a node?" | nothing either way for any history |
+| Repeated edge rule: a quick way to Z_k, the near end of each graph, and an extra cost of order \|G_k\| for every k ([`edge-rule.md`](edge-rule.md)) | G4 and G5 of 0^w |
 
 Also open:
 
-- Does a random node's neighbourhood in G_k converge in law? Does the walk's law converge along
-  01^w ([`complexity.md`](complexity.md) 3)? For that: is the random lasso on the limit graph finite with
+- Are the length sets full almost everywhere (hypothesis F, which would settle the local limit)?
+  Does the walk's law converge along 01^w ([`complexity.md`](complexity.md) 4)? For that: is the random lasso on the limit graph finite with
   probability 1? Along 0^w, does tau/k converge in law ([`walks.md`](walks.md))?
 - When each root is the end of a random lasso, does the ball about the root converge in law?
   Is the growth constant almost surely the same ([`walks.md`](walks.md))?

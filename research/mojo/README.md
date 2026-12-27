@@ -61,11 +61,12 @@ Tested with Mojo 1.3.0.
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
 | `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
+| `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/edge-rule.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
-| `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_total.mojo` | the total unfolding, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
@@ -117,7 +118,6 @@ texlive-fonts-recommended poppler-utils`).
 
 | File in `figures/` | Layer |
 | --- | --- |
-| `levels.mojo` | labels as lists of times; the union of walks that jump up in place of a repeat |
 | `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
 | `layout.mojo` | colex, lex, span-minimizing and spring positions |
 | `draw_history.mojo` | style: what colour, labels, rings and dashes mean |

@@ -12,7 +12,8 @@ Notes write 0^ω and 0^w for the same history; search for both.
 (mission, standards of evidence, working cycle) and the [plan](research/docs/plan.md).
 
 **Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
-vertex, every infinite walk that jumps one graph further instead of repeating.
+vertex, every infinite walk that jumps one graph further instead of repeating. It is a subject of
+its own, about the rule itself; higher-order rules only use it as a point of comparison.
 
 ## Where to look
 
@@ -35,14 +36,15 @@ Read only what the task needs.
 | causal order, the asynchronous property, edge signatures, birth order | [causal](research/docs/causal.md) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
+| the repeated edge rule: longest walks, whether it has a shortcut | [edge-rule](research/docs/edge-rule.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
-| what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
+| complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/complexity.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
 | total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
 | walks on the joined histories, every root at once | [join](research/docs/join.md) |
-| union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
+| higher-order rules: union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |

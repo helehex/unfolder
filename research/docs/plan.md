@@ -43,7 +43,7 @@ The [total unfolding](total-unfolding.md) is the set of all the infinite walks t
 instead of repeating. A node is labelled by a list of **times**; a jump adds an entry. It is
 the reference for labels, for the code and for comparing rules.
 
-![The total unfolding of a single vertex, merged by label, to label length 2](../figures/higher/jumps.svg)
+![The total unfolding of a single vertex, merged by label, to label length 2](../figures/total/length-2.svg)
 
 Drawing all walks at once, one node per label, gives the **merge**. It is not the same
 object: it has paths that no walk takes. Each entry of a label is larger than the one before,
@@ -84,6 +84,13 @@ always-origin history 0^ω, "does this word name a node of G_k?" takes time poly
 for a graph doubly exponentially larger **[proved, audited]** ([`memories.md`](memories.md)).
 Euler's theorem does the work, where the current rule faces Hamilton's problem.
 
+A repeated **edge**, without direction, lies between, and keeps half of this. In a band of
+levels away from the two ends of a graph, the longest walk is Z − level or Z + level for one
+number Z, **[proved]** when a certain extra cost is small beside the band, which is seen on G5
+and not proved in general. Z now comes from a global pairing problem with no known formula. So
+whether this rule has a shortcut is open, both for Z and for words near the root. Along 0^ω its
+growth constant is below 0.731 **[proved, computed G4]** ([`edge-rule.md`](edge-rule.md)).
+
 ![Rules placed by growth and by how they can be checked](../figures/plan/axes.svg)
 
 ### 6. The sharpest open question
@@ -108,20 +115,20 @@ for the lemmas, **[checked]** for the numbers in G5 and G6 ([`window.md`](window
 consequence for growth: c ≤ 0.1455 instead of 0.1494 ([`growth-constant.md`](growth-constant.md)).
 It is no shortcut: it bounds the longest walk and does not find it.
 
-This is the best question we have, not a boundary. It is one reading of "complexity";
-others are in [`complexity.md`](complexity.md).
+This is the best question we have, not a boundary. It is one complex behaviour among
+many; others, each with its own definition, are in [`complexity.md`](complexity.md).
 
 ## Open questions, ranked by how much an answer would change the picture
 
 | Rank | Question | An answer is, either way | Start from |
 | --- | --- | --- | --- |
 | 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
-| 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | [`memories.md`](memories.md) 3.4 |
-| 3 | **What should "complexity" mean here?** | a measure that is low on tame rules and on noise, and high on ours, or proof that a candidate is not | [`complexity.md`](complexity.md) |
+| 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once. Half answered: one number per graph away from the ends; computing it, and the near end, are open | [`edge-rule.md`](edge-rule.md) 4 |
+| 3 | **What other complex behaviour is there?** Complexity is the [general term](https://en.wikipedia.org/wiki/Complexity); state each property claimed (depth, universality, information) on its own | a property defined, and shown to hold or fail; for depth, is "d in D(u)" hard for E? | [`complexity.md`](complexity.md) |
 | 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](structure.md), [`literature.md`](literature.md) |
 | 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](ingredients.md), [`cuts.md`](cuts.md), [`causal.md`](causal.md) 5 |
 | 6 | **Higher-order rules** (below) | a rule that does something no one history does, or a proof that it reduces to one | [`higher-order.md`](higher-order.md) |
-| 7 | **What does a typical place look like?** | the limit law of a random node's neighbourhood and its entropy, or no limit | [`complexity.md`](complexity.md) 2 |
+| 7 | **Are the length sets full almost everywhere?** It would fix what a typical place looks like | a proof of hypothesis F, or a positive share of missing lengths | [`complexity.md`](complexity.md) 3 |
 | 8 | **Do histories leave a trace?** Is (G, r) recoverable from U(G, r)? Is the origin intrinsic? | a proof, or two pasts with one present | [`memories.md`](memories.md) 5, [`geometry.md`](geometry.md) 7 |
 | 9 | **What is a root worth?** Which history grows fastest, and is the constant continuous? | bounds that meet, or separate histories | [`growth-constant.md`](growth-constant.md) |
 | 10 | **Does anything move?** | a persisting, travelling structure and a definition of motion, or an obstruction | [`walks.md`](walks.md) 5 |
@@ -135,10 +142,10 @@ Not a checklist. Follow what connects, and add better ones.
 | causal structure ([`causal.md`](causal.md)) | earliest build times, asynchrony, every signature pattern occurs, birth order is history and not shape | what depends on the clock; what birth rules determine; the fraction 0.4496 |
 | lassos as functions ([`notation.md`](notation.md) 7, [`walks.md`](walks.md)) | the edges are the orbit steps **[Lean]**; the law of a random walk | something the function view proves that the walk view cannot |
 | chance, pairs, motion ([`walks.md`](walks.md)) | short walks, unbounded along 0^ω; meetings of independent walks are the glued nodes | limit laws; how two walks constrain each other; what persists |
-| geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; typical neighbourhoods; flat copies exactly two iff the root is on a bridge |
+| geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; flat copies exactly two iff the root is on a bridge |
 | algebra and symmetry ([`structure.md`](structure.md), [`geometry.md`](geometry.md)) | height functions form a lattice; unfolding forgets its seed; twin swaps and local lifts | an identity that computes a step; generators of Aut U; what each asymmetry tells |
 | path lengths and limits ([`gap-origin.md`](gap-origin.md), [`path-lengths.md`](path-lengths.md), [`limit.md`](limit.md)) | gaps in general **[Lean]**; G₇ has 566,182 to 566,198 nodes; the 01^ω limit grows at rate 2 | gap-free from the origin (`Missing`); the exact size of G₇, which needs a new inequality; a(n) = 2a(n−1) + (−1)ⁿ; longest paths ℓ₍ₖ₊₁₎ ≥ ℓ_k²/3 |
-| what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md)) | sizes and merges by rule; shared memory gives Pell numbers | the edge rule's constant and shortcut; longer windows; no repeat at all |
+| what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md), [`edge-rule.md`](edge-rule.md)) | sizes and merges by rule; shared memory gives Pell numbers; the edge rule's band theorem, c < 0.731 | the edge rule's exact constant and shortcut; longer windows; no repeat at all |
 | grammar | hyperedge and confluent vertex replacement are ruled out **[proved]** | a grammar with memory |
 | other objects and weights | nothing yet **[idea]** | unfolding hypergraphs or matrices; complex weights on walks in place of probabilities |
 | limits and dimension ([`limit.md`](limit.md)) | the 01^ω limit's shells grow like 2ⁿ, so it has no finite dimension | graphon limits; some other notion of spacetime dimension |
