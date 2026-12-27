@@ -6,11 +6,12 @@ repeat goes on, one graph further, instead of ending.
 
 ## The walks
 
-A node's label is a list of **times**: the step of the walk at which that much of the label was
-reached. A walk starts at [], at time 0, and takes one step per tick, for ever. It runs along its graph G
-without repeating a node. When it would repeat one, by staying or by stepping back, it jumps
-instead from the node u where it stands to [u, t], the root of U(G, u), t being its step count.
-There, node (v, d) of U(G, u) is labelled [v, t + d].
+A node's label is a list of **times**. A walk starts at [], at time 0, and takes one step per
+tick, for ever. It runs along its graph G without repeating a node. When it would repeat one,
+by staying or by stepping back, it jumps instead from the node u where it stands to [u, t], the
+root of U(G, u), where t is one more than the last entry of u. There, node (v, d) of U(G, u) is
+labelled [v, t + d]. For a walk that only steps away from roots, these times are its own step
+counts: each entry is the step at which that much of the label was reached.
 
     [] → [1] → [2] → [2, 3] → [2, 4] → …
 
