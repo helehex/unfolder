@@ -71,7 +71,7 @@ flowchart LR
 | A tree with n >= 2 vertices and L non-root leaves unfolds to cycle rank L-1 | |
 | Children of x are 1 + the path lengths at its neighbours (plus 0 at the root); two ranges from (e, l, M) when there are no gaps | |
 | Deepest node of G_(k+1) = 1 + longest path of G_k | |
-| Paths and lassos are orbits of a choice function; P + L = delta_r + z(I+A)P | node set checked to G5 |
+| P + L = delta_r + z(I+A)P, for the path and lasso counts | node set checked to G5 |
 | U is a functor on root-keeping embeddings, not on all homomorphisms; (U, pi) is copointed | |
 | 01^w converges to a locally finite G_inf = U(G_inf, leaf), the only such graph | [`limit.md`](limit.md) |
 | Its shells grow at rate exactly 2, with 0.401 < kappa <= 631/1536 | computed terms give the bounds on kappa |

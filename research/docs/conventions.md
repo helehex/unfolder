@@ -30,6 +30,27 @@
 - Histories as words: 0^w (stationary), 01^w, (01)^w.
 - delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
 
+### Shared symbols
+
+One table for every note. Add a row before using a new letter.
+
+| Symbol | Meaning |
+| --- | --- |
+| u ≃ w | w is u or a neighbour of u |
+| D(u), ud | lengths of the paths from the root to u; the node (u, d) |
+| F(G), f | choice functions, f(v) ≃ v ([`notation.md`](notation.md), section 7) |
+| f^d(r) | the orbit of r |
+| μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
+| T_L, U_L | tree of walks and its merged graph under a stopping rule L |
+
+Three letters have two meanings at present. Until that is settled, say which one is meant.
+
+| Letter | Meanings | Suggested |
+| --- | --- | --- |
+| δ | δ(v, d) delay; δ_k depth of a root ([`causal.md`](causal.md)); δ(v) degree ([`walks.md`](walks.md)) | keep the first two, write deg v for degree |
+| τ | first repeat ([`walks.md`](walks.md)); earliest tick τ(x) ([`causal.md`](causal.md)) | keep the first, write t(x) for the tick |
+| ℓ | detour distance ℓ(x) = max D(x); a length | keep ℓ(x) for the detour distance |
+
 ## Diagrams
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. Thick ring: next root.
