@@ -103,6 +103,7 @@ flowchart LR
 | Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
 | A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](complexity.md) 3 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
+| Each vertex-rule length l puts [l, 2l+1] into the trail rules' D(u); on a cycle the three rules' D(u) are explicit | [`memories.md`](memories.md) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
 | No m vertices in a row twice (m fixed), or no edge twice: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
 | No directed edge twice along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |

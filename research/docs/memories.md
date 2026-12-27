@@ -204,6 +204,39 @@ which is exactly what the proof above does at every step.
 So the rules keep the same growth class while the difficulty changes: **explosive does not
 mean unpredictable.** Whether the edge rule has a shortcut on its own histories is open.
 
+### 3.5 How the rules match
+
+![A longest walk under each rule](../figures/memories/walks.svg)
+
+Each rule allows the walks of the one before, so the three graphs sit inside each other and
+can be drawn on one set of nodes (monotonicity, Lean).
+
+![U of a square under three rules](../figures/memories/square.svg)
+
+**A path, stretched** (proved). Along a path of ℓ edges, each of its ℓ + 1 vertices still has
+its stay unused. So every ℓ in D(u) under the vertex rule puts all of ℓ … 2ℓ + 1 into D(u)
+under both trail rules.
+
+**On a cycle all three are explicit** (proved; checked on C₃ to C₇). Let u be a ≤ n/2 steps
+from r, so the other way round has n − a.
+
+| Rule | D(u), u ≠ r | D(r) |
+| --- | --- | --- |
+| vertex | {a, n − a} | {0} |
+| edge | [a, 2a + 1] ∪ [n − a, 2(n − a) + 1] | {0, 1} ∪ [n, 2n] |
+| directed edge | [a, 3n − a] | [0, 3n] |
+
+For edges, the edges used must be odd exactly at r and u, so they are one of the two ways
+round (or, for u = r, nothing or the whole cycle), plus any of the stays along it. So on a
+cycle the edge rule is **exactly** the vertex rule's two paths, each stretched. The directed
+rule fills the space between and beyond.
+
+```mermaid
+flowchart LR
+  V["vertex: a and n − a"] -->|"add stays: ℓ to 2ℓ+1"| E["edge: two intervals"]
+  E -->|"add there-and-back"| D["directed: one interval a to 3n − a"]
+```
+
 ## 4. One memory for all walks: Pell numbers
 
 Now a walk stops when **any** walk has already gone on from its vertex, as in the
