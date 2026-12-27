@@ -1,6 +1,6 @@
 """The union of walks that jump up, in time (docs/total-unfolding.md).
 
-    mojo run -I mojo mojo/draw_jumps.mojo
+    mojo run -I mojo mojo/draw_total.mojo
 
 Down is time, so every step goes one row down. An arrow points the way it was
 born: the first entry that differs increases, so some point back up in time. Its
@@ -146,5 +146,5 @@ def main() raises:
         print("length", k, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
         if levels[k].size() != sizes[k]:
             raise Error("sizes changed")
-    figure(levels, 3, 120, "figures/higher/jumps.svg")
-    figure(levels, 4, 96, "figures/higher/jumps4.svg")
+    figure(levels, 3, 120, "figures/total/length-2.svg")
+    figure(levels, 4, 96, "figures/total/length-3.svg")

@@ -43,7 +43,7 @@ The [total unfolding](total-unfolding.md) is the set of all the infinite walks t
 instead of repeating. A node is labelled by a list of **times**; a jump adds an entry. It is
 the reference for labels, for the code and for comparing rules.
 
-![The total unfolding of a single vertex, merged by label, to label length 2](../figures/higher/jumps.svg)
+![The total unfolding of a single vertex, merged by label, to label length 2](../figures/total/length-2.svg)
 
 Drawing all walks at once, one node per label, gives the **merge**. It is not the same
 object: it has paths that no walk takes. Each entry of a label is larger than the one before,
