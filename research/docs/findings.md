@@ -111,6 +111,8 @@ flowchart LR
 
 ## 4. Checked by computer only
 
+[`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under "no column twice" and without repeats. Proved there by hand: "no depth twice" gives the Pell numbers, and walking the union contains it.
+
 | Result | Scope |
 | --- | --- |
 | Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |

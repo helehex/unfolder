@@ -45,6 +45,9 @@ vertex ⊂ edge ⊂ directed edge = window 2 ⊂ window 3 ⊂ … ⊂ never stop
 states, never repeat one. Nodes are still merged by (last vertex, length), so U does not
 commute with taking line graphs. Merging by (state, length) instead would be a further rule.
 
+A walk here may always **end on its first repeat**, as in the current rule. What changes
+without that step is in [`higher-order.md`](higher-order.md), section 4.
+
 ## 2. Growth: the same for every fixed window
 
 **Degrees stay small under every memory.** The neighbours of (w, d) are among the (u, d±1)

@@ -30,6 +30,7 @@ Read only what the task needs.
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
+| union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
