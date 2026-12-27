@@ -35,7 +35,7 @@ The **total unfolding** of a single vertex is the infinite set of infinite walks
 
 **Does the standard rule have a shortcut, or provably none?** For arbitrary graphs, one unfolding step has none unless P = NP. For graphs grown from a single vertex, nothing is known either way. For a single history, showing that there is none would need a reduction, so a negative answer is more likely to be relative: hard when the roots are part of the input, or hard for one step on a class of graphs ([shortcut](shortcut.md)). The difficulty seems to sit in the longest walks.
 
-This is the best question we have now, not a boundary. If a better one appears, follow it. Part of the work is to say what "complexity" should mean here ([complexity](complexity.md)).
+This is the best question we have now, not a boundary. If a better one appears, follow it. "Complexity" is the [general term](https://en.wikipedia.org/wiki/Complexity) and needs no single definition. Keep looking for complex behaviour, and when a claim is about a specific property (computational complexity, universality, information), name it and define it ([complexity](complexity.md)).
 
 ## Directions to explore
 

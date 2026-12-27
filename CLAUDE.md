@@ -39,7 +39,7 @@ Read only what the task needs.
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
-| what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
+| complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/complexity.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
 | total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
 | walks on the joined histories, every root at once | [join](research/docs/join.md) |
