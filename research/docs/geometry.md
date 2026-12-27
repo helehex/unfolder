@@ -30,7 +30,9 @@ G_{k+m} to G_k and deletes the last m letters of a word.
 ## 2. The copy is a retract, and how many flat copies there are
 
 **Retract** (Lean: `copy_retract`). ρ(v, d) = (v, e(v)) sends every edge of U to an edge or
-to a single node, and fixes the copy of G. Proof: π sends edges to steps of G, and every
+to a single node, and fixes the copy of G. So it is a retraction of **reflexive graphs** (a loop
+at every node, so that a map may send an edge to one node), not of simple graphs: ρ collapses
+the stay edges. All the retracts below are meant in this sense. Proof: π sends edges to steps of G, and every
 edge of G is an edge of the copy.
 
 Hence the copy is **isometric** (no shortcut through U), and along any history **every

@@ -87,6 +87,17 @@ M + 3H + 16 (the under-pass, move 6 and move 7). So all of q shares a window of 
 height at least 2F(H − 7) − M − 3H − 16 = H′. Lemma 0 of Theorem D turns q and its window
 into L(M′, H′). ∎
 
+**Margins.**
+
+| Claim | Because |
+| --- | --- |
+| q has at least M′ edges | M/4 − 4 blocks, at most 8 flat, 2H − 30 edges in a full one |
+| at least F = M/4 − 7 free blocks | M/4 − 2 blocks in move 4; the under-pass takes at most 3 and column s at most 2 |
+| the under-pass leaves columns t − 1, t free above | it goes down in columns at most t − 3 and up in columns at least t + 2 |
+| it stays above move 2 | its lowest row is u − 4 ≥ 2 |
+| it misses move 1 | for \|t − s\| ≥ 9 its columns miss s − 1, s + 1; else its rows are at least H − 15 > H/2, as H ≥ 32 |
+| ℓ₀ varies by at most M + 3H + 16 | it is (M − t) + 3(H − u) up to a few steps, with t ≥ 8 and u ≥ 6 |
+
 `mojo run -I mojo mojo/check_squaring.mojo` writes these paths out and checks that they are
 self-avoiding, that the teeth add what is stated and that the window is that wide: every z
 and every v on L(64, 32) and L(80, 40), a sample on larger ones up to L(488, 460). About a
@@ -97,7 +108,11 @@ minute.
 
 > **c ≥ log₂(M H / 4) / 2^k**, up to the small ε terms, when G_k contains a large L(M, H).
 
-The programs apply the lemma step by step until the ε terms no longer show.
+The programs apply the lemma step by step until the ε terms no longer show. Exactly: with
+M rounded down to a multiple of 4 and H to an even number, one step gives
+M′H′/4 ≥ (MH/4)² (1 − ε) with ε = 87/M + 26/H. ε only falls and the later steps weigh
+1/2 + 1/4 + … = 1, so c ≥ log₂(MH(1 − ε)/4) / 2^k at any step k with ε < 1. The audit
+repeated every bound of this note in integers this way.
 
 The lemma uses no stay, so it holds word for word for the rule without stays
 ([`no-stay.md`](no-stay.md)).
