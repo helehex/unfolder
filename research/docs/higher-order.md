@@ -210,8 +210,13 @@ U(G, u) is labelled [v, t + d].
 
     [0] → [0, 1] → [0, 2] → [0, 2, 3] → [0, 2, 4] → …
 
-So [0, 1, 2] can follow [0, 1] at once, but [0, 2, 3] comes only after [0, 2]. Every arrow,
-along a graph or jumping up, takes one step: drawn with time downwards, each goes one row down.
+So [0, 1, 2] can follow [0, 1] at once, but [0, 2, 3] comes only after [0, 2]. Every step,
+along a graph or jumping up, takes one tick: drawn with time downwards, it goes one row down.
+
+In the drawings an arrow points the way the edge was born (the first entry that differs
+increases), so some point back up in time, and it carries its signature: the change, `0`, `+`
+or `−`, of each entry after the first ([`causal.md`](causal.md), section 4). A jump keeps the
+old entries and adds one, written `+`.
 
 **The union of all these walks, merged by label**, has 1, 2, 7, 39 nodes at label lengths 1 to 4
 (checked), with 0, 1, 6, 48 arrows inside each length. Every node can jump, so none is dead.

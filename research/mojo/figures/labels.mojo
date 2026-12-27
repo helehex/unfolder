@@ -50,6 +50,7 @@ struct Labeller(Movable):
         color: String,
         width: Float64,
         arrow: Float64,
+        size: Int = 13,
     ):
         """Draws the e-th edge added, broken around its label."""
         var ax = self.x1[e]
@@ -59,7 +60,8 @@ struct Labeller(Movable):
         var n = sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay))
         var ux = (bx - ax) / n
         var uy = (by - ay) / n
-        var half = 3.8 * Float64(label.count_codepoints()) + 2
+        var scale = Float64(size) / 13
+        var half = 3.8 * scale * Float64(label.count_codepoints()) + 2
 
         var best = 0.5
         var clear = -1.0
@@ -84,7 +86,7 @@ struct Labeller(Movable):
         self.py.append(my)
 
         # The break is as long as the label is in the direction of the edge.
-        var gap = min(half / max(abs(ux), 0.001), 9.0 / max(abs(uy), 0.001))
+        var gap = min(half / max(abs(ux), 0.001), 9.0 * scale / max(abs(uy), 0.001))
         s.line(ax + ux * r, ay + uy * r, mx - ux * gap, my - uy * gap, color, width)
         s.edge(mx + ux * (gap - r), my + uy * (gap - r), bx, by, r, color, width, arrow)
-        s.text(mx, my + 4.5, label, 13, color, "middle", True)
+        s.text(mx, my + 4.5 * scale, label, size, color, "middle", True)
