@@ -146,7 +146,7 @@ has 19200 digits. It agrees with the graphs built up to G4.
 
 | k | 6 | 8 | 10 | 12 | 14 | 16 |
 | --- | --- | --- | --- | --- | --- | --- |
-| log₂(2\|E_k\|) / 2^k | 0.95716 | 0.96950 | 0.97247 | 0.97321 | 0.97339 | 0.97344 |
+| log₂(2\|E_k\|) / 2^k | 0.95713 | 0.96950 | 0.97247 | 0.97321 | 0.97339 | 0.97344 |
 
 **The constant is between 0.95 and 1** (proved). From G4 on |E_(k+1)| ≥ 2 |E_k|²: by section
 3.1, |E_(k+1)| ≥ A_k (A_k − 2 A_(k−1) − 1), since no dist in G_k exceeds A_(k−1) + 1, and
@@ -161,12 +161,15 @@ c < 0.15.
 the word.
 
 *Proof.* The word 0 d_2 … d_k is a node when each letter lies in the range of 3.1 after the
-one before. The lower end needs no number. For the upper end, A_j ≥ 2^(0.89·2^j) from j = 4.
-So a letter with fewer bits than that passes without computing A_j. The other levels have
-2^j at most about the size of the word, and 3.2 gives their A_j in time polynomial in 2^j. ∎
+one before. The lower end needs no number. For the upper end, A_j ≥ 2^(0.89·2^j) from j = 4,
+and the letter before is at most about A_(j−1), far below A_j / 2. So a letter with fewer
+than 0.89·2^j − 1 bits passes without computing A_j. At the other levels 2^j is at most
+about the size of the word, and 3.2 gives their A_j in time polynomial in 2^j. ∎
 
 A word of k small letters is checked in time polynomial in k, about a graph with 2^(c·2^k)
-nodes. Edges are as easy: compare the two words letter by letter. This is the
+nodes. Edges are as easy. Two nodes xd and y(d+1) are joined when d ∈ D(x), so
+d ≤ A_j − dist(x), and x = y or x and y are joined, which is the same question one level
+down. This is the
 [shortcut](shortcut.md) that is unknown for the current rule. It is for the origin history;
 other roots need distances that are not written in the name.
 
