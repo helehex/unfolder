@@ -20,7 +20,7 @@ Tested with Mojo 1.3.0.
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
-| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
+| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; roots are given as depth words or lists of times, nodes are named by lists of times |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
@@ -53,6 +53,7 @@ Tested with Mojo 1.3.0.
 | `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
+| `test_times.mojo` | lists of times are depth words plus one vector; all histories to G4 merged are the total unfolding |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
@@ -101,7 +102,7 @@ texlive-fonts-recommended poppler-utils`).
 | File in `figures/` | Layer |
 | --- | --- |
 | `levels.mojo` | labels as lists of times; the union of walks that jump up in place of a repeat |
-| `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
+| `history.mojo` | the graphs of a history, with depth words, lists of times, birth arrows, copy and alive flags |
 | `layout.mojo` | colex, lex, span-minimizing and spring positions |
 | `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
 | `labels.mojo` | where an edge label breaks its edge |

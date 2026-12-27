@@ -19,7 +19,8 @@ The two sums are Σ_u |D(u)|·|N[u]| edges and 1 + Σ_x |⋃_{u ∈ N[x]} D(u)| 
 ## Keys
 
 The record of the roots r₁, …, r_k is D on G⟨r₁, …, r_(k−1)⟩ from r_k, in
-`store/ur/r₁/…/r_k.d`. A word is written with dots (`0.1.1`), since a letter can exceed 9.
+`store/ur/r₁/…/r_k.d`. A depth word is written with dots (`0.1.1`), since a letter can exceed 9. The store keeps
+depth words, not labels: they translate by one vector ([`notation.md`](notation.md)).
 Histories with a common prefix share files. `ur` is the rule; another rule gets another folder.
 
 ```mermaid

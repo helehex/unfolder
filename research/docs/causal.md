@@ -182,7 +182,7 @@ other.
 ### Birth order is history, not shape
 
 Depth is the distance from the origin, so causal arrows can be read from the bare graph and
-its origin. Birth arrows cannot. In `G3` the leaves `002` (walked back) and `012` (stayed)
+its origin. Birth arrows cannot. In `G3` the leaves [1,4] (walked back) and [2,4] (stayed)
 have the same single neighbour.
 
 ![The two leaves of G3 that only their history tells apart](../figures/causal/twins.svg)

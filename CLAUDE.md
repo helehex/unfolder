@@ -7,6 +7,8 @@ computation to check results, and give diagrams with the reasoning at every step
 The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), and merges
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
+Name a node by its list of times, [2,3,4], with the root [] ([notation](research/docs/notation.md));
+`0110` is its depth word, which proofs, Lean and the store use.
 
 **Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
 vertex, every infinite walk that jumps one graph further instead of repeating.

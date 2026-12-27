@@ -116,7 +116,8 @@ flowchart LR
 ```
 
 **No memory** (`forever_wait`). A walk can always wait, so (v, d) is a node exactly when
-d ≥ dist(r, v). Along 0^ω the nodes of G_k are then the words 0 = d₁ ≤ … ≤ d_k.
+d ≥ dist(r, v). Along 0^ω the depth words of G_k are then 0 = d₁ ≤ … ≤ d_k, so its labels
+are all the strictly increasing lists of times t₂ < … < t_k with t_i ≥ i − 1.
 
 **No way back** (`kept_at_most_doubles`, `theorem_A`). After any unfolding every arrow goes
 one level down, so from any root each vertex has one length and at most two nodes. By hand:

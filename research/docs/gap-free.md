@@ -40,7 +40,8 @@ The old 2649 random tests on up to 8 vertices missed it.
 
 ## 3. The conjecture itself fails in G6
 
-In G6 of 0^ω let b and t be the nodes with depth words 0,1,2,3,3,23 and 0,1,2,2,4,24.
+In G6 of 0^ω let b and t be the nodes [2,4,6,7,28] and [2,4,5,8,29] (depth words 0,1,2,3,3,23 and
+0,1,2,2,4,24).
 They are joined by an edge whose shortest cycle has length 8. So from the root b,
 D(t) = {1, 7, …}: **3 and 5 are missing.**
 

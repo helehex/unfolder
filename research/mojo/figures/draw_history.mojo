@@ -216,7 +216,7 @@ def draw_history(h: List[Step], roots: List[String], style: Style) raises -> Pic
             var vy = oy + p.y[v]
             var dead = style.dead and not g.alive[v]
             any_dead = any_dead or dead
-            var is_root = g.names[v] == next_root
+            var is_root = next_root != "" and (g.names[v] == next_root or g.label(v) == next_root)
             found = found or is_root
             any_root = any_root or is_root
             var ring = 3.0 if is_root and named else 1.2

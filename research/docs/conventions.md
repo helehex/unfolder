@@ -13,22 +13,26 @@
 | stay, echo | dead via a loop of length 1 / longer loops only |
 | merge | node with two or more neighbours one depth earlier |
 | copy, replay | the two reappearances of the old graph |
+| label, depth word | the two names of a node: its list of times [2,3,4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history | sequence of root choices; anchored if each root is the old root plus one letter |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
+- **Name nodes by their labels**, lists of times with the root [], in figures and text:
+  [2,3,4], not `0110`. Use depth words where an argument is about depths (proofs, Lean, the
+  store), and call them that.
 - U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
   be named, U_ur (undirected, rooted).
 - Definition (agreed): join ud to w(d+1) whenever a path of length d reaches u, and w is u
   or a neighbour of u. See [`notation.md`](notation.md).
 - Edges of the current rule are undirected. Arrows in drawings are birth arrows (the first
-  letter that differs increases) unless a figure needs them for something else and says so.
+  entry that differs increases) unless a figure needs them for something else and says so.
 - N[v]: closed neighbourhood. G°: G with a loop at each vertex.
 - pi(v, d) = v (projecting along depth); iota(v) = (v, dist(r, v)).
 - D(v): set of path lengths from the current root to v; l = max D(v);
   e = dist(r, v); M = 1 + max l over all neighbours.
-- Histories as words: 0^w (stationary), 01^w, (01)^w.
+- Histories by the depth of each root: 0^w (stationary), 01^w, (01)^w.
 - delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
 
 ### Shared symbols
@@ -59,12 +63,13 @@ Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
 Time runs down the page (and to the right for successive graphs). Nodes are
-unfilled outline circles at true (id, depth) positions. Thick ring: next root.
+unfilled outline circles at true (vertex, depth) positions. Thick ring: next root.
 
 Edges matter more than nodes, so:
 
 - **Nodes are small and one size across a picture** (radius 11 with a name inside, 4 without).
-  A longer name gets smaller text, never a bigger node. Past 6 letters or 80 nodes, drop the
+  A longer name gets smaller text, never a bigger node; one too small to read goes beside
+  its node. Past 6 letters or 80 nodes, drop the
   names and head the columns instead, or set the name beside the node.
 - **Space nodes so every edge can be followed**, and tall enough rows that no edge passes
   through a node it does not join (`layout.row_height`).
