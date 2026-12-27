@@ -213,7 +213,177 @@ def lengths() raises:
     save(s, "figures/memories/lengths.svg", 610, 440)
 
 
+# ------------------------------------------- one set of nodes, a colour per rule
+
+
+def square() raises:
+    """U(square, r) under three memories at once: each edge is drawn once for
+    every rule that has it. Columns are vertices up to symmetry, rows depths."""
+    var g: Adj = [[1, 3], [0, 2], [1, 3], [2, 0]]
+    var memories: List[Int] = [1, TRAIL, 2]
+    var colors: List[String] = [ORANGE, BLUE, INK]
+    var searches = List[Search]()
+    for memory in memories:
+        var search = Search(4, memory)
+        search.visit(g, 0)
+        searches.append(search^)
+
+    def found(i: Int, u: Int, d: Int) {imm searches} -> Bool:
+        return d < len(searches[i].seen[u]) and searches[i].seen[u][d]
+
+    var s = Scene()
+    s.text(20, 22, "One graph, a colour for each rule", 16, INK, "start", True)
+    var names: List[String] = ["no vertex twice", "no edge twice", "no directed edge twice"]
+    for i in range(3):
+        var y = 46.0 + 20.0 * f(i)
+        s.line(24, y - 4, 52, y - 4, colors[i], 1.8)
+        s.text(60, y, names[i], 12, colors[i], "start")
+    # Vertices 1 and 3 are mirror images, so they share a column.
+    var x0 = 100.0
+    var dx = 130.0
+    var dy = 54.0
+
+    def px(a: Int) {imm x0, imm dx} -> Float64:
+        return x0 + dx * f(a)
+
+    def py(d: Int) {imm dy} -> Float64:
+        return 144.0 + dy * f(d)
+
+    var titles: List[String] = ["r", "1 and 3", "2"]
+    for a in range(3):
+        s.text(px(a), 120, titles[a], 13)
+    s.text(24, 120, "depth", 12, INK, "start")
+    var deepest = 13
+    for d in range(deepest + 1):
+        s.text(36, py(d) + 4, String(d), 12)
+    var r = 4.0
+    # edges ud - w(d+1): one line for each rule whose D(u) holds d
+    for d in range(deepest):
+        for u in range(3):
+            # the columns form a path: r - (1 and 3) - 2
+            for w in range(max(0, u - 1), min(2, u + 1) + 1):
+                var x1 = px(u)
+                var y1 = py(d)
+                var x2 = px(w)
+                var y2 = py(d + 1)
+                var nx = y2 - y1
+                var ny = x1 - x2
+                var length = (nx * nx + ny * ny) ** 0.5
+                nx /= length
+                ny /= length
+                for i in range(3):
+                    if found(i, u, d):
+                        var off = 4.0 * f(i - 1)
+                        # birth arrow, on the line of the largest rule only
+                        var arrow = 5.5 if i == 2 else 0.0
+                        if w < u:
+                            s.edge(x2 + off * nx, y2 + off * ny, x1 + off * nx, y1 + off * ny, r, colors[i], 1.1, arrow)
+                        else:
+                            s.edge(x1 + off * nx, y1 + off * ny, x2 + off * nx, y2 + off * ny, r, colors[i], 1.1, arrow)
+    for a in range(3):
+        for d in range(deepest + 1):
+            var here = found(2, a, d)
+            var near = g[a].copy()
+            near.append(a)
+            for w in near:
+                if d > 0 and found(2, w, d - 1):
+                    here = True
+            if d == 0 and a == 0:
+                here = True
+            if here:
+                s.circle(px(a), py(d), r, INK, 2.8 if d == 0 else 1.4, "", not found(2, a, d))
+    s.dead_key(20, py(deepest) + 34, "dead under all three rules", 12)
+    save(s, "figures/memories/square.svg", 420, Int(py(deepest)) + 50)
+
+
+# ------------------------------------------------------------- a walk for each
+
+
+def walk_panel(mut s: Scene, x0: Float64, walk: List[Int], color: String, title: String, note: String):
+    """The longest walk from r on the square: numbered steps, a loop for a stay."""
+    var side = 96.0
+    var at_x: List[Float64] = [x0, x0 + side, x0 + side, x0]
+    var at_y: List[Float64] = [110.0, 110.0, 110.0 + side, 110.0 + side]
+    s.text(x0 + side / 2, 50, title, 13, color, "middle", True)
+    s.text(x0 + side / 2, 68, note, 12)
+    for u in range(4):
+        var w = (u + 1) % 4
+        s.edge(at_x[u], at_y[u], at_x[w], at_y[w], 10, INK, 0.8, 0.0, "2 4", 0.6)
+    var cx = x0 + side / 2
+    var cy = 110.0 + side / 2
+    for i in range(len(walk) - 1):
+        var u = walk[i]
+        var w = walk[i + 1]
+        if u == w:
+            # a stay: a small loop outside the corner, with its number beyond
+            var ox = -1.0 if at_x[u] < cx else 1.0
+            var oy = -1.0 if at_y[u] < cy else 1.0
+            s.circle(at_x[u] + 12 * ox, at_y[u] + 12 * oy, 8, color, 1.3)
+            s.text(at_x[u] + 26 * ox, at_y[u] + 26 * oy + 4, String(i + 1), 11, color)
+            continue
+        var dx = at_x[w] - at_x[u]
+        var dy = at_y[w] - at_y[u]
+        var length = (dx * dx + dy * dy) ** 0.5
+        # each direction keeps to its own side of the edge
+        var nx = -dy / length * 5.0
+        var ny = dx / length * 5.0
+        s.edge(at_x[u] + nx, at_y[u] + ny, at_x[w] + nx, at_y[w] + ny, 11, color, 1.4, 7.0)
+        var side_in = 1.0 if (nx * (cx - at_x[u]) + ny * (cy - at_y[u])) > 0 else -1.0
+        var away = 3.0 if side_in > 0 else 2.8
+        s.text((at_x[u] + at_x[w]) / 2 + nx * away, (at_y[u] + at_y[w]) / 2 + ny * away + 4, String(i + 1), 11, color)
+    for u in range(4):
+        s.circle(at_x[u], at_y[u], 10, INK, 2.8 if u == 0 else 1.4)
+        var names: List[String] = ["r", "1", "2", "3"]
+        s.label(at_x[u], at_y[u], names[u], 10)
+
+
+def walks() raises:
+    var s = Scene()
+    s.text(20, 22, "A longest walk from r under each rule", 16, INK, "start", True)
+    var paths: List[Int] = [0, 1, 2, 3]
+    var trail: List[Int] = [0, 0, 1, 1, 2, 2, 3, 3, 0]
+    var directed: List[Int] = [0, 0, 1, 1, 2, 2, 3, 3, 0, 3, 2, 1, 0]
+    walk_panel(s, 56, paths, ORANGE, "no vertex twice", "3 steps")
+    walk_panel(s, 250, trail, BLUE, "no edge twice", "8 steps")
+    walk_panel(s, 444, directed, INK, "no directed edge twice", "12 steps")
+    s.text(20, 262, "Numbers give the order. A small loop is a stay. Dotted lines are the square itself.", 12, INK, "start")
+    save(s, "figures/memories/walks.svg", 600, 278)
+
+
+# ----------------------------------------------------------------- on a cycle
+
+
+def check_cycles() raises:
+    """The formulas of docs/memories.md, section 3.5, on C_3 .. C_7."""
+    for n in range(3, 8):
+        var g = Adj()
+        for u in range(n):
+            g.append([(u + n - 1) % n, (u + 1) % n])
+        var memories: List[Int] = [1, TRAIL, 2]
+        for i in range(3):
+            var search = Search(n, memories[i])
+            search.visit(g, 0)
+            for u in range(n):
+                var a = min(u, n - u)
+                for d in range(3 * n + 2):
+                    var want = a <= d and d <= 3 * n - a
+                    if i == 0:
+                        want = d == u or (u > 0 and d == n - u)
+                    if i == 1:
+                        if u == 0:
+                            want = d <= 1 or (n <= d and d <= 2 * n)
+                        else:
+                            want = (a <= d and d <= 2 * a + 1) or (n - a <= d and d <= 2 * (n - a) + 1)
+                    var found = d < len(search.seen[u]) and search.seen[u][d]
+                    if found != want:
+                        raise Error("cycle formula fails at n = " + String(n))
+    print("cycle formulas hold on C_3 .. C_7")
+
+
 def main() raises:
+    check_cycles()
+    square()
+    walks()
     lengths()
     worlds()
     ladders()
