@@ -34,10 +34,10 @@ removed, so no two events conflict: this is a general event structure without co
 
 Within one graph, the links `(u, d−1) → (v, d)` are exactly the
 edges of `G_{k+1}`, pointing down. So **each graph is the Hasse diagram of its own causal
-order**, and the causal arrow is the depth direction. With `G_k` finished, the sets of nodes
-of `G_{k+1}` that can be built are those where every node but the origin has a parent in the
-set. They form the vertex search antimatroid of that rooted directed graph (Korte, Lovász
-and Schrader).
+order**, and the causal arrow is the depth direction. The sets of nodes of one graph that
+can be built, each with a parent in the set, form an antimatroid
+([`literature.md`](literature.md), "Or-causality and antimatroids"). The clock below is what
+that statement leaves open: the order between graphs.
 
 ## 2. The clock
 

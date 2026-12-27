@@ -85,7 +85,7 @@ settled** here (section 5).
 
 | Class of G | Computing U(G, r) | Why |
 | --- | --- | --- |
-| tree | linear time, D(v) = {dist(r, v)} | one path to each vertex ([Theorem A](plan.md)) |
+| tree | linear time, D(v) = {dist(r, v)} | one path to each vertex ([Theorem A](variants.md)) |
 | treewidth ≤ w | polynomial for fixed w | exact-length path through a tree decomposition: states record how the path pieces connect and the length so far, w^O(w) · n² states per bag (the usual Hamiltonian-path dynamic programme with a counter) |
 | anything | NP-hard (Theorem 1) | |
 

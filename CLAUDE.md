@@ -16,7 +16,7 @@ Read only what the task needs.
 | Task | Read |
 | --- | --- |
 | what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
-| choosing what to do next | [plan](research/docs/plan.md), section 5 |
+| choosing what to do next | [plan](research/docs/plan.md), sections 2 and 5 |
 | terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
 | growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [growth-constant](research/docs/growth-constant.md) (how it depends on the history), [ingredients](research/docs/ingredients.md), [cuts](research/docs/cuts.md) |
 | longest paths, the size of G7 | [path-lengths](research/docs/path-lengths.md) |

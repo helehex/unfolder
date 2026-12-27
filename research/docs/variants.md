@@ -83,6 +83,53 @@ Depth words (the depth of a node and of each of its ancestors) for the two tame 
 
 How far each source was read, and what was not searched: [`literature.md`](literature.md).
 
+## Proofs
+
+```mermaid
+flowchart LR
+  A["rooted, arrows kept<br/>2^(k-1)"] -->|"more starting points"| B["rootless, arrows kept<br/>Catalan"]
+  A -->|"forget arrows"| C["rooted, arrows forgotten<br/>current rule, doubly exponential"]
+  B -->|"forget arrows"| D["rootless, arrows forgotten<br/>doubly exponential"]
+  C -->|"more starting points"| D
+```
+
+Every arrow is an inclusion, step by step. **Monotonicity (proved):** if every arrow of G is
+an arrow of H and every starting vertex of G is one of H, then U(G) is inside U(H), because
+every path of G is a path of H. So along 0^ω the current rule satisfies 2^(k−1) ≤ |G_k|. The bound
+holds in every history for a second reason: from any root, (v, dist) and (v, dist+1) are both
+nodes, so each step at least doubles the size.
+
+**Theorem A (rooted, arrows kept; proved).** If the next root is the origin each time, every
+G_k is a binomial tree.
+Proof. Suppose every directed path from the root to v has the same length δ(v). Then
+D(v) = {δ(v)}, so U(G) is a copy of G with one new leaf (the stay) under each vertex. This
+graph again has the property. Start from one vertex. ∎
+Depth words are 0 = d₁, d₂, …, d_k with d_{i+1} ∈ {d_i, d_i + 1}.
+
+**Theorem B (rootless, arrows kept; proved).** |G_k| is the k-th Catalan number.
+Proof. Let h(v) be the length of the longest directed path ending at v. Suffixes of paths
+are paths, so D(v) = {0, …, h(v)}. Over v, U(G) has the nodes (v,0), …, (v, h(v)+1), and
+h(v,d) = d. So a node of height h has children of heights 0, 1, …, h+1. This is the
+[generating tree of the Catalan numbers](https://fpsac-archive.github.io/FPSAC94/ARTICLES/51West.pdf). ∎
+Depth words are 0 = d₁ and 0 ≤ d_{i+1} ≤ d_i + 1. Edge counts 0, 1, 4, 14, 48, 165
+match OEIS A002057 as far as computed (checked to G9, not proved).
+
+**Theorem C (rootless, arrows forgotten; proved).** Let G have a path of length L. Then U(G)
+has a path of length at least (L+1)(⌊L/2⌋+1) ≥ L²/2.
+Proof. Write the path v₀ … v_L. Vertex v_i ends paths of every length up to max(i, L−i),
+which is at least ⌊L/2⌋. So U(G) contains all the edges in the strip below, and the strip
+holds a snake. ∎
+
+![The snake that proves Theorem C](../figures/plan/snake.svg)
+
+**Corollary.** G₃ has a path of length 4, so by induction L_k ≥ 2^(2^(k−3)+1) for k ≥ 3,
+and |G_k| > L_k. In the other direction |G_{k+1}| ≤ |G_k| (|G_k| + 1). So log log |G_k|
+grows linearly in k: doubly exponential growth.
+
+**What it means.** With arrows kept, D(v) is found by a linear-time sweep and the words
+follow a fixed succession rule. With arrows forgotten, paths may go back in depth, D(v)
+becomes a longest-path problem, and no such rule is known.
+
 ## Earlier work in `legacy/`
 
 Read on 2026-12-26. The code is outdated and was not run.
