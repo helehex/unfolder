@@ -279,7 +279,7 @@ def state(mut s: Scene, g: Step, of: Step, root: Int, left: Float64, top: Float6
     var law = law_of(graph, root, 0.0)
     var p = Panel(g, left, top, 140, 72, 13)
     draw(s, g, p, 13, True, List[Int]())
-    s.circle(p.x[root], p.y[root], 16, ORANGE, 3)
+    s.circle(p.x[root], p.y[root], 13, ORANGE, 3.5)
     var next = unfolded(g, root)
     for x in range(next.size()):
         var i = next.depth[x] * law.n + next.column[x]

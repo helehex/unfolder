@@ -8,21 +8,57 @@ root to u. Then the edges of the next graph are
 > **ud — w(d+1), for every d ∈ D(u), where w is u or a neighbour of u.**
 
 In words: join ud to w(d+1) whenever a path of length d reaches u, and w is u or a neighbour
-of u. That line is the whole rule. The nodes are the ends of the edges, and a node is named by a
-list of depths, `ud` = the list of u followed by the depth d, such as [0, 1, 0]. Where every
-depth is below 10 it is written as a word, `010`. Edges have no direction in this rule.
-Drawings show **birth arrows** (the first letter that differs increases), which record how an
-edge was born; walks ignore them.
+of u. That line is the whole rule. The nodes are the ends of the edges, and `ud` is the node over u
+at depth d. Edges have no direction in this rule. Drawings show **birth arrows** (the first
+entry that differs increases), which record how an edge was born; walks ignore them.
 
 ![One step, from G3 to G4](../figures/notation/one-line.svg)
-
-All histories at once, with nodes named by lists of times, are the
-[total unfolding](total-unfolding.md).
 
 It is the part of the time-expanded graph (G × the path 0 → 1 → 2 → …) whose edges leave u
 at a time in D(u). It is also the definition already in Lean.
 
+## Names: lists of times
+
+A node has two names, one for each way of counting.
+
+| Name | Entries | Example | Used in |
+| --- | --- | --- | --- |
+| **label** | the time at which each level of the node is reached | [2, 3, 4] | the standard name, as in the [total unfolding](total-unfolding.md) |
+| **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`'s root arguments and `--words`, figures where depth is the point |
+
+The root of G1 is [], at time 0. A walk that reaches the root r_k at time T jumps there, so
+the root of G_{k+1} is [r_k, T+1], and its node `vd` is [label of v, T+1+d].
+
+**Translation (proved).** Write `0 d₂ … d_k` for the depth word of a node of G_k. Its label is
+
+> **[c₂ + d₂, …, c_k + d_k]**, with c₂ = 1 and c_{i+1} = c_i + (depth of the root r_i in G_i) + 1.
+
+The numbers c_i depend on the history and not on the node. So **the labels of G_k are its
+depth words, all shifted by one vector**, the clock of [`causal.md`](causal.md), section 2.
+*Proof.* By induction: the root r_i has the label's last entry T = c_i + (its depth), with
+c_1 = 0 for G1, and `vd` gets the new entry T + 1 + d. ∎
+
+Everything that depends only on differences between two nodes of one graph is therefore the
+same for both names: edges, signatures, birth levels, birth arrows, and the lex and colex
+orders. A birth node's label is the entries the two ends share. No theorem changes.
+
+| History (depth of each root's last letter) | Roots by label | The walk jumps |
+| --- | --- | --- |
+| 0^ω | [], [1], [1, 2], [1, 2, 3] | every tick |
+| 01^ω | [], [2], [2, 4], [2, 4, 6] | every second tick |
+| (01)^ω | [], [2], [2, 3], [2, 3, 5] | after 2 ticks and after 1, in turn |
+
+For an anchored history the gap between two jumps is the root's letter plus 1. The names
+0^ω, 01^ω and (01)^ω stay: they say how far each walk goes before it jumps.
+
+**Checked** ([`test_total.mojo`](../mojo/test_total.mojo)): every history to G4 has labels
+that are its depth words plus one vector, and merged by label the 14 graphs are exactly the
+total unfolding to label length 3 (1, 2, 7, 39 nodes, with the same arrows).
+
 ## 1. All the definitions
+
+From here on, a word such as `010` is a depth word: the arguments are about depths, and the
+translation above gives the labels.
 
 | Symbol | Definition |
 | --- | --- |
@@ -30,7 +66,7 @@ at a time in D(u). It is also the definition already in Lean.
 | u ≃ w | w is u or a neighbour of u (a step, staying included) |
 | D(u) | { n : some self-avoiding path from r to u has n edges } |
 | U(G, r) | the edges ud — w(d+1) with u ≃ w and d ∈ D(u) |
-| history | G_{k+1} = U(G_k, r_k), from one vertex named `0`, with r_k a node of G_k |
+| history | G_{k+1} = U(G_k, r_k), from one vertex, [] (depth word `0`), with r_k a node of G_k |
 
 U means the current rule. Where the rule must be named, write **U_ur**: undirected and rooted.
 The variant that keeps directions, rooted, is then U_dr. No letter is chosen for rootless.
@@ -85,14 +121,13 @@ time, which section 7 gives.
 
 **A graph is named by its whole list of roots,** G⟨r₁, …, r_k⟩ = U(G⟨r₁, …, r_(k−1)⟩, r_k).
 
-The last root alone is not enough. A root need not extend the root before it, so its word
-does not say which roots came earlier. For example, `001` is a node of the third graph
-whether the second root was `00` or `01`, and the two fourth graphs differ:
+The last root alone is not enough, even by its label. For example, [1, 4] is a node of the
+third graph whether the second root was [1] or [2], and the two fourth graphs differ:
 
-| Roots | Where `001` sits in G3 | Nodes of G4 (checked) |
+| Roots | Where [1, 4] sits in G3 | Nodes of G4 (checked) |
 | --- | --- | --- |
-| 0, 00, 001 | a leaf | 13 |
-| 0, 01, 001 | a vertex of degree 3 | 12 |
+| [], [1], [1, 4] | a leaf | 13 |
+| [], [2], [1, 4] | a vertex of degree 3 | 12 |
 
 It is enough only when each root is the one before plus a letter (0^ω, 01^ω, (01)^ω), and
 there the word of the history already says so.

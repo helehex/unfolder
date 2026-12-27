@@ -40,7 +40,7 @@ Repeating this from a single vertex builds a new graph each step. Below, the nex
 The sizes run 1, 2, 5, 12 nodes and 0, 1, 4, 13 edges. The next step, G5, already has 59 nodes and 79 edges.
 
 - A **vertex** lives in G. A **node** lives in U(G, r) and is a pair (vertex, depth).
-- A node’s **label** is its vertex’s label followed by its depth: vertex `00` at depth 2 is `002`. Use dots if a depth reaches 10.
+- A node’s **depth word** is its vertex’s word followed by its depth: vertex `00` at depth 2 is `002`. Use dots if a depth reaches 10. This document names nodes by depth words, because its arguments are about depths. The node’s **label**, its standard name in the [total unfolding](total-unfolding.md), is a list of times; in each graph the two differ by one vector ([names](notation.md#names-lists-of-times)).
 
 ```latex
 \begin{aligned}
@@ -53,7 +53,7 @@ E\big(U(G,r)\big) &= \big\{\, \{(u,d),\,(w,d+1)\} : u\in S_d,\; w\in N[u] \,\big
 
 **Projecting U(G, r) along depth gives back G, the graph it came from. It can land on G itself, or on the copy of G inside U(G, r).**
 
-**Projecting a graph along some of its coordinates**: the map π\_J drops the coordinates in J. It sends each node to the vertex with the remaining label, and each edge to an edge or a single vertex. Here λ\_i(x) is the i-th coordinate of x’s label. Depth is the last coordinate, and π projects U(G, r) along it, giving G. A **section** ι goes back, with π ∘ ι = identity: it sends each vertex of G to its copy node. So P = ι ∘ π also projects along depth, but onto the copy of G: it moves (v,d) to (v, dist(r,v)), and P ∘ P = P. The section keeps edges because every graph in a history is two-colourable, so neighbours sit at distances from r that differ by exactly 1.
+**Projecting a graph along some of its coordinates**: the map π\_J drops the coordinates in J. It sends each node to the vertex with the remaining word, and each edge to an edge or a single vertex. Here λ\_i(x) is the i-th coordinate of x’s word. Depth is the last coordinate, and π projects U(G, r) along it, giving G. A **section** ι goes back, with π ∘ ι = identity: it sends each vertex of G to its copy node. So P = ι ∘ π also projects along depth, but onto the copy of G: it moves (v,d) to (v, dist(r,v)), and P ∘ P = P. The section keeps edges because every graph in a history is two-colourable, so neighbours sit at distances from r that differ by exactly 1.
 
 ```latex
 \begin{aligned}
@@ -126,9 +126,9 @@ The **birth level** is where the signature first becomes non-zero. For example, 
 
 **Birth node (proved, for every history):** the longest common prefix x of an edge's two endpoints is the vertex that first made the edge, by staying. If the birth level is j, then x has j−1 digits, so it is a node of G\_{j−1}, and the edge was born in Gj. In the example, `0022 – 0111` shares only `0`, and it descends from `00 – 01`, born when `0` stayed.
 
-Proof, by induction along the history. An edge of U(G, r) is (u,d) – (w,d+1) with w in N[u]. If w = u, it is new, and its labels `ud` and `u(d+1)` share exactly u. If w ≠ u, it lifts the edge u – w of G, and `ud` and `w(d+1)` share exactly what u and w share. So lifting never changes the prefix.
+Proof, by induction along the history. An edge of U(G, r) is (u,d) – (w,d+1) with w in N[u]. If w = u, it is new, and its words `ud` and `u(d+1)` share exactly u. If w ≠ u, it lifts the edge u – w of G, and `ud` and `w(d+1)` share exactly what u and w share. So lifting never changes the prefix.
 
-Cutting both endpoints to j digits gives the birth edge itself, (x,d) – (x,d+1), so the labels also say at which depth x stayed. In the tree of labels, where π steps to the parent, x is the lowest common ancestor of the two ends.
+Cutting both endpoints to j digits gives the birth edge itself, (x,d) – (x,d+1), so the words also say at which depth x stayed. In the tree of words, where π steps to the parent, x is the lowest common ancestor of the two ends.
 
 ```latex
 x = \operatorname{lcp}(a,b), \qquad j = |x|+1, \qquad \{a_1\ldots a_j,\; b_1\ldots b_j\} = \{xd,\; x(d{+}1)\}, \quad d=\min(a_j,b_j)
@@ -149,7 +149,7 @@ The rule was also checked by computer against births tracked step by step: every
 
 ## 6. Histories
 
-**A history is the sequence of chosen roots, a path through the space of graphs.** G1 is one vertex, and each next graph unfolds Gk about a root rk. The root is a node of Gk, so its label has k digits.
+**A history is the sequence of chosen roots, a path through the space of graphs.** G1 is one vertex, and each next graph unfolds Gk about a root rk. The root is a node of Gk, so its depth word has k digits.
 
 ```latex
 G_1 = \bullet, \qquad G_{k+1} = U(G_k, r_k), \qquad r_k \in V(G_k)
@@ -209,9 +209,9 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 \text{cause}(v,d) \;=\; v \;\wedge \bigvee_{u\,\in\, N[v]\cap S_{d-1}} (u,d-1) \qquad (d\ge 1)
 ```
 
-![Causes across G1 to G4 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level plus depth.](../figures/causes.svg)
+![Causes across G1 to G4 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level − 1 plus depth.](../figures/causes.svg)
 
-A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level + depth puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
+A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level − 1 + depth, the last entry of a node’s label, puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
 
 ## 9. The limit of 01^ω
 

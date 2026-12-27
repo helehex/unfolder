@@ -1,6 +1,6 @@
 """Checks that the notes stay navigable.
 
-Run from research/: `mojo run mojo/check_docs.mojo` (or `make check-docs`).
+Run from research/: `mojo run mojo/check_docs.mojo`.
 
 Every relative link in the Markdown files must point at something that exists,
 every note in docs/ must be linked from CLAUDE.md, every program in mojo/

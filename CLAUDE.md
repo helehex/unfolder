@@ -57,21 +57,23 @@ Every figure, including a copy sent to the author, follows this list
 - [ ] wide spacing, every edge easy to follow
 - [ ] birth arrows
 - [ ] dead nodes dashed
-- [ ] PNG copies made with `make png F=figures/x.svg OUT=/mnt/project-files/figures/x.png`
+- [ ] PNG copies made with `mojo run -I mojo mojo/export_png.mojo figures/x.svg /mnt/project-files/figures/x.png`
       (or `draw.mojo --png` for a history no note shows), never exported any other way
 
 ## Commands (run inside `research/`)
-- `make check`      docs links and index, figure backgrounds, then the Mojo tests
-- `make check-all`  adds the slower claim checks and the Lean build (about 4 minutes)
-- `make bench-compare BASE=<commit>`  time the slow paths against an earlier commit
-- `make verify`     quick re-check of the main claims (Python 3, standard library)
-- `make figures`    redraw the figures of the notes (needs LaTeX, see the Mojo README)
-- `cd lean && lake build`   check the proofs
+`mojo run tasks.mojo <task>`:
+- `check`       docs links and index, figure backgrounds, then the Mojo tests
+- `check-all`   adds the slower claim checks and the Lean build (about 4 minutes)
+- `bench-compare <commit>`  time the slow paths against an earlier commit
+- `verify`      quick re-check of the main claims (Python 3, standard library)
+- `figures`     redraw the figures of the notes (needs LaTeX, see the Mojo README)
+
+`cd lean && lake build` checks the proofs.
 
 Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install mojo`
 (tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
 leanprover/lean4 release on GitHub.
-Put it on PATH (`export PATH=/tmp/mojo/bin:$PATH`): the Makefile calls `mojo`.
+Put it on PATH (`export PATH=/tmp/mojo/bin:$PATH`): `tasks.mojo` calls `mojo`.
 Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
 Rendering a figure (also `draw.mojo --png`): `apt-get install texlive-latex-recommended
 texlive-pictures texlive-fonts-recommended poppler-utils`.
@@ -79,7 +81,7 @@ texlive-pictures texlive-fonts-recommended poppler-utils`.
 ## Keeping it tidy
 - A new result goes in `findings.md`, under the weakest link of its proof.
 - A new note goes in `research/docs/` and in the table above; a new Mojo program goes in
-  `research/mojo/README.md`. `make check-docs` fails otherwise.
+  `research/mojo/README.md`. `check_docs.mojo` fails otherwise.
 - Correct or remove a statement a result has overtaken. Do not add a second note on it.
 - `research/archive/` and `legacy/` are old material, skipped by the search tool
   (`.ignore`). Search them only by naming the folder.

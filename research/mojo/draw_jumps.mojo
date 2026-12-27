@@ -10,7 +10,7 @@ label is its signature, the change of each entry after the first.
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
 from figures.labels import Labeller
-from figures.levels import Level, jump_union, list_text, time
+from unfolding.total import Level, total_unfolding, list_text, time
 
 
 def born_back(a: List[Int], b: List[Int]) -> Bool:
@@ -140,7 +140,7 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
 
 
 def main() raises:
-    var levels = jump_union(4)
+    var levels = total_unfolding(4)
     var sizes: List[Int] = [1, 2, 7, 39]
     for k in range(4):
         print("length", k, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")

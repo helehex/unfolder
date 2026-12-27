@@ -72,8 +72,9 @@ for any history, with the lag stated.
 A walk may turn back up, but that never delays anything: the bound is on how **deep** it
 can have gone.
 
-The earlier statement, `t = level + depth` for the stationary history, is the case
-`δ_k = 0`. For other histories the clock still works once each step adds its `δ_k`.
+For the stationary history, `δ_k = 0`, this is `t = level − 1 + depth`, with the vertex of
+`G1` at tick 0. In every history `t(x)` is the last entry of the node's label in the
+[total unfolding](total-unfolding.md). For other histories the clock still works once each step adds its `δ_k`.
 
 ### Which rules have it
 

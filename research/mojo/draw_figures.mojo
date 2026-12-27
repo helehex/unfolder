@@ -193,9 +193,8 @@ def settle() raises:
             if g.depth[v] > 5:
                 continue
             var done = g.depth[v] <= k - 1
-            node(s, g, p, v, ORANGE if done else INK, 1.4, False)
-            if g.names[v] == root:
-                s.circle(p.x(g, v), p.y(g, v), p.r + 4, INK, 3)
+            var at_root = g.names[v] == root
+            node(s, g, p, v, INK if at_root or not done else ORANGE, 3.5 if at_root else 1.4, False)
         x += p.dx * f(wide) + 52
     var y = 52 + 5 * 86 + 40.0
     legend_line(s, 30, y, ORANGE, "settled: the same in every later graph")
@@ -333,7 +332,7 @@ def place(h: List[Step], k: Int, v: Int, mut xs: List[List[Float64]], mut slot: 
 
 
 def causes() raises:
-    """G1 to G4 placed by t = level + depth, which every cause precedes."""
+    """G1 to G4 placed by t = level − 1 + depth, which every cause precedes."""
     var h = history(strings("0", "00", "000"))
     var xs = List[List[Float64]]()
     for k in range(4):
@@ -352,7 +351,7 @@ def causes() raises:
 
     for t in range(7):
         s.line(62, y0 + dy * f(t), 80 + 62 * next_slot, y0 + dy * f(t), INK, 0.8, "", 0.45)
-        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t + 1), 13)
+        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t), 13)
     for k in range(1, 4):
         for v in range(h[k].size()):
             var u = h[k].column[v]
@@ -372,7 +371,7 @@ def causes() raises:
         legend_ring(s, 62 + 90 * f(k), y, colors[k], 2, "G" + String(k + 1))
     legend_line(s, 430, y, INK, "projects to")
     legend_line(s, 560, y, INK, "edge within a graph", "5 4")
-    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level + depth, not depth.", 13, INK, "start")
+    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level − 1 + depth, not depth.", 13, INK, "start")
     s.dead_key(62, y + 48)
     save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 60)
 
@@ -880,9 +879,7 @@ def one_line() raises:
             var c = k == 1 and g.is_copy_edge(e)
             edge(s, g, p, e, ORANGE if c else INK, 2.0 if c else 1.4, 10)
         for v in range(g.size()):
-            node(s, g, p, v, INK, 1.6, False)
-            if g.depth[v] == 0:
-                s.circle(p.x(g, v), p.y(g, v), p.r + 5, INK, 3)
+            node(s, g, p, v, INK, 3.5 if g.depth[v] == 0 else 1.6, False)
             var left = g.names[v] == "002" or g.names[v] == "0002" or g.names[v] == "0113"
             var tx = p.x(g, v) + (-16.0 if left else 16.0)
             var anchor = String("end") if left else String("start")

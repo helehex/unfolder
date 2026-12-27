@@ -7,8 +7,9 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 | `docs/` | notes; start with [findings](docs/findings.md) and the [plan](docs/plan.md) |
 | `mojo/` | Mojo library, checks and figure programs ([README](mojo/README.md)) |
 | `lean/` | Lean proofs ([README](lean/README.md)) |
+| `tasks.mojo` | the project's commands: `mojo run tasks.mojo check` |
 | `experiments/` | programs behind particular claims, named in the notes |
-| `src/` | small Python reference implementation; `make verify` |
+| `src/` | small Python reference implementation; `mojo run tasks.mojo verify` |
 | `search/` | C tools for path-length searches |
 | `store/` | computed path-length sets ([format](docs/storage.md)) |
 | `figures/` | generated diagrams; do not edit by hand |
@@ -27,7 +28,7 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 
 ## Loose ends
 - `findings.md` marks results "proved by hand" where Lean has not checked them. Some older
-  results in the write-up were not re-run; `make verify` covers only what `src/verify.py`
+  results in the write-up were not re-run; `mojo run tasks.mojo verify` covers only what `src/verify.py`
   asserts.
 - The write-up was exported from a [claude.ai doc](https://claude.ai/artifact/P3uRC3CbG7AkX65bAejdE9);
   the two do not sync, so edit one. A `.tex` version is wanted eventually. Deferred by the
