@@ -112,6 +112,34 @@ def time(word: List[Int]) -> Int:
     return word[len(word) - 1] if len(word) else 0
 
 
+#                   .-.  .--.  .-.
+#               .-. \  \ |  | /  / .-.
+#               \  '.\  \|  |/  /.'  /
+#            .--.'.   .:::::::.   .'.--.
+#            '.__ '. ::o:o:o:o:: .' __.'
+#             ___'-.:o:o:o:o:o:o:.-'___
+#            (___   :o:o:o@o:o:o:   ___)
+#                .-':o:o:o:o:o:o:'-.
+#             .-' .' ::o:o:o:o:: '. '-.
+#             '--' .' ':::::::' '. '--'
+#                 /  / |  | \  \
+#                '--'  |  |  '--'
+#                      '--'
+#                       ||
+#                .--.   ||
+#                '.  '. ||   .--.
+#                  '._ '||.-'  .'
+#                     '-||---''
+#                       ||
+#                       o
+#
+# One vertex, one rule. We are free to choose the axiom, not what follows
+# from it, and it still leaves open where to unfold next.
+# Space seeds time: every vertex is a place for a walk to start its clock.
+# Time grows space: the walks' steps become the vertices of the next graph.
+# Nobody drew the petals.
+
+
 def total_unfolding(depth: Int) raises -> List[Level]:
     """Labels of length 0 .. depth - 1, merged by label."""
     var levels = List[Level]()
