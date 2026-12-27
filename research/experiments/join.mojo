@@ -5,7 +5,8 @@ M_k is the set of labels of length k. Checks, for k <= 5:
   t(v) + 1 up to a top a(v, w);
 - the times over v are an interval starting at t(v) + 1.
 Then walks M_k itself from every root, for k <= 3, and iterates that step
-alone from one vertex, W_1 = point, up to W_5.
+alone from one vertex, W_1 = point, up to W_5. Also a graph, not from any
+history, where the times over one vertex do skip.
 
 Run: mojo run -I mojo experiments/join.mojo
 """
@@ -141,6 +142,28 @@ def timed(level: Level) -> Timed:
     return out^
 
 
+def hole() raises:
+    """A square with times 2, 1, 0, 1 and a vertex with time 3 on the first
+    (docs/join.md, section 4): over the first vertex, time 8 is skipped."""
+    var times: List[Int] = [2, 1, 1, 0, 3]
+    var g = Graph(5)
+    g.add_edge(0, 1)
+    g.add_edge(0, 2)
+    g.add_edge(1, 3)
+    g.add_edge(2, 3)
+    g.add_edge(0, 4)
+    var over = Dict[Int, Bool]()
+    for r in range(5):
+        var up = unfold(g, r)
+        for x in range(len(up.depth)):
+            if up.vertex[x] == 0:
+                over[times[r] + 1 + up.depth[x]] = True
+    for t in range(3, 10):
+        check((t in over) == (t != 8), "square and pendant skip time 8 only")
+    check(len(over) == 6, "no other time")
+    print("square and pendant: times 3 to 7 and 9 over one vertex")
+
+
 def report(name: String, g: Timed):
     var latest = 0
     for t in g.time:
@@ -149,6 +172,7 @@ def report(name: String, g: Timed):
 
 
 def main() raises:
+    hole()
     var levels = total_unfolding(6)
     for k in range(1, 6):
         print("k =", k)

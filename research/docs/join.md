@@ -24,12 +24,13 @@ from the root x_i. Its value t(x_i) + (m − i) is t(x_m) = t(v) at i = m, has t
 t(v) throughout, and from one i to the next changes by 0 or 2. So it takes **every** value
 t(v), t(v) + 2, …, t(r) + m. An arrow leaves (v, d) for every neighbour of v and v itself. ∎
 
-So Φ(G) is an unfolding of G in which the set D(v) of path lengths is replaced by
-{t(v), t(v) + 2, …, a(v) − 1}. **One number for each vertex describes it.**
+So Φ(G) is an unfolding of G in which the set D(v) of path lengths is replaced by the set of
+values t(r) + length over all roots, and that set is {t(v), t(v) + 2, …, a(v) − 1}.
+**One number for each vertex describes it.**
 
 ## 2. The join of the histories
 
-The labels of length k + 1 are the union of Φ(G) over the graphs G = G_k of all histories.
+The labels of length k are the union of Φ(G) over the graphs G = G_k of all histories.
 Sets of times with the same start and step have the largest of them as union. So in the merge
 the arrows from v to w, for labels v, w of length k with w equal or next to v, are at the
 times t(v) + 1, t(v) + 3, …, a(v, w), with a(v, w) the largest a_G(v) over the G that hold
@@ -51,9 +52,10 @@ This is why the join fills only about half of the edges its columns allow
 ## 3. A gap that one root has and all roots do not
 
 [Gap-freeness is false](gap-free.md) for one root. In G6 of 0^ω there are joined nodes b, t
-with paths from b to t of 1 and 7 steps and none of 3 or 5 (Lean, `native_decide`). So a
-walk from b never ends on t at times 32 or 34. Walks that start further along the 7-step path
-do.
+with paths from b to t of 1 and 7 steps and none of 3 or 5 (Lean, `native_decide`). So in
+U(G6, b) no arrow leaves t at time 32 or 34. (A lasso from b can still end on t at time 32, so
+the node is there, but it is dead.) Paths that start further along the 7-step path reach t at
+those times and go on.
 
 ![The nodes of one path of G6, and the time each reaches t when started there](../figures/join/every-other-time.svg)
 
@@ -64,7 +66,9 @@ of arrows ends.
 **The top is still a longest-path problem** (by hand). For an arbitrary G with times, finding
 a(v) is NP-hard: give a bipartite graph the times 0 and 1 by its two colours, chosen so that
 the start of a path through every vertex ending at v would have time 1. Then a(v) = n + 1,
-with n nodes, exactly when such a path exists. Nothing is known for graphs of histories.
+with n nodes, exactly when such a path exists, and deciding that is NP-complete
+([Itai, Papadimitriou and Szwarcfiter 1982](https://doi.org/10.1137/0211056)). So two times, 0
+and 1, are already enough. Nothing is known for graphs of histories.
 
 ## 4. Nodes
 
@@ -72,12 +76,15 @@ A label [v, s] is in the merge when s = t(v) + 1 (v was the root) or an arrow en
 The stay arrows give t(v) + 2, t(v) + 4, …, and arrows from the neighbours give the other
 parity from t(v) + 1. So each parity has no holes (by hand), and the times over v can only
 skip above the lower of the two ends. **No time is skipped up to label length 5** (checked).
-Whether this holds for every length is open.
+Whether this holds for every length is open. It is not true of every graph: take a square with
+times 2, 1, 0, 1 round it and hang a vertex with time 3 on the vertex with time 2. The nodes
+over that vertex are at times 3 to 7 and 9, not 8 (checked). So a proof has to use something
+about histories.
 
 ## 5. Walking the join again
 
 Φ keeps every path of G, so Φ(merge) contains the next merge. It is strictly larger from the
-second step on (checked):
+second step on, as far as computed (k = 2 and 3):
 
 | walk | the merge at length 1 | at 2 | at 3 |
 | --- | --- | --- | --- |
@@ -98,12 +105,18 @@ is inside Φ of anything larger).
 in a step, and |W_(k+1)| ≥ 2 |W_k|, so the latest time of W_(k+1) is at most 3 |W_k|. Each
 vertex has at most that many copies, so |W_(k+1)| ≤ 3 |W_k|².
 
+**The limit c_W = lim log₂|W_k| / 2^k exists.** The bound reads 3 |W_(k+1)| ≤ (3 |W_k|)², so
+log₂(3 |W_k|) / 2^k never increases and is never negative (by hand). Since W_k contains G_k,
+c_W is at least the constant of every history, so c_W ≥ 0.1219
+([`growth-constant.md`](growth-constant.md)). From above, |W_6| ≤ 1051 · (33 + 1051 + 1), which
+gives c_W < 0.340.
+
 ## Open
 
 - Are the times over every node of the merge without holes at all lengths?
 - Is a(v) computable without searching paths, on graphs of histories or of W? This is the
   [shortcut question](shortcut.md) with one number in place of a set.
-- What is lim log₂|W_k| / 2^k, and does the limit exist?
+- What is c_W? Is it larger than the constant of every history, all of which are below 0.1614?
 
 ## Reproduce
 
