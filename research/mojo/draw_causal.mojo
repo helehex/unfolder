@@ -131,7 +131,7 @@ def diagonal() raises:
     # G4, node by node.
     var g = hist[3].copy()
     var h = heights(g)
-    var dx = 132.0
+    var dx = 150.0
     var dy = 104.0
     var x = List[Float64]()
     var y = List[Float64]()
@@ -143,11 +143,11 @@ def diagonal() raises:
                 same += 1
                 if u < v:
                     before += 1
-        x.append(76 + dx * f(h[v]) + 34 * (f(before) - f(same - 1) / 2))
+        x.append(80 + dx * f(h[v]) + 40 * (f(before) - f(same - 1) / 2))
         y.append(96 + dy * f(g.depth[v]) + 0.0)
     s.text(16, 24, "G4: birth arrows go right, depth goes down", 13, INK, "start")
     for k in range(4):
-        s.text(76 + dx * f(k), 56, "h = " + String(k), 12)
+        s.text(80 + dx * f(k), 56, "h = " + String(k), 12)
         s.text(14, 100 + dy * f(k), "d = " + String(k), 12, INK, "start")
     for e in range(len(g.tail)):
         var a = g.tail[e]
@@ -160,7 +160,7 @@ def diagonal() raises:
     # G5, folded onto the lattice.
     var big = hist[4].copy()
     var bh = heights(big)
-    var x0 = 596.0
+    var x0 = 660.0
     var ux = 74.0
     var uy = 52.0
     s.text(x0 - 40, 24, "G5 folded: the number of nodes at each (h, d)", 13, INK, "start")
@@ -197,7 +197,7 @@ def diagonal() raises:
     s.line(230, bottom - 4, 254, bottom - 4, PURPLE, 1.6)
     s.text(260, bottom, "birth arrow goes shallower", 13, INK, "start")
     s.dead_key(456, bottom)
-    save(s, "figures/causal/diagonal.svg", 930, Int(bottom) + 16)
+    save(s, "figures/causal/diagonal.svg", 994, Int(bottom) + 16)
 
 
 def twins() raises:

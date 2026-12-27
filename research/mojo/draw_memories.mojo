@@ -57,9 +57,9 @@ def panel(mut s: Scene, memory: Int, x0: Float64, title: String, note: String) r
 def worlds() raises:
     var s = Scene()
     s.text(20, 22, "G3 under three memories", 16, INK, "start", True)
-    panel(s, 1, 62, "no vertex twice", "5 nodes, 4 edges")
-    panel(s, TRAIL, 214, "no edge twice", "16 nodes, 21 edges")
-    panel(s, 2, 430, "no directed edge twice", "23 nodes, 42 edges")
+    panel(s, 1, 62, "repeated vertex", "5 nodes, 4 edges")
+    panel(s, TRAIL, 214, "repeated edge", "16 nodes, 21 edges")
+    panel(s, 2, 430, "repeated directed edge", "23 nodes, 42 edges")
     for d in range(9):
         s.text(26, 126 + 46.0 * f(d), String(d), 12)
     s.text(20, 98, "depth", 12, INK, "start")
@@ -178,7 +178,7 @@ def lengths() raises:
         s.label(at_x[u], at_y[u], "r" if u == 0 else String(u), 10)
 
     var memories: List[Int] = [1, TRAIL, 2]
-    var names: List[String] = ["no vertex twice", "no edge twice", "no directed edge twice"]
+    var names: List[String] = ["repeated vertex", "repeated edge", "repeated directed edge"]
     var colors: List[String] = [ORANGE, BLUE, INK]
     for i in range(3):
         var y = 56.0 + 24.0 * f(i)
@@ -233,7 +233,7 @@ def square() raises:
 
     var s = Scene()
     s.text(20, 22, "One graph, a colour for each rule", 16, INK, "start", True)
-    var names: List[String] = ["no vertex twice", "no edge twice", "no directed edge twice"]
+    var names: List[String] = ["repeated vertex", "repeated edge", "repeated directed edge"]
     for i in range(3):
         var y = 46.0 + 20.0 * f(i)
         s.line(24, y - 4, 52, y - 4, colors[i], 1.8)
@@ -339,13 +339,13 @@ def walk_panel(mut s: Scene, x0: Float64, walk: List[Int], color: String, title:
 
 def walks() raises:
     var s = Scene()
-    s.text(20, 22, "A longest walk from r under each rule", 16, INK, "start", True)
+    s.text(20, 22, "A longest walk from r before its repeat, under each rule", 16, INK, "start", True)
     var paths: List[Int] = [0, 1, 2, 3]
     var trail: List[Int] = [0, 0, 1, 1, 2, 2, 3, 3, 0]
     var directed: List[Int] = [0, 0, 1, 1, 2, 2, 3, 3, 0, 3, 2, 1, 0]
-    walk_panel(s, 56, paths, ORANGE, "no vertex twice", "3 steps")
-    walk_panel(s, 250, trail, BLUE, "no edge twice", "8 steps")
-    walk_panel(s, 444, directed, INK, "no directed edge twice", "12 steps")
+    walk_panel(s, 56, paths, ORANGE, "repeated vertex", "3 steps")
+    walk_panel(s, 250, trail, BLUE, "repeated edge", "8 steps")
+    walk_panel(s, 444, directed, INK, "repeated directed edge", "12 steps")
     s.text(20, 262, "Numbers give the order. A small loop is a stay. Dotted lines are the square itself.", 12, INK, "start")
     save(s, "figures/memories/walks.svg", 600, 278)
 

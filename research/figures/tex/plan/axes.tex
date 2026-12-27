@@ -37,16 +37,16 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (229.0,101.0) {walks never stop};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (229.0,118.0) {no memory};
 \draw[accent2,line width=2.0bp] (215.0,233.0) circle[radius=4.0bp];
-\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (229.0,237.0) {no directed edge twice};
+\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (229.0,237.0) {repeated directed edge};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (229.0,254.0) {c is about 0.973 (origin history)};
 \draw[ink,line width=2.0bp] (565.0,176.0) circle[radius=4.0bp];
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,180.0) {no edge twice};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,180.0) {repeated edge};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (579.0,197.0) {trails};
 \draw[accent1,line width=2.0bp] (565.0,233.0) circle[radius=4.0bp];
-\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,237.0) {no vertex twice};
+\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,237.0) {repeated vertex};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (579.0,254.0) {the current rule, c below 0.15};
 \draw[ink,line width=2.0bp] (565.0,290.0) circle[radius=4.0bp];
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,294.0) {no 3 vertices in a row twice};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (579.0,294.0) {repeated run of 3 vertices};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (579.0,311.0) {and any longer window};
 \draw[accent3,line width=2.0bp] (215.0,371.0) circle[radius=4.0bp];
 \node[anchor=base west,inner sep=0pt,text=accent3,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (229.0,375.0) {one memory for all walks};
@@ -59,6 +59,6 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (229.0,482.0) {trees of (3\textasciicircum{}(k-1)+1)/2 nodes};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (715.0,432.0) {empty};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (715.0,450.0) {is slow but opaque possible?};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,545.0) {c = lim log2 |G\_k| / 2\textasciicircum{}k. Blue and orange differ only in what a walk may not repeat.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,545.0) {c = lim log2 $|$G\_k$|$ / 2\textasciicircum{}k. Blue and orange differ only in what counts as the repeat.};
 \end{tikzpicture}
 \end{document}

@@ -175,9 +175,7 @@ The first digit is always 0, the single starting vertex.
 
 ![All root choices up to G4. Colour links a root on G3 to the graph it produces.](../figures/space.svg)
 
-One step further there are 39 distinct G5. Each row below starts from one of the four G4 above, matched by arrow colour, and purple nodes are merges.
-
-![All 39 distinct G5, one row per G4: rows of 10, 9, 9 and 11 graphs. Merge nodes are purple.](../figures/gallery.svg)
+One step further there are 39 distinct G5: 10, 9, 9 and 11 new ones from the four G4 above.
 
 ## 7. Copies, replays, diamonds
 
@@ -195,7 +193,7 @@ One step further there are 39 distinct G5. Each row below starts from one of the
 
 A replay is not guaranteed. Of the 39 distinct histories that produce G5, 29 have one and 10 do not.
 
-![History 0, 00, 002: copy in orange, replay in blue, merge ringed](../figures/seq_002.svg)
+![History 0, 00, 002: copy in orange, replay in blue, merge in purple](../figures/seq_002.svg)
 
 **Diamond rule (proved):** let a path end at w after m steps, with two unvisited neighbours u1 and u2. The unfolding then contains the 4-cycle `(w,m) – (u1,m+1) – (w,m+2) – (u2,m+1)`. A branch unfolds into a diamond.
 
@@ -265,9 +263,7 @@ also has the terms to depth 16 and a conjectured closed form.
 
 - The node x in Gk at depth d gives the node xd in Gk+1. Its name is the list of depths taken so far.
 - π deletes the last letter. ι repeats it. So π ∘ ι = identity.
-- The last letter e of a node is its distance from the origin (proved).
-
-![Nodes of G1 to G3 named by depth words (Depth words for G1 to G3 of the always-0 history)](../figures/words.svg)
+- The last letter e of a node is its distance from the origin (proved). The [picture of G1 to G4](#2-unfolding) shows these words.
 
 ### One step as one equation
 

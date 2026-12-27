@@ -92,7 +92,7 @@ def bowtie() raises:
     for v in range(7):
         s.circle(gx[v], gy[v], NODE, INK, 1.4)
         s.label(gx[v], gy[v], String(v))
-    s.circle(gx[0], gy[0], NODE + 4, ORANGE, 2.4)
+    s.circle(gx[0], gy[0], NODE, ORANGE, 3.5)
     s.text(110, 108, "G: two squares, root 0", 13)
     s.text(110, 254, "gap-free from the root", 12)
 
@@ -119,8 +119,8 @@ def bowtie() raises:
                 s.edge(x(a), y(a), x(b), y(b), 6, color, width, 0, "", opacity)
     for i in range(u.graph.size()):
         s.circle(x(i), y(i), 6, INK, 1.2)
-    s.circle(x(target), y(target), 10, ORANGE, 2.4)
-    s.circle(x(node_of(u, 0, 0)), y(node_of(u, 0, 0)), 10, ORANGE, 2.4)
+    s.circle(x(target), y(target), 6, ORANGE, 3.5)
+    s.circle(x(node_of(u, 0, 0)), y(node_of(u, 0, 0)), 6, ORANGE, 3.5)
 
     for v in range(7):
         s.text(300 + 70 * f(column[v]), 28, String(v), 13)

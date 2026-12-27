@@ -252,7 +252,7 @@ def main() raises:
     var c = Scene()
     c.text(20, 22, "Which walks count? Three readings, from a point", 16, INK, "start", True)
     var titles: List[String] = [
-        "A. paths above, one step down (what I did)",
+        "A. paths above, one step down (the rule used here)",
         "B. also lassos above: stays and returns, which end the walk",
         "C. also a stay below before going up",
     ]

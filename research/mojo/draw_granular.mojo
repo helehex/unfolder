@@ -79,7 +79,7 @@ def main() raises:
 
     var s = Scene()
     s.text(20, 22, "The higher-order rule, two steps from a point", 16, INK, "start", True)
-    s.text(20, 48, "one step: your two walks", 12, INK, "start")
+    s.text(20, 48, "one step: two walks", 12, INK, "start")
     panel(s, two, first, 60, 74, 70, 42)
     s.text(20, 270, "two steps: the same rule on that graph (40 nodes)", 12, INK, "start")
     panel(s, three, second, 40, 300, 46, 56)

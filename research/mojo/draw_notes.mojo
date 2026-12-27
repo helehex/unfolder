@@ -314,7 +314,7 @@ def domino() raises:
     for v in range(6):
         s.circle(gx[v], gy[v], NODE, INK, 1.4)
         s.label(gx[v], gy[v], String(v))
-    s.circle(gx[1], gy[1], 15, ORANGE, 3)
+    s.circle(gx[1], gy[1], NODE, ORANGE, 3.5)
     s.text(108, 182, "G: the domino, root 1")
     s.text(108, 337, "gap-free from every root")
     s.edge(225, 257, 248, 257, 0, INK, 1.4, 8)
@@ -337,7 +337,7 @@ def domino() raises:
     s.edge(x(from_s), y(from_s), x(to_t), y(to_t), 9, ORANGE, 3, 0)
     s.circle(x(from_s), y(from_s), 9, ORANGE, 2.4, "", not u.alive[from_s])
     s.circle(x(to_t), y(to_t), 9, ORANGE, 2.4, "", not u.alive[to_t])
-    s.circle(x(0), y(0), 13, ORANGE, 2)
+    s.circle(x(0), y(0), 9, ORANGE, 3.5)
     s.text(x(from_s) - 11, y(from_s) - 16, "s", 16, ORANGE, "middle", True)
     s.text(x(to_t) - 19, y(to_t) + 4, "t", 16, ORANGE, "middle", True)
     s.text(408, 477, "U(G, 1): from s to t, one step (orange) or five (blue), never three", 14)

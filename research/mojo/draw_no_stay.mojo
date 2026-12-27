@@ -143,7 +143,7 @@ def draw(mut s: Scene, n: Named, p: Panel, orange: List[Int], blue: List[Int], r
         var dead = not n.alive[i]
         s.circle(p.x[i], p.y[i], DOT, PURPLE if dead else INK, 1.3, "", dead)
     if root >= 0:
-        s.circle(p.x[root], p.y[root], DOT + 4, ORANGE, 2.2)
+        s.circle(p.x[root], p.y[root], DOT, ORANGE, 3.5)
 
 
 def rows(mut s: Scene, x: Float64, p: Panel, n: Named):
@@ -327,11 +327,11 @@ def gap() raises:
     title(s, b, a.right + 90, "U'(H, r) = G'5")
     draw(s, h, a, nothing(), nothing(), r, no_flags())
     draw(s, u, b, best[4], best[8], origin, no_flags())
-    s.circle(b.x[target], b.y[target], DOT + 4, GREEN, 2.4)
+    s.circle(b.x[target], b.y[target], DOT, GREEN, 3.5, "", not u.alive[target])
     rows(s, 28, b, u)
     var below = b.bottom + 36
     var wide = b.right + 40
-    s.text(wide / 2, below, "From the origin to the green ring: 4 steps (orange), 8 steps (blue), never 6.", 13)
+    s.text(wide / 2, below, "From the origin to the green node: 4 steps (orange), 8 steps (blue), never 6.", 13)
     s.text(wide / 2, below + 20, "Removing the root of H splits it.", 13)
     s.dead_key(wide / 2 - 90, below + 44)
     save(s, "figures/no-stay/gap.svg", Int(wide), Int(below) + 58)
