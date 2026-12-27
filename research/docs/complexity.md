@@ -1,37 +1,38 @@
-# What should "complexity" mean here?
+# Complex behaviour, property by property
 
-2026-12-27. Max's question is how complexity emerges from a single vertex, so this note
-says what could count and tests the candidates.
+2026-12-27. Max's question is how complexity emerges from a single vertex.
+[Complexity](https://en.wikipedia.org/wiki/Complexity) is used here as the general term, with
+no single rigorous definition (Max). A claim about something specific, such as computational
+depth, universality or information, names that property and defines it. This note tests
+which properties the unfolded graphs have, and what each one can tell apart.
 
-**Proposed (Max's to decide): computational depth.** For a time bound p, the depth of x is
-depth_p(x) = K^p(x) − K(x): the bits a program must add to build x within time p
+## 1. Properties and what they separate
+
+It helps to know whether a property is **low on what is regular and low on noise**, so each is
+read against two controls: a tame structure and a random graph.
+
+| Property | What it tells apart | How known |
+| --- | --- | --- |
+| size | not tame from ours: iterated clique graphs of octahedra grow as fast and are regular ([`literature.md`](literature.md)) | Lean |
+| no context-free graph grammar | holds, but a plain grid also has unbounded treewidth | proved |
+| description length: Kolmogorov, sophistication, effective complexity | not tame from ours: all bounded by O(log k) | proved, section 2 |
+| Bennett depth of the infinite object | nothing here: a computable sequence is never deep ([Juedes, Lathrop, Lutz](https://arxiv.org/pdf/cs/0701123), as quoted there) | published |
+| computational depth | low on tame and random; current rule open | proved, section 2 |
+| local limit: a random node's neighbourhood | does not see what is hard to predict | proved under a hypothesis, section 3 |
+| orbits over nodes | little: a binomial tree already keeps half | checked to G6 |
+| entropy of a uniform walk | blind to the size of the space | checked, section 4 |
+| computational universality: some history computes | not yet defined | open |
+
+## 2. Computational depth: what it costs to unfold
+
+For a time bound p, the depth of x is depth_p(x) = K^p(x) − K(x): the bits a program must add
+to build x within time p
 ([Antunes, Fortnow, van Melkebeek, Vinodchandran](https://pages.cs.wisc.edu/~dieter/Research/depth.html),
 definition as in [this paper](https://ir.cwi.nl/pub/14820/14820B.pdf); it is
 [Bennett's logical depth](https://en.wikipedia.org/wiki/Logical_depth) counted in bits). Take
 p polynomial in the size of the graph. A family with short descriptions is **deep** when they
-cannot be built from them that fast. It is low on the tame rules and low on random graphs
+cannot be built from them that fast. Depth is low on the tame rules and low on random graphs
 (proved). Whether the current rule is deep is open, and proving that it is would prove P ≠ NP.
-
-## 1. Candidate measures
-
-A good measure should be **low on what is regular and low on noise**, and high in between
-(the aim of [effective complexity](https://en.wikipedia.org/wiki/Effective_complexity),
-sophistication and [statistical complexity](https://en.wikipedia.org/wiki/Epsilon_machine)).
-So every measure needs two controls: a tame structure and a random graph.
-
-| Candidate | Verdict | How known |
-| --- | --- | --- |
-| size | fails: iterated clique graphs of octahedra grow as fast and are regular ([`literature.md`](literature.md)) | Lean |
-| grammar | fails: no context-free graph grammar, but a plain grid also has unbounded treewidth | proved |
-| description length: Kolmogorov, sophistication, effective complexity | fails: bounded by O(log k) for tame and current rules alike | proved, section 2 |
-| Bennett depth of the infinite object | fails: a computable sequence is never deep ([Juedes, Lathrop, Lutz](https://arxiv.org/pdf/cs/0701123), as quoted there) | published |
-| **computational depth** | low on tame and random; current rule open | proved, section 2 |
-| local structure: a random node's neighbourhood | fails: it does not see what is hard to predict | proved under a hypothesis, section 3 |
-| symmetry: orbits over nodes | weak: a binomial tree already keeps half | checked to G6 |
-| entropy of a uniform walk | fails: blind to the size of the space | checked, section 4 |
-| some history computes | not yet defined | open |
-
-## 2. Depth: what it costs to unfold
 
 **Why description length cannot work.** Along a history given by a rule, G_k is printed by
 the program "apply U k times". It has O(log k) bits, where |G_k| is about 2^(c 2^k). The
@@ -53,8 +54,8 @@ within O(log) bits, so its depth is small. This holds graph by graph.
 
 **What depth does not do.** It cannot tell structure from computable imitations of noise. By
 the time hierarchy there are families, such as the truth tables of a language outside E,
-that are deep only because they are expensive. So depth is necessary for what we mean, not
-sufficient. This is a property of Bennett's idea, not something a better time bound removes.
+that are deep only because they are expensive. So a deep family need not have any structure
+of interest. This is a property of Bennett's idea, not something a better time bound removes.
 
 Note that the repeated directed edge rule is shallow although
 its graphs are far **larger** than ours (c ≈ 0.97 against c < 0.15): depth is not growth.
@@ -148,7 +149,7 @@ radius R about u, by T. The ball about its leaf is read from radius R−1. So th
 the image of the law at k under a fair coin and T, up to o(1). Going back J levels, the result
 ignores the starting ball once R of the J coins said "leaf". ∎
 
-**Why this fails as a measure.** T makes no mention of which walks exist. All that is hard,
+**What this limit misses.** T makes no mention of which walks exist. All that is hard,
 the ends of D(u) and any gaps, sits in a vanishing share of the lengths. A typical place in
 the current rule is made of fair coin tosses: any rule with full, two-coloured length sets
 and dead stay leaves has the same limit.

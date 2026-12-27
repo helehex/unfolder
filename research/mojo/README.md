@@ -21,6 +21,12 @@ Tested with Mojo 1.3.0.
 | `check_paths.mojo` | saved witness paths are self-avoiding paths of the unfolding |
 | `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
 | `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
+| `check_core_obstruction.mojo` | a largest independent set in the core of G5, G6 bounds the longest path; it is whole columns of G5 ([`../docs/window.md`](../docs/window.md)) |
+| `unfolding/hall.mojo` | independent sets with few neighbours (Hall violator of the double cover), and a direct check of a set |
+| `check_lift.mojo` | lifting an independent set of G_k to G_(k+1), and the bound on the longest path ([`../docs/window.md`](../docs/window.md)) |
+| `draw_core.mojo` | the figure of the independent set by depth, in the same note |
+| `check_dead.mojo` | the bound on the longest path from the dead nodes, and the best any independent set gives ([`../docs/window.md`](../docs/window.md)) |
+| `check_leaf_bound.mojo` | the leaves of G7 bound its longest path, and c ([`../docs/growth-constant.md`](../docs/growth-constant.md)) |
 | `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
 | `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
@@ -55,8 +61,10 @@ Tested with Mojo 1.3.0.
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
 | `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
+| `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/edge-rule.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
+| `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
