@@ -3,16 +3,17 @@
 ## Terms
 | Term | Meaning |
 | --- | --- |
-| vertex / node | element of G / element of U(G, r), a pair (vertex, depth) |
+| vertex / node | element of G / element of U(G, r), a pair (vertex, depth); named by its label |
 | walk | from r, each step to a neighbour or stay |
 | path, lasso | walk with no repeat; walk ending at its first repeat (staying counts) |
 | incomplete, complete | general terms for walks under any stopping rule |
 | origin | the node (r, 0) |
 | delay | depth minus dist(r, vertex) |
-| alive / dead | a path ends there / only lassos do |
+| alive / dead | a path ends there / only lassos do. A node of one graph: in the total unfolding a walk jumps instead of ending |
 | stay, echo | dead via a loop of length 1 / longer loops only |
 | merge | node with two or more neighbours one depth earlier |
 | copy, replay | the two reappearances of the old graph |
+| signature | the change of each entry along a step: zeros, then `+` or `−` ([`total-unfolding.md`](total-unfolding.md)) |
 | label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history | sequence of root choices; anchored if each root is the old root plus one letter |
@@ -61,8 +62,9 @@ Letters that used to have two meanings, settled 2026-12-27:
 Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
-A figure belongs to a note, has a source (its program and TikZ), and shows just enough for
-the one idea it is there to explain. Name nodes by whatever makes that idea clearest.
+Draw a figure to go with any piece of reasoning, but add it to the repo only when it helps
+explain an idea it is connected to. A figure in the repo belongs to a note, has a source (its
+program and TikZ), and shows just enough for that one idea. Name nodes by whatever makes that idea clearest.
 
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. A thicker outline on the node marks the next root; no second
@@ -82,7 +84,9 @@ Edges matter more than nodes, so:
 - **Name the nodes or label the axes** (vertex columns and depth rows), whichever reads
   better in the picture.
 
-These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`, `Scene.circle(dead=...)`, `Scene.dead_key`.
+These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`, `Scene.circle(dead=...)`, `Scene.dead_key`. `draw.mojo`
+names nodes by their labels, each set beside a small node; with `--words` it writes depth
+words inside.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
 Colouring edges by the graph they were born in is one option; it takes the place of
 the orange copy edges.

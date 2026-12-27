@@ -332,7 +332,7 @@ def place(h: List[Step], k: Int, v: Int, mut xs: List[List[Float64]], mut slot: 
 
 
 def causes() raises:
-    """G1 to G4 placed by t = level + depth, which every cause precedes."""
+    """G1 to G4 placed by t = level − 1 + depth, which every cause precedes."""
     var h = history(strings("0", "00", "000"))
     var xs = List[List[Float64]]()
     for k in range(4):
@@ -351,7 +351,7 @@ def causes() raises:
 
     for t in range(7):
         s.line(62, y0 + dy * f(t), 80 + 62 * next_slot, y0 + dy * f(t), INK, 0.8, "", 0.45)
-        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t + 1), 13)
+        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t), 13)
     for k in range(1, 4):
         for v in range(h[k].size()):
             var u = h[k].column[v]
@@ -371,7 +371,7 @@ def causes() raises:
         legend_ring(s, 62 + 90 * f(k), y, colors[k], 2, "G" + String(k + 1))
     legend_line(s, 430, y, INK, "projects to")
     legend_line(s, 560, y, INK, "edge within a graph", "5 4")
-    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level + depth, not depth.", 13, INK, "start")
+    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level − 1 + depth, not depth.", 13, INK, "start")
     s.dead_key(62, y + 48)
     save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 60)
 

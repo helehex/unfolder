@@ -57,13 +57,16 @@ total unfolding to label length 3 (1, 2, 7, 39 nodes, with the same arrows).
 
 ## 1. All the definitions
 
+From here on, a word such as `010` is a depth word: the arguments are about depths, and the
+translation above gives the labels.
+
 | Symbol | Definition |
 | --- | --- |
 | G, r | a graph and its root |
 | u ≃ w | w is u or a neighbour of u (a step, staying included) |
 | D(u) | { n : some self-avoiding path from r to u has n edges } |
 | U(G, r) | the edges ud — w(d+1) with u ≃ w and d ∈ D(u) |
-| history | G_{k+1} = U(G_k, r_k), from one vertex named `0`, with r_k a node of G_k |
+| history | G_{k+1} = U(G_k, r_k), from one vertex, [] (depth word `0`), with r_k a node of G_k |
 
 U means the current rule. Where the rule must be named, write **U_ur**: undirected and rooted.
 The variant that keeps directions, rooted, is then U_dr. No letter is chosen for rootless.
