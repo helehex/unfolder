@@ -899,8 +899,111 @@ def one_line() raises:
     save(s, "figures/notation/one-line.svg", 930, 428)
 
 
+def stay_loop(mut s: Scene, x: Float64, y: Float64):
+    """f(v) = v, drawn over a node of radius 10 at (x, y)."""
+    var d = "M " + num(x - 4) + " " + num(y - 9)
+    d += " C " + num(x - 16) + " " + num(y - 31) + " " + num(x + 16) + " " + num(y - 31)
+    d += " " + num(x + 4) + " " + num(y - 9)
+    s.path(d, PURPLE, 1.6)
+    s.head(x + 4, y - 9, -0.48, 0.88, PURPLE, 7)
+
+
+def orbits() raises:
+    """The four functions on G2, their orbits from the root, and the union, G3;
+    then two orbits that meet on a square. For docs/notation.md."""
+    var s = Scene()
+    s.text(20, 24, "1. The four functions f on G2", 14, INK, "start")
+    s.text(20, 134, "2. The orbit of the root a, to its first repeat", 14, INK, "start")
+    var names = strings("a", "b")
+    for k in range(4):
+        var x0 = 40.0 + 135.0 * f(k)
+        var fa = 0 if k < 2 else 1
+        var fb = 1 if k == 0 or k == 2 else 0
+        var y = 84.0
+        for v in range(2):
+            var x = x0 + 56.0 * f(v)
+            s.circle(x, y, 10, INK, 3.0 if v == 0 else 1.4)
+            s.label(x, y, names[v], 10)
+        if fa == 0:
+            stay_loop(s, x0, y)
+        else:
+            s.edge(x0, y - 4, x0 + 56, y - 4, 10, PURPLE, 1.6, 7)
+        if fb == 1:
+            stay_loop(s, x0 + 56, y)
+        else:
+            s.edge(x0 + 56, y + 4, x0, y + 4, 10, PURPLE, 1.6, 7)
+        # The orbit, on columns a and b with time running down.
+        for v in range(2):
+            s.text(x0 + 56.0 * f(v), 160, names[v], 12)
+        var at = List[Int]()
+        at.append(0)
+        var seen = strings("", "")
+        var u = 0
+        while seen[u] == "":
+            seen[u] = "x"
+            u = fa if u == 0 else fb
+            at.append(u)
+        for t in range(len(at)):
+            var x = x0 + 56.0 * f(at[t])
+            var yt = 182.0 + 62.0 * f(t)
+            var last = t == len(at) - 1
+            s.circle(x, yt, 5, INK, 3.0 if t == 0 else 1.5, "", last)
+            if t > 0:
+                s.edge(x0 + 56.0 * f(at[t - 1]), yt - 62, x, yt, 5, PURPLE, 1.6, 7)
+    for t in range(3):
+        s.text(14, 186.0 + 62.0 * f(t), String(t), 11, INK, "start")
+    s.text(8, 160, "time", 11, INK, "start")
+
+    # The union of the orbits.
+    s.text(590, 134, "3. Their union: U(G2, a) = G3", 14, INK, "start")
+    var cols = strings("a", "b")
+    for v in range(2):
+        s.text(640 + 90.0 * f(v), 160, cols[v], 12)
+    var ex = [640.0, 640.0, 730.0, 730.0, 640.0]
+    var ey = [182.0, 244.0, 244.0, 306.0, 306.0]
+    var dead = [False, True, False, True, True]
+    # Birth arrows: from the earlier word (000 001 011 012 002) to the later.
+    var tails = [0, 0, 2, 4]
+    var heads = [1, 2, 3, 2]
+    for e in range(4):
+        var i = tails[e]
+        var j = heads[e]
+        s.edge(ex[i], ey[i], ex[j], ey[j], 5, INK, 1.5, 7)
+    for i in range(5):
+        s.circle(ex[i], ey[i], 5, INK, 3.0 if i == 0 else 1.5, "", dead[i])
+
+    # Two pasts, one node.
+    s.text(20, 368, "4. Merging: on a square, two orbits with different pasts meet", 14, INK, "start")
+    var square = strings("a", "b", "c", "d")
+    var sx = [40.0, 96.0, 96.0, 40.0]
+    var sy = [412.0, 412.0, 468.0, 468.0]
+    for v in range(4):
+        var w = (v + 1) % 4
+        s.edge(sx[v], sy[v], sx[w], sy[w], 10, INK, 1.2, 0)
+    for v in range(4):
+        s.circle(sx[v], sy[v], 10, INK, 3.0 if v == 0 else 1.4)
+        s.label(sx[v], sy[v], square[v], 10)
+    for v in range(4):
+        s.text(200 + 60.0 * f(v), 398, square[v], 12)
+    var colour = strings(PURPLE, GREEN)
+    var through = [1, 3]
+    for k in range(2):
+        var mx = 200 + 60.0 * f(through[k])
+        s.edge(200, 420, mx, 462, 5, colour[k], 1.6, 7)
+        s.edge(mx, 462, 320, 504, 5, colour[k], 1.6, 7)
+        s.circle(mx, 462, 5, INK, 1.5)
+    s.circle(200, 420, 5, INK, 3)
+    s.circle(320, 504, 5, INK, 1.5)
+    s.text(420, 446, "A tree of walks keeps two copies of (c, 2), one for each past.", 13, INK, "start")
+    s.text(420, 468, "U keeps one: the node is where an orbit has got to, not how.", 13, INK, "start")
+    s.text(20, 544, "Purple and green: one step of f. In 3 the arrows are birth arrows. Thick ring: the root.", 13, INK, "start")
+    s.dead_key(20, 568)
+    save(s, "figures/notation/orbits.svg", 850, 582)
+
+
 def main() raises:
     one_line()
+    orbits()
     stationary()
     labelled_g4(False)
     labelled_g4(True)
