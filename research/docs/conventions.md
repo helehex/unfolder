@@ -43,13 +43,18 @@ One table for every note. Add a row before using a new letter.
 | μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
 | T_L, U_L | tree of walks and its merged graph under a stopping rule L |
 
-Three letters have two meanings at present. Until that is settled, say which one is meant.
+Letters that used to have two meanings, settled 2026-12-27:
 
-| Letter | Meanings | Suggested |
+| Write | For | Not |
 | --- | --- | --- |
-| δ | δ(v, d) delay; δ_k depth of a root ([`causal.md`](causal.md)); δ(v) degree ([`walks.md`](walks.md)) | keep the first two, write deg v for degree |
-| τ | first repeat ([`walks.md`](walks.md)); earliest tick τ(x) ([`causal.md`](causal.md)); the depth map τ(v, d) = d ([`geometry.md`](geometry.md)) | keep the first; write t(x) for the tick and depth for the map |
-| ℓ | detour distance ℓ(x) = max D(x); a length | keep ℓ(x) for the detour distance |
+| δ(v, d), δ_k | delay; depth of the k-th root | δ for a degree |
+| deg v | the degree of v | δ(v) ([`walks.md`](walks.md) still has it) |
+| τ | time of the first repeat | τ for a clock or a depth map |
+| t(x) | the earliest tick of node x ([`causal.md`](causal.md)) | τ(x) |
+| depth | the map (v, d) → d ([`geometry.md`](geometry.md)) | τ(v, d) |
+| ℓ(x) | the detour distance max D(x) | |
+
+Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
 Time runs down the page (and to the right for successive graphs). Nodes are

@@ -16,7 +16,7 @@ as every G_k is.
 ## 1. Projection
 
 A node is a pair (vertex, depth). Forgetting either gives a graph map: π(v, d) = v into G°
-(G with a loop at each vertex, for the stays) and τ(v, d) = d into the path 0, 1, 2, …
+(G with a loop at each vertex, for the stays) and depth(v, d) = d into the path 0, 1, 2, …
 Together they put U inside the product G° × path. **What is missing from the product** is
 every edge whose shallower end is dead:
 
