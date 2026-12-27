@@ -59,6 +59,7 @@ Tested with Mojo 1.3.0.
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |

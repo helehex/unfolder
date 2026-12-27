@@ -1,4 +1,4 @@
-"""Lengths under "no edge twice" (undirected), against two guesses.
+"""Lengths under the repeated edge rule (undirected), against two guesses.
 From research/:
 
     mojo run -I mojo -I experiments experiments/edge_lengths.mojo
