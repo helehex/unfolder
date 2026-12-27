@@ -8,7 +8,7 @@ This is the same object for the other rules of [`variants.md`](variants.md),
 
 As for the current rule, a rule's **total unfolding** is the infinite set of its infinite walks
 from one vertex. A walk starts at [], takes one step per tick, and runs along its graph G as
-the rule allows. **In place of a step that breaks the rule**, it jumps from the node u where it
+the rule allows. **In place of the repeat that would end it**, it jumps from the node u where it
 stands to [u, t], the root of U(G, u), where t is one more than the last entry of u. There, node
 (v, d) is labelled [v, t + d]. Only the rule changes from one total unfolding to the next.
 
@@ -19,20 +19,21 @@ that no single walk takes.
 ## The rules
 
 Start with a graph G and a root r. A **walk** starts at r and moves along edges. It may also
-**stay** where it is, which is like crossing a loop at that node. A rule says which walks are
-allowed. The next graph U(G, r) has a node (v, d) when an allowed walk of d steps ends at v, and
-the walk may make one last step that repeats, and stop. G_k is the k-th graph, G_1 one vertex.
+**stay** where it is, which uses a loop at that node. **A walk may repeat once, and that ends
+it** (a path is a walk that has not yet repeated, a lasso one that just has). The rules differ
+in what counts as the repeat. The next graph U(G, r) has a node (v, d) when a walk of d steps
+ends at v. G_k is the k-th graph, G_1 one vertex.
 
-| Rule | A walk | A stay is |
-| --- | --- | --- |
-| arrows kept | follows the arrows, from shallower to deeper, and visits no node twice | a repeat |
-| current | crosses any edge either way, and visits no node twice | a repeat |
-| no stays | is as in the current rule, but must move. G_1 is one edge | not a step |
-| loops closed | follows the arrows and visits no node twice. A repeat also adds an arrow from the end back to the first visit | a repeat |
-| no edge twice | may return to a node, but uses each edge once, in either direction | one use of the loop |
-| no directed edge twice | may use each edge once in each direction | one use of the loop |
-| three in a row | never passes the same three nodes in a row, twice | a step |
-| one memory for all walks | stops at a vertex any other walk has already gone on from, so only shortest walks go on | a repeat |
+| Rule | A walk moves | It ends on its first repeated | A stay |
+| --- | --- | --- | --- |
+| arrows kept | along arrows, from shallower to deeper | node | repeats the node |
+| current | along any edge, either way | node | repeats the node |
+| no stays (G_1 is one edge) | along any edge, and must move | node | is not allowed |
+| loops closed | along arrows. The repeat also adds an arrow from the end back to the first visit | node | repeats the node |
+| repeated edge | along any edge, either way | edge, in either direction | uses the loop once |
+| repeated directed edge | along any edge, either way | edge used twice in one direction | uses the loop once |
+| three in a row | along any edge, either way | run of three nodes | is an ordinary step |
+| one memory for all walks | along any edge, either way | vertex that any walk has already gone on from | repeats the node |
 
 ## Size of each rule
 
@@ -44,8 +45,8 @@ c = lim log₂|G_k| / 2^k, along the history rooted at the origin. c > 0 means d
 | current | 0.121 ≤ c ≤ 0.150 | computed lattices and bounds, then by hand ([`growth-constant.md`](growth-constant.md)). Doubly exponential in every history: Lean (`theorem_D`) |
 | no stays | 0.081 ≤ c ≤ 0.093 | the same. Every history: Lean (`theorem_G`) |
 | loops closed | F(2k−1), every history | by hand ([`variants.md`](variants.md)) |
-| no edge twice | c exists, 0.121 ≤ c < 1 | exists: by hand. Bounds: it contains the current rule and lies inside the next ([`memories.md`](memories.md)). Its own value is **open** |
-| no directed edge twice | c ≈ 0.97345; 0.95 < c < 1 | the range is proved, the digits computed ([`memories.md`](memories.md)) |
+| repeated edge | c exists, 0.121 ≤ c < 1 | exists: by hand. Bounds: it contains the current rule and lies inside the next ([`memories.md`](memories.md)). Its own value is **open** |
+| repeated directed edge | c ≈ 0.97345; 0.95 < c < 1 | the range is proved, the digits computed ([`memories.md`](memories.md)) |
 | three in a row | c exists, 0.95 < c | exists: by hand; lower bound by inclusion. No formula |
 | one memory for all walks | Pell numbers 1, 2, 5, 12, 29, 70, so c = 0 | by hand |
 
@@ -57,21 +58,21 @@ M_k ≤ M_(k−1) + 1 + max |G_k| ≤ 2^(2^(k−1)+1), since a walk in G_k has a
 
 ![the merges of six total unfoldings, to labels of length 2](../figures/total/rules.svg)
 
-| Rule: a walk may not repeat | Nodes of the merge at label length 0, 1, 2, 3, … | How known |
+| Rule: what ends a walk | Nodes of the merge at label length 0, 1, 2, 3, … | How known |
 | --- | --- | --- |
-| a vertex, arrows kept | 1, 2, 4, 8, … = 2^k | proved |
-| a vertex (current) | 1, 2, 7, 39 | checked |
-| a vertex, loops closed | 1, 2, 7, 45, 486, 8098 | checked |
-| an edge | 1, 3, 22 | checked |
-| a directed edge | 1, 3, 29 | checked |
-| three vertices in a row | 1, 4, 116 | checked |
-| a vertex, one memory for all walks | 1, 2, 7, 39, 326 | checked |
-| a vertex, no stays (from an edge) | –, 2, 4, 11 | checked |
+| a repeated node, arrows kept | 1, 2, 4, 8, … = 2^k | proved |
+| a repeated node (current) | 1, 2, 7, 39 | checked |
+| a repeated node, loops closed | 1, 2, 7, 45, 486, 8098 | checked |
+| a repeated edge | 1, 3, 22 | checked |
+| a repeated directed edge | 1, 3, 29 | checked |
+| a repeated run of three nodes | 1, 4, 116 | checked |
+| a vertex another walk has used | 1, 2, 7, 39, 326 | checked |
+| a repeated node, no stays (from an edge) | –, 2, 4, 11 | checked |
 
 **The merges nest** (proved, by monotonicity; checked on short labels): when a rule allows every
 walk of another, its merge contains the other's, label for label.
 
-    no stays ⊂ current ⊂ no edge twice ⊂ no directed edge twice ⊂ three in a row
+    no stays ⊂ current ⊂ repeated edge ⊂ repeated directed edge ⊂ three in a row
     arrows kept ⊂ current,  arrows kept ⊂ loops closed
 
 ## Arrows kept: solved
@@ -98,12 +99,13 @@ flowchart LR
 
 ## The other rules
 
-- **Loops closed.** Every graph is a directed cactus, so from its root a return arrow only
-  leads back to a node the walk has used. A walk never follows one: it jumps instead. The
-  return arrows still matter, because they are followed after a jump to a node inside a cycle.
+- **Loops closed.** The repeat adds an arrow back to the first visit (orange in the figure), so
+  the merge has arrows that go back in time. Every graph is a directed cactus, so from its root
+  such an arrow only leads to a node the walk has used: no walk follows one before it jumps.
+  The arrows are still part of the graph, and shape the next graph from a node inside a cycle.
 - **No stays.** One vertex has no step and nothing to repeat, so it has no total unfolding.
   Its walks can start on the edge [1] — [2], and their merge lies inside the current rule's.
-- **Edges, directed edges, windows.** A stay is now used once before it counts as a repeat,
+- **Edges, directed edges, windows.** A walk can now stay once without repeating,
   so the graphs fill in far sooner: the figure's last two panels.
 - **One memory for all walks.** Only shortest walks go on. The merge matches the current rule's
   through length 3, where the graphs walked are trees.
@@ -112,7 +114,7 @@ flowchart LR
 
 | Rule | Why |
 | --- | --- |
-| no memory: anything may repeat | U of one vertex is infinite, so no walk ever jumps |
+| no memory: a repeat never ends a walk | U of one vertex is infinite, so no walk ever jumps |
 | rootless (walks start everywhere) | there is no root, so a jump has no place to land and the clock has no start. Landing on (x, 0) would be a choice, and even with arrows kept it is not the rooted rule: a walk can go on past a stay that other walks keep alive |
 
 The higher-order rules ([`higher-order.md`](higher-order.md)) are also maps (G, u) → graph,

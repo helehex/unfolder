@@ -124,7 +124,11 @@ def _grow(
         here.append(levels[k].node(word))
     for a in range(len(g)):
         for b in g[a]:
-            if time(words[a]) + 1 == time(words[b]):
+            # one tick down the graph, or an arrow that closes a loop, which
+            # goes back up (only the loop-closing rule has those)
+            if time(words[a]) + 1 == time(words[b]) or (
+                rule == LOOPS and time(words[b]) < time(words[a])
+            ):
                 levels[k].arrow(here[a], here[b])
     if k + 1 == len(levels):
         return
@@ -282,9 +286,9 @@ def show(name: String, rule: Int, length: Int) raises:
 def main() raises:
     show("arrows kept", KEPT, 6)
     show("vertex (current)", VERTEX, 3)
-    show("no edge twice", EDGE, 2)
-    show("no directed edge twice", ARC, 2)
-    show("no 3 vertices twice", WINDOW3, 2)
+    show("repeated edge", EDGE, 2)
+    show("repeated directed edge", ARC, 2)
+    show("repeated run of 3", WINDOW3, 2)
     show("one shared memory", SHARED, 4)
     show("loops closed", LOOPS, 5)
 

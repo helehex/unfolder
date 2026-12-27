@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=1198bp,paperheight=730bp,margin=0pt]{geometry}
+\usepackage[paperwidth=1198bp,paperheight=744bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (1198,730);
+\useasboundingbox (0,0) rectangle (1198,744);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (105.6,163.0) -- (134.4,197.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (139.6,203.0) -- (168.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (140.4,242.0) -- (201.6,278.0);
@@ -31,10 +31,11 @@
 \draw[ink,line width=1.2bp] (205.0,320.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (171.0,280.0) circle[radius=4.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (154.0,52.0) {arrows kept};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (154.0,70.0) {follows arrows only,};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (154.0,84.0) {no node twice};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (154.0,108.0) {$|$G\_k$|$ = 2\textasciicircum{}(k$-$1)};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (154.0,123.0) {proved, Lean};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (154.0,70.0) {follows arrows;};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (154.0,84.0) {ends on a repeated node};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (154.0,98.0) {};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (154.0,120.0) {$|$G\_k$|$ = 2\textasciicircum{}(k$-$1)};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (154.0,135.0) {proved, Lean};
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (293.6,163.0) -- (322.4,197.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (327.6,203.0) -- (356.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (328.4,242.0) -- (389.6,278.0);
@@ -56,10 +57,11 @@
 \draw[ink,line width=1.2bp] (359.0,360.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (393.0,360.0) circle[radius=4.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (342.0,52.0) {current rule};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (342.0,70.0) {any edge, either way,};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (342.0,84.0) {no node twice};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (342.0,108.0) {0.121 $\leq$ c $\leq$ 0.150};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (342.0,123.0) {computed and by hand};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (342.0,70.0) {any edge, either way;};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (342.0,84.0) {ends on a repeated node};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (342.0,98.0) {};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (342.0,120.0) {0.121 $\leq$ c $\leq$ 0.150};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (342.0,135.0) {computed and by hand};
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (498.6,203.0) -- (527.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (499.4,242.0) -- (560.6,278.0);
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (496.0,204.0) -- (496.0,236.0);
@@ -73,20 +75,33 @@
 \draw[ink,line width=1.2bp] (530.0,320.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (564.0,360.0) circle[radius=4.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (530.0,52.0) {no stays};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (530.0,70.0) {as the current rule, but};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (530.0,84.0) {it may not stay put};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (530.0,108.0) {0.081 $\leq$ c $\leq$ 0.093};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (530.0,123.0) {computed and by hand};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (530.0,70.0) {any edge, but must move;};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (530.0,84.0) {ends on a repeated node};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (530.0,98.0) {};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (530.0,120.0) {0.081 $\leq$ c $\leq$ 0.093};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (530.0,135.0) {computed and by hand};
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (669.6,163.0) -- (698.4,197.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (703.6,203.0) -- (732.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (704.4,242.0) -- (765.6,278.0);
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (701.0,204.0) -- (701.0,236.0);
+\draw[accent1,line width=1.1bp] (697.9,237.4) .. controls (684.0,225.8) and (684.0,214.2) .. (697.9,202.6);
+\fill[accent1] (697.9,202.6) -- (695.5,207.5) -- (692.6,204.0) -- cycle;
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (737.6,243.0) -- (766.4,277.0);
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (735.0,244.0) -- (735.0,276.0);
-\draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (737.6,317.0) -- (766.4,283.0);
+\draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (766.4,283.0) -- (737.6,317.0);
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (769.0,284.0) -- (769.0,316.0);
+\draw[accent1,line width=1.1bp] (732.2,317.2) .. controls (707.4,292.4) and (707.4,267.6) .. (732.2,242.8);
+\fill[accent1] (732.2,242.8) -- (730.2,248.0) -- (727.0,244.8) -- cycle;
+\draw[accent1,line width=1.1bp] (765.9,317.4) .. controls (752.0,305.8) and (752.0,294.2) .. (765.9,282.6);
+\fill[accent1] (765.9,282.6) -- (763.5,287.5) -- (760.6,284.0) -- cycle;
+\draw[accent1,line width=1.1bp] (731.9,277.4) .. controls (718.0,265.8) and (718.0,254.2) .. (731.9,242.6);
+\fill[accent1] (731.9,242.6) -- (729.5,247.5) -- (726.6,244.0) -- cycle;
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (737.6,323.0) -- (766.4,357.0);
 \draw[ink,line width=1.0bp,-{Triangle[length=6.0bp,width=5.4bp]}] (735.0,324.0) -- (735.0,356.0);
+\draw[accent1,line width=1.1bp] (766.2,357.2) .. controls (741.4,332.4) and (741.4,307.6) .. (766.2,282.8);
+\fill[accent1] (766.2,282.8) -- (764.2,288.0) -- (761.0,284.8) -- cycle;
+\draw[accent1,line width=1.1bp] (731.9,357.4) .. controls (718.0,345.8) and (718.0,334.2) .. (731.9,322.6);
+\fill[accent1] (731.9,322.6) -- (729.5,327.5) -- (726.6,324.0) -- cycle;
 \draw[ink,line width=2.6bp] (667.0,160.0) circle[radius=4.3bp];
 \draw[ink,line width=1.2bp] (701.0,200.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (701.0,240.0) circle[radius=4.0bp];
@@ -98,10 +113,11 @@
 \draw[ink,line width=1.2bp] (769.0,360.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (735.0,360.0) circle[radius=4.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (718.0,52.0) {loops closed};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (718.0,70.0) {arrows kept; a repeat also};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (718.0,84.0) {adds an arrow back};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (718.0,108.0) {$|$G\_k$|$ = F(2k$-$1)};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (718.0,123.0) {proved by hand};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (718.0,70.0) {follows arrows; ends on a};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (718.0,84.0) {repeated node, which gets};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (718.0,98.0) {an arrow back to it};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (718.0,120.0) {$|$G\_k$|$ = F(2k$-$1)};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (718.0,135.0) {proved by hand};
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (840.6,163.0) -- (869.4,197.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (874.6,203.0) -- (903.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (875.4,242.0) -- (936.6,278.0);
@@ -173,11 +189,12 @@
 \draw[ink,line width=1.2bp] (940.0,520.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (906.0,560.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (940.0,560.0) circle[radius=4.0bp];
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (906.0,52.0) {no edge twice};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (906.0,70.0) {nodes may repeat,};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (906.0,84.0) {no edge twice};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (906.0,108.0) {0.121 $\leq$ c $<$ 1};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (906.0,123.0) {by inclusion};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (906.0,52.0) {repeated edge};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (906.0,70.0) {any edge, either way;};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (906.0,84.0) {ends on a repeated edge};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (906.0,98.0) {};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (906.0,120.0) {0.121 $\leq$ c $<$ 1};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (906.0,135.0) {by inclusion};
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (1028.6,163.0) -- (1057.4,197.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (1062.6,203.0) -- (1091.4,237.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (1063.4,242.0) -- (1124.6,278.0);
@@ -273,11 +290,12 @@
 \draw[ink,line width=1.2bp] (1162.0,600.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (1128.0,640.0) circle[radius=4.0bp];
 \draw[ink,line width=1.2bp] (1162.0,640.0) circle[radius=4.0bp];
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (1094.0,52.0) {no arrow twice};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (1094.0,70.0) {nodes may repeat, each};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (1094.0,84.0) {edge once each way};
-\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (1094.0,108.0) {c $\approx$ 0.97345};
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (1094.0,123.0) {0.95 $<$ c $<$ 1 proved};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont\bfseries] at (1094.0,52.0) {repeated directed edge};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (1094.0,70.0) {any edge, either way; ends};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (1094.0,84.0) {on an edge used twice};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (1094.0,98.0) {in one direction};
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (1094.0,120.0) {c $\approx$ 0.97345};
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (1094.0,135.0) {0.95 $<$ c $<$ 1 proved};
 \draw[ink,line width=0.4bp,dash pattern=on 1bp off 5bp,draw opacity=0.35] (44.0,160.0) -- (1188.0,160.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (14.0,164.0) {t = 0};
 \draw[ink,line width=0.4bp,dash pattern=on 1bp off 5bp,draw opacity=0.35] (44.0,200.0) -- (1188.0,200.0);
@@ -306,10 +324,13 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (14.0,644.0) {t = 12};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (14.0,22.0) {Total unfoldings from one vertex, their walks merged by label (up to two times). Down is time.};
 \draw[ink,line width=1.0bp] (14.0,674.0) -- (40.0,674.0);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (48.0,678.0) {a step along the graph (arrow: birth)};
-\draw[accent2,line width=1.3bp] (270.0,674.0) -- (296.0,674.0);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (304.0,678.0) {a jump, in place of a repeat};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (14.0,698.0) {Every walk starts at the root; unless said, it may also stay at a node (a stay is then a repeat or a used edge).};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (14.0,714.0) {$|$G\_k$|$: nodes of the k-th graph, rooted at the origin. c = lim log2 $|$G\_k$|$ / 2\textasciicircum{}k, so c $>$ 0 means doubly exponential. F: Fibonacci numbers.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (48.0,678.0) {a step along the graph};
+\draw[accent2,line width=1.3bp] (200.0,674.0) -- (226.0,674.0);
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (234.0,678.0) {a jump, in place of the repeat};
+\draw[accent1,line width=1.1bp] (430.0,674.0) -- (456.0,674.0);
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (464.0,678.0) {the arrow a repeat adds (no walk of the total unfolding follows one)};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (14.0,700.0) {Arrows: in arrows kept and loops closed, the way a walk may go; elsewhere the edges are undirected and an arrow shows birth.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (14.0,716.0) {A walk starts at the root. It may repeat once, and that ends it. Staying put uses a loop at the node, so a stay repeats that node.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (14.0,732.0) {$|$G\_k$|$: nodes of the k-th graph, rooted at the origin. c = lim log2 $|$G\_k$|$ / 2\textasciicircum{}k, so c $>$ 0 means doubly exponential. F: Fibonacci numbers.};
 \end{tikzpicture}
 \end{document}
