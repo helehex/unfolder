@@ -45,7 +45,7 @@ c = lim log₂|G_k| / 2^k, along the history rooted at the origin. c > 0 means d
 | current | 0.121 ≤ c ≤ 0.150 | computed lattices and bounds, then by hand ([`growth-constant.md`](growth-constant.md)). Doubly exponential in every history: Lean (`theorem_D`) |
 | no stays | 0.081 ≤ c ≤ 0.093 | the same. Every history: Lean (`theorem_G`) |
 | loops closed | F(2k−1), every history | by hand ([`variants.md`](variants.md)) |
-| repeated edge | c exists, 0.121 ≤ c ≤ 0.78 | exists: by hand. Lower bound: it contains the current rule. Upper bound: by hand from the computed G4 ([`edge-rule.md`](edge-rule.md)), where c ≈ 0.72 is estimated |
+| repeated edge | c exists, 0.121 ≤ c < 0.731 | exists: by hand. Lower bound: it contains the current rule. Upper bound: by hand from the computed G4 ([`edge-rule.md`](edge-rule.md)), where c ≈ 0.72 is estimated |
 | repeated directed edge | c ≈ 0.97345; 0.95 < c < 1 | the range is proved, the digits computed ([`memories.md`](memories.md)) |
 | three in a row | c exists, 0.95 < c | exists: by hand; lower bound by inclusion. No formula |
 | one memory for all walks | Pell numbers 1, 2, 5, 12, 29, 70, so c = 0 | by hand |

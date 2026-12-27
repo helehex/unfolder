@@ -13,7 +13,7 @@ numbers.**
 | --- | --- | --- | --- |
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
-| it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c ≤ 0.78 | [`edge-rule.md`](edge-rule.md) |
+| it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c < 0.731 | [`edge-rule.md`](edge-rule.md) |
 | it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
 | it repeats m vertices in a row, m = 3 | 1, 4, 104, then at least 24332 | → c | by hand |
 | never | 1, then infinite | | Lean |

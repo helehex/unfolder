@@ -6,14 +6,18 @@ check for "is this word a node?", as there is for the
 [repeated directed edge](memories.md)?
 
 **Half an answer. Away from the two ends of a graph, the longest walk is Z − dist or Z + dist,
-with one number Z for the whole graph. The sign is the parity of the previous graph's size.
-So the directed rule's shape survives. What is lost is the formula for Z: it is now the size
-of the graph minus the cost of a global pairing problem. Whether Z can be computed quickly is
-open.**
+with one number Z for the whole graph, provided a certain extra cost is small (seen on G5, not
+proved in general). The sign is the parity of the previous graph's size. So the directed rule's
+shape survives there. What is lost is the formula for Z: it now comes from a global pairing
+problem. Whether Z can be computed quickly is open, and so is the near end, where words with
+small letters are.**
 
 ![The removed edges for two ends](../figures/edge-rule/band.svg)
 
 ## 1. Longest walk = everything but J
+
+**Longest walk** here means the longest walk that may still go on, with no edge used twice. The
+step that repeats an edge comes after it: that is the edge ud — w(d+1) of the next graph.
 
 Let X be connected, with E edges (stays not counted) and V vertices. A walk from r to x ≠ r
 uses a connected set of edges H with odd degree exactly at r and x, plus the stay of every
@@ -80,29 +84,45 @@ For a node x of G_(k+1) in the band, along the always-origin history:
 | Rule | Longest walk to x | The number |
 | --- | --- | --- |
 | repeated directed edge, every x | A − dist(x) | A = 2E + V, counted |
-| repeated edge, \|G_k\| even | Z − dist(x) | Z = E + V − (a smallest connected join) |
-| repeated edge, \|G_k\| odd | Z + dist(x) | the same |
+| repeated edge, \|G_k\| even | Z − dist(x) | Z = E + V − κ(x₀) + dist(x₀), any x₀ in the band |
+| repeated edge, \|G_k\| odd | Z + dist(x) | Z = E + V − κ(x₀) − dist(x₀) |
 
-The hypothesis holds when the extra cost M is small beside the height of the band. The height
-is about |E(G_k)|. That M stays of order |G_k| is **observed, not proved**.
+Here E and V count G_(k+1), and κ is the smallest connected join of section 1.
+
+The theorem needs the band to exist, and the extra cost M to be small beside its height.
+**Neither is proved for every k.** On G5 the height is of the order of |E(G4)| and M is about
+twice |G4|.
+
+**Where the band starts.** It needs every vertex of G_k at the level, so h0 is at least the
+distance from the root to the farthest vertex of G_k. That distance is itself doubly
+exponential in k. A word with small letters lies below every band: the theorem says nothing
+about it.
 
 **On G5 = U(G4)** (computer). |G4| = 369 is odd. Walks found on G4 give a graph inside G5 with
 562,269 nodes and 4,295,638 edges, equal to G5 if those walks are longest, which is not
 proved. Its band is levels 27 to 1520. Independent searches for J at levels 400, 624 and 848
 give κ(x) + level between 2255 and 2262, while κ(x) − level varies by about 900. The theorem
-says the first is constant; the spread of 7 is the error of the search, which only bounds κ
-from above. M is at most 742, so the theorem covers levels 400 to 720 or so.
+says the first is constant; the spread is the error of the search, which only bounds κ
+from above. The smallest sum found is 2255, so M is at most 735 and the theorem covers levels
+395 to 730. The samples at 400 and 624 are inside that range; the one at 848 is not covered.
 
-**Growth** (by the computed G4). |E_(k+1)| = Σ_u |N[u]| · (number of lengths at u) ≤
-(2E_k + V_k)(E_k + V_k + 1) and V_k ≤ E_k + 1 give c = lim log₂|G_k| / 2^k **≤ 0.78**
+**Growth** (by the computed G4: V = 369, E = 1226). A vertex has at most E_k + V_k + 1
+lengths, so |E_(k+1)| = Σ_u |N[u]| · (number of lengths at u) ≤ (2E_k + V_k)(E_k + V_k + 1)
+and |G_(k+1)| ≤ |G_k| (E_k + V_k + 1) + 1. Run both from G4 up to G9, then use V ≤ E + 1:
+|E_(k+1)| ≤ 6.01 E_k². So c = lim log₂|G_k| / 2^k **≤ log₂(6.01 E_9) / 2^9 < 0.731**
 (proved). If |E_(k+1)| ≈ 2 |E_k|², as the band suggests, then **c ≈ 0.72** (not proved).
 The current rule has c < 0.15, the directed rule c ≈ 0.973.
 
 ## 4. What this leaves
 
-- **Membership.** A word is a node when each letter is at most one more than the longest walk
-  at the neighbours of the node before. In the band that needs exactly Z_k. So a quick check
-  along this history needs Z_k from about 2^k steps, and the walks near the two ends.
+- **Membership.** A word is a node when each letter is one more than the length of some walk
+  at a neighbour of the node before. In the band, "some walk" means "at most the longest", and
+  that needs exactly Z_k. So a quick check along this history needs Z_k from about 2^k steps,
+  and the walks near the two ends.
+- **The near end is most of the question for short words.** The directed rule has every length
+  from dist(u) on, so small letters pass at sight. Here section 1 proves every length only from
+  2V − 2, and V is doubly exponential. On G4 every length from max(dist(u), 4) occurs
+  (computed). Whether that holds on every G_k is open.
 - **Where the directed argument breaks.** With directions, J is one shortest way back, of size
   dist. Without them, J must also pair up the odd vertices at both ends of the graph. That part
   does not depend on x. The part that does is a single path, of length the distance.
