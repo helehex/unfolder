@@ -10,6 +10,8 @@ v != root, and y[v]. A path from the root ending at a vertex t satisfies
     ["node", v]          x(delta(v)) - 2 y[v]  = 0          v not the root, not T
     ["end", t]           x(delta(t))           = 1          t the root or T
     ["connect", S, w]    x(delta(S)) - 2 y[w] >= 0          w in S; root, T outside S
+    ["twin", a, b]       y[a] - y[b] >= 0                 a, b with the same neighbours,
+                         neither root nor target: swap them in any path that breaks it
     ["parity", S, F]     x(delta(S) - F) - x(F) >= 1 - |F| - [the closing edge
                          T-root crosses S and is not in F],  |F| + [it is in F] odd
 
@@ -64,6 +66,12 @@ def check(edges, root, target, certificate, fixed=()):
             assert mult >= 0 and w in S and S <= nodes and root not in S
             coeffs, rhs = {e: 1 for e in delta(S)}, 0
             coeffs["y", w] = -2
+        elif kind == "twin":
+            a, b = row[1], row[2]
+            near = [{e - {v} for e in incident[v] if "T" not in e} for v in (a, b)]
+            assert mult >= 0 and a != b and near[0] == near[1]
+            assert not {a, b} & {root, target} and target is not None
+            coeffs, rhs = {("y", a): 1, ("y", b): -1}, 0
         else:
             assert kind == "parity" and mult >= 0
             S, F = set(row[1]), {frozenset(e) for e in row[2]}
@@ -79,8 +87,8 @@ def check(edges, root, target, certificate, fixed=()):
             rhs = 1 - len(F) - int(crosses and not F_closing)
         for key, a in coeffs.items():
             # max c.x <= c.x + lam (C x - d)  for a cut,  + pi (b - A x)  otherwise
-            reduced[key] += mult * a if kind in ("connect", "parity") else -mult * a
-        total += -mult * rhs if kind in ("connect", "parity") else mult * rhs
+            reduced[key] += mult * a if kind in ("connect", "parity", "twin") else -mult * a
+        total += -mult * rhs if kind in ("connect", "parity", "twin") else mult * rhs
     fixed = dict(fixed)
     assert fixed.keys() <= reduced.keys()
     for key, q in reduced.items():

@@ -17,6 +17,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
 | `Balls.lean` | unfolding forgets its seed |
 | `Flat.lean` | the copy is a retract; flat copies of G form a lattice, two of them with a bridge at the root |
+| `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks.md)) |
 | `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |
 
 ```mermaid

@@ -26,12 +26,16 @@ Tested with Mojo 1.3.0.
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
 | `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
+| `draw_plan.mojo` | the map of questions and the walk figure of [`../docs/plan.md`](../docs/plan.md) |
 | `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth-constant.md) |
 | `growth_constants.mojo` | bounds on the growth constant of histories, with and without stays |
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_origin.mojo` | figures of `docs/gap-origin.md` |
+| `draw_cutoffs.mojo` | the cut-off figure of `docs/literature.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
+| `walks.mojo` | numbers and checks of [`../docs/walks.md`](../docs/walks.md): random choice functions |
+| `draw_walks.mojo` | figures of that note |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_figures.mojo` | no figure in `../figures/` has an opaque background |
 | `export_png.mojo` | the transparent PNG of a figure (`make png F=... OUT=...`) |
@@ -101,8 +105,9 @@ reads a `Scene`. `history(roots, store)` reads computed results from the store.
 Beyond 20,000 primitives or 14,000 bp pdflatex runs out of room, so the SVG is written
 from the scene; the TikZ is still written.
 
-`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`,
-`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_growth_constant.mojo` and `draw_ingredients.mojo`.
+`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
+`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
+`draw_walks.mojo`, `draw_growth_constant.mojo` and `draw_ingredients.mojo`.
 
 Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
 name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.

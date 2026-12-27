@@ -39,6 +39,7 @@ flowchart LR
 | Arrows forgotten on m steps (keeping steps about the origin): G_k contains the lattice of the m-th step | `theorem_F` | [`ingredients.md`](ingredients.md) |
 | No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
 | Arrows kept: every step at most doubles. Any memory: balls of G_k have at most (2R+1)^(k-1) nodes | `kept_at_most_doubles`, `Remembered.balls` | [`ingredients.md`](ingredients.md) |
+| The edges of U(G, r) are the orbit steps of r under all choice functions, up to the first repeat | `unfold_adj_iff_orbit` | [`walks.md`](walks.md) |
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
 | The origin of an unfolding is never split | `origin_unsplit` | [`gap-origin.md`](gap-origin.md) |
 | `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
@@ -77,6 +78,9 @@ flowchart LR
 | Theorem D from k >= 9: L(64x, 32x), x = 2^(2^(k-9)) | starting case by computer (twice, separate code) |
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
+| A uniform random lasso on G_k is short: E[tau] <= 2^(k-1) + 1/2 = O(log \|G_k\|), every history and root | [`walks.md`](walks.md) |
+| Merging walks by (end, time) keeps the law at each time (a Markov projection) | [`walks.md`](walks.md) |
+| At an alive non-origin node of G_(k+1), children >= parents; a dead node has no child | [`walks.md`](walks.md) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
 | Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
 | **The growth constant c = lim log2\|G_k\|/2^k depends on the history**: >= 0.1219 after six origin roots, <= 0.1157 after another choice of seven; >= 0.0195 always | computed lattices and size bounds; computer start for 0.0195 ([`growth-constant.md`](growth-constant.md)) |
@@ -88,7 +92,8 @@ flowchart LR
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
 | Pushed down to G, the edges of U(G, r) are weighted by Δ(I+A) + (I+A)Δ, Δ = diag\|D(v)\|; spectra of G_k and G_(k+1) interlace | [`geometry.md`](geometry.md) |
-| Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`plan.md`](plan.md) 0.1 |
+| Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
+| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`plan.md`](plan.md) 3.2 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
 
 ## 4. Checked by computer only
@@ -106,8 +111,11 @@ flowchart LR
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
 | No automorphism of U(G, r) moves the origin, except when U is one edge | all 1457 steps to G6, and 0^w, 01^w to G6 ([`geometry.md`](geometry.md)) |
+| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`plan.md`](plan.md) 3) |
+| Stable colour-refinement classes of G_k are its vertex orbits | G1..G6 of 0^w and 01^w |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
+| The merged-state search (end, reachable unvisited region) does not reach G6: over 4×10⁷ states on a 45-vertex block of a part of it, 584 in the whole main block ([`structure.md`](structure.md)) | parts of G6 of 0^ω; the whole is extrapolated |
 
 Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
 the origin ([`no-stay.md`](no-stay.md)).
@@ -132,6 +140,9 @@ Longest path from the root in G1..G6:
 
 Also open:
 
+- Does a random node's neighbourhood in G_k converge in law? Does the walk's law converge along
+  01^w ([`plan.md`](plan.md) 3)? For that: is the random lasso on the limit graph finite with
+  probability 1? Is its mean length unbounded along 0^w ([`walks.md`](walks.md))?
 - How does the longest path l change from a word to its children?
 - Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
 - Exactly which histories have a replay?
