@@ -284,6 +284,77 @@ def unions() raises:
         accumulate = merged^
 
 
+# ----------------------------------------------- union on the causal clock
+
+
+@fieldwise_init
+struct Timed(Copyable, Movable):
+    var graph: Graph
+    var times: List[String]
+    """Each node's name with every letter replaced by its clock tick."""
+    var clock: Int
+    """c of the graph: a node of depth d is built at tick d + c."""
+
+
+def clocked() raises:
+    """c_1 = 0 and c_{k+1} = c_k + (depth of the root) + 1 (docs/causal.md).
+    `all`: every letter of a name is shifted. `last`: only the newest depth."""
+    print("union with depths shifted to clock ticks")
+    var level: List[Timed] = [Timed(point(), ["0"], 0)]
+    var all_before = point()
+    var last_before = point()
+    for k in range(2, 6):
+        var found = Dict[String, Bool]()
+        var next = List[Timed]()
+        var all = Graph()
+        var last = Graph()
+        for h in level:
+            for r in range(len(h.graph.names)):
+                var u = Graph()
+                _ = unfold(h.graph, r, PATH, True, u)
+                var clock = h.clock + depth(h.graph.names[r]) + 1
+                var times = List[String]()
+                var tails = List[String]()
+                for name in u.names:
+                    var parent = h.graph.index[column(name)]
+                    var tick = String(depth(name) + clock)
+                    times.append(h.times[parent] + "." + tick)
+                    tails.append(column(name) + "." + tick)
+                for a in range(len(u.names)):
+                    for b in u.adj[a]:
+                        all.join(all.node(times[a]), all.node(times[b]))
+                        last.join(last.node(tails[a]), last.node(tails[b]))
+                var name = key(u) + String(clock)
+                if name not in found:
+                    found[name] = True
+                    next.append(Timed(u^, times^, clock))
+        report(k, "all", all, all_before)
+        # columns of `last` are the unshifted words of the previous union
+        var unshifted = Graph()
+        for h in next:
+            merge(unshifted, h.graph)
+        report(k, "last", last, last_before)
+        level = next^
+        all_before = all^
+        last_before = unshifted^
+
+
+def report(k: Int, label: String, merged: Graph, before: Graph) raises:
+    var possible = 0
+    for a in range(len(merged.names)):
+        for b in range(len(merged.names)):
+            if depth(merged.names[b]) != depth(merged.names[a]) + 1:
+                continue
+            var x = column(merged.names[a])
+            var y = column(merged.names[b])
+            if x == y or before.index[y] in before.adj[before.index[x]]:
+                possible += 1
+    print(
+        "  k=", k, " shift ", label, ": ", len(merged.names), " nodes, ", merged.edges(), " of ",
+        possible, " edges, ", holes(merged), " holes", sep="",
+    )
+
+
 # ------------------------------------------------------- walks that go back
 
 
@@ -345,6 +416,7 @@ def towers(copy_edges: Bool) raises:
 
 
 def main() raises:
+    clocked()
     unions()
     towers(True)
     towers(False)
