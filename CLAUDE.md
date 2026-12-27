@@ -23,6 +23,7 @@ Read only what the task needs.
 | gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
 | limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
+| projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | related work | [literature](research/docs/literature.md) |

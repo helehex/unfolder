@@ -25,6 +25,7 @@ figures:
 	mojo run -I mojo mojo/draw_shortcut.mojo
 	mojo run -I mojo mojo/draw_no_stay.mojo
 	mojo run -I mojo mojo/draw_origin.mojo
+	mojo run -I mojo mojo/draw_geometry.mojo
 	mojo run -I mojo mojo/draw_growth_constant.mojo
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
 
@@ -61,7 +62,7 @@ check: check-docs check-figures
 # time and a memory limit (kB).
 LIMIT = ulimit -d 8000000; timeout 900
 check-all: check verify
-	for p in check_gaps check_symmetry check_gauge check_roots check_shortcut limit_shells; do \
+	for p in check_gaps check_symmetry check_gauge check_roots check_shortcut check_geometry limit_shells; do \
 	  echo "== $$p"; $(LIMIT) mojo run -I mojo mojo/$$p.mojo || exit 1; done
 	# Lean reserves far more memory than it uses, so it gets a time limit only.
 	cd lean && timeout 900 lake build
