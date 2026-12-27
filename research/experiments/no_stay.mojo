@@ -118,7 +118,7 @@ def main() raises:
     visit(edge, 1, 6, True, t)
     for k in range(1, 7):
         print(
-            "G'" + String(k) + ": origin history", t.origin[k],
+            "G'" + String(k) + ": always-origin history", t.origin[k],
             " all histories", t.low[k], "to", t.high[k],
         )
     for k in range(1, 6):

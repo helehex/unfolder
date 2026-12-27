@@ -3,7 +3,7 @@
 
     mojo run -I mojo -I experiments experiments/arc_sizes.mojo
 
-Origin history. With a = dist(v) and binom(a, j) the binomial coefficient,
+Always-origin history. With a = dist(v) and binom(a, j) the binomial coefficient,
 
     N_j = sum of binom(a, j) over the vertices,
     M_j = sum of binom(a, j) (deg v + 1),

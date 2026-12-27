@@ -13,7 +13,7 @@ root `r_k` in `G_k`.
 | Birth arrows are graded: each raises an integer height `h` by exactly 1 | Lean (`Traced.diagonal`) |
 | So every `G_k` maps edge to edge into the square lattice, by `(h, depth)` | follows |
 | Birth order is not determined by the graph | the two leaves of `G3` |
-| Origin history: `e(t) / 2^(t−1)` tends to about 0.4496 | **conjectured**, computed to `t = 16` |
+| Always-origin history: `e(t) / 2^(t−1)` tends to about 0.4496 | **conjectured**, computed to `t = 16` |
 
 Lean: [`../lean/Unfolding/Causal.lean`](../lean/Unfolding/Causal.lean). Checks:
 [`../experiments/causal.mojo`](../experiments/causal.mojo).
@@ -116,7 +116,7 @@ polynomial as in flat spacetime.
 
 ![The nodes up to causal time 5, as compositions](../figures/causal/tree.svg)
 
-Along the origin history the gap is 1 for the copy and 2 for a stay, and both always
+Along the always-origin history the gap is 1 for the copy and 2 for a stay, and both always
 exist. So the count is at least the Fibonacci numbers. A gap `g ≥ 3` needs a path `g − 1`
 steps longer than the shortest. Counted by computer:
 
@@ -149,7 +149,7 @@ biography.
 **Every pattern occurs, in every history.** An edge `u — v` of `G_k` has children
 `(u,d) — (v,d+1)` for `d ∈ D(u)` and `(v,e) — (u,e+1)` for `e ∈ D(v)`, so each sign can
 follow any pattern, and stays start new ones at every level. ∎ It also gives
-`|edges of G_{k+1}| ≥ 2 |edges of G_k| + |G_k|`. Along the origin history, 791 of the 2115
+`|edges of G_{k+1}| ≥ 2 |edges of G_k| + |G_k|`. Along the always-origin history, 791 of the 2115
 edges of `G6` have birth and causal arrows opposed.
 
 ### Birth order has a height
@@ -189,7 +189,7 @@ have the same single neighbour.
 ![The two leaves of G3 that only their history tells apart](../figures/causal/twins.svg)
 
 Of the generators of the automorphisms fixing the origin that the program finds, 4 of 6 on
-`G5` and 40 of 60 on `G6` of the origin history reverse some birth arrow.
+`G5` and 40 of 60 on `G6` of the always-origin history reverse some birth arrow.
 
 ## 5. Walking only some edges backwards
 

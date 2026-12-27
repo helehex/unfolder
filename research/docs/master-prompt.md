@@ -13,7 +13,7 @@ The **total unfolding** of a single vertex is the infinite set of infinite walks
 - A walk starts at `[]`, at time 0, and takes one step per tick, along an edge in either direction.
 - When it would repeat a vertex, by staying or by stepping back, it jumps into the next graph instead. So no walk ever has to stop.
 - A label is a list of times, such as `[1, 2]`. A jump adds an entry, one more than the last.
-- In a single graph, the same rule reads: a walk ends at its first repeat, and walks with the same end and length merge. Choosing a root for each step gives one history, with graphs G₁, G₂, …. The origin history, written 0^ω, roots at the origin every time.
+- In a single graph, the same rule reads: a walk ends at its first repeat, and walks with the same end and length merge. Choosing a root for each step is an **origin history** (or just history), with graphs G₁, G₂, …. The always-origin history, written 0^ω, takes the origin as the root every time.
 - The walks and their merge by label are different objects, because the merge has paths that no walk takes. Say which one is meant.
 - Arrows show which way an edge was born, and signatures show how each entry changes. The edges themselves have no direction in the standard rule.
 
@@ -29,7 +29,7 @@ The **total unfolding** of a single vertex is the infinite set of infinite walks
 - **Causal time is calmer.** At most 2^(t−1) nodes are built at tick t, in every history. The graphs are huge because they are deep.
 - **Chance barely sees it.** Random walks are short, while paths of nearly the size of the graph exist.
 - **The past is kept.** Each graph sits inside the next as a retract.
-- **Explosive is not the same as unpredictable.** Ending on a repeated directed edge also grows doubly exponentially, yet along the origin history there is a quick check for whether a word names a node.
+- **Explosive is not the same as unpredictable.** Ending on a repeated directed edge also grows doubly exponentially, yet along the always-origin history there is a quick check for whether a word names a node.
 
 ## The sharpest open question
 

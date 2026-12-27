@@ -242,7 +242,7 @@ def closed_form(g: Adj, r: Int) -> Adj:
 
 def two_ahead(g: Adj) -> Tuple[Int, Int, Int, Int]:
     """Nodes and edges of the next graph and of the one after it, counted from
-    this one by the sums of docs/memories.md. For graphs of the origin history."""
+    this one by the sums of docs/memories.md. For graphs of the always-origin history."""
     var n = len(g)
     var total = 2 * edges(g) + n
     var dist = distances(g, 0)
@@ -269,7 +269,7 @@ def two_ahead(g: Adj) -> Tuple[Int, Int, Int, Int]:
 
 
 def arc_history() raises:
-    """Sizes along the origin history, "repeated directed edge". G1 to G4 are
+    """Sizes along the always-origin history, "repeated directed edge". G1 to G4 are
     built; G5 and G6 are only counted."""
     var g: Adj = [List[Int]()]
     var from_g3 = (0, 0, 0, 0)

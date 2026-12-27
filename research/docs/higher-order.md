@@ -132,7 +132,7 @@ This is the one shared memory of [`memories.md`](memories.md), section 4: **Pell
 (proved).
 
 **In space: a repeated column.** A walk repeats when it leaves a column (a vertex of G_(k−1))
-and comes back to it. Along the origin history the sizes are 1, 2, 5, 11, 24, 89, 524, against 1, 2, 5,
+and comes back to it. Along the always-origin history the sizes are 1, 2, 5, 11, 24, 89, 524, against 1, 2, 5,
 12, 59, 1189. It forbids some self-avoiding paths, so Theorem E says nothing and the growth
 class is open.
 

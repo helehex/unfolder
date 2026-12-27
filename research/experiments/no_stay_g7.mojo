@@ -1,4 +1,4 @@
-"""|G'7| of the origin history without stays, from one edge (../docs/no-stay.md).
+"""|G'7| of the always-origin history without stays, from one edge (../docs/no-stay.md).
 
 G'6 has 91 vertices, too many for an exhaustive search for paths. A seeded
 random search finds paths, which gives a lower bound; distance, parity and

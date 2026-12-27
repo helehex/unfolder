@@ -18,7 +18,7 @@ def f(x: Int) -> Float64:
 
 
 def panel(mut s: Scene, memory: Int, x0: Float64, title: String, note: String) raises:
-    """G3 of the origin history: columns are the vertices of G2, rows depths."""
+    """G3 of the always-origin history: columns are the vertices of G2, rows depths."""
     var point: Adj = [List[Int]()]
     var two = unfold(point, 0, memory)
     var three = unfold(two.graph, 0, memory)

@@ -13,7 +13,7 @@ depends on the history.
 | A lattice L(M, H) in G gives L(≈MH/2, ≈MH/2) in U(G, r), for every root | by hand; the paths are checked by `check_squaring.mojo` |
 | **c depends on the history.** Some histories have c ≥ 0.1219, others c ≤ 0.1157 | by hand, with computed lattices and bounds |
 | c ≥ 0.0195 for every history | by hand, from the computer start of Theorem D |
-| Along the origin history **without stays**, c′ < c, and c′ > c/2 | by hand, with computed lattices |
+| Along the always-origin history **without stays**, c′ < c, and c′ > c/2 | by hand, with computed lattices |
 | In every history, G_k has paths of \|G_k\|^(1−o(1)) edges from every node | by hand, from the Lean rate theorem |
 | c is upper semicontinuous on histories | proved |
 | Is c continuous? Which history has the largest c? | **open** |
@@ -126,7 +126,7 @@ Two choices of the first few roots. Every later root is free in both.
 | the origin, 6 times | G₇ contains L(492, 460) | c ≥ 0.1219 |
 | 0, 0.0, 0.0.1, 0.0.0.1, 0.1.1.2.2, 0.0.1.1.2.6, origin of G₇ | \|G₈\| ≤ 816,164,141 | c ≤ 0.1157 |
 
-**The lattice.** In G₆ of the origin history, take the saved longest path without the
+**The lattice.** In G₆ of the always-origin history, take the saved longest path without the
 origin. Every vertex on it has all lengths of its parity from at most 25 to at least 486
 ([`path-lengths.md`](path-lengths.md)). Lemma 0 gives L(492, 460) in G₇.
 
@@ -147,19 +147,19 @@ more than 1284 nodes. Below, every G₉ contains L(128, 64)
 ([`rooted-growth.md`](rooted-growth.md), computer start), so c ≥ 0.0195. With only the
 start that is in Lean, c ≥ 2^−518.
 
-**The origin history is not special at small sizes.** Over all 5948 histories:
+**The always-origin history is not special at small sizes.** Over all 5948 histories:
 
-| Graph | Fewest nodes | Origin history | Most nodes |
+| Graph | Fewest nodes | Always-origin history | Most nodes |
 | --- | --- | --- | --- |
 | G₄ | 12 | 12 | 13 |
 | G₅ | 41 | 59 | 60 |
 | G₆ | 319 | 1189 | 1284 |
 
-Whether some history has a larger c than the origin history is open.
+Whether some history has a larger c than the always-origin history is open.
 
 ## 4. Without stays
 
-Along the origin history without stays (G′₁ one edge), write c′ for its constant.
+Along the always-origin history without stays (G′₁ one edge), write c′ for its constant.
 
 | Bound | From |
 | --- | --- |

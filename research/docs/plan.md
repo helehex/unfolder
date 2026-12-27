@@ -80,7 +80,7 @@ nothing else would do ([`ingredients.md`](ingredients.md)).
 Change only what counts as the repeat: a **directed edge** in place of a vertex. Growth is
 still doubly exponential, and the lengths of the walks to u become every integer from
 dist(u) to A − dist(u), where A counts directed edges and stays **[Lean]**. So along the
-origin history 0^ω, "does this word name a node of G_k?" takes time polynomial in the word,
+always-origin history 0^ω, "does this word name a node of G_k?" takes time polynomial in the word,
 for a graph doubly exponentially larger **[proved, audited]** ([`memories.md`](memories.md)).
 Euler's theorem does the work, where the current rule faces Hamilton's problem.
 

@@ -18,8 +18,8 @@ exponentially too, and it can be at most about nine steps behind the rule with s
 | Every history has L(64x, 32x), x = 2^(2^j), in G'_(10+j) | computer-checked start, then by hand |
 | \|G_(k−9)\| ≤ \|G'_k\| ≤ \|G_(k+1)\| for k ≥ 10 | upper bound proved; lower bound uses the computer start |
 | Some history has a gap already at G'_5 (with stays: none before G6) | checked, all roots |
-| The origin history has no locally finite limit | proved |
-| Gap-free from the origin along the origin history follows from `Missing` | proved from that conjecture |
+| The always-origin history has no locally finite limit | proved |
+| Gap-free from the origin along the always-origin history follows from `Missing` | proved from that conjecture |
 
 ## 1. The two rules differ by leaves
 
@@ -80,7 +80,7 @@ The same five steps do not improve Theorem D's hand start (k ≥ 519) for the ru
 
 | Step | G'1 | G'2 | G'3 | G'4 | G'5 | G'6 | G'7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| nodes, origin history | 2 | 3 | 5 | 8 | 18 | 91 | 3318 to 3751 |
+| nodes, always-origin history | 2 | 3 | 5 | 8 | 18 | 91 | 3318 to 3751 |
 | nodes, all histories | 2 | 3 | 4 to 5 | 7 to 9 | 14 to 29 | 41 to 348 | |
 | longest path from the origin | 1 | 2 | 3 | 6 | 13 | at least 84 | |
 | with stays, same number of steps (G_(k+1), history 0^ω) | 2 | 5 | 12 | 59 | 1189 | 566,182 to 566,198 | |
@@ -90,7 +90,7 @@ Both rules satisfy log₂log₂|G_k| = k + O(1). For the upper bound G'_k ⊆ G_
 |G'_k| ≥ 2^(2^(k−9)) > |G_(k−9)|.
 
 So the difference is one of constants. The limit of log₂|G_k| / 2^k exists for both rules,
-since a step at most squares the size. Along the origin history it is between 0.081 and
+since a step at most squares the size. Along the always-origin history it is between 0.081 and
 0.093 without stays and between 0.121 and 0.150 with them, so **the two differ**, and
 |G_(k−1)| < |G′_k| < |G_k| for all large k ([`growth-constant.md`](growth-constant.md)).
 
@@ -107,13 +107,13 @@ The path lengths from the origin to that node are 2, 4, 8, 10, 12. By section 1 
 happens to U(H, r), with stays. Here r splits H, which is what `Missing` forbids. So the
 hypothesis is needed even for graphs made by unfolding (here without stays), not only for hand-made ones.
 
-**The origin history.** Its origin is always a leaf, hanging on a vertex that does not split
+**The always-origin history.** Its origin is always a leaf, hanging on a vertex that does not split
 the graph: in U'(G, r), with r a leaf on w, the neighbours of (w,1) that are not leaves all
-meet at (w,3). So `Missing` implies that the whole origin history is gap-free from its origin.
+meet at (w,3). So `Missing` implies that the whole always-origin history is gap-free from its origin.
 
 ## 5. Limit graph and shortcut
 
-**No locally finite limit for the obvious history.** Along the origin history the graphs are
+**No locally finite limit for the obvious history.** Along the always-origin history the graphs are
 nested, but the neighbour (w,1) of the origin has degree deg(w) + 1: it grows by one each
 step. The limit of 01^ω with stays is built by taking a leaf on the origin as the next root
 ([`limit.md`](limit.md)). Without stays no such leaf ever exists, since a neighbour (x,1) of

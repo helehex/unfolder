@@ -224,7 +224,7 @@ def origin_history() raises:
             if word.byte_length() > 0 and not word.startswith("#") and word != "0.0.0.0.0.0":
                 path.append(ids[word])
     var size = check_lattice(h.g, path, low, high)
-    print("origin history: G7 contains L(", size[0], ",", size[1], ")")
+    print("always-origin history: G7 contains L(", size[0], ",", size[1], ")")
     print("  c >=", lower_constant(7, size[0], size[1]))
     print("  c <=", log2(Float64(566198 + 1)) / 128, "from |G7| <= 566198")
 
