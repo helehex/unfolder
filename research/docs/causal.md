@@ -46,7 +46,7 @@ Let one walk grow by one step per tick.
 **Theorem.** The earliest tick at which node `x` of `G_{k+1}` exists is
 
 ```
-τ(x) = depth(x) + c_{k+1},      c_1 = 0,  c_{k+1} = c_k + δ_k + 1
+t(x) = depth(x) + c_{k+1},      c_1 = 0,  c_{k+1} = c_k + δ_k + 1
 ```
 
 *Proof.* **No earlier.** `(v, d)` needs a walk of length `d − 1`, which needs one of length
@@ -97,8 +97,8 @@ Two properties should be kept apart.
 
 ## 3. Causal time grows like 2^t, not doubly exponentially
 
-Give each node `x = (v, d)` its **gap** `g = τ(x) − τ(v)`, the ticks since the vertex under
-it. By the theorem `g ≥ 1`. The gaps along a word add up to `τ(x)`, and with the history
+Give each node `x = (v, d)` its **gap** `g = t(x) − t(v)`, the ticks since the vertex under
+it. By the theorem `g ≥ 1`. The gaps along a word add up to `t(x)`, and with the history
 fixed they name the node (each gives the next letter: `d = depth(v) + g − δ − 1`).
 
 **So a node built at tick `t` is a composition of `t`, and at most `2^(t−1)` nodes are

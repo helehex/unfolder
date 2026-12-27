@@ -46,9 +46,12 @@ Tested with Mojo 1.3.0.
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
+| `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
+| `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
+| `draw_geometry.mojo` | figures of `docs/geometry.md` |
 | `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (the slowest: a minute or two) |
 
 The graphs of a history, in code: `history_graph(store, roots)` in `unfolding/store.mojo`.
@@ -107,8 +110,8 @@ Beyond 20,000 primitives or 14,000 bp pdflatex runs out of room, so the SVG is w
 from the scene; the TikZ is still written.
 
 `make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
-`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_cutoffs.mojo`, `draw_walks.mojo`,
-`draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
+`draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
+`draw_walks.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
 
 Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
 name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.

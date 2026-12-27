@@ -25,8 +25,10 @@ Read only what the task needs.
 | random walks, pairs of walks, motion | [walks](research/docs/walks.md) |
 | causal order, the asynchronous property, edge signatures, birth order | [causal](research/docs/causal.md) |
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
+| projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
+| other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |

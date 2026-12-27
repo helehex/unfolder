@@ -74,7 +74,8 @@ flowchart LR
 ```
 
 One variant does not fit: **loop-closing**. There the arrow that ends a lasso goes back to
-the first visit, which depends on the individual walk, not on D. It needs the walk tree.
+the first visit, which depends on the individual walk, not on D. It needs the walks one at a
+time, which section 7 gives.
 
 ### Naming graphs
 
@@ -210,9 +211,11 @@ flowchart LR
 | Delay words (letter = d − distance) | copy is "append 0"; under 0^ω they are the differences of depth words | π stays easy, but edges and birth no longer read off the letters |
 | Semiring matrices | counting, distances, longest paths | the equation does not say which walks are paths |
 | Nilpotent (zeon) algebra, Schott–Staples | does say it, algebraically | elements of size 2^\|V\|; no proof gets easier |
-| Orbits of a choice function f(v) ∈ N(v) | a neat description of lassos | rooted only |
 | Event structures, or-causality | what can be built in parallel | describes the construction order, not the graph |
 | Categorical: U as an endofunctor with π : U ⇒ Id | monotonicity and limits | U(π) is undefined; for what it does give see [`structure.md`](structure.md) |
+
+Orbits of a choice function were on this list as "rooted only". That was wrong: a rootless
+unfolding is the union over every start. They are now section 7.
 
 **Established terms.** Time-expanded graph, self-avoiding walk tree,
 detour distance (our ℓ). Note that detour literature writes D(u, v) for our ℓ; here D is the
@@ -270,3 +273,74 @@ Neither library needs a change.
 | Name for the rule | leave U implicit; U_ur if needed | followed |
 | Name a graph by its last root | not enough information | agreed for general histories; the full list instead |
 | The line **ud — w(d+1), d ∈ D(u), u ≃ w** as the official definition | a good definition of U | **agreed** |
+
+## 7. Lassos as one function applied again and again (proposal)
+
+Max's idea, 2026-12-27. **Recommendation: keep the line above as the definition, and put
+this form beside it as a second description of the same graph.** Max decides.
+
+A **choice function** f sends each vertex to itself or to a neighbour; F(G) is the set of
+them. The orbit r, f(r), f²(r), … first repeats at time τ_f. Then
+
+> **U(G, r) = the edges f^d(r)·d — f^(d+1)(r)·(d+1), over every f in F(G) and every d < τ_f.**
+
+In words: let every function run from the root until it repeats, draw each run against
+time, and take the union.
+
+![Four functions on G2, their orbits, and the union G3](../figures/notation/orbits.svg)
+
+**Exactly the same graph.** Given a path r = v₀, …, v_d = u and a w equal or next to u, set
+f(vᵢ) = vᵢ₊₁ and f(u) = w. The vertices are distinct, so nothing clashes. Conversely an
+orbit that has not yet repeated is a path. ∎
+
+| How known | Scope |
+| --- | --- |
+| Lean, `unfold_adj_iff_orbit` in [`Choice.lean`](../lean/Unfolding/Choice.lean) | every graph with one start, arrows kept or forgotten |
+| computer, [`choice.mojo`](../experiments/choice.mojo): every f enumerated | every connected graph up to 5 vertices and every root, and G1 to G4 of 0^ω, with and without stays |
+
+### Why beside, not instead
+
+| | ud — w(d+1), d ∈ D(u) | union of orbits |
+| --- | --- | --- |
+| Objects to run over | one set D(u) per vertex | ∏ (deg v + 1) functions: 442,368 on the 12 vertices of G4 |
+| Computing, storing | what the code and the stored results do | the same graph, repeated many times over |
+| Lean core | `HasPath` is an induction on the path | adds a theorem; the path-to-function direction uses classical choice |
+| Probability | has to be added | f uniform is the walk, at once ([`walks.md`](walks.md)) |
+| Loop-closing | cannot be said | one more arrow per orbit |
+| Symmetry | the lift theorem | an automorphism σ sends the orbit of r under f to the orbit of σr under σfσ⁻¹ |
+
+No existing proof that I checked gets shorter: monotonicity, the growth theorems and the
+detour lemma all build paths, and building one function for each path only adds a step.
+
+It does explain the rule. A lasso is what any single-valued dynamics on G does before it
+returns to a state: after that it can only repeat itself, so the place to stop is forced.
+U is all such histories together.
+
+**Merging is forgetting the past.** Take two functions at the same time d. A tree of walks
+identifies them when they agree at every time up to d; U identifies them when they agree at
+time d. That is panel 4.
+
+### The variants
+
+| Variant | In this form | How known |
+| --- | --- | --- |
+| rootless | union over every start r | by hand, same proof |
+| arrows kept | f(v) is v or follows an arrow out of v | Lean, the same theorem |
+| no stays | f(v) is a neighbour (a vertex with none has no f, so list the root node by hand) | computer, scope above |
+| no merging | the node is the whole initial piece (r, f r, …, f^d r) | by definition |
+| loop-closing | each orbit also gets the arrow from (f^τ r, τ) back to (f^μ r, μ), where f^μ r = f^τ r | computer: 2, 5, 13, 34 nodes for G2 to G5, as [`variants.md`](variants.md) proves |
+
+### Other no-repeat rules
+
+A walk that stops at its first repeat of a **state** is the orbit of a function on the
+states. So a rule fits this form as it stands exactly when what may not repeat determines
+where the walk can go next.
+
+| What may not repeat | State | A plain orbit? |
+| --- | --- | --- |
+| a vertex (current rule) | the vertex | yes |
+| a directed edge | the directed edge (the states of non-backtracking walks) | yes |
+| an undirected edge | the directed edge, compared without its direction | no: the stop test is coarser than the state |
+| a vertex more than m times | (vertex, visit number) | yes, with a choice per visit (Wilson's stacks) |
+
+Which states are then merged into one node is a separate choice.

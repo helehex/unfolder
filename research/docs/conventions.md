@@ -30,6 +30,32 @@
 - Histories as words: 0^w (stationary), 01^w, (01)^w.
 - delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
 
+### Shared symbols
+
+One table for every note. Add a row before using a new letter.
+
+| Symbol | Meaning |
+| --- | --- |
+| u ≃ w | w is u or a neighbour of u |
+| D(u), ud | lengths of the paths from the root to u; the node (u, d) |
+| F(G), f | choice functions, f(v) ≃ v ([`notation.md`](notation.md), section 7) |
+| f^d(r) | the orbit of r |
+| μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
+| T_L, U_L | tree of walks and its merged graph under a stopping rule L |
+
+Letters that used to have two meanings, settled 2026-12-27:
+
+| Write | For | Not |
+| --- | --- | --- |
+| δ(v, d), δ_k | delay; depth of the k-th root | δ for a degree |
+| deg v | the degree of v | δ(v) |
+| τ | time of the first repeat | τ for a clock or a depth map |
+| t(x) | the earliest tick of node x ([`causal.md`](causal.md)) | τ(x) |
+| depth | the map (v, d) → d ([`geometry.md`](geometry.md)) | τ(v, d) |
+| ℓ(x) | the detour distance max D(x) | |
+
+Kronecker's δ_r (1 at the root) keeps its usual name.
+
 ## Diagrams
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. Thick ring: next root.

@@ -3,7 +3,7 @@
 2026-12-27. Max's starting points: every lasso is one single-valued function applied again
 and again; pairs of walks; distributions inside the graphs; what motion might mean.
 It builds on [`plan.md`](plan.md) 3.2, which has the law of a walk and the entropy of where it
-ends. Symbols: δ(v) is the degree, N[v] the closed neighbourhood, D(u) the path lengths to u.
+ends. Symbols: deg v is the degree, N[v] the closed neighbourhood, D(u) the path lengths to u.
 
 | Result | How known |
 | --- | --- |
@@ -24,7 +24,7 @@ Programs: [`../mojo/walks.mojo`](../mojo/walks.mojo) (numbers and checks),
 ## 1. A lasso is an orbit
 
 A **choice function** f sends each vertex to a member of N[v]. F(G) is the set of them,
-with |F(G)| = ∏ (δ(v) + 1). The orbit r, f(r), f²(r), … has a tail of length μ and then a
+with |F(G)| = ∏ (deg v + 1). The orbit r, f(r), f²(r), … has a tail of length μ and then a
 loop of length λ (Knuth's names), and first repeats at time τ = μ + λ. A stay is λ = 1.
 
 **Theorem** (Lean: [`Choice.lean`](../lean/Unfolding/Choice.lean)). *(u, d) → (w, d+1) is an
@@ -43,12 +43,12 @@ So unfolding is the union of the orbits of the root, each drawn against time:
 Take f uniform in F(G), so each vertex chooses independently and uniformly. Up to τ no
 vertex is asked twice, so
 
-> P(the orbit begins v₀ … v_d) = ∏_{i<d} 1/(δ(vᵢ) + 1), for v₀ … v_{d−1} distinct.
+> P(the orbit begins v₀ … v_d) = ∏_{i<d} 1/(deg vᵢ + 1), for v₀ … v_{d−1} distinct.
 
 That is the simple random walk with stays, **killed at its first self-intersection**. With
 q(v, d) = P(f^d(r) = v and τ > d),
 
-- the edge (u, d) → (w, d+1) is walked with chance q(u, d)/(δ(u) + 1);
+- the edge (u, d) → (w, d+1) is walked with chance q(u, d)/(deg u + 1);
 - these chances are a **unit flow** down U(G, r) from the origin: what enters a node
   either goes on in equal shares to all its children, or stops there.
 
@@ -57,7 +57,7 @@ q(v, d) = P(f^d(r) = v and τ > d),
 **Stays and returns.** While the walk is going at time d ≥ 1, staying and stepping back
 are one choice each. So exactly
 
-> P(it ends by staying) = 1/(δ(r) + 1) + P(it ends by stepping back).
+> P(it ends by staying) = 1/(deg r + 1) + P(it ends by stepping back).
 
 **Cycles have a determinant, lassos do not.** Let P be the transition matrix of the walk.
 The rows of I − zM_f, with M_f the matrix of f, are independent, so the expectation of the
@@ -80,7 +80,7 @@ erase that cycle and go on; unfolding records it as a dead end.
 **Theorem.** *In every history, on G_k from any root, E[τ] ≤ 2^(k−1) + 1/2.*
 
 Proof. A node (v, d) of U(G, r) has parents (u, d−1) and children (w, d+1) with
-u, w ∈ N[v], so its degree is at most 2(δ(v) + 1). Hence the largest degree Δ_k of G_k
+u, w ∈ N[v], so its degree is at most 2(deg v + 1). Hence the largest degree Δ_k of G_k
 is at most 2^k − 2. After time 0, two of the choices at u (stay, step back) stop the
 walk, so P(τ > d+1) ≤ ρ P(τ > d) with ρ = (Δ_k − 1)/(Δ_k + 1). Summing,
 E[τ] ≤ 1 + (Δ_k + 1)/2. ∎ (k = 1 is trivial.)
@@ -117,7 +117,7 @@ For comparison, on a complete graph with stays τ is the birthday problem, τ ~ 
 
 **The neighbours of the origin** of G_k have degrees 1, 3, 5, …, 2k−3. (The neighbours of
 the origin in G_(k+1) are (w, 1) with w in N[origin of G_k]. The origin itself gives a leaf.
-Any other w gives a node with one parent and δ(w) + 1 children.) Hence
+Any other w gives a node with one parent and deg w + 1 children.) Hence
 
 > P(τ > 1) = (k−1)/k and P(τ > 2) = (k−1−H_(k−1))/k, where H_n = 1 + 1/2 + … + 1/n.
 
@@ -195,7 +195,7 @@ of visiting x. On G6 it is 0.25 (0^w), 0.59 (01^w), 0.57 ((01)^w).
 probability q(x)/p(x), to a uniform child, and otherwise stops.
 
 *It has the same p(x) and q(x) as the random lasso.* Proof by induction on depth: both
-send q(u, d)/(δ(u)+1) along each edge out of (u, d). ∎
+send q(u, d)/(deg u+1) along each edge out of (u, d). ∎
 
 It forgets how it got to x, so it can join one walk's past to another's future. The result
 may pass a vertex of G twice and keep going:

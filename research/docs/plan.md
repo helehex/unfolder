@@ -69,9 +69,9 @@ The thread names are those of the project.
 
 | Question | An answer is | Start from |
 | --- | --- | --- |
-| **Edges never repeat** (trails) | sizes, and what differs from vertex memory | growth is already settled: it admits every path, so it is at least doubly exponential (proved, Lean, [`ingredients.md`](ingredients.md) 1.1) |
-| **Macro steps backwards** | a left inverse of U, or two (G, r) with the same unfolding | open: is (G, r) recoverable? Yes for 276 small graphs |
-| **Macro steps merged**, walks crossing between G_k | the glued graph, its growth, whether it is a limit we know | G_k embeds in G_(k+1) by the copy; the two colimits of 0^ω differ ([`structure.md`](structure.md)) |
+| **Edges never repeat** (trails) | sizes, and what differs from vertex memory | growth settled, and the directed-edge version solved exactly ([`memories.md`](memories.md)); open: the constant for undirected edges |
+| **Macro steps backwards** | a left inverse of U, or two (G, r) with the same unfolding | open: is (G, r) recoverable? Yes for 481 small graphs ([`memories.md`](memories.md)) |
+| **Macro steps merged**, walks crossing between G_k | the glued graph, its growth, whether it is a limit we know | both towers are doubly exponential ([`memories.md`](memories.md)); their constants and limits are open |
 
 Other choices in the rule, and what each gives:
 
