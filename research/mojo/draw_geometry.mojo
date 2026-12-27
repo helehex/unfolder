@@ -67,7 +67,7 @@ def flat() raises:
         s.edge(x(u.column[a]), y(u.depth[a]), x(u.column[b]), y(u.depth[b]), r, color, width, 7)
     for i in range(u.size()):
         s.circle(x(u.column[i]), y(u.depth[i]), r, INK, 1.3, dead=not u.alive[i])
-        s.label(x(u.column[i]), y(u.depth[i]), u.names[i], r)
+        s.label(x(u.column[i]), y(u.depth[i]), u.label(i), r)
 
     var size = List[Int](length=g.size(), fill=0)
     var lengths = path_lengths(g.graph(), 0)
@@ -86,7 +86,7 @@ def flat() raises:
         )
     for v in range(g.size()):
         s.circle(x(v), by(g.depth[v]), r, INK, 1.3)
-        s.label(x(v), by(g.depth[v]), g.names[v], r)
+        s.label(x(v), by(g.depth[v]), g.label(v), r)
         s.text(x(v), by(g.depth[v]) + 32, "2·" + String(size[v]), 12)
 
     for d in range(rows):
@@ -135,13 +135,13 @@ def surfaces() raises:
         var v = u.column[i]
         var d = u.depth[i]
         s.circle(x(v), y(d), r, INK, 1.2, dead=not u.alive[i])
-        s.label(x(v), y(d), u.names[i], r)
+        s.label(x(v), y(d), u.label(i), r)
         if d == low[v]:
             s.circle(x(v), y(d), r + 4, ORANGE, 2.2)
         if d == high[v]:
             s.circle(x(v), y(d), r + 8, BLUE, 2.2)
     for v in range(n):
-        s.text(x(v), 30, g.names[v], 12)
+        s.text(x(v), 30, g.label(v), 12)
     s.text(78, 30, "vertex", 12, INK, "end")
     var rows = u.height()
     for d in range(rows):

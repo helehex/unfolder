@@ -17,6 +17,10 @@ comptime NODE = 11.0
 name gets smaller text, never a bigger node."""
 
 
+comptime READABLE = 6.5
+"""A name that would be smaller than this inside its node goes beside it."""
+
+
 def label_size(label: String, r: Float64) -> Float64:
     """The largest text, up to 11, that fits inside a node of radius r."""
     var glyphs = max(1, label.count_codepoints())
@@ -181,9 +185,13 @@ struct Scene(Movable):
         r: Float64 = NODE,
         color: String = INK,
     ):
-        """A name centred in the node of radius r at (x, y)."""
+        """A name centred in the node of radius r at (x, y), or set beside the
+        node when it would be too small to read inside."""
         var size = label_size(s, r)
-        self._add(TEXT, x, y + 0.36 * size, 0, 0, color, 0, size, "", 1.0, s)
+        if size < READABLE:
+            self.text(x + r + 1, y - r + 2, s, 9, color, "start")
+        else:
+            self._add(TEXT, x, y + 0.36 * size, 0, 0, color, 0, size, "", 1.0, s)
 
     def text(
         mut self,

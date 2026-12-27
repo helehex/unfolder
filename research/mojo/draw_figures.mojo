@@ -65,7 +65,7 @@ def edge(mut s: Scene, g: Step, p: Layout, e: Int, color: String, width: Float64
 def node(mut s: Scene, g: Step, p: Layout, v: Int, color: String, width: Float64, label: Bool):
     s.circle(p.x(g, v), p.y(g, v), p.r, color, width, "", not g.alive[v])
     if label:
-        s.label(p.x(g, v), p.y(g, v), g.names[v], p.r)
+        s.label(p.x(g, v), p.y(g, v), g.label(v), p.r)
 
 
 def legend_line(mut s: Scene, x: Float64, y: Float64, color: String, label: String, dash: String = ""):
@@ -352,7 +352,7 @@ def causes() raises:
 
     for t in range(7):
         s.line(62, y0 + dy * f(t), 80 + 62 * next_slot, y0 + dy * f(t), INK, 0.8, "", 0.45)
-        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t + 1), 13)
+        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t), 13)
     for k in range(1, 4):
         for v in range(h[k].size()):
             var u = h[k].column[v]
@@ -366,13 +366,13 @@ def causes() raises:
     for k in range(4):
         for v in range(h[k].size()):
             s.circle(xs[k][v], yy(k, v), NODE, colors[k], 2.2 if v == 0 else 1.3, "", not h[k].alive[v])
-            s.label(xs[k][v], yy(k, v), h[k].names[v])
+            s.label(xs[k][v], yy(k, v), h[k].label(v))
     var y = y0 + dy * 6 + 48
     for k in range(4):
         legend_ring(s, 62 + 90 * f(k), y, colors[k], 2, "G" + String(k + 1))
     legend_line(s, 430, y, INK, "projects to")
     legend_line(s, 560, y, INK, "edge within a graph", "5 4")
-    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level + depth, not depth.", 13, INK, "start")
+    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are time t, the last entry of a label, not depth.", 13, INK, "start")
     s.dead_key(62, y + 48)
     save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 60)
 
@@ -797,7 +797,7 @@ def words_and_phi() raises:
         x += 80 * f(g.width() - 1) + 130
     for d in range(3):
         s.text(20, 60 + 82 * f(d), "depth " + String(d), 13, INK, "start")
-    legend_line(s, 20, 268, ORANGE, "image of ι, the copy (last letter repeated); π deletes the last letter")
+    legend_line(s, 20, 268, ORANGE, "image of ι, the copy; π deletes the last entry")
     legend_ring(s, 500, 268, INK, 3.5, "next root")
     s.dead_key(20, 292)
     save(s, "figures/words.svg", 620, 308)
@@ -837,8 +837,8 @@ def words_and_phi() raises:
 
 def letter_rule() raises:
     var s = Scene()
-    s.text(20, 22, "Node 0022 of G4: e = 2, ℓ = 6, M = 8", 14, INK, "start")
-    s.text(20, 40, "Its column in G5 holds the nodes 0022d.", 13, INK, "start")
+    s.text(20, 22, "Node [1,4,5] of G4 (depth word 0022): e = 2, ℓ = 6, M = 8", 14, INK, "start")
+    s.text(20, 40, "Its column in G5 holds the nodes [1,4,5,4+d], at depth d.", 13, INK, "start")
     var h = history(strings("0", "00", "000", "0000"))
     var alive = List[Bool](length=9, fill=False)
     var nodes = 0
@@ -854,7 +854,7 @@ def letter_rule() raises:
         var c = BLUE if even else ORANGE
         s.text(20, y + 4, "depth " + String(d), 12, INK, "start")
         s.circle(180, y, NODE, c, 2, "", not alive[d])
-        s.text(162, y + 4, "0022" + String(d), 13, c, "end")
+        s.text(162, y + 4, "[1,4,5," + String(4 + d) + "]", 13, c, "end")
     s.text(200, 84, "from neighbours: e, e+2, … M", 13, BLUE, "start")
     s.text(200, 136, "by a stay: e+1, … ℓ+1", 13, ORANGE, "start")
     s.dead_key(20, 438, "dead in G5 of the history 0, 00, 000, 0000")
@@ -875,7 +875,7 @@ def one_line() raises:
         # One column heading per vertex of the graph before.
         ref before = h[k + 1]
         for u in range(before.size()):
-            s.text(x + p.dx * f(u), 48, before.names[u], 12)
+            s.text(x + p.dx * f(u), 48, before.label(u), 12)
         for e in range(len(g.tail)):
             var c = k == 1 and g.is_copy_edge(e)
             edge(s, g, p, e, ORANGE if c else INK, 2.0 if c else 1.4, 10)
@@ -886,7 +886,7 @@ def one_line() raises:
             var left = g.names[v] == "002" or g.names[v] == "0002" or g.names[v] == "0113"
             var tx = p.x(g, v) + (-16.0 if left else 16.0)
             var anchor = String("end") if left else String("start")
-            s.text(tx, p.y(g, v) - 4, g.names[v], 13, INK, anchor)
+            s.text(tx, p.y(g, v) - 4, g.label(v), 13, INK, anchor)
             if k == 0:
                 # In G3 about its origin, D(v) holds one length: the depth.
                 s.text(tx, p.y(g, v) + 13, "D = {" + String(g.depth[v]) + "}", 12, BLUE, anchor)

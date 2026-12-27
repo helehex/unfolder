@@ -395,7 +395,7 @@ def g6_gap() raises:
 
     left(s, 20, 28, "vertex of G5")
     for c in range(7):
-        s.text(135 + 110 * f(c), 28, columns[c], 14)
+        s.text(135 + 110 * f(c), 28, g5.label(vertex[c]), 14)
     for d in range(5):
         left(s, 22, 82 + 78 * f(d), "depth " + String(20 + d), INK, 12)
 
