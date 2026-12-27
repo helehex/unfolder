@@ -36,6 +36,8 @@ Tested with Mojo 1.3.0.
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
 | `walks.mojo` | numbers and checks of [`../docs/walks.md`](../docs/walks.md): random choice functions |
+| `walk_length.mojo` | the law of the walk length on balls of G_k, far past G6 |
+| `observer.mojo` | histories whose next root is the end of a random walk |
 | `draw_walks.mojo` | figures of that note |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_figures.mojo` | no figure in `../figures/` has an opaque background |

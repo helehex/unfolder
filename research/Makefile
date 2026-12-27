@@ -65,7 +65,7 @@ check: check-docs check-figures
 # time and a memory limit (kB).
 LIMIT = ulimit -d 8000000; timeout 900
 check-all: check verify
-	for p in check_gaps check_symmetry check_gauge check_roots check_shortcut limit_shells walks; do \
+	for p in check_gaps check_symmetry check_gauge check_roots check_shortcut limit_shells walks walk_length observer; do \
 	  echo "== $$p"; $(LIMIT) mojo run -I mojo mojo/$$p.mojo || exit 1; done
 	# Lean reserves far more memory than it uses, so it gets a time limit only.
 	cd lean && timeout 900 lake build

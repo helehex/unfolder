@@ -11,10 +11,14 @@ ends. Symbols: δ(v) is the degree, N[v] the closed neighbourhood, D(u) the path
 | A uniform choice function gives the walk "step uniformly in N[v], stop at the first repeat" | by hand |
 | E ∏_cycles (1 − z^λ) = det(I − zP) | by hand; checked to G4 |
 | On G_k the walk is short: E[τ] ≤ 2^(k−1) + 1/2 = O(log \|G_k\|), though paths of \|G_k\|^(1−o(1)) edges exist | by hand, from two proved results |
+| Along 0^w, τ → ∞ in probability, so E[τ] is unbounded | by hand |
+| Along 01^w, the law of τ converges to a proper law | open; numerics |
+| Walk-driven histories have no stationary law on rooted graphs; E[c] ≤ 0.139 | by hand; computed |
 | Merging walks by (vertex, time) keeps the law at every time, not the law of whole walks | by hand; shares sampled |
 | On G_k, a simple random walk never drifts up at an alive node and always does at a dead one | by hand; checked to G6 |
 
 Programs: [`../mojo/walks.mojo`](../mojo/walks.mojo) (numbers and checks),
+[`../mojo/walk_length.mojo`](../mojo/walk_length.mojo), [`../mojo/observer.mojo`](../mojo/observer.mojo),
 [`../mojo/draw_walks.mojo`](../mojo/draw_walks.mojo) (figures).
 
 ## 1. A lasso is an orbit
@@ -106,9 +110,76 @@ On G6 of 0^w (longest path 493), P(τ > 8) = 0.012.
 root, and that ball stops changing ([`structure.md`](structure.md), `forgets_seed`). So
 for each d, P(τ > d) on G_k is eventually constant: it is the value on the limit graph G∞.
 
-Open: is τ finite with probability 1 on G∞? Is E[τ] unbounded along 0^w (the increments
-stay near 0.3)? For comparison, on a complete graph with stays τ is the birthday problem,
-τ ~ √(πn/2) (random mappings, Flajolet and Odlyzko 1990).
+For comparison, on a complete graph with stays τ is the birthday problem, τ ~ √(πn/2)
+(random mappings, Flajolet and Odlyzko 1990).
+
+### 3.1 Along 0^w the walk gets arbitrarily long
+
+**The neighbours of the origin** of G_k have degrees 1, 3, 5, …, 2k−3. (The neighbours of
+the origin in G_(k+1) are (w, 1) with w in N[origin of G_k]. The origin itself gives a leaf.
+Any other w gives a node with one parent and δ(w) + 1 children.) Hence
+
+> P(τ > 1) = (k−1)/k and P(τ > 2) = (k−1−H_(k−1))/k, where H_n = 1 + 1/2 + … + 1/n.
+
+**Theorem.** *Along 0^w, for every m, P(τ > m on G_k) → 1 as k → ∞. So E[τ] is unbounded.*
+
+Proof. Write π for dropping the last letter of a node, so π^j x lies in G_(k−j). Call x
+**J-alive** when x, πx, …, π^(J−1)x are all alive.
+
+1. An alive x has |N[πx]| children, so a J-alive x has degree at least J.
+2. Let x be alive at depth e. Its parents are alive. A child (w, e+1) is dead only if w
+   lies on one chosen path of length e to πx. So at most e+1 neighbours of x are dead.
+3. Let z be a uniform neighbour of an alive x. Each u in N[πx] lies under at most two
+   neighbours of x, and x has at least |N[πx]| of them. So the law of πz is at most twice
+   the uniform law on N[πx]. The same count for a uniform member of N[y], with y alive,
+   gives at most three times uniform on N[πy]. By induction, for J-alive x, the law of
+   π^j z is at most 3^j times uniform on N[π^j x], for j < J.
+
+Now induct on the number of steps i: for every J, with probability → 1 the walk has not
+stopped by time i and is at a J-alive node X_i. At i = 0 it is at the origin, which is
+J-alive for k > J. For the step, take J′ and a much larger J. The next choice stops the walk
+only if it is one of at most i+1 visited members of N[X_i], so with chance at most
+(i+1)/(J+1). By 2 and 3, π^j X_(i+1) is dead, for some j < J′, with chance at most
+Σ_(j<J′) 3^j (i+1)/(J−j+1). Both tend to 0 as J grows. ∎
+
+![Longer than m steps](../figures/walks/tail.svg)
+
+Computed from balls about the origin, which is all that P(τ > m) depends on
+([`../mojo/walk_length.mojo`](../mojo/walk_length.mojo), exact up to rounding):
+
+| k | 6 | 10 | 20 | 40 | 80 | 200 |
+| --- | --- | --- | --- | --- | --- | --- |
+| P(τ > 2) | 0.453 | 0.617 | 0.773 | 0.869 | 0.926 | 0.966 |
+| P(τ > 3) | 0.225 | 0.413 | 0.618 | 0.760 | 0.852 | |
+| P(τ > 4) | 0.125 | 0.292 | 0.510 | 0.675 | | |
+| P(τ > 6) | 0.037 | 0.155 | 0.368 | | | |
+
+So the values of E[τ] above keep growing. The proof gives only a very slow rate. **Conjecture:**
+τ/k converges in law to a positive limit, so that E[τ] ~ ck. Upper bound: 2^(k−1) + 1/2.
+
+### 3.2 Along 01^w
+
+The values P(τ > m) are fixed once k > m (on G∞):
+
+| m | 2 | 4 | 6 | 8 | 10 | 12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| P(τ > m) | 0.167 | 0.0238 | 0.0031 | 0.00061 | 0.00015 | 0.000046 |
+
+It falls, but the ratio between successive entries drops too (7, 7.6, 5.1, 3.9, 3.4).
+**Open:** does P(τ > m) → 0 on G∞? A walk on G∞ could escape if degrees along it grew fast
+enough.
+
+### 3.3 Where the probability sits in G_(k+1)
+
+The walk ends on a node (f^τ(r), τ) of G_(k+1).
+
+- **0^w: no limit object.** By the theorem, the probability of ending within any fixed depth
+  tends to 0. It moves out for ever.
+- **01^w: each node settles.** The chance of ending at a given node of G∞ is eventually
+  constant in k. The constants add up to 1 exactly when the open question of 3.2 has a yes.
+  If so, for every ε a fixed finite set of nodes holds 1 − ε of the probability in all G_k.
+- **Every history:** how few nodes hold 1 − ε, as k grows, is open. The bound on E[τ] is
+  too weak to show that they are a vanishing power of |G_(k+1)|.
 
 ## 4. Pairs of walks
 
@@ -167,9 +238,40 @@ lasso of G_k dies after a few steps, and the simple random walk on G_(k+1), whic
 revisit, goes on for ever and spends its time around the middle depths.
 
 **What might move.** Within one graph we have found no localised thing that persists and
-travels; a random walker only spreads. Across steps there is a candidate. Histories are
-sequences of roots, so the root is an observer. With the origin every time (0^w) the copy
-of each graph stays at the same distances: a rest frame. With the stay leaf every time
-(01^w) each old feature gets one step further away. A history whose roots walk about is an
-observer in motion, and by `forgets_seed` only its recent moves shape what is near it.
-This is a proposal for what to study, not a result.
+travels; a random walker only spreads. Across steps there is the observer of section 6.
+
+## 6. The observer that moves by its own walk
+
+Let the next root be where a uniform random lasso ends: r_(k+1) = (f^τ(r_k), τ), a node of
+G_(k+1). This makes the history random, a Markov chain on rooted graphs.
+
+![The first steps of the chain](../figures/walks/observer.svg)
+
+**It has no stationary law on rooted graphs**, because |G_k| at least doubles at every step.
+The question that can have an answer is about the ball of radius R about the observer.
+
+**What the past has to say.** The ball of radius R about r_(k+1) is built from the ball of
+radius R+τ about r_k, or R+τ−2 if the walk ended by staying. (A path of U(G_k) near the new
+root comes from paths of G_k from r_k at most that long.) Only when τ = 1 and the walk
+stayed does the radius shrink, as in `forgets_seed`. On average it grows, since
+E[τ] − 2 P(stays) is positive from G3 on. So this argument does **not** show that the
+observer forgets its past.
+
+**Numbers** ([`../mojo/observer.mojo`](../mojo/observer.mojo); exact up to (G5, r5), over all
+histories, with paths cut at weight 10⁻¹¹; G6 from 20,000 sampled histories):
+
+| | G1 | G2 | G3 | G4 | G5 | G6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| E[τ], observer | 1 | 1.5 | 1.771 | 1.892 | 1.997 | 2.12 ± 0.01 |
+| E[τ], origin | 1 | 1.5 | 1.833 | 2.145 | 2.463 | 2.79 |
+| P(walk ends by staying) | 1 | 0.75 | 0.75 | 0.743 | 0.733 | 0.726 ± 0.003 |
+
+A walk that ends by staying puts the observer on a leaf, so this happens about three times
+in four.
+
+**Growth constant.** c_k = log₂(|G_k| + 1)/2^k never increases
+([`growth-constant.md`](growth-constant.md), Lean), so c_6 bounds c from above on every
+history. Over all 705 histories to G6, |G_6| runs from 324 to 874 (origin: 1189; 01^w: 365),
+and **E[c] ≤ E[c_6] = 0.1389**. The limit c is a random variable, at least 0.0195 always.
+Whether it is almost surely constant is open. Early roots affect it as well as late ones, so
+my guess is that it is not.

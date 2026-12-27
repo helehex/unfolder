@@ -8,11 +8,13 @@ depths, and grey arrows are birth arrows.
 
 from std.math import sqrt
 
-from figures.scene import Scene, INK, ORANGE, BLUE
+from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
-from figures.history import Step, history
+from figures.history import Step, history, next_step
 from figures.layout import Positions, columns, row_height, max_span
 from walks import law_of
+from walk_length import tails
+from unfolding.limit import next_ball, one_vertex
 
 
 struct Panel(Copyable, Movable):
@@ -259,8 +261,113 @@ def merged_walk(h: List[Step]) raises:
     print(names)
 
 
+def percent(x: Float64) -> String:
+    var t = Int(x * 1000 + 0.5)
+    if t % 10 == 0:
+        return String(t // 10) + "%"
+    return String(t // 10) + "." + String(t % 10) + "%"
+
+
+def unfolded(g: Step, root: Int) -> Step:
+    return next_step(g, root)
+
+
+def state(mut s: Scene, g: Step, of: Step, root: Int, left: Float64, top: Float64, title: String) raises -> Float64:
+    """One state (G_k, r_k): the root ringed, and beside each node the chance that
+    it is the next root. Returns the lower edge."""
+    var graph = g.graph()
+    var law = law_of(graph, root, 0.0)
+    var p = Panel(g, left, top, 140, 72, 13)
+    draw(s, g, p, 13, True, List[Int]())
+    s.circle(p.x[root], p.y[root], 16, ORANGE, 3)
+    var next = unfolded(g, root)
+    for x in range(next.size()):
+        var i = next.depth[x] * law.n + next.column[x]
+        var stop = law.p[i] - law.q[i]
+        if stop > 1e-12:
+            # The next root is the node (vertex, step); it is written under its vertex.
+            var v = next.column[x]
+            var row = 0
+            for y in range(x):
+                var j = next.depth[y] * law.n + next.column[y]
+                if next.column[y] == v and law.p[j] - law.q[j] > 1e-12:
+                    row += 1
+            s.text(p.x[v] + 17, p.y[v] + 2 + 13.0 * Float64(row), next.names[x] + " " + percent(stop), 11, ORANGE, "start")
+    s.text((left + p.right) / 2, top - 30, title, 14)
+    return p.bottom
+
+
+def observer() raises:
+    """The first steps of the history an observer makes by walking."""
+    var s = Scene()
+    var h2 = history(["0"])
+    var h3 = history(["0", "01"])
+    s.text(20, 24, "ring: the observer r_k. Orange: the next observer (a node of the next graph) and its chance,", 13, INK, "start")
+    s.text(20, 42, "written at the vertex where the walk ends. Grey arrows are birth arrows.", 13, INK, "start")
+    var low = state(s, h2[1], h2[0], h2[1].find("01"), 60, 104, "G2, probability 1")
+    low = max(low, state(s, h3[2], h3[1], h3[2].find("011"), 400, 104, "G3 with r3 = 011: 50%"))
+    var top = low + 90
+    var below = top
+    var roots: List[String] = ["011", "002", "012"]
+    var shares: List[String] = ["50%", "25%", "25%"]
+    for i in range(3):
+        var h = history(["0", "01", roots[i]])
+        ref g = h[3]
+        var left = 60 + 420.0 * Float64(i)
+        var law = law_of(h[2].graph(), h[2].find(roots[i]), 0.0)
+        var p = Panel(g, left, top, 50, 62, 13)
+        draw(s, g, p, 13, True, List[Int]())
+        s.text((left + p.right) / 2, top - 30, "G4 after r3 = " + roots[i] + ": " + shares[i], 14)
+        below = max(below, p.bottom)
+    s.dead_key(20, below + 44)
+    save(s, "figures/walks/observer.svg", 1330, Int(below + 62))
+
+
+def tail_plot() raises:
+    """P(tau > m) on G_k along 0^w, from balls about the origin."""
+    var s = Scene()
+    var left = 70.0
+    var bottom = 420.0
+    var wide = 600.0
+    var high = 360.0
+    var last = 40
+    var colors: List[String] = [ORANGE, BLUE, PURPLE, GREEN]
+    var ball = one_vertex()
+    var px = List[Float64](length=4, fill=0.0)
+    var py = List[Float64](length=4, fill=0.0)
+    for k in range(2, last + 1):
+        ball = next_ball(ball, 4)
+        ball.root = 0
+        var t = tails(ball, 4)
+        var x = left + wide * Float64(k - 2) / Float64(last - 2)
+        for m in range(4):
+            var y = bottom - high * t[m + 1]
+            if k > 2:
+                s.line(px[m], py[m], x, y, colors[m], 2.2)
+            px[m] = x
+            py[m] = y
+    s.line(left, bottom, left + wide, bottom, INK, 1.2)
+    s.line(left, bottom, left, bottom - high, INK, 1.2)
+    for i in range(5):
+        var y = bottom - high * Float64(i) / 4
+        s.line(left - 5, y, left, y, INK, 1.2)
+        var tick: List[String] = ["0", "0.25", "0.5", "0.75", "1"]
+        s.text(left - 10, y + 4, tick[i], 12, INK, "end")
+    for k in [2, 10, 20, 30, 40]:
+        var x = left + wide * Float64(k - 2) / Float64(last - 2)
+        s.line(x, bottom, x, bottom + 5, INK, 1.2)
+        s.text(x, bottom + 20, String(k), 12)
+    for m in range(4):
+        s.text(left + wide + 12, py[m] + 4, "more than " + String(m + 1) + (" step" if m == 0 else " steps"), 13, colors[m], "start")
+    s.text(left + wide / 2, bottom + 42, "k", 13)
+    s.text(left - 40, 30, "chance that a random lasso on G_k, from the origin, is longer than m steps (history 0^w)", 14, INK, "start")
+    save(s, "figures/walks/tail.svg", Int(left + wide + 140), Int(bottom + 58))
+
+
 def main() raises:
     var h = history(["0", "00", "000", "0000"])
     choices(h)
     mass(h)
     merged_walk(h)
+    observer()
+    tail_plot()
