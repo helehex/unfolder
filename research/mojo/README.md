@@ -22,6 +22,9 @@ Tested with Mojo 1.3.0.
 | `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
 | `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
 | `check_core_obstruction.mojo` | an independent set in the core of G5, G6 that bounds the longest path ([`../docs/window.md`](../docs/window.md)) |
+| `unfolding/hall.mojo` | independent sets with few neighbours (Hall violator of the double cover), and a direct check of a set |
+| `check_lift.mojo` | lifting an independent set of G_k to G_(k+1), and the bound on the longest path ([`../docs/window.md`](../docs/window.md)) |
+| `draw_core.mojo` | the figure of the independent set by depth, in the same note |
 | `check_dead.mojo` | dead nodes are independent; their bound on the longest path ([`../docs/window.md`](../docs/window.md)) |
 | `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
 | `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |

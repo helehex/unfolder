@@ -139,11 +139,63 @@ nodes, and the loss is the depth range times a fixed number. Nodes of I are most
   only two of them, which is the leaf rule, n − (leaves) + 2 = 605.
   [`check_dead.mojo`](../mojo/check_dead.mojo).
 
-What is still open: why I has this shape in every depth (a statement about columns of
-G_(k−1), where the same columns would recur at each depth), and whether the bound stays
-within a constant of the longest path for k ≥ 7. If the loss per layer is a fixed
-number s_k of the columns, then ℓ_k + 1 ≥ (core) − s_k · (depth range) − c is the thing to
-prove from below, and the Hall bound is the matching upper side.
+![The independent set I of the core of G6 and its neighbours, by depth](../figures/core/profile.svg)
+
+### I is a union of columns of G5, and the shape lifts
+
+**Checked** ([`check_lift.mojo`](../mojo/check_lift.mojo)). I is exactly the core nodes of
+**34 whole columns** of G5 (every column that meets I lies in it, 34 of 59, no partial
+column). It is not the set of dead nodes of G5: both have 34 columns, and they agree on 39 of 59.
+The 34 columns have |S| − |N(S)| = 34 − 25 = 9, the largest surplus of an independent set of G5
+(Hall violator of its double cover).
+
+**Lemma (lifting, proved by hand).** Let G be connected and two-coloured with root r, let S be
+independent in G, and let I_S = {(u, d) : u ∈ S, d ∈ D(u)}, the live nodes of U = U(G, r) over S.
+
+1. I_S is independent in U. An edge (x, e)—(y, e+1) has y ∈ N[x]; with both ends over S,
+   y = x since S is independent, and then e and e+1 are both in D(x), which parity forbids
+   (D(x) holds only lengths of the colour of x).
+2. Each (u, d) ∈ I_S has the leaf (u, d+1), the stay, and it is its only neighbour. Edges up
+   from (u, d+1) need d+1 ∈ D(u), which parity forbids. Edges down go to (x, d) with
+   u ∈ N[x] and d ∈ D(x); x ≠ u has the other colour, so d ∉ D(x). So x = u.
+3. A path of U ends on at most two leaves, so its inner part is a path of U° = U minus its
+   leaves. Let L be the neighbours of I_S in U° (neighbours that are not leaves). By the
+   independent set lemma applied in U°, a path of U has at most
+   |V(U°)| − |I_S| + |L| + 1 nodes there, so at most that plus 2 in U. ∎
+
+Where D is an interval of one parity, |I_S| = Σ_{u∈S} |D(u)| while |L| is about
+Σ_{w∈N(S)} (|D(S ∩ N(w))| + 1), so the loss is about the typical |D| times the surplus
+|S| − |N(S)| of G, minus a boundary term: **the loss per layer is the Hall surplus of G_k**
+(heuristic, not proved here; it matches 9 and the profile of the figure, where the surplus
+per layer is 5, the layers of one parity counting half).
+
+**Checked, with the lemma (S = dead nodes of G_k, or the Hall set of G_k).** Longest path
+(edges) of G_(k+1) of 0^ω at most:
+
+| | dead(G_k) | Hall(G_k) | known |
+| --- | --- | --- | --- |
+| G4 | 10 | 9 | 7 |
+| G5 | 32 | 31 | 24 |
+| G6 | 535 | 531 | 493 |
+
+The ratio to the known value goes 1.43, 1.33, 1.08: **no drift upward in these three
+steps**, and the bound is computed from G_k alone, with no search. The sharper core number 501
+above uses an I found in G6 itself, not lifted.
+
+What this does and does not say.
+
+- **The window.** Every path of the core misses at least |I_S| − |L| − 1 nodes, and the missed
+  nodes are whole columns of live nodes over S (G6: 330 − 260 − 1 = 69 of the nodes of U°).
+  That is the structural reason the longest path is 0.85 of the core and not all of it. It
+  does not say that the ends of longest paths cover every other column; that is still W.
+- **The growth constant.** |G_(k+2)| ≤ |G_(k+1)|(ℓ_(k+1) + 1), so a bound ℓ_(k+1) ≤ ρ N_(k+1)
+  moves log₂|G_(k+2)| by log₂ ρ. With ρ about 0.45 at k = 6 this is one bit in a number of
+  about 20 bits, and c = lim log₂|G_k|/2^k is unchanged unless ρ_k → 0. It does not give a
+  better upper bound on c.
+- **Not proved:** that S has a Hall surplus in G_k for all k, or that the loss stays a fixed
+  fraction. Both are statements about G_k, not about the lift.
+
+Open: whether the lifted bound stays within a constant of the longest path for k ≥ 7 (it needs the table D of G6, which is stored only as bounds), and a proof that the Hall surplus of G_k is positive for every k.
 
 ## A recursion for ℓ_max
 
