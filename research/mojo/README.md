@@ -43,6 +43,7 @@ Tested with Mojo 1.3.0.
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
+| `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |

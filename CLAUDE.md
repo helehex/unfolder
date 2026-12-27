@@ -26,6 +26,7 @@ Read only what the task needs.
 | computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
+| other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
 | Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |

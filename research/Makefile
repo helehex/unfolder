@@ -30,6 +30,7 @@ figures:
 	mojo run -I mojo mojo/draw_cutoffs.mojo
 	mojo run -I mojo mojo/draw_growth_constant.mojo
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
+	mojo run -I mojo -I experiments mojo/draw_memories.mojo
 
 # Draw a history: make draw H="0 00 011 0110"
 draw:
