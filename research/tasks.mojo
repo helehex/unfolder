@@ -73,7 +73,8 @@ def check_all() raises:
         "check_lengths", "check_gapfree", "core_pendant",
         "check_gaps", "check_symmetry", "check_gauge", "check_roots",
         "check_shortcut", "check_geometry", "limit_shells", "walks",
-        "walk_length", "observer",
+        "walk_length", "observer", "check_core_obstruction", "check_lift",
+        "check_dead", "check_leaf_bound",
     ]:
         mojo(name, limit=LIMIT)
     # Lean reserves far more memory than it uses, so it gets a time limit only.
