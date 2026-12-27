@@ -1,4 +1,6 @@
-"""The union of all walks that jump up (docs/total-unfolding.md).
+"""The total unfolding of a single vertex (docs/total-unfolding.md): every walk
+that jumps one graph further instead of repeating, merged by label. Its labels
+are the standard node labels.
 
 A label is a list of times, such as [2, 3]; the root is []: each entry is the step at which
 the walk reached that much of the label. A walk runs along its graph G without
@@ -110,7 +112,7 @@ def time(word: List[Int]) -> Int:
     return word[len(word) - 1] if len(word) else 0
 
 
-def jump_union(depth: Int) raises -> List[Level]:
+def total_unfolding(depth: Int) raises -> List[Level]:
     """Labels of length 0 .. depth - 1, merged by label."""
     var levels = List[Level]()
     for _ in range(depth):

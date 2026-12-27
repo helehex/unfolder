@@ -9,7 +9,7 @@ Usage, from research/: python3 lengths/table.py [FOUND]
 
 FOUND is the output of mojo/search_g6.mojo. With it, also check that every
 length from dist(v) to the lower bound was found, so that D(v) has no hole
-below it (`make lengths` does both steps).
+below it (`mojo run tasks.mojo lengths` does both steps).
 """
 import gzip
 import json

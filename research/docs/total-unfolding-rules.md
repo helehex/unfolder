@@ -8,13 +8,13 @@ This is the same object for the other rules of [`variants.md`](variants.md),
 
 As for the current rule, a rule's **total unfolding** is the infinite set of its infinite walks
 from one vertex. A walk starts at [], takes one step per tick, and runs along its graph G as
-the rule allows. **In place of a step that breaks the rule**, it jumps from the node x where it
-stands to the root of U(G, x). Only the rule changes from one total unfolding to the next.
+the rule allows. **In place of a step that breaks the rule**, it jumps from the node u where it
+stands to [u, t], the root of U(G, u), where t is one more than the last entry of u. There, node
+(v, d) is labelled [v, t + d]. Only the rule changes from one total unfolding to the next.
 
 Drawing the walks at once, with one node for each label (a list of times), gives their
-**merge**. The merge drawn here, as by `draw_jumps.mojo`, is the union of all the rule's
-histories on the causal clock: a jump from x is labelled t(x) + 1, where t(x) is the label's
-last time. The merge has paths that no single walk takes.
+**merge**. It is the union of all the rule's histories on the causal clock, and it has paths
+that no single walk takes.
 
 ## The rules
 
@@ -118,22 +118,20 @@ flowchart LR
 The higher-order rules ([`higher-order.md`](higher-order.md)) are also maps (G, u) → graph,
 so the definition applies. They are not computed here: that work is paused.
 
-## Walks and merge
+## When the times are step counts
 
-The two differ in more than the extra paths. In the merge a jump from x is always labelled
-t(x) + 1. A walk that reaches x later, by a detour, jumps at a later step.
+A walk's label entries are its own step counts as long as it only steps away from roots.
 
 - With arrows kept, loops closed or one shared memory, every step along a graph goes one
-  deeper, so no walk is late.
-- With edges that go both ways a walk can be late. Under the current rule U(G4, r) has nodes
-  deeper than any copy or stay, so from label length 4 on, walks that count their own steps
-  have labels that the merge lacks.
-- Under the edge rules a stay is a step that goes no deeper, so a walk can be late sooner.
+  deeper, so this always holds.
+- With edges that go both ways, a walk can reach u by a detour. It has then taken more steps
+  than the last entry of u says, and its jump is still labelled from that entry.
+- Under the edge rules a stay is a step that goes no deeper, so it counts as a detour.
 
 ```mermaid
 flowchart LR
-  x["x, labelled t(x)"] -->|"in the merge"| a["jump labelled t(x) + 1"]
-  x -.->|"a walk that arrives at step s > t(x)"| b["jumps at step s + 1"]
+  u["u, last entry t(u)"] -->|"jump"| a["[u, t(u) + 1]"]
+  u -.->|"however many steps the walk took to get there"| a
 ```
 
 ## Reproduce

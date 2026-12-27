@@ -20,7 +20,8 @@ Tested with Mojo 1.3.0.
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
-| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110` |
+| `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
+| `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
@@ -41,7 +42,7 @@ Tested with Mojo 1.3.0.
 | `draw_walks.mojo` | figures of that note |
 | `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
 | `check_figures.mojo` | no figure in `../figures/` has an opaque background |
-| `export_png.mojo` | the transparent PNG of a figure (`make png F=... OUT=...`) |
+| `export_png.mojo` | the transparent PNG of a figure (`mojo run -I mojo mojo/export_png.mojo figure.svg out.png`) |
 | `check_roots.mojo` | checks for [`../docs/shortcut-histories.md`](../docs/shortcut-histories.md) |
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
@@ -54,6 +55,7 @@ Tested with Mojo 1.3.0.
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
+| `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
@@ -69,8 +71,8 @@ Run from `research/`, for example `mojo run -I mojo mojo/test_unfolding.mojo`.
 
 ## Checks and timings
 
-`make check` after any change (seconds). `make check-all` adds the slower checks and the Lean
-build. `make bench-compare BASE=<commit>` runs today's `bench.mojo` against the library of
+`mojo run tasks.mojo check` after any change (seconds). `mojo run tasks.mojo check-all` adds the slower checks and the Lean
+build. `mojo run tasks.mojo bench-compare <commit>` runs today's `bench.mojo` against the library of
 an earlier commit on the same machine, and fails on a changed result or a slowdown. The
 workloads must compile against that commit, so add one only for functions it already has.
 
@@ -116,7 +118,7 @@ reads a `Scene`. `history(roots, store)` reads computed results from the store.
 Beyond 20,000 primitives or 14,000 bp pdflatex runs out of room, so the SVG is written
 from the scene; the TikZ is still written.
 
-`make figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
+`mojo run tasks.mojo figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
 `draw_walks.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
 

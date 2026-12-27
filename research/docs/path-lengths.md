@@ -104,7 +104,7 @@ tried here.
 From `research/`:
 
 ```
-make lengths                                  # rebuild every length from saved paths, check the table (5 min)
+mojo run tasks.mojo lengths                   # rebuild every length from saved paths, check the table (5 min)
 cd lengths && python3 upper.py certify        # certify the bound 490 on the main block (1 min)
 python3 upper.py targets GOALS 0 4 out.txt    # per-node bounds; GOALS lines: node, longest found
 ```

@@ -4,7 +4,7 @@ Run from research/:
 
     mojo run -I mojo mojo/draw_notes.mojo
 
-`make figures` runs this with the two other figure programs. What can be
+`mojo run tasks.mojo figures` runs this with the two other figure programs. What can be
 computed is computed, and checked on the way; the schematics are laid out by hand.
 """
 

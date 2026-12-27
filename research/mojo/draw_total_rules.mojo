@@ -10,7 +10,7 @@ history rooted at the origin (docs/total-unfolding-rules.md has the sources).
 
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
-from figures.levels import Level, time
+from unfolding.total import Level, time
 from total_rules import total, total_no_stay, KEPT, VERTEX, LOOPS, EDGE, ARC
 
 comptime WIDE = 34.0

@@ -66,6 +66,7 @@ flowchart LR
 | --- | --- |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](causal.md) |
+| A history's labels (lists of times) are its depth words plus one vector per graph, so edges, signatures, birth nodes and orders agree; merged over histories they are the total unfolding | the merge checked to label length 3, [`notation.md`](notation.md) |
 | Every signature pattern occurs at every birth level, in every history; \|edges of G_(k+1)\| >= 2 \|edges of G_k\| + \|G_k\| | [`causal.md`](causal.md) |
 | Depth two-colours every G_k; a node's distance from the origin is its depth | two-colouring also in Lean, `Rooted.twoColoured` |
 | Delta(v,d) is odd exactly for stays; the delay-0 nodes are a copy of G; a delay of 3 or more needs a cycle | |
