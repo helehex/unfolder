@@ -200,6 +200,27 @@ A fourth does not show on a point or an edge: a walk that steps down onto a node
 visited may either stop (above) or carry on below. From the 5-node tree this gives 40 or 52
 nodes (checked).
 
+## 6. Walks that jump up a level
+
+A node's label is its list of depths, [0, 1, 0]; its length is the node's level. (The words
+`010` of the other notes are these lists, and stop working at depth 10.) A walk runs along the
+graph of its level without repeating a node. In place of a repeat it jumps from x to [x, 0],
+the root of U(G, x), one level up:
+
+    [0] → [0, 0] → [0, 1] → [0, 1, 0] → [0, 1, 1] → …
+
+**The union of all these walks, merged by label.**
+
+- **Level k is H_k**, the union of G<history> over every history (section 1): 1, 2, 6, 30, 278
+  nodes (by hand, sizes checked). A walk can jump from any node, so it can choose any root, and
+  every edge of a connected graph lies on a path from the root.
+- **Each node x has one jump**, to [x, 0]. So no node is dead: a walk can always go on, upwards.
+
+![the union of walks that jump up a level, to level 4](../figures/higher/jumps.svg)
+
+Only a stay is read as the repeat that jumps. If a return to an earlier node w also jumps, to
+[w, 0], the nodes are the same and there are more arrows between levels.
+
 ## Open
 
 - Is H_k the lattice with a simple list of missing edges? What is its size for large k?
@@ -213,4 +234,5 @@ From `research/`: `mojo run experiments/higher.mojo` (searches stop at 50,000,00
 `mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000), `mojo run -I mojo -I experiments mojo/draw_higher.mojo`
 `mojo run -I mojo -I experiments mojo/draw_step_back.mojo`,
 `mojo run -I mojo -I experiments experiments/granular.mojo` and `mojo run -I mojo -I experiments mojo/draw_granular.mojo`,
-`mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo`.
+`mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo`,
+`mojo run -I mojo mojo/draw_jumps.mojo`.

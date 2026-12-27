@@ -9,7 +9,8 @@ root to u. Then the edges of the next graph are
 
 In words: join ud to w(d+1) whenever a path of length d reaches u, and w is u or a neighbour
 of u. That line is the whole rule. The nodes are the ends of the edges, and a node is named by a
-word, `ud` = the name of u followed by the depth d. Edges have no direction in this rule.
+list of depths, `ud` = the list of u followed by the depth d, such as [0, 1, 0]. Where every
+depth is below 10 it is written as a word, `010`. Edges have no direction in this rule.
 Drawings show **birth arrows** (the first letter that differs increases), which record how an
 edge was born; walks ignore them.
 
