@@ -49,7 +49,7 @@ Tested with Mojo 1.3.0.
 | `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
-| `draw_zigzag.mojo` | the unfolding of G1 -> G2 <- G1, in the same note |
+| `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
