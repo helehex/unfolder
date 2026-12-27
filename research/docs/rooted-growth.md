@@ -193,7 +193,8 @@ are 1.64, 1.74 and 1.87. Since e_k only falls, the size of G7
   history, including 0^ω, 01^ω and (01)^ω.
 - **Not proved:** the sharper guess ℓ_(k+1) ≥ ℓ_k²/3 about longest paths. Theorem D
   squares the side of a lattice inside G_k. That side can be much smaller than the longest
-  path, so the theorem says nothing about the ratio ℓ_(k+1) / ℓ_k².
+  path, so the theorem alone says nothing about the ratio ℓ_(k+1) / ℓ_k². With the rate
+  theorem it is ℓ_k^(o(1)) ([`growth-constant.md`](growth-constant.md), section 5).
 - **Constants:** 519, 9, 80 and 64 are what the arguments happen to give. The lattices
   surely appear much earlier.
 - **Not formalised:** the early start. Checking A to D in Lean would need the program to
