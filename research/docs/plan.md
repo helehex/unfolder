@@ -53,7 +53,7 @@ The thread names are those of the project.
 | Question | An answer is | Start from |
 | --- | --- | --- |
 | **One function.** A lasso is the orbit of r under one map f with f(v) in N[v]. What does that give? | an identity for a count or a distribution on G_(k+1), computed from G_k faster than listing walks | 3.2. Counting paths is [#P-complete](https://doi.org/10.1137/0208032) on general graphs, so it must use how G_k is built |
-| **Chance.** Where does a uniform walk go, and how long is it? | a limit law, or a proof that the length stays bounded | 3.2: mean length at most 2^(k−1) + 1/2 (proved, [`walks.md`](walks.md)); bounded or not is open |
+| **Chance.** Where does a uniform walk go, and how long is it? | a limit law, or a proof that the length stays bounded | 3.2: mean length at most 2^(k−1) + 1/2, and unbounded along 0^ω (proved, [`walks.md`](walks.md)); the law along 01^ω is open |
 | **Pairs of walks.** When do two walks give one node? How far apart can they be? | a classification of meetings; the probability that two random walks meet | the U-turn lemma (Lean) is about a pair |
 | **Motion.** Depth moves by exactly 1 each step, so speed can only be measured in G. What moves? | a definition under which something is conserved or has a speed | delay = depth − distance |
 
@@ -142,7 +142,8 @@ root stops changing (Lean, `forgets_seed`). That the whole law converges is **co
 
 The walk's mean length is at most 2^(k−1) + 1/2 = O(log |G_k|), while G_k has paths of
 |G_k|^(1−o(1)) edges, each walk so long having probability exp(−|G_k|^(1−o(1))) in total
-(proved, [`walks.md`](walks.md)).
+(proved, [`walks.md`](walks.md)). Along 0^ω the walk still gets arbitrarily long (proved), so
+its end settles on no finite piece of G_(k+1).
 
 So almost all of G_(k+1) lies where uniform chance does not go: it is made of long
 self-avoiding paths, which are rare. Complexity here, if any, is in the atypical walks.

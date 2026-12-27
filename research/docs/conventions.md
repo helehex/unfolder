@@ -48,7 +48,7 @@ Letters that used to have two meanings, settled 2026-12-27:
 | Write | For | Not |
 | --- | --- | --- |
 | δ(v, d), δ_k | delay; depth of the k-th root | δ for a degree |
-| deg v | the degree of v | δ(v) ([`walks.md`](walks.md) still has it) |
+| deg v | the degree of v | δ(v) |
 | τ | time of the first repeat | τ for a clock or a depth map |
 | t(x) | the earliest tick of node x ([`causal.md`](causal.md)) | τ(x) |
 | depth | the map (v, d) → d ([`geometry.md`](geometry.md)) | τ(v, d) |
