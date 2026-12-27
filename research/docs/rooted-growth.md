@@ -1,6 +1,6 @@
 # Rooted unfolding grows doubly exponentially
 
-2026-12-26. This settles task 1 of the [plan](plan.md) for the growth rate.
+2026-12-26. This settles the growth rate of rooted histories, the first target of the [plan](plan.md).
 
 **Theorem D.** Take any history: any choice of the roots r_1, r_2, … Then G_k contains
 large lattices L(M, H) whose sides are doubly exponential in k. So log₂ log₂ |G_k| grows

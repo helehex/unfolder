@@ -1,7 +1,7 @@
 # What explosive growth needs
 
-2026-12-26. Task C, and part of task F, of the [plan](plan.md). This tests the table of
-its section 0 and asks what the four ingredients are.
+2026-12-26. This tests the table of ingredients in the [plan](plan.md) and asks
+what the four of them are.
 
 **The stay only starts things. A memory, a meeting and a way back keep them going**, and
 for the memory and the way back much less than the current rule asks is enough.

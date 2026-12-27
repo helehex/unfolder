@@ -10,7 +10,7 @@ way says otherwise.
 | 2 | How many nodes has G7 of 0^ω? | `path-lengths.md` (5 KB). 566,182 to 566,198 |
 | 3 | Send a picture of the history 0 00 011 0110 | `mojo/README.md`, head of `mojo/draw.mojo` (8 KB) |
 | 4 | Prove a new lemma about U in Lean | `lean/README.md`, `lean/Unfolding/README.md`, `Basic.lean` |
-| 5 | Pick the next thing to work on | `plan.md`, section 5 (22 KB file) |
+| 5 | Pick the next thing to work on | `plan.md`, "Open questions" |
 | 6 | Add a Mojo program or a note, and pass the checks | `CLAUDE.md`, `mojo/README.md` |
 
 After a change to the layout, or once a week when much has landed, walk the tasks again.
