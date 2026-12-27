@@ -185,6 +185,21 @@ the ordinary node (00)1·2, reached after 3 steps of the next granular walk.
 (Theorem E). Send the node v·d of U(G, r) to (v·d)(d+1). The walk that made it, x_0 … x_d = v,
 gives the path x_0·0, …, x_d·d in U(G, r), and each edge v·d — w·(d+1) extends that path.
 
+### Testing the reading
+
+Written out walk by walk, H agrees with the formula above on inputs of 1, 2 and 5 nodes, and
+contains U(G) there (checked). On the edge there are five walks, few enough to check by hand:
+
+![the five walks on the edge and their union](../figures/higher/granular_walks.svg)
+
+Choices that Max's two walks do not settle:
+
+![three readings from a point](../figures/higher/granular_choices.svg)
+
+A fourth does not show on a point or an edge: a walk that steps down onto a node it has not
+visited may either stop (above) or carry on below. From the 5-node tree this gives 40 or 52
+nodes (checked).
+
 ## Open
 
 - Is H_k the lattice with a simple list of missing edges? What is its size for large k?
@@ -197,4 +212,5 @@ gives the path x_0·0, …, x_d·d in U(G, r), and each edge v·d — w·(d+1) e
 From `research/`: `mojo run experiments/higher.mojo` (searches stop at 50,000,000 walk steps),
 `mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000), `mojo run -I mojo -I experiments mojo/draw_higher.mojo`
 `mojo run -I mojo -I experiments mojo/draw_step_back.mojo`,
-`mojo run -I mojo -I experiments experiments/granular.mojo` and `mojo run -I mojo -I experiments mojo/draw_granular.mojo`.
+`mojo run -I mojo -I experiments experiments/granular.mojo` and `mojo run -I mojo -I experiments mojo/draw_granular.mojo`,
+`mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo`.
