@@ -5,8 +5,8 @@ are the standard node labels.
 A label is a list of times, such as [2, 3]; the root is []: each entry is the step at which
 the walk reached that much of the label. A walk runs along its graph G without
 repeating a node. When it would repeat one (stay, or step back), it jumps from
-the node u where it stands to [u, t], the root of U(G, u), t being its step
-count. It goes on there, and node (v, d) of U(G, u) is labelled [v, t + d]. Every arrow,
+the node u where it stands to [u, t], the root of U(G, u), t being one more
+than the last entry of u. It goes on there, and node (v, d) of U(G, u) is labelled [v, t + d]. Every arrow,
 within a level or jumping up, takes one step of time.
 """
 

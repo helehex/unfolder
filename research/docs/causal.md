@@ -9,7 +9,7 @@ root `r_k` in `G_k`.
 | Result | How known |
 | --- | --- |
 | The earliest time a node can be built is `depth + Σ (δ_j + 1)`, for every history | proof below; the inequality in Lean (`Traced.later`); times checked |
-| At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | by hand from `Traced.later` |
+| At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | Lean (`labels_at_time`, over all histories merged) |
 | Birth arrows are graded: each raises an integer height `h` by exactly 1 | Lean (`Traced.diagonal`) |
 | So every `G_k` maps edge to edge into the square lattice, by `(h, depth)` | follows |
 | Birth order is not determined by the graph | the two leaves of `G3` |
