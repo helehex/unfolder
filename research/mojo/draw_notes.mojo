@@ -553,7 +553,7 @@ def squaring() raises:
     save(s, "figures/growth/squaring.svg", 810, Int(y(284)) + 84)
 
 
-# The variants of the rule (docs/variants.md, docs/plan.md).
+# The variants of the rule (docs/variants.md).
 
 
 def before(a: List[Int], b: List[Int]) -> Bool:

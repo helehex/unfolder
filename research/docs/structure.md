@@ -173,7 +173,7 @@ All of these hold for **every** history.
 | finitely many node types, D0L systems, regular trees | no | level sizes at most c^k |
 | succession rules with at most 2^poly(k) children at level k | no | then \|G_k\| ≤ 2^poly(k) |
 | context-free word language for the depth words, in any finite encoding | no | lemma A |
-| hyperedge replacement graph grammar | no | treewidth is unbounded (plan, section 4: checked, correct) |
+| hyperedge replacement graph grammar | no | treewidth is unbounded (plan, section 3) |
 | confluent vertex replacement (C-edNCE) graph grammar | no | lemma B and C |
 | indexed (higher-order) grammars; rules like h → h² | **not ruled out** | they reach 2^(2^k) |
 

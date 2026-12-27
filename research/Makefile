@@ -21,6 +21,7 @@ witness: build/witness
 figures:
 	mojo run -I mojo mojo/draw_figures.mojo
 	mojo run -I mojo mojo/draw_picture.mojo
+	mojo run -I mojo mojo/draw_plan.mojo
 	mojo run -I mojo mojo/draw_notes.mojo
 	mojo run -I mojo mojo/draw_shortcut.mojo
 	mojo run -I mojo mojo/draw_no_stay.mojo
