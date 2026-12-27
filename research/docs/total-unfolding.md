@@ -21,9 +21,9 @@ A stay is always open, so no walk has to stop, and no node is dead.
 
 Drawing all the walks at once, with one node for each label, gives a graph with 1, 2, 7, 39
 nodes at label lengths 0 to 3 (checked). Every step goes one tick later, so it is a
-[Bratteli diagram](https://en.wikipedia.org/wiki/Bratteli_diagram). It is the union over
-histories on the causal clock ([`higher-order.md`](higher-order.md), section 1): a jump from u
-starts U(G, u) at c_(k+1) = t(u) + 1.
+[Bratteli diagram](https://en.wikipedia.org/wiki/Bratteli_diagram). It joins the graphs of every
+history, each on its causal clock ([`causal.md`](causal.md), section 2): a jump from u starts
+U(G, u) at c_(k+1) = t(u) + 1.
 
 It has more paths than there are walks: [1, 2] → [2, 3] → [1, 4] → [1, 5] is a
 path, but its first and last steps lie in no one graph. "Total unfolding" means the walks.
@@ -44,13 +44,13 @@ So signatures are the same with times as with depths, and times need no change o
 Arrows in the drawings point the way the edge was born (the first entry that differs
 increases), so some point back up in time.
 
-![the total unfolding to label length 2](../figures/higher/jumps.svg)
+![the total unfolding to label length 2](../figures/total/length-2.svg)
 
-![the total unfolding to label length 3](../figures/higher/jumps4.svg)
+![the total unfolding to label length 3](../figures/total/length-3.svg)
 
 ## Reproduce
 
 The structure is built by [`total.mojo`](../mojo/unfolding/total.mojo): `total_unfolding(n)`
 gives the labels of length below n, the arrows between them and the jumps.
 [`test_total.mojo`](../mojo/test_total.mojo) checks it. To redraw, from `research/`:
-`mojo run -I mojo mojo/draw_jumps.mojo`.
+`mojo run -I mojo mojo/draw_total.mojo`.
