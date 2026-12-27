@@ -15,6 +15,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Criterion.lean`, `Tame.lean` | what growth uses; the tame cases |
 | `NoStay.lean` | unfolding without stays |
 | `Memories.lean` | the two "no edge twice" rules; splicing into trails |
+| `Trails.lean` | no directed edge twice: D(u) is every length from d to A − d (`arcLengths_iff`) |
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
 | `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
