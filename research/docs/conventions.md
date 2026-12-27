@@ -13,14 +13,14 @@
 | stay, echo | dead via a loop of length 1 / longer loops only |
 | merge | node with two or more neighbours one depth earlier |
 | copy, replay | the two reappearances of the old graph |
-| label, depth word | the two names of a node: its list of times [2,3,4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
+| label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history | sequence of root choices; anchored if each root is the old root plus one letter |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
 - **Name nodes by their labels**, lists of times with the root [], in figures and text:
-  [2,3,4], not `0110`. Use depth words where an argument is about depths (proofs, Lean, the
+  [2, 3, 4], not `0110`. Use depth words where an argument is about depths (proofs, Lean, the
   store), and call them that.
 - U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
   be named, U_ur (undirected, rooted).
@@ -62,25 +62,24 @@ Letters that used to have two meanings, settled 2026-12-27:
 Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
-Time runs down the page (and to the right for successive graphs). Nodes are
-unfilled outline circles at true (vertex, depth) positions. Thick ring: next root.
+Draw a history as the figures of the [total unfolding](total-unfolding.md) are drawn.
+Time runs down the page on one axis, marked `t = n`, and to the right for successive
+graphs. Nodes are unfilled outline circles at true (vertex, time) positions, with the same
+column and row spacing in every graph.
 
 Edges matter more than nodes, so:
 
-- **Nodes are small and one size across a picture** (radius 11 with a name inside, 4 without).
-  A longer name gets smaller text, never a bigger node; one too small to read goes beside
-  its node. Past 6 letters or 80 nodes, drop the
-  names and head the columns instead, or set the name beside the node.
+- **Nodes are small** (radius 5), with the label set beside the node.
+- **The next root has a thicker outline.** No second circle goes around a node.
 - **Space nodes so every edge can be followed**, and tall enough rows that no edge passes
   through a node it does not join (`layout.row_height`).
 - **Arrows are birth arrows** on every edge of a graph from a history (below).
 - **Dead nodes are dashed** (unfilled if a figure fills its live nodes), with a legend entry.
   Any exception is stated on the drawing. A node that only looks dead because the picture is
   cut off at some depth is not dead.
-- **Name the nodes or label the axes** (vertex columns and depth rows), whichever reads
-  better in the picture.
 
-These are the defaults of `mojo/figures/`: `scene.NODE`, `Scene.label`, `Scene.circle(dead=...)`, `Scene.dead_key`.
+These are the defaults of `mojo/figures/`: `scene.SMALL`, `Scene.name`, `Scene.circle(dead=...)`,
+`Scene.dead_key`.
 Keep edges straight. Use colour only when it carries meaning. Avoid 3D.
 Colouring edges by the graph they were born in is one option; it takes the place of
 the orange copy edges.
@@ -134,5 +133,5 @@ Diagrams have a transparent background and must read on both light and dark page
 - Faint context edges are the ink grey at opacity 0.45.
 - Do not use black, white or pale colours: each disappears on one of the two pages.
 - A colour cannot reach more than about 4.4 on both pages at once, so keep text at
-  12 px or larger. Names inside nodes are the exception: they shrink to fit.
+  12 px or larger. Node labels are the exception: 9 px beside the node, as in the total unfolding.
 - Mermaid blocks follow GitHub's theme by themselves; leave their colours unset.

@@ -43,9 +43,6 @@ the last and keep the older letters as depths.
 | every letter shifted | 7; 6 of 10 | 39; 48 of 90 | 386; 631 of 1250 |
 | last letter shifted | 7; 6 of 10 | 37; 62 of 115 | 332; 1105 of 1915 |
 
-Shifting every letter gives the labels of the [total unfolding](total-unfolding.md): its 7 and
-39 nodes at k = 3 and 4.
-
 **The shift fills the lattice less, not more** (checked to k = 5). Histories that shared a
 name at different times come apart, so the merge is larger and sparser, and no single G_k
 holds it: the largest have 5, 13 and 60 nodes.

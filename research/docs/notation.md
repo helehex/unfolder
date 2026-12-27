@@ -23,7 +23,7 @@ A node has two names, one for each way of counting.
 
 | Name | Entries | Example | Used in |
 | --- | --- | --- | --- |
-| **label** | the time at which each level of the node is reached | [2,3,4] | names in figures and text, the [total unfolding](total-unfolding.md) |
+| **label** | the time at which each level of the node is reached | [2, 3, 4] | names in figures and text, the [total unfolding](total-unfolding.md) |
 | **depth word** | the depth in each graph, after the `0` of G1 | `0110` | proofs, Lean, the store, `draw.mojo`'s root arguments |
 
 The root of G1 is [], at time 0. A walk that reaches the root r_k at time T jumps there, so
@@ -44,9 +44,9 @@ orders. A birth node's label is the entries the two ends share. No theorem chang
 
 | History (depth of each root's last letter) | Roots by label | The walk jumps |
 | --- | --- | --- |
-| 0^ω | [], [1], [1,2], [1,2,3] | every tick |
-| 01^ω | [], [2], [2,4], [2,4,6] | every second tick |
-| (01)^ω | [], [2], [2,3], [2,3,5] | after 2 ticks and after 1, in turn |
+| 0^ω | [], [1], [1, 2], [1, 2, 3] | every tick |
+| 01^ω | [], [2], [2, 4], [2, 4, 6] | every second tick |
+| (01)^ω | [], [2], [2, 3], [2, 3, 5] | after 2 ticks and after 1, in turn |
 
 For an anchored history the gap between two jumps is the root's letter plus 1. The names
 0^ω, 01^ω and (01)^ω stay: they say how far each walk goes before it jumps.
@@ -118,13 +118,13 @@ time, which section 7 gives.
 
 **A graph is named by its whole list of roots,** G⟨r₁, …, r_k⟩ = U(G⟨r₁, …, r_(k−1)⟩, r_k).
 
-The last root alone is not enough, even by its label. For example, [1,4] is a node of the
+The last root alone is not enough, even by its label. For example, [1, 4] is a node of the
 third graph whether the second root was [1] or [2], and the two fourth graphs differ:
 
-| Roots | Where [1,4] sits in G3 | Nodes of G4 (checked) |
+| Roots | Where [1, 4] sits in G3 | Nodes of G4 (checked) |
 | --- | --- | --- |
-| [], [1], [1,4] | a leaf | 13 |
-| [], [2], [1,4] | a vertex of degree 3 | 12 |
+| [], [1], [1, 4] | a leaf | 13 |
+| [], [2], [1, 4] | a vertex of degree 3 | 12 |
 
 It is enough only when each root is the one before plus a letter (0^ω, 01^ω, (01)^ω), and
 there the word of the history already says so.

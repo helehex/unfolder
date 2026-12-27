@@ -63,10 +63,10 @@ struct Step(Copyable, Movable):
         var dotted = "." in name
         var found = -1
         for i in range(self.size()):
-            var mine = self.label(i) if name.startswith("[") else (
+            var mine = self.label(i).replace(" ", "") if name.startswith("[") else (
                 word_text(self.words[i]) if dotted else self.names[i]
             )
-            if mine == name:
+            if mine == (name.replace(" ", "") if name.startswith("[") else name):
                 if found >= 0:
                     raise Error(name + " names two nodes; put dots between the letters")
                 found = i
@@ -78,8 +78,14 @@ struct Step(Copyable, Movable):
         """The node as a list of times, such as [2,3,4]."""
         var out = String("[")
         for i in range(len(self.times[v])):
-            out += ("," if i > 0 else "") + String(self.times[v][i])
+            out += (", " if i > 0 else "") + String(self.times[v][i])
         return out + "]"
+
+    def named(self, v: Int, name: String) -> Bool:
+        """Whether name is this node's depth word or its list of times."""
+        if name.startswith("["):
+            return self.label(v).replace(" ", "") == name.replace(" ", "")
+        return self.names[v] == name
 
     def time(self, v: Int) -> Int:
         """The tick at which the node is reached: its label's last entry."""

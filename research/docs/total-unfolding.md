@@ -27,20 +27,6 @@ starts U(G, u) at c_(k+1) = t(u) + 1.
 It has more paths than there are walks: [1, 2] → [2, 3] → [1, 4] → [1, 5] is a
 path, but its first and last steps lie in no one graph. "Total unfolding" means the walks.
 
-## The histories inside it
-
-A history's graphs are pieces of the total unfolding: G_k is the part at label length k−1
-that lies over the jumps from r₁, …, r_(k−1). Its labels are its depth words shifted by one
-vector ([`notation.md`](notation.md#names-lists-of-times)), and merging every history gives
-the whole of it (checked to label length 3).
-
-**One point to settle.** Along a graph every arrow here goes one tick later, and the merged
-graph, the drawings and the proof below use only such steps. From G4 on, a graph has cycles,
-so a path in it can also step back to a node it has not visited. Such a step would leave a
-walk's clock ahead of the label it stands on. This note reads a walk as taking forward steps
-only; the paths that turn back still count in building the next graph, where their lengths
-are the new times.
-
 ## Signatures
 
 A label that is one entry short repeats its last entry, so [2] stands for [2, 2, 2, …] and

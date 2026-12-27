@@ -15,12 +15,12 @@ build/history/0-00-011-0110.tex. Nothing is rendered unless asked:
     --order colex|lex|span|spring   where the columns go (default colex)
     --colour copy|birth|none        what edge colour means (default copy)
     --labels none|birth|signature   edge labels (default none)
-    --size auto|named|small         named nodes are all one size, with smaller
-                                    text for longer names; small ones are dots
+    --size auto|named|small         named puts names inside larger nodes; the
+                                    others set them beside small nodes
                                     named by column heading and depth (auto:
                                     small past 80 nodes or 6 letters)
     --scale X                       stretch the spacing, for example 1.5
-    --names auto|on|off             names inside the nodes
+    --names auto|on|off             node names; auto drops them past 80 nodes
     --no-dead                       do not dash the nodes where only lassos end
     --no-arrows
     --next NODE                     outline the next root of the last graph

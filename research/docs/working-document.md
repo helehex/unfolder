@@ -120,11 +120,11 @@ Every signature is some zeros followed only by `+` and `−` (proved, for every 
 | Causal arrow | the last coordinate (depth) increases | which end is reached first in this graph |
 | Level-i arrow | coordinate λi increases | the direction as seen at level i |
 
-The **birth level** is where the signature first becomes non-zero. For example, [1,4,5] – [2,3,4] (depth words `0022 – 0111`) has signature `+−−`. Its birth arrow runs [1,4,5] → [2,3,4], and its causal arrow runs the other way.
+The **birth level** is where the signature first becomes non-zero. For example, [1, 4, 5] – [2, 3, 4] (depth words `0022 – 0111`) has signature `+−−`. Its birth arrow runs [1, 4, 5] → [2, 3, 4], and its causal arrow runs the other way.
 
 ![G4 of the always-0 history with every edge's signature, arrows read at birth](../figures/signature.svg)
 
-**Birth node (proved, for every history):** the longest common prefix x of an edge's two endpoints is the vertex that first made the edge, by staying. If the birth level is j, then x has j−2 entries, so it is a node of G\_{j−1}, and the edge was born in Gj. In the example, [1,4,5] – [2,3,4] share only [], and descend from [1] – [2], born when [] stayed.
+**Birth node (proved, for every history):** the longest common prefix x of an edge's two endpoints is the vertex that first made the edge, by staying. If the birth level is j, then x has j−2 entries, so it is a node of G\_{j−1}, and the edge was born in Gj. In the example, [1, 4, 5] – [2, 3, 4] share only [], and descend from [1] – [2], born when [] stayed.
 
 Proof, by induction along the history. An edge of U(G, r) is (u,d) – (w,d+1) with w in N[u]. If w = u, it is new, and its labels `ud` and `u(d+1)` share exactly u. If w ≠ u, it lifts the edge u – w of G, and `ud` and `w(d+1)` share exactly what u and w share. So lifting never changes the prefix.
 
@@ -142,7 +142,7 @@ For the stationary history, counted by computer on G5:
 | --- | --- | --- |
 | G2 | `0` | 16 |
 | G3 | [1], [2] | 6 + 10 = 16 |
-| G4 | [1,2], [1,3], [2,3], [1,4], [2,4] | 2 + 4 + 4 + 6 + 6 = 22 |
+| G4 | [1, 2], [1, 3], [2, 3], [1, 4], [2, 4] | 2 + 4 + 4 + 6 + 6 = 22 |
 | G5 | the 12 nodes of G4 | 25 |
 
 The rule was also checked by computer against births tracked step by step: every choice of roots up to G5, and G6 of `0^ω` and `01^ω`.
@@ -159,7 +159,7 @@ There are three ways to write one:
 
 | Form | Example | Meaning |
 | --- | --- | --- |
-| List | [] → [1] → [1,4] | every root, in order |
+| List | [] → [1] → [1, 4] | every root, in order |
 | Rule | rk = `0 1^(k−1)` | a formula for the k-th root |
 | Word | `(01)^ω` | rk has the first k letters of an endless word as its depth word |
 
@@ -167,9 +167,9 @@ Here `x^n` repeats x n times and `x^ω` repeats it forever. The word form only f
 
 | Informal name | Word | Roots |
 | --- | --- | --- |
-| always 0 | `0^ω` | [], [1], [1,2], … |
-| always 1 | `01^ω` | [], [2], [2,4], … |
-| 01 repeating | `(01)^ω` | [], [2], [2,3], … |
+| always 0 | `0^ω` | [], [1], [1, 2], … |
+| always 1 | `01^ω` | [], [2], [2, 4], … |
+| 01 repeating | `(01)^ω` | [], [2], [2, 3], … |
 
 The first digit is always 0, the single starting vertex.
 
@@ -294,7 +294,7 @@ For x in Gk, let D(x) be the set of lengths of paths from the origin to x, and �
 
 **If D is gap-free, then (proved)** xd is a node exactly when d is one of e, e+2, …, M, or one of e+1, e+3, …, ℓ+1. Proof: the second range is D(x) shifted by one (walks that end by staying). The first is the union of the neighbours’ sets shifted by one, and each of those starts at e or e+2, with at least one starting at e. At the root, d = 0 is the node itself.
 
-![Node [1,4,5] in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
+![Node [1, 4, 5] in G4: e = 2, ℓ = 6, M = 8 (The letter rule on one node)](../figures/letter_rule.svg)
 
 - **Evidence:** no gaps in any of the 1457 (graph, root) pairs, counted up to symmetry, with graphs G1 to G5 of any history (all paths enumerated). G6 of 0^ω has none from its origin ([`path-lengths.md`](path-lengths.md)). In G6 of 01^ω, none below length 320 (each length has an explicit path).
 - **Special to this setting:** not every unfolding is gap-free. Unfolding a hexagon leaves a gap.
