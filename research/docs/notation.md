@@ -370,13 +370,13 @@ time d. That is panel 4.
 | no merging | the node is the whole initial piece (r, f r, …, f^d r) | by definition |
 | loop-closing | each orbit also gets the arrow from (f^τ r, τ) back to (f^μ r, μ), where f^μ r = f^τ r | computer: 2, 5, 13, 34 nodes for G2 to G5, as [`variants.md`](variants.md) proves |
 
-### Other no-repeat rules
+### Other repeat rules
 
 A walk that stops at its first repeat of a **state** is the orbit of a function on the
-states. So a rule fits this form as it stands exactly when what may not repeat determines
+states. So a rule fits this form as it stands exactly when what counts as the repeat determines
 where the walk can go next.
 
-| What may not repeat | State | A plain orbit? |
+| What counts as the repeat | State | A plain orbit? |
 | --- | --- | --- |
 | a vertex (current rule) | the vertex | yes |
 | a directed edge | the directed edge (the states of non-backtracking walks) | yes |

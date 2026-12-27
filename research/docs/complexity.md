@@ -19,7 +19,7 @@ So every measure needs two controls: a tame structure and a random graph.
 | symmetry: orbits over nodes | checked to G6, section 2 | weak: a binomial tree already keeps half |
 | entropy of a uniform walk | checked to G6, section 3 | blind to the size of the space |
 | compressibility (Kolmogorov) | trivial | the rule and k take O(log k) bits, so it must be bounded by time |
-| hardness: "is this word a node?" needs more than polynomial time in the word | **open** for the current rule; false for "no directed edge twice" ([`memories.md`](memories.md)) | the one that would settle it (logical depth, irreducibility) |
+| hardness: "is this word a node?" needs more than polynomial time in the word | **open** for the current rule; false for the repeated directed edge rule ([`memories.md`](memories.md)) | the one that would settle it (logical depth, irreducibility) |
 | some history computes | **open**, not yet defined | |
 
 ## 2. Neighbourhoods and symmetry

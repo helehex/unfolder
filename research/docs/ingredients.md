@@ -45,7 +45,7 @@ A **memory** says which walks may go on. Ask that it admits every self-avoiding 
 that a walk it admits was admitted one step earlier. Merge by (end, length) as before.
 Then every history is covered by Theorem E (`Remembered.grows`): G_(519+j) contains
 L(80x, 16x). Examples are "no vertex more than m times", under either reading of a stay
-(`visits`, `visitsMoving`), "no edge twice", and no memory at all.
+(`visits`, `visitsMoving`), the repeated edge rule, and no memory at all.
 
 ![G3 inside the full lattice, with the edges each memory cuts](../figures/ingredients/memory.svg)
 

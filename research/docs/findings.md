@@ -46,8 +46,8 @@ flowchart LR
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](geometry.md) |
 | Without stays, every history from one edge has L(80x, 16x), x = 2^(2^j), in G'_(4130+j) | `theorem_G` | [`no-stay.md`](no-stay.md) |
 | On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
-| No directed edge twice, every finite connected graph and root: D(u) is every length from dist to A - dist and no other (A = directed edges and stays) | `arcLengths_iff` | [`memories.md`](memories.md) |
-| "No edge twice" and "no directed edge twice" are memories, so Theorem E covers them; a directed trail absorbs any unused stay or two-way edge it touches | `edgeTrails`, `arcTrails`, `trail_add_loop`, `trail_add_edge` | [`memories.md`](memories.md) |
+| Repeated directed edge rule, every finite connected graph and root: D(u) is every length from dist to A - dist and no other (A = directed edges and stays) | `arcLengths_iff` | [`memories.md`](memories.md) |
+| The repeated edge and repeated directed edge rules are memories, so Theorem E covers them; a directed trail absorbs any unused stay or two-way edge it touches | `edgeTrails`, `arcTrails`, `trail_add_loop`, `trail_add_edge` | [`memories.md`](memories.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
 
@@ -106,8 +106,10 @@ flowchart LR
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
 | Each vertex-rule length l puts [l, 2l+1] into the trail rules' D(u); on a cycle the three rules' D(u) are explicit | [`memories.md`](memories.md) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
-| No m vertices in a row twice (m fixed), or no edge twice: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
-| No directed edge twice along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
+| Repeated run of m vertices (m fixed), or repeated edge: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
+| Repeated directed edge along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
+| Total unfolding with arrows kept: the labels are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; their merges nest as the rules do | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
+| The merged total unfolding of the current rule is doubly exponential in the label length k: \|G_(k+1)\| <= T_k <= 2^(2^k+k-1) | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
 | Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
@@ -116,7 +118,9 @@ flowchart LR
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3. That their steps carry signatures is proved there by hand.
 
-[`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under "no column twice" and without repeats. Proved there by hand: "no depth twice" gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).
+[`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
+
+[`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under the repeated column rule and without repeats. Proved there by hand: the repeated depth rule gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).
 
 | Result | Scope |
 | --- | --- |

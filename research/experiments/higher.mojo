@@ -10,10 +10,10 @@ comptime BUDGET = 50_000_000
 comptime Adj = List[List[Int]]
 
 # Walk rules.
-comptime PATH = 0  # no vertex twice
+comptime PATH = 0  # repeated vertex
 comptime COLUMN = 1  # also: once a walk leaves a column it does not come back
-comptime ARC = 2  # no directed edge twice
-comptime EDGE = 3  # no edge twice
+comptime ARC = 2  # repeated directed edge
+comptime EDGE = 3  # repeated edge
 
 
 struct Graph(Copyable, Movable):

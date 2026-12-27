@@ -33,9 +33,10 @@ Read only what the task needs.
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
-| other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
+| other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
+| total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
 | union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
 | related work | [literature](research/docs/literature.md) |
 | computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
@@ -63,9 +64,9 @@ Every figure, including a copy sent to the author, follows this list
 ## Commands (run inside `research/`)
 `mojo run tasks.mojo <task>`:
 - `check`       docs links and index, figure backgrounds, then the Mojo tests
-- `check-all`   adds the slower claim checks and the Lean build (about 4 minutes)
+- `check-all`   adds the slower claim checks and the Lean build (about 6 minutes)
 - `bench-compare <commit>`  time the slow paths against an earlier commit
-- `verify`      quick re-check of the main claims (Python 3, standard library)
+- `verify`      quick re-check of the main claims, by a second plain implementation
 - `figures`     redraw the figures of the notes (needs LaTeX, see the Mojo README)
 
 `cd lean && lake build` checks the proofs.
@@ -74,6 +75,7 @@ Toolchains, if missing: `python3 -m venv /tmp/mojo && /tmp/mojo/bin/pip install 
 (tested with 1.3.0). Lean 4.33.0, no Mathlib: unpack `lean-4.33.0-linux.zip` from the
 leanprover/lean4 release on GitHub.
 Put it on PATH (`export PATH=/tmp/mojo/bin:$PATH`): `tasks.mojo` calls `mojo`.
+The code is Mojo and Lean: add no Python, C or make.
 Figure checks and export: `apt-get install librsvg2-bin imagemagick`.
 Rendering a figure (also `draw.mojo --png`): `apt-get install texlive-latex-recommended
 texlive-pictures texlive-fonts-recommended poppler-utils`.

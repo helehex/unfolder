@@ -1,9 +1,9 @@
-# Other no-repeat rules
+# Other repeat rules
 
 2026-12-27. Max asked: what if edges never repeat, what if a history can also go backwards,
 and what if the graphs merge so that walks can pass between them?
 
-**What may not repeat decides a constant, and in one case gives a closed formula. It does not
+**What counts as the repeat decides a constant, and in one case gives a closed formula. It does not
 change the growth class. Who remembers does: one memory shared by all walks gives the Pell
 numbers.**
 
@@ -27,9 +27,9 @@ u, every rule here is the same line as before: **ud — w(d+1) for d ∈ D(u), w
 neighbour of u.** Only D changes.
 
 A stay is an edge from a vertex to itself. So it can be used once at each vertex under
-"no edge twice". Were stays free, a walk could wait for ever and G2 would be infinite.
+the repeated edge rule. Were stays free, a walk could wait for ever and G2 would be infinite.
 
-| Memory | State of a walk | What may not repeat |
+| Memory | State of a walk | What counts as the repeat |
 | --- | --- | --- |
 | vertex (current) | last vertex | the state |
 | edge (walks are **trails**) | last directed edge | the state, direction forgotten |
@@ -42,7 +42,7 @@ vertex ⊂ edge ⊂ directed edge = window 2 ⊂ window 3 ⊂ … ⊂ never stop
 
 **Line graphs.** A window of m is the vertex rule on the (m−1)-th
 [line digraph](https://doi.org/10.1007/BF02854581) of G with a loop at each vertex: walk the
-states, never repeat one. Nodes are still merged by (last vertex, length), so U does not
+states, and end on the first repeated one. Nodes are still merged by (last vertex, length), so U does not
 commute with taking line graphs. Merging by (state, length) instead would be a further rule.
 
 A walk here may always **end on its first repeat**, as in the current rule. What changes
@@ -54,10 +54,10 @@ without that step is in [`higher-order.md`](higher-order.md), section 4.
 with u = w or a neighbour of w. So Δ(U(G)) ≤ 2 (Δ(G) + 1), and **Δ(G_k) ≤ 2^k − 2**: tiny
 beside a size near 2^(2^k).
 
-**Theorem.** Under a window of m, or "no edge twice", in every history,
+**Theorem.** Under a window of m, or the repeated edge rule, in every history,
 log₂|G_k| / 2^k tends to a positive limit. So |G_(k+1)| = |G_k|^(2 ± o(1)).
 
-*Proof.* Let n = |G_k|. A walk under a window of m never repeats a window, and there are at
+*Proof.* Let n = |G_k|. Before its last step a walk under a window of m has not repeated a window, and there are at
 most n (Δ+1)^(m−1) windows, so it has at most n·2^(k(m−1)) + m steps. Each vertex then has at
 most that many lengths plus 2, so log₂|G_(k+1)| ≤ 2 log₂ n + k(m−1) + O(log m). Divided by
 2^(k+1) this says that e_k = log₂|G_k| / 2^k rises by at most a summable amount at each step.
@@ -71,7 +71,7 @@ In Lean ([`Memories.lean`](../lean/Unfolding/Memories.lean)): the two trail rule
 memories (`edgeTrails`, `arcTrails`), so `Remembered.grows` and Theorem E cover them. The
 upper bound is not in Lean.
 
-## 3. No directed edge twice: solved
+## 3. Repeated directed edge: solved
 
 Let A = 2|E| + |V|, the number of directed edges, stays included.
 
@@ -181,7 +181,7 @@ other roots need distances that are not written in the name.
 Under each rule a walk is a connected set of edges with a condition at each vertex. What
 differs is the smallest closed piece that can be added to a walk.
 
-| May not repeat | Pieces that can be added | D(u) | Longest walk |
+| What counts as the repeat | Pieces that can be added | D(u) | Longest walk |
 | --- | --- | --- | --- |
 | directed edge | a stay (1 step), there and back (2), at any visited vertex | an interval | A − dist(r, u) |
 | edge | a stay, or an unused cycle of G | can have holes: a 4-cycle misses 2 and 3 at the root | NP-hard in general |

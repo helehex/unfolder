@@ -46,7 +46,7 @@ This shows each is needed *given the others*, not that nothing else would do
 
 ### 3. Explosive is not the same as complex
 
-Change only what may not repeat: a **directed edge** instead of a vertex. Growth is still
+Change only what counts as the repeat: a **directed edge** instead of a vertex. Growth is still
 doubly exponential, faster in fact, but the lengths of the walks to u are now every integer
 from dist(u) to A − dist(u), where A counts directed edges and stays **[Lean]**. So along the
 origin history "is this word a node of G_k?" takes time polynomial in the word, for a graph
@@ -98,7 +98,7 @@ parts are built late. In its own time this universe only doubles.
 | Rank | Question | A yes or no would tell us | Start from |
 | --- | --- | --- | --- |
 | 1 | **Is there a shortcut for the current rule** along one history? | whether our rule is complex or only large | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
-| 2 | **Does "no edge twice" have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | the T-join bound, [`memories.md`](memories.md) 3.4 |
+| 2 | **Does the repeated edge rule have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | the T-join bound, [`memories.md`](memories.md) 3.4 |
 | 3 | **Can a choice of roots compute?** First define what would count | hardness of the strongest kind | [`structure.md`](structure.md), [`literature.md`](literature.md) |
 | 4 | **Is there a slow rule with no shortcut?** The empty cell above | whether growth and difficulty are fully independent | cut walks, [`cuts.md`](cuts.md) |
 | 5 | **What does a typical place look like?** Does a random node's neighbourhood converge, and with what entropy? | whether the graphs are structured, noisy or repetitive up close | [`complexity.md`](complexity.md) 2 |
@@ -127,7 +127,7 @@ Max's questions that now have an answer.
 | Lassos as one function applied again and again? | yes, exactly **[Lean]**; this gives the law of a random walk |
 | Projection, rejection, reflection? | the copy of G is a retract **[Lean]**; delay is the rejection; the spectrum is symmetric but there is no depth reversal **[checked]** |
 | Pairs of walks? | with one function they merge for good; meetings of independent walks are exactly the glued nodes **[proved]** |
-| Edges never repeat? | still doubly exponential **[Lean]** |
+| The repeat is an edge? | still doubly exponential **[Lean]** |
 | Macro steps merging? | both towers are doubly exponential **[proved]** |
 | Is it published? | the rule was not found; its closest relative is the reachability tree of a Petri net, whose global cut-off gives at most exponential growth ([`literature.md`](literature.md)) |
 

@@ -1,4 +1,4 @@
-"""Unfolding under other no-repeat rules (docs/memories.md).
+"""Unfolding under other repeat rules (docs/memories.md).
 
 Independent of the Mojo library except for the isomorphism test. From research/:
 
@@ -13,7 +13,7 @@ from unfolding.symmetry import isomorphic
 
 
 # A memory: 1 = no repeated vertex (the current rule), m >= 2 = no repeated m
-# vertices in a row, TRAIL = no edge twice in either direction.
+# vertices in a row, TRAIL = a repeated edge, in either direction.
 comptime TRAIL = 0
 comptime BUDGET = 100_000_000
 comptime VERTEX_CAP = 3000
@@ -41,7 +41,7 @@ struct Search(Movable):
         self.steps = 0
 
     def key(self, w: Int) -> Int:
-        """What must not repeat when w is appended to the walk, or -1."""
+        """What appending w to the walk uses, to see if it repeats, or -1."""
         var size = len(self.walk)
         if self.memory == TRAIL:
             if size == 0:
@@ -149,10 +149,10 @@ def unfold(g: Adj, r: Int, memory: Int) raises -> Step:
 
 def name(memory: Int) -> String:
     if memory == TRAIL:
-        return "trail (no edge twice)"
+        return "trail (repeated edge)"
     if memory == 1:
-        return "path (no vertex twice)"
-    return String("no ", memory, " vertices in a row twice")
+        return "path (repeated vertex)"
+    return String("repeated run of ", memory, " vertices")
 
 
 def history(memory: Int) raises:
@@ -172,7 +172,7 @@ def history(memory: Int) raises:
         g = next.graph.copy()
 
 
-# -------------------------------------- no directed edge twice, in closed form
+# -------------------------------------- repeated directed edge, in closed form
 
 
 def interval_theorem(most: Int, arcs: Int) raises:
@@ -214,7 +214,7 @@ def distances(g: Adj, r: Int) -> List[Int]:
 
 
 def closed_form(g: Adj, r: Int) -> Adj:
-    """U(G, r) under "no directed edge twice", from distances alone."""
+    """U(G, r) under "repeated directed edge", from distances alone."""
     var n = len(g)
     var total = 2 * edges(g) + n
     var dist = distances(g, r)
@@ -269,7 +269,7 @@ def two_ahead(g: Adj) -> Tuple[Int, Int, Int, Int]:
 
 
 def arc_history() raises:
-    """Sizes along the origin history, "no directed edge twice". G1 to G4 are
+    """Sizes along the origin history, "repeated directed edge". G1 to G4 are
     built; G5 and G6 are only counted."""
     var g: Adj = [List[Int]()]
     var from_g3 = (0, 0, 0, 0)
@@ -507,7 +507,7 @@ def main() raises:
             raise Error("closed form differs")
         seed = formula^
     print("  equal")
-    print("no directed edge twice, exact")
+    print("repeated directed edge, exact")
     arc_history()
     towers(True)
     towers(False)

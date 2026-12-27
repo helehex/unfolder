@@ -1,7 +1,7 @@
 import Unfolding.Memories
 
 /-!
-**No directed edge twice: every length from d to A - d, and no other**
+**Repeated directed edge: every length from d to A - d, and no other**
 (`docs/memories.md`, section 3).
 
 G is finite and connected with two-way edges, r is the root, d is the distance
@@ -447,7 +447,7 @@ theorem trail_every [BEq G.V] [LawfulBEq G.V] (D : Listed G) (symm : Symm G)
         omega
   exact go _ path rfl base low
 
-/-- **The theorem.** Under "no directed edge twice", a walk from r that may go
+/-- **The theorem.** Under the repeated directed edge rule, a walk from r that may go
 on ends at u after L steps exactly when d ≤ L ≤ A - d. -/
 theorem arcLengths_iff [BEq G.V] [LawfulBEq G.V] (D : Listed G) (symm : Symm G)
     (conn : ∀ x y : G.V, Walk G x y) {r u : G.V} {path : List G.V}

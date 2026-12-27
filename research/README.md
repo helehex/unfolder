@@ -9,11 +9,11 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 | `lean/` | Lean proofs ([README](lean/README.md)) |
 | `tasks.mojo` | the project's commands: `mojo run tasks.mojo check` |
 | `experiments/` | programs behind particular claims, named in the notes |
-| `src/` | small Python reference implementation; `mojo run tasks.mojo verify` |
-| `search/` | C tools for path-length searches |
+| `lengths/` | bounds on the longest paths of G6 and the certificates for them |
+| `witnesses/` | saved paths that prove lengths exist |
 | `store/` | computed path-length sets ([format](docs/storage.md)) |
 | `figures/` | generated diagrams; do not edit by hand |
-| `archive/` | scratch scripts and TikZ sources, unmaintained |
+| `archive/` | old TikZ sources, unmaintained |
 
 **Reference structure:** the [total unfolding](docs/total-unfolding.md) of a single vertex.
 
@@ -28,13 +28,13 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 
 ## Loose ends
 - `findings.md` marks results "proved by hand" where Lean has not checked them. Some older
-  results in the write-up were not re-run; `mojo run tasks.mojo verify` covers only what `src/verify.py`
-  asserts.
+  results in the write-up were not re-run; `mojo run tasks.mojo verify` covers only what
+  `mojo/check_claims.mojo` asserts.
 - The write-up was exported from a [claude.ai doc](https://claude.ai/artifact/P3uRC3CbG7AkX65bAejdE9);
   the two do not sync, so edit one. A `.tex` version is wanted eventually. Deferred by the
   author: whether definitions go in one section or near first use.
 - The symmetry results also have a [write-up with diagrams](https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt).
-- Some older SVGs have no Mojo source yet; their scripts are in `archive/`.
-- `flake.nix` has not been built or tested (on NixOS, try `nix develop`).
+- The code is Mojo and Lean. The upper bounds of G6 are checked from saved certificates; the
+  solver that found them is not kept.
 - `../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one
   more than the deepest depth; its history labels are its own).

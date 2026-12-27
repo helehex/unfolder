@@ -1,7 +1,7 @@
 import Unfolding.Criterion
 
 /-!
-"No edge twice", in either reading (`docs/memories.md`).
+The repeated edge rule, in either reading (`docs/memories.md`).
 
 Both admit every self-avoiding path, so Theorem E covers their histories. For
 directed edges a trail can absorb any unused loop or two-way edge at a vertex
@@ -33,7 +33,7 @@ theorem arcs_split {α : Type} (v : α) (post : List α) :
   | a :: b :: t => by
     simpa [arcs] using arcs_split v post (b :: t)
 
-/-- No directed edge twice (a stay is a loop, and counts). -/
+/-- Repeated directed edge (a stay is a loop, and counts). -/
 def arcTrails : Memory where
   allows _ l := (arcs l).Nodup
   paths G l p := by
@@ -50,7 +50,7 @@ def arcTrails : Memory where
           ⟨fun m => h'.1 (mem_of_mem_arcs m).1, ih h'.2⟩
   earlier _ _ _ _ h := (List.nodup_cons.mp h).2
 
-/-- No edge twice, in either direction. -/
+/-- Repeated edge, in either direction. -/
 def edgeTrails : Memory where
   allows _ l := (arcs l).Pairwise fun a b => a ≠ b ∧ a ≠ (b.2, b.1)
   paths G l p := by
