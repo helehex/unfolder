@@ -90,7 +90,8 @@ flowchart LR
 | Without stays, the origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](no-stay.md) |
 | Forgetting on a positive fraction of steps is doubly exponential; log2 of the size is at most k 2^m | `theorem_F` for the lower bound |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut-histories.md`](shortcut-histories.md) |
-| Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`plan.md`](plan.md) 0.1 |
+| Walks never stopping: nodes 0 = d_1 <= ... <= d_k, polynomial growth. No merging: trees with (3^(k-1)+1)/2 nodes | [`ingredients.md`](ingredients.md), section 3 |
+| A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`plan.md`](plan.md) 3.2 |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](variants.md) |
 
 ## 4. Checked by computer only
@@ -107,8 +108,11 @@ flowchart LR
 | G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
+| Uniform walk on G_k: the entropy of its end node is 5.3 bits on G6 of 0^w (next graph: 19.1 bits of nodes) and 2.33 along 01^w | exact to G5, sampled on G6 ([`plan.md`](plan.md) 3) |
+| Stable colour-refinement classes of G_k are its vertex orbits | G1..G6 of 0^w and 01^w |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
+| The merged-state search (end, reachable unvisited region) does not reach G6: over 4×10⁷ states on a 45-vertex block of a part of it, 584 in the whole main block ([`structure.md`](structure.md)) | parts of G6 of 0^ω; the whole is extrapolated |
 
 Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
 the origin ([`no-stay.md`](no-stay.md)).
@@ -132,8 +136,9 @@ Longest path from the root in G1..G6:
 
 Also open:
 
-- Is the random lasso on the limit graph of 01^w finite with probability 1? Is its mean length
-  unbounded along 0^w ([`walks.md`](walks.md))?
+- Does a random node's neighbourhood in G_k converge in law? Does the walk's law converge along
+  01^w ([`plan.md`](plan.md) 3)? For that: is the random lasso on the limit graph finite with
+  probability 1? Is its mean length unbounded along 0^w ([`walks.md`](walks.md))?
 - How does the longest path l change from a word to its children?
 - Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
 - Exactly which histories have a replay?

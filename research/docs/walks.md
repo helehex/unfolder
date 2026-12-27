@@ -2,7 +2,8 @@
 
 2026-12-27. Max's starting points: every lasso is one single-valued function applied again
 and again; pairs of walks; distributions inside the graphs; what motion might mean.
-Symbols: δ(v) is the degree, N[v] the closed neighbourhood, D(u) the path lengths to u.
+It builds on [`plan.md`](plan.md) 3.2, which has the law of a walk and the entropy of where it
+ends. Symbols: δ(v) is the degree, N[v] the closed neighbourhood, D(u) the path lengths to u.
 
 | Result | How known |
 | --- | --- |
