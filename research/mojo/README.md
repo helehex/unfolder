@@ -50,7 +50,7 @@ Tested with Mojo 1.3.0.
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
-| `draw_jumps.mojo` | the union of walks that jump up a level ([`../docs/higher-order.md`](../docs/higher-order.md)) |
+| `draw_jumps.mojo` | walks that jump up, drawn with time downwards ([`../docs/higher-order.md`](../docs/higher-order.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
@@ -100,7 +100,7 @@ texlive-fonts-recommended poppler-utils`).
 
 | File in `figures/` | Layer |
 | --- | --- |
-| `levels.mojo` | labels as lists of depths; the union of walks that jump up a level |
+| `levels.mojo` | labels as lists of times; the union of walks that jump up in place of a repeat |
 | `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
 | `layout.mojo` | colex, lex, span-minimizing and spring positions |
 | `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
