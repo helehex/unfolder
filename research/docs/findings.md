@@ -39,6 +39,7 @@ flowchart LR
 | Arrows forgotten on m steps (keeping steps about the origin): G_k contains the lattice of the m-th step | `theorem_F` | [`ingredients.md`](ingredients.md) |
 | No merging: every history gives trees with (3^(k-1)+1)/2 nodes | `unmerged_tree_size` | [`ingredients.md`](ingredients.md) |
 | Arrows kept: every step at most doubles. Any memory: balls of G_k have at most (2R+1)^(k-1) nodes | `kept_at_most_doubles`, `Remembered.balls` | [`ingredients.md`](ingredients.md) |
+| The edges of U(G, r) are the orbit steps of r under all choice functions, up to the first repeat | `unfold_adj_iff_orbit` | [`walks.md`](walks.md) |
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](structure.md) |
 | The origin of an unfolding is never split | `origin_unsplit` | [`gap-origin.md`](gap-origin.md) |
 | `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
@@ -76,6 +77,9 @@ flowchart LR
 | Theorem D from k >= 9: L(64x, 32x), x = 2^(2^(k-9)) | starting case by computer (twice, separate code) |
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
+| A uniform random lasso on G_k is short: E[tau] <= 2^(k-1) + 1/2 = O(log \|G_k\|), every history and root | [`walks.md`](walks.md) |
+| Merging walks by (end, time) keeps the law at each time (a Markov projection) | [`walks.md`](walks.md) |
+| At an alive non-origin node of G_(k+1), children >= parents; a dead node has no child | [`walks.md`](walks.md) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
 | Walks cut at C \|G\|^b steps, C large enough for b: rate log2(1+min(b,1)) for every b > 0. Cuts below every power are not doubly exponential | Theorem D; re-derived by the audit for b < 1; b >= 1 is the uncut rule ([`cuts.md`](cuts.md)) |
 | **The growth constant c = lim log2\|G_k\|/2^k depends on the history**: >= 0.1219 after six origin roots, <= 0.1157 after another choice of seven; >= 0.0195 always | computed lattices and size bounds; computer start for 0.0195 ([`growth-constant.md`](growth-constant.md)) |
@@ -128,6 +132,8 @@ Longest path from the root in G1..G6:
 
 Also open:
 
+- Is the random lasso on the limit graph of 01^w finite with probability 1? Is its mean length
+  unbounded along 0^w ([`walks.md`](walks.md))?
 - How does the longest path l change from a word to its children?
 - Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
 - Exactly which histories have a replay?
