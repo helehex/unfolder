@@ -91,7 +91,7 @@ flowchart LR
 | Merging walks by (end, time) keeps the law at each time (a Markov projection) | [`walks.md`](walks.md) |
 | At an alive non-origin node of G_(k+1), children >= parents; a dead node has no child | [`walks.md`](walks.md) |
 | Every computable history: description-length measures of G_k (Kolmogorov, sophistication, effective complexity) are O(log k) | [`complexity.md`](complexity.md) 2 |
-| The current rule along 0^w: "is this word a node?" is in NE, so P = NP would make G_k buildable in time polynomial in its size; proving it cannot be proves P != NP | squaring theorem ([`complexity.md`](complexity.md) 2) |
+| The current rule along 0^w: "is d in D(u)?" is in NE, so P = NP would make G_k buildable in time polynomial in its size; proving it cannot be proves E != NE, hence P != NP | squaring theorem ([`complexity.md`](complexity.md) 2) |
 | IF almost every D(u) holds every length of its parity up to the maximum (unproved), a random node's neighbourhood in G_k converges in law; its degree is 2^(j+1) - 1 with probability 2^-(j+1) | [`complexity.md`](complexity.md) 3 |
 | Repeated directed edge along 0^w: the degree of a random node tends to infinity, so there is no local limit | `arcLengths_iff` ([`complexity.md`](complexity.md) 3) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |

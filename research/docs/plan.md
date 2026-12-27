@@ -108,7 +108,7 @@ others are in [`complexity.md`](complexity.md).
 | --- | --- | --- | --- |
 | 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
 | 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | [`memories.md`](memories.md) 3.4 |
-| 3 | **What should "complexity" mean here?** Proposed: depth with a time bound; description length and local structure fail | Max's decision; then, is "word is a node" hard for E? | [`complexity.md`](complexity.md) |
+| 3 | **What should "complexity" mean here?** Proposed: computational depth; description length and local structure fail | Max's decision; then, is "d in D(u)" hard for E? | [`complexity.md`](complexity.md) |
 | 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](structure.md), [`literature.md`](literature.md) |
 | 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](ingredients.md), [`cuts.md`](cuts.md), [`causal.md`](causal.md) 5 |
 | 6 | **Higher-order rules** (below) | a rule that does something no one history does, or a proof that it reduces to one | [`higher-order.md`](higher-order.md) |

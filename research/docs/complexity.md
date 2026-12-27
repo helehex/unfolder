@@ -3,11 +3,14 @@
 2026-12-27. Max's question is how complexity emerges from a single vertex, so this note
 says what could count and tests the candidates.
 
-**Proposed (Max's to decide): logical depth.** A family of graphs is complex when the graphs
-have a short description and cannot be built from it in time polynomial in their size. This
-is [Bennett's depth](https://en.wikipedia.org/wiki/Logical_depth) with a time bound. It is
-low on the tame rules and low on noise (proved). Whether the current rule is high is open,
-and proving that it is would prove P ≠ NP.
+**Proposed (Max's to decide): computational depth.** For a time bound p, the depth of x is
+depth_p(x) = K^p(x) − K(x): the bits a program must add to build x within time p
+([Antunes, Fortnow, van Melkebeek, Vinodchandran](https://pages.cs.wisc.edu/~dieter/Research/depth.html),
+definition as in [this paper](https://ir.cwi.nl/pub/14820/14820B.pdf); it is
+[Bennett's logical depth](https://en.wikipedia.org/wiki/Logical_depth) counted in bits). Take
+p polynomial in the size of the graph. A family with short descriptions is **deep** when they
+cannot be built from them that fast. It is low on the tame rules and low on random graphs
+(proved). Whether the current rule is deep is open, and proving that it is would prove P ≠ NP.
 
 ## 1. Candidate measures
 
@@ -22,7 +25,7 @@ So every measure needs two controls: a tame structure and a random graph.
 | grammar | fails: no context-free graph grammar, but a plain grid also has unbounded treewidth | proved |
 | description length: Kolmogorov, sophistication, effective complexity | fails: bounded by O(log k) for tame and current rules alike | proved, section 2 |
 | Bennett depth of the infinite object | fails: a computable sequence is never deep ([Juedes, Lathrop, Lutz](https://arxiv.org/pdf/cs/0701123), as quoted there) | published |
-| **depth with a time bound** | low on tame and noise; current rule open | proved, section 2 |
+| **computational depth** | low on tame and random; current rule open | proved, section 2 |
 | local structure: a random node's neighbourhood | fails: it does not see what is hard to predict | proved under a hypothesis, section 3 |
 | symmetry: orbits over nodes | weak: a binomial tree already keeps half | checked to G6 |
 | entropy of a uniform walk | fails: blind to the size of the space | checked, section 4 |
@@ -41,33 +44,48 @@ So only the **time** is left. Let N = |G_k|. Three levels:
 | Level | Meaning | Who is there |
 | --- | --- | --- |
 | **shortcut** | one word is tested in time polylog N | binomial trees, Catalan trees; repeated directed edge along 0^ω ([`memories.md`](memories.md)) |
-| **shallow** | the whole of G_k is built in time polynomial in N | everything above, and any graph written out literally (noise) |
-| **deep** | it is not | nothing proved |
+| **shallow** | the whole of G_k is built in time polynomial in N | everything above |
+| **deep** | it is not | nothing proved for the current rule |
 
-A random graph has no description shorter than itself, and copying it is fast, so it is
-shallow. That is both controls. Note that the repeated directed edge rule is shallow although
+**Both controls.** A tame rule has K^p = O(log k), so its depth is at most that. A random
+graph has no description much shorter than itself and copying it is fast: K^p and K agree to
+within O(log) bits, so its depth is small. This holds graph by graph.
+
+**What depth does not do.** It cannot tell structure from computable imitations of noise. By
+the time hierarchy there are families, such as the truth tables of a language outside E,
+that are deep only because they are expensive. So depth is necessary for what we mean, not
+sufficient. This is a property of Bennett's idea, not something a better time bound removes.
+
+Note that the repeated directed edge rule is shallow although
 its graphs are far **larger** than ours (c ≈ 0.97 against c < 0.15): depth is not growth.
 
 **Where the current rule is** (along 0^ω; proved by hand, not audited). Pad the input "k and
 a word" to length n = 2^k, so that N = 2^Θ(n).
 
-- G_k is shallow if and only if "is this word a node?" is in **E**, time 2^O(n). One way, build
-  G_k and look. The other, try every candidate word; there are N^O(1).
-- That problem is in **NE**. A certificate for (w, d+1) is a self-avoiding path of length d in
-  G_(k−1) to a node equal or next to w, with a certificate for each node on it, recursively.
-  The total size is at most |G_(k−1)| |G_(k−2)| ⋯ = N^(1+o(1)).
+- The test that matters is "is d in D(u)?", u a word of G_(k−1). It gives the nodes, (w, d+1)
+  for w in N[u], and the edges, (u, d) to (w, d+1). Knowing only which words are nodes does
+  not give the edges.
+- G_k is shallow if and only if this test is in **E**, time 2^O(n). One way, build G_k and
+  look. The other, try every candidate; there are N^O(1).
+- The test is in **NE**. A certificate is a self-avoiding path of length d in G_(k−1) from the
+  root to u. Each node on it, and each edge it uses, is certified by the same kind of path one
+  graph down. That is at most two paths for each step, so the total size is at most
+  2^k |G_(k−1)| |G_(k−2)| ⋯ = N^(1+o(1)).
 - So **if P = NP then G_k is shallow**, because P = NP gives E = NE. A proof that the current
-  rule is deep is therefore a proof that P ≠ NP.
+  rule is deep therefore proves E ≠ NE, and so P ≠ NP.
 - With no assumption, G_k is built in time 2^(N^(1/2+o(1))), by dynamic programming over the
   subsets of G_(k−1).
 
-The shortcut question of [`plan.md`](plan.md) is the lower level, and **it has no such
-barrier**: E is not inside P (time hierarchy), so showing the word problem hard for E would
-prove that there is no shortcut.
+The shortcut question of [`plan.md`](plan.md) is the lower level, and **no such barrier is
+known for it**: E is not inside P (time hierarchy), so showing the test hard for E would
+prove that there is no shortcut. This is about one algorithm for all k. Ruling out small
+*circuits* as well, a different one for each k (small
+[KT complexity](https://people.cs.rutgers.edu/~allender/papers/KT.pdf) of the graph), would
+put E outside P/poly, which is a well known open problem.
 
 ```mermaid
 flowchart LR
-  S["shortcut<br/>word test in P"] -->|"implies"| H["shallow<br/>word test in E"]
+  S["shortcut<br/>test in P"] -->|"implies"| H["shallow<br/>test in E"]
   S -.->|"refuting it: possible,<br/>by an E-hardness proof"| X["open for the<br/>current rule"]
   H -.->|"refuting it:<br/>proves P ≠ NP"| X
 ```
@@ -91,7 +109,8 @@ same pattern: ordered and random are both shallow.
 | limit below | 1/2 | 1/4 | 1/8 | 1/16 | ∞ |
 
 (Checked: [`../experiments/local_limit.mojo`](../experiments/local_limit.mojo). G7 uses the
-found lengths of G6; 9 are open.)
+found lengths of G6; 9 are open. G2 to G6 agree with a second count that lists every
+self-avoiding path and builds each graph.)
 
 **Hypothesis F (full lengths).** There are M_k and m_k = o(M_k) such that every D(u) on G_k
 lies below (1+o(1)) M_k, and for every R a random u has, with probability → 1, only good nodes
@@ -108,10 +127,14 @@ both ends, at a node u of G_k, or the stay leaf hanging from one. The first kind
 
 ![Away from the ends, U copies G along time and hangs a dead leaf on every node](../figures/plan/bulk.svg)
 
-So in the bulk, U(G) = T(G): the product of G with the line of lengths, and a leaf on every node.
+So in the bulk, U(G) = T(G): one component of the
+[tensor product](https://en.wikipedia.org/wiki/Tensor_product_of_graphs) of G with the line of
+lengths, and a leaf on every node.
 
 **Theorem** (by hand, assuming F for all large k; not audited). The ball of radius R about a
-random node of G_k converges in law. To sample it, toss fair coins: "walk on" applies T and
+random node of G_k converges in law
+([Benjamini–Schramm](https://en.wikipedia.org/wiki/Benjamini%E2%80%93Schramm_convergence)
+convergence). To sample it, toss fair coins: "walk on" applies T and
 stays at the new node; "leaf" applies T and steps onto the leaf. A leaf step uses up one unit
 of radius, so after R of them the ball is fixed. Then
 
@@ -134,7 +157,8 @@ and dead stay leaves has the same limit.
 is every length from dist(u) to A_k − dist(u), and A_(k−1)/A_k → 0. So a random node of
 G_(k+1) has all its parents and children, with degree 2 (deg u + 1) for a near-uniform u. Its
 degree tends to infinity in probability. (Checked: mean degree 1.3, 3.7, 9.2, 20.3 for G2 to
-G5.) So local structure ranks the predictable rule above ours, which is the wrong way round.
+G5.) So local structure does not single out the rule that may be hard to predict: the one with
+the quick test looks the less settled of the two up close.
 
 ### Refinement classes
 
