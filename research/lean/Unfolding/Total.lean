@@ -366,10 +366,10 @@ theorem Forward.after {s} (h : Forward s) : After (Total.time s.lab) s := by
 
 /-! ## The walks merged by label -/
 
-/-- `l` is a node of the total unfolding. -/
+/-- `l` is a node of the merge: some walk of the total unfolding is at label `l`. -/
 def Label (l : List Nat) : Prop := ∃ s, Reach s ∧ s.lab = l
 
-/-- `a → b` is an arrow of the total unfolding: some walk steps from `a` to `b`, one tick
+/-- `a → b` is an arrow of the merge: some walk steps from `a` to `b`, one tick
 later. -/
 def Arrow (a b : List Nat) : Prop :=
   ∃ s s', Reach s ∧ Step s s' ∧ s.lab = a ∧ s'.lab = b ∧ time b = time a + 1

@@ -142,7 +142,9 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
 def back_in_time(path: String) raises:
     """One walk whose last step goes back in time (`walk_steps_back` in
     lean/Unfolding/Total.lean)."""
-    var words: List[String] = ["[]", "[1]", "[1, 2]", "[1, 2, 3]", "[2, 3, 4]", "[1, 2, 5]", "[1, 3, 4]"]
+    var words: List[List[Int]] = [
+        List[Int](), [1], [1, 2], [1, 2, 3], [2, 3, 4], [1, 2, 5], [1, 3, 4]
+    ]
     var ticks: List[Int] = [0, 1, 2, 3, 4, 5, 4]
     var across: List[Int] = [0, 1, 2, 3, 4, 5, 6]
 
@@ -158,15 +160,18 @@ def back_in_time(path: String) raises:
         x.append(90.0 + 70.0 * Float64(across[i]))
         y.append(70.0 + 56.0 * Float64(ticks[i]))
     for i in range(len(words) - 1):
-        s.edge(x[i], y[i], x[i + 1], y[i + 1], 5, BLUE if i < 3 else INK, 1.3, 8.0)
+        var back = born_back(words[i], words[i + 1])
+        var a = i + 1 if back else i
+        var b = i if back else i + 1
+        s.edge(x[a], y[a], x[b], y[b], 5, BLUE if i < 3 else INK, 1.3, 8.0)
     for i in range(len(words)):
         s.circle(x[i], y[i], 5, INK, 1.2)
-        s.text(x[i] + 8, y[i] + (16.0 if ticks[i] == 5 else -6.0), words[i], 11, INK, "start")
+        s.text(x[i] + 8, y[i] + (16.0 if ticks[i] == 5 else -6.0), list_text(words[i]), 11, INK, "start")
     s.line(20, 390, 52, 390, BLUE, 1.3)
     s.text(60, 394, "a jump", 12, INK, "start")
     s.line(150, 390, 182, 390, INK, 1.3)
     s.text(190, 394, "a step along the graph G4", 12, INK, "start")
-    s.text(20, 416, "Arrows show the order of the walk, not birth. Its sixth step ends at time 4.", 12, INK, "start")
+    s.text(20, 416, "Arrows point at birth. The walk starts at [], runs left to right, and ends at time 4.", 12, INK, "start")
     save(s, path, 580, 430)
 
 
