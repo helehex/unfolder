@@ -155,8 +155,34 @@ Held and Karp:
 | G4 | 12 | 32 | 18 |
 | G5 | 59 | 548,759 | 3,541 |
 
-It agrees with plain enumeration on both. It is a faster way to get D, not a shorter proof,
-and how the states grow on G6 is untested.
+It agrees with plain enumeration on both. It is a faster way to get D, not a shorter proof.
+
+**It does not reach G6** (checked on parts,
+[`merged_states.mojo`](../experiments/merged_states.mojo), 2026-12-27). H_m is the part of
+G6 of 0^ω on its first m vertices by depth, searched on its largest block, trying only the
+lower of two twins. Cycles means edges − vertices + 1.
+
+| m | block | cycles | states |
+| --- | --- | --- | --- |
+| 20 | 8 | 6 | 44 |
+| 30 | 18 | 15 | 411 |
+| 40 | 21 | 20 | 2,599 |
+| 50 | 23 | 24 | 8,934 |
+| 59 | 35 | 40 | 308,994 |
+| 73 | 39 | 46 | 1,511,360 |
+| 77 | 41 | 47 | 1,918,032 |
+| 78 | 43 | 50 | 6,207,617 |
+| 80 | 45 | 55 | over 40,000,000 (stopped; 2.7 GB) |
+
+D agrees with plain enumeration up to the block of 39 vertices. From 8 to 50 cycles the
+states grow about 0.4 bits per cycle, and faster at the end. The main block of G6 has 584
+vertices, so 9 GB would be exhausted by a block of about 50. That the whole of G6 is out of
+reach is an extrapolation, not a proof.
+
+The count depends on the graph only: this search has no vertex order to choose. A frontier
+search (transfer matrix along an ordering) does, and was not tried; its cost grows with the
+width of the ordering, and the best upper bound on the treewidth here is 47
+([`shortcut.md`](shortcut.md)). Also untried: splitting each region into its blocks.
 
 ```mermaid
 flowchart LR

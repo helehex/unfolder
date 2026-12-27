@@ -108,6 +108,7 @@ flowchart LR
 | Stable colour-refinement classes of G_k are its vertex orbits | G1..G6 of 0^w and 01^w |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
+| The merged-state search (end, reachable unvisited region) does not reach G6: over 4×10⁷ states on a 45-vertex block of a part of it, 584 in the whole main block ([`structure.md`](structure.md)) | parts of G6 of 0^ω; the whole is extrapolated |
 
 Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
 the origin ([`no-stay.md`](no-stay.md)).
