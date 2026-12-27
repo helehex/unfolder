@@ -1,4 +1,4 @@
-"""Sizes and membership under "no directed edge twice", without building graphs
+"""Sizes and membership under the repeated directed edge rule, without building graphs
 (docs/memories.md, section 3). From research/:
 
     mojo run -I mojo -I experiments experiments/arc_sizes.mojo

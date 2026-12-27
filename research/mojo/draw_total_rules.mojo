@@ -130,7 +130,7 @@ def main() raises:
         "any edge, but must move;", "ends on a repeated node", "",
         "follows arrows; ends on a", "repeated node, which gets", "an arrow back to it",
         "any edge, either way;", "ends on a repeated edge", "",
-        "any edge, either way; ends", "on an edge used twice", "in one direction",
+        "any edge, either way;", "ends on a repeated", "directed edge",
     ]
     # the size of G_k, and how that is known
     var size: List[String] = [

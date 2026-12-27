@@ -3,7 +3,7 @@
 2026-12-27. Max's ideas: walks that use several histories at once, walks that step back to the
 previous graph, constraints that see the whole history, and the difference between no repeat
 and one repeat. Max had considered these rules before and came up with them independently.
-First small cases; most of it is open. The other no-repeat rules are in
+First small cases; most of it is open. The other repeat rules are in
 [`memories.md`](memories.md).
 
 ## 1. The union over histories
@@ -126,13 +126,13 @@ projects to a path of G_k, so this is the current rule.
 
 ## 3. Constraints that see the whole history
 
-**In time: no depth twice.** A walk may not stand on two nodes of the same depth. Every edge
+**In time: a repeated depth.** A walk repeats when it stands on two nodes of the same depth. Every edge
 changes the depth by one, so from the origin the walk only goes down, and D(u) = {dist u}.
 This is the one shared memory of [`memories.md`](memories.md), section 4: **Pell numbers**
 (proved).
 
-**In space: no column twice.** A walk that leaves a column (a vertex of G_(k−1)) may not come
-back to it. Along the origin history the sizes are 1, 2, 5, 11, 24, 89, 524, against 1, 2, 5,
+**In space: a repeated column.** A walk repeats when it leaves a column (a vertex of G_(k−1))
+and comes back to it. Along the origin history the sizes are 1, 2, 5, 11, 24, 89, 524, against 1, 2, 5,
 12, 59, 1189. It forbids some self-avoiding paths, so Theorem E says nothing and the growth
 class is open.
 
@@ -142,7 +142,7 @@ The current rule keeps every walk that has not repeated, **and** lets it end on 
 repeat. Without that last step only walks that could go on are merged: an edge ud — w(d+1)
 needs a walk to u that goes on to w.
 
-| May not repeat | may end on one repeat | no repeat at all |
+| What counts as the repeat | may end on one repeat | no repeat at all |
 | --- | --- | --- |
 | vertex (current) | 1, 2, 5, 12, 59, 1189 | 1, 1, 1, … |
 | edge | 1, 3, 16, 369, ≥ 20543 | 1, 2, 5, 30, ≥ 545 |
@@ -205,7 +205,7 @@ nodes (checked).
 - Is H_k the lattice with a simple list of missing edges? What is its size for large k?
 - With any depth above, does stepping back raise the exponent above 2? And what are the
   constants of the other variants?
-- The growth of "no column twice", and of the trail rules without repeats.
+- The growth of the repeated column rule, and of the trail rules without repeats.
 
 ## Reproduce
 

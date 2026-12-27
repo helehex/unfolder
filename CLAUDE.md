@@ -33,7 +33,7 @@ Read only what the task needs.
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the other three variants | [variants](research/docs/variants.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
-| other no-repeat rules (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
+| other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | what "complexity" could mean, and measures of it | [complexity](research/docs/complexity.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
 | total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
