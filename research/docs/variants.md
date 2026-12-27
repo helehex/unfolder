@@ -101,8 +101,8 @@ nodes, so each step at least doubles the size.
 
 **Theorem A (rooted, arrows kept; proved).** If the next root is the origin each time, every
 G_k is a binomial tree.
-Proof. Suppose every directed path from the root to v has the same length δ(v). Then
-D(v) = {δ(v)}, so U(G) is a copy of G with one new leaf (the stay) under each vertex. This
+Proof. Suppose every directed path from the root to v has the same length e(v). Then
+D(v) = {e(v)}, so U(G) is a copy of G with one new leaf (the stay) under each vertex. This
 graph again has the property. Start from one vertex. ∎
 Depth words are 0 = d₁, d₂, …, d_k with d_{i+1} ∈ {d_i, d_i + 1}.
 

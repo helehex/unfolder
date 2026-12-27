@@ -86,6 +86,7 @@ flowchart LR
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
 | A uniform random lasso on G_k is short: E[tau] <= 2^(k-1) + 1/2 = O(log \|G_k\|), every history and root | [`walks.md`](walks.md) |
+| Along 0^w a random lasso gets arbitrarily long: P(tau > m on G_k) -> 1 for every m, so E[tau] is unbounded | [`walks.md`](walks.md) |
 | Merging walks by (end, time) keeps the law at each time (a Markov projection) | [`walks.md`](walks.md) |
 | At an alive non-origin node of G_(k+1), children >= parents; a dead node has no child | [`walks.md`](walks.md) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](shortcut.md) |
@@ -157,7 +158,9 @@ Also open:
 
 - Does a random node's neighbourhood in G_k converge in law? Does the walk's law converge along
   01^w ([`plan.md`](plan.md) 3)? For that: is the random lasso on the limit graph finite with
-  probability 1? Is its mean length unbounded along 0^w ([`walks.md`](walks.md))?
+  probability 1? Along 0^w, does tau/k converge in law ([`walks.md`](walks.md))?
+- When each root is the end of a random lasso, does the ball about the root converge in law?
+  Is the growth constant almost surely the same ([`walks.md`](walks.md))?
 - How does the longest path l change from a word to its children?
 - Is (G, r) always recoverable from U(G, r)? If so, histories never merge.
 - Exactly which histories have a replay?
