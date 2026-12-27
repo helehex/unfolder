@@ -61,6 +61,7 @@ Tested with Mojo 1.3.0.
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
 | `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
+| `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/edge-rule.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
