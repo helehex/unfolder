@@ -131,9 +131,10 @@ flowchart LR
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
-[`total-unfolding.md`](total-unfolding.md), "Random walks": 2 153 294 walks of 12 steps and 235 988 102 of 14; two walks
-with even choices are on average 8.1 apart after 16 steps, and 1.4 jumps apart (20 000 pairs). Cutting the merge
-later than time 12 changed no distance at steps up to 12, so shortest paths may never need later times (conjecture).
+[`total-unfolding.md`](total-unfolding.md), "Random walks": 2 153 294 walks of 12 steps and 235 988 102 of 14. Two walks
+with even choices are on average 8.1 edges and 1.4 jumps apart after 16 steps (20 000 pairs). Fitted, not proved: the
+mean clock gaps grow as 0.09 t (jumps) and 0.11 t - 0.64 (time) over steps 12 to 24, the mean distance as 0.48 t + 0.55
+over steps 8 to 16.
 
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 
@@ -177,6 +178,8 @@ Longest path from the root in G1..G6:
 
 | Statement | Evidence |
 | --- | --- |
+| Two random walks of the total unfolding drift apart linearly, in jumps, in label time and in distance ([`total-unfolding.md`](total-unfolding.md)) | fits to 24 steps (distance to 16), 20 000 pairs |
+| Shortest paths in the merged total unfolding never need times later than their ends ([`total-unfolding.md`](total-unfolding.md)) | 26 000 distances to step 12, cuts 12, 14, 16 |
 | Nodes of the always-origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
 | `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
 | a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |

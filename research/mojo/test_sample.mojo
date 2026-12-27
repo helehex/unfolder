@@ -90,7 +90,7 @@ def counts_and_uniform() raises:
     var seen = Dict[String, Int]()
     for _ in range(11000):
         var key = String("")
-        for label in sample_walk(c, 4).labels:
+        for label in sample_walk(c, 4):
             key += list_text(label)
         seen[key] = seen.get(key, 0) + 1
     check(len(seen) == 11, "all 11 walks of 4 steps")

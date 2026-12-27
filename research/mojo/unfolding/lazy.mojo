@@ -36,7 +36,6 @@ struct Walker(Movable):
     """Where the walk stands, in the last graph."""
     var used: List[Int]
     """The nodes it has left in the last graph."""
-    var ups: Int
 
     def __init__(out self):
         """At [], the one node of G_1."""
@@ -46,7 +45,6 @@ struct Walker(Movable):
         self.levels[0].time.append(0)
         self.v = 0
         self.used = List[Int]()
-        self.ups = 0
 
     def _node(mut self, k: Int, below: Int, time: Int) raises -> Int:
         var key = below * 4096 + time
@@ -144,8 +142,6 @@ struct Walker(Movable):
             self.v = self._node(k + 1, self.v, start)
             self.used = List[Int]()
         else:
-            if self.levels[k].time[open[i]] < self.levels[k].time[self.v]:
-                self.ups += 1
             self.used.append(self.v)
             self.v = open[i]
 

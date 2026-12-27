@@ -89,27 +89,47 @@ from C(G, n) = the paths of n steps from the root, plus C(U(G, x), n − 1 − l
 of l < n steps ending at x ([`sample.mojo`](../mojo/unfolding/sample.mojo)): 2 153 294 walks
 of 12 steps and 235 988 102 of 14.
 
-![two walks drawn over the total unfolding](../figures/total/walk-pair.svg)
+An example, the first seeded pair in which a walk steps back where the figure shows true
+coordinates. Walk 1 steps back twice, so after 16 steps it is at time 12.
 
-**How far apart two walks get**, with even choices (measured on 20 000 pairs, up to 16
-steps). The distance is the fewest edges in the merge, either way along each, so it may take
-paths that no walk takes. The clock drift is the difference in the number of jumps.
+![two walks, one stepping back in time](../figures/total/walk-pair.svg)
 
-![distance and clock drift of two walks](../figures/total/walk-distance.svg)
+The figures and numbers below use even choices.
 
-| steps | 4 | 8 | 12 | 16 |
-| --- | --- | --- | --- | --- |
-| mean distance | 2.1 | 4.3 | 6.3 | 8.1 |
-| mean jumps apart | 0.6 | 0.8 | 1.1 | 1.4 |
-| mean label times apart | 0 | 0.2 | 0.6 | 1.1 |
+**Two walks' clocks drift apart in proportion to the steps** (best guess). A walk has two
+clocks: the jumps it has made and its label's time. The mean gap between two walks, fitted over
+steps 12 to 24, is about 0.09 t in jumps and 0.11 t − 0.64 in time.
 
-- The distance is even, and at least both the jumps apart and the label times apart (by
-  hand: an edge changes the time by one and the length of the label by at most one).
+![clock drift of two walks](../figures/total/walk-clocks.svg)
+
+- Over those steps a line fits far better than a multiple of √t plus a constant (the walk
+  program prints both errors). √t is what independent equal steps would give; a line says
+  that walks keep different jump rates.
+- It is a fit to short walks, not a proof. The jump rate itself is still falling at 28 steps
+  (0.55 a step by step 8, 0.42 by step 28), so the long-run law could be slower than a line.
+- A check on 55 000 pairs to 28 steps gave mean gaps of 2.50 jumps and 2.35 in time,
+  close to the lines' continuation.
+
+**Two walks move apart at about half an edge a step.** The distance is the fewest edges in the
+merge, either way along each, so it may take paths that no walk takes. Fitted over steps 8 to
+16, the mean is about 0.48 t + 0.55. The increments are still falling slowly.
+
+![distance between two walks](../figures/total/walk-distance.svg)
+
+- The distance is even, and at least both clock gaps (by hand: an edge changes the time by
+  one and the length of the label by at most one).
 - A walk has stepped back in time at least once with probability 18.0% by 12 steps (every
   walk) and about 30% by 16 (20 000 walks).
 - Searched in the merge cut at time 16. Raising the cut from 12 to 14 and 16 changed none of
   26 000 distances at steps 0 to 12, so shortest paths do not seem to need later times
   (conjecture).
+
+**A speed limit, but no interval yet.** A label of k entries ends at time t ≥ k, since the
+entries increase. So in the plane of jumps and time, every node is inside the cone k ≤ t of
+the root, and only the walk that always jumps lies on it. An interval t² − k² would need more:
+a symmetry that keeps it. None is known, and the region is not one a boost would keep, since
+labels of one entry end by time 2 (only [1] and [2]). With the distance d in edges instead of
+k, d ≥ |Δt| always, so no two nodes are ever timelike.
 
 ## Reproduce
 

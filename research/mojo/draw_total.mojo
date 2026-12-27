@@ -9,16 +9,9 @@ label is its signature, the change of each entry after the first.
 
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
+from figures.total_layout import born_back, layout
 from figures.labels import Labeller
 from unfolding.total import Level, total_unfolding, list_text, time
-
-
-def born_back(a: List[Int], b: List[Int]) -> Bool:
-    """The first entry that differs goes down from a to b."""
-    for i in range(min(len(a), len(b))):
-        if a[i] != b[i]:
-            return b[i] < a[i]
-    return False
 
 
 def signature(a: List[Int], b: List[Int]) raises -> String:
@@ -64,71 +57,43 @@ struct Arrows(Movable):
 def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
     var tall = 76.0
     var top = 96.0
-    var x = List[List[Float64]]()
+    var place = layout(levels, depth, 90.0, wide, 130.0)
     var y = List[List[Float64]]()
-    var order = List[List[Int]]()  # place in reading order: time, then column
-    var heads = List[Float64]()  # the middle of each level
-    var left = 90.0
     var deepest = 0
     for k in range(depth):
-        ref level = levels[k]
-        var col = List[Int]()
-        var columns = 1
-        for w in level.words:
-            if k == 0:
-                col.append(0)
-                continue
-            var prefix = w.copy()
-            _ = prefix.pop()
-            col.append(order[k - 1][levels[k - 1].find(prefix)])
-            columns = levels[k - 1].size()
-        var rank = List[Int]()
-        var xs = List[Float64]()
         var ys = List[Float64]()
-        for a in range(level.size()):
-            var t = time(level.words[a])
-            deepest = max(deepest, t)
-            var before = 0
-            for b in range(level.size()):
-                var s = time(level.words[b])
-                if s < t or (s == t and col[b] < col[a]):
-                    before += 1
-            rank.append(before)
-            xs.append(left + wide * Float64(col[a]))
-            ys.append(top + tall * Float64(t))
-        order.append(rank^)
-        x.append(xs^)
+        for word in levels[k].words:
+            deepest = max(deepest, time(word))
+            ys.append(top + tall * Float64(time(word)))
         y.append(ys^)
-        heads.append(left + wide * Float64(columns - 1) / 2)
-        left += wide * Float64(columns - 1) + 130
 
     var s = Scene()
-    var width = left - 40
+    var width = place.end - 40
     var foot = top + tall * Float64(deepest) + 36
     s.text(20, 24, "The total unfolding, its walks merged by label. Down is time.", 16, INK, "start", True)
     for t in range(deepest + 1):
         s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
         s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
     for k in range(depth):
-        s.text(heads[k], 56, String("length ", k), 12)
-        s.text(heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
+        s.text(place.heads[k], 56, String("length ", k), 12)
+        s.text(place.heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
 
     var arrows = Arrows()
     for k in range(depth):
         for e in range(len(levels[k].from_) if k + 1 < depth else 0):
             var a = levels[k].from_[e]
             var b = levels[k].to[e]
-            arrows.add(levels[k].words[a], levels[k + 1].words[b], x[k][a], y[k][a], x[k + 1][b], y[k + 1][b], BLUE)
+            arrows.add(levels[k].words[a], levels[k + 1].words[b], place.x[k][a], y[k][a], place.x[k + 1][b], y[k + 1][b], BLUE)
         for e in range(len(levels[k].tail)):
             var a = levels[k].tail[e]
             var b = levels[k].head[e]
-            arrows.add(levels[k].words[a], levels[k].words[b], x[k][a], y[k][a], x[k][b], y[k][b], INK)
+            arrows.add(levels[k].words[a], levels[k].words[b], place.x[k][a], y[k][a], place.x[k][b], y[k][b], INK)
     for e in range(len(arrows.text)):
         arrows.lab.draw(s, e, arrows.text[e], 5, arrows.colour[e], 0.8, 5.0, 9)
     for k in range(depth):
         for a in range(levels[k].size()):
-            s.circle(x[k][a], y[k][a], 5, INK, 2.6 if k == 0 else 1.2)
-            s.text(x[k][a] + 7, y[k][a] - 5, list_text(levels[k].words[a]), 8, INK, "start")
+            s.circle(place.x[k][a], y[k][a], 5, INK, 2.6 if k == 0 else 1.2)
+            s.text(place.x[k][a] + 7, y[k][a] - 5, list_text(levels[k].words[a]), 8, INK, "start")
 
     s.line(20, foot, 52, foot, INK, 1.0)
     s.text(60, foot + 4, "a step along the graph", 12, INK, "start")

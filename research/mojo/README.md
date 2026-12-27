@@ -37,6 +37,10 @@ Tested with Mojo 1.3.0.
 | `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, and distances in it |
+| `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
+| `figures/total_layout.mojo` | where the nodes of the total unfolding go |
+| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
+| `figures/plot.mojo` | small line plots |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
@@ -70,7 +74,7 @@ Tested with Mojo 1.3.0.
 | `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_total.mojo` | the total unfolding, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
-| `draw_walk_pairs.mojo` | two walks of the total unfolding, and their distance and clock drift ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |

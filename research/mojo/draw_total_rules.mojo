@@ -11,6 +11,7 @@ history rooted at the origin (docs/total-unfolding-rules.md has the sources).
 from std.math import sqrt
 from figures.scene import Scene, INK, BLUE, ORANGE
 from figures.render import save
+from figures.total_layout import born_back
 from unfolding.total import Level, time
 from total_rules import total, total_no_stay, KEPT, VERTEX, LOOPS, EDGE, ARC
 
@@ -41,13 +42,6 @@ def closing(mut s: Scene, x1: Float64, y1: Float64, x2: Float64, y2: Float64):
         CLOSING, 1.1,
     )
     s.head(ex, ey, bx / b, by / b, CLOSING, 5.0)
-
-
-def born_back(a: List[Int], b: List[Int]) -> Bool:
-    for i in range(min(len(a), len(b))):
-        if a[i] != b[i]:
-            return b[i] < a[i]
-    return False
 
 
 def panel(

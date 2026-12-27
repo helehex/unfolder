@@ -130,15 +130,6 @@ struct Counter(Movable):
         return total
 
 
-@fieldwise_init
-struct Walk(Copyable, Movable):
-    var labels: List[List[Int]]
-    """The node after each number of steps, as its list of times."""
-    var jumps: Int
-    var ups: Int
-    """Steps that go back in time."""
-
-
 struct _Graph(Movable):
     """The graph a walk is running along, and what it has found out about it."""
 
@@ -176,14 +167,13 @@ def _time(label: List[Int]) -> Int:
     return label[len(label) - 1] if len(label) else 0
 
 
-def sample_walk(mut c: Counter, steps: Int) raises -> Walk:
-    """One walk of `steps` steps, every such walk equally likely."""
+def sample_walk(mut c: Counter, steps: Int) raises -> List[List[Int]]:
+    """The node after each number of steps of one walk, every walk of `steps`
+    steps equally likely."""
     var labels: List[List[Int]] = [List[Int]()]
     var g = _Graph(Ball(), [List[Int]()])
     var v = 0
     var used: List[Bool] = [True]
-    var jumps = 0
-    var ups = 0
     for t in range(steps):
         var left = steps - t
         var pick = Int(random_ui64(0, UInt64(g.walks(c, v, left, used) - 1)))
@@ -200,7 +190,6 @@ def sample_walk(mut c: Counter, steps: Int) raises -> Walk:
             used[0] = True
             v = 0
             g = _Graph(ball^, label^)
-            jumps += 1
         else:
             pick -= up
             var near = g.ball.adj[v].copy()
@@ -210,11 +199,9 @@ def sample_walk(mut c: Counter, steps: Int) raises -> Walk:
                 used[w] = True
                 var below = g.walks(c, w, left - 1, used)
                 if pick < below:
-                    if g.ball.depth[w] < g.ball.depth[v]:
-                        ups += 1
                     v = w
                     break
                 used[w] = False
                 pick -= below
         labels.append(g.label[v].copy())
-    return Walk(labels^, jumps, ups)
+    return labels^
