@@ -144,8 +144,9 @@ The share of its walks that are no lasso (10⁶ samples each, standard error bel
 ## 5. Motion
 
 **A speed limit.** G_k is two-coloured by depth, so every step changes depth by exactly
-±1. Depth moves at speed at most 1, and speed 1 is a walk along birth arrows: the lifted
-walks of section 1.
+±1. Depth moves at speed at most 1, and speed 1 is a walk along causal arrows, deeper at
+every step: the lifted walks of section 1. (Birth arrows point both up and down, and a walk
+along them has at most k − 1 steps in G_k: [`causal.md`](causal.md).)
 
 **A push downwards.** *At an alive node of G_(k+1) other than the origin there are at
 least as many children as parents. At a dead node there are no children.* Proof: an alive
