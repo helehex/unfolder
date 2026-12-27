@@ -1,140 +1,192 @@
 # Living plan: how complexity emerges from a single vertex
 
-Started 2026-12-26, reorganised 2026-12-27. Edit freely: add possibilities, strike dead
-ones. Nothing here restricts what may be tried.
+The mission, the standards of evidence and the working cycle are in the
+[master prompt](master-prompt.md). This is the picture so far and where it could go next.
+Edit freely: add possibilities, strike dead ones. Nothing is off limits.
 
 Marks: **[Lean]** machine checked, **[proved]** by hand (some use a computed case),
 **[checked]** by computer in a stated scope, **[guess]**. Exact statements and scopes are in
 [`findings.md`](findings.md).
 
-## The short answer so far
+## The argument in one line
 
-Growth from nothing is easy to get, and we know exactly what it takes. Growth is not
-complexity: one small change to the rule keeps the explosion and makes every graph
-checkable from names alone. What we cannot yet explain is in the longest self-avoiding
-walks, which a random walker never takes. **[guess]** That is where the complexity is.
+```mermaid
+flowchart LR
+  a["one vertex"] --> b["a walk that would repeat<br/>jumps a graph further"]
+  b --> c["the total unfolding:<br/>every history at once"]
+  c --> d["explosive, deep,<br/>barely seen by chance"]
+  d --> e["is it unpredictable?<br/>is there a shortcut?"]
+```
 
-**Reference structure:** the [total unfolding](total-unfolding.md) of a single vertex holds
-every walk of every history in one object.
+**[guess]** Growth is the easy part. What we cannot yet predict sits in the longest walks,
+which a walker choosing at random almost never takes.
 
 ## The argument
 
-The rule: from a graph and a root, take every walk that stops at its first repeat (a walk
-may stay put), and make one node for each pair (end, length). Then repeat on the result,
-starting from a single vertex.
-
 ### 1. Nothing needs one nudge
 
-From one vertex with no way to move, nothing happens. Letting a walk **stay** starts
-everything **[Lean]**. It is needed only once: from a single edge the rule without stays is
-still doubly exponential **[Lean]** ([`no-stay.md`](no-stay.md)).
+Take one vertex and ask for every walk that does not repeat. With no way to move there is
+only the empty walk, and nothing happens. Let a walk **stay**: it would repeat at once, so it
+**jumps** to the next graph instead, the graph made of all such walks. Everything starts
+**[proved]**. The stay is needed only to leave the single vertex: from an edge the rule without
+stays is still doubly exponential **[Lean]** ([`no-stay.md`](no-stay.md)).
 
-### 2. Three things keep it going
+In one graph G with root r this reads: a walk ends at its first repeat (a **lasso**), and
+walks with the same end and length are one node of the next graph U(G, r). Choosing a root
+at each step gives a **history** G₁, G₂, …. The rule allows **exactly one** repeat, the one
+that ends the walk. Rules with no repeat at all are a different family: under them a single
+vertex stays a single vertex **[proved]** ([`higher-order.md`](higher-order.md) 4).
+
+### 2. One object holds every history
+
+The [total unfolding](total-unfolding.md) is the set of all the infinite walks that jump
+instead of repeating. A node is labelled by a list of **times**; a jump adds an entry. It is
+the reference for labels, for the code and for comparing rules.
+
+![The total unfolding of a single vertex, merged by label, to label length 2](../figures/higher/jumps.svg)
+
+Drawing all walks at once, one node per label, gives the **merge**. It is not the same
+object: it has paths that no walk takes. Each entry of a label is larger than the one before,
+so at most 2^(t−1) labels end at time t **[proved]** ([`causal.md`](causal.md)).
+
+### 3. Three things keep it going
 
 | Ingredient | In the rule | Remove it and keep the others |
 | --- | --- | --- |
-| a **memory** | a walk stops at its first repeat | the graphs are infinite, of polynomial growth **[proved]** |
+| a **memory** | a walk ends at its first repeat | the graphs are infinite, of polynomial growth **[proved]** |
 | a **meeting** | equal (end, length) are one node | trees with (3^(k−1)+1)/2 nodes **[Lean]** |
-| a **way back** | edges have no direction | binomial trees, 2^(k−1) **[Lean]** |
+| a **way back** | edges can be walked both ways | binomial trees, 2^(k−1) **[Lean]** |
 
-With all of them, every history grows doubly exponentially **[Lean]**.
+With all of them every history grows doubly exponentially **[Lean]**, with
+|G₍ₖ₊₁₎| = |G_k|^(2−o(1)) **[Lean]**. Each is needed *given the others*; that is not to say
+nothing else would do ([`ingredients.md`](ingredients.md)).
 
 ![G4 of the current rule, beside the graphs with one ingredient removed](../figures/plan/ingredients.svg)
 
-This shows each is needed *given the others*, not that nothing else would do
-([`ingredients.md`](ingredients.md)).
+### 4. Huge because deep, and nothing is lost
 
-### 3. Explosive is not the same as complex
+- **Clock.** Counted in steps k the growth is doubly exponential. Counted in label time it is
+  at most doubling per tick (section 2). Later graphs start before earlier ones are finished,
+  and their deep parts are built late ([`causal.md`](causal.md)).
+- **Past.** Every earlier graph sits in every later one as a retract, with the same distances
+  **[Lean]** ([`geometry.md`](geometry.md)).
+- **Chance.** A uniform random walk on G_k is a random single-valued function applied until
+  it repeats. It lasts at most 2^(k−1) + 1/2 steps on average, the logarithm of the size,
+  while paths of nearly the size of G_k exist **[proved]**. Along 0^ω its mean length still
+  grows without bound **[proved]** ([`walks.md`](walks.md)).
 
-Change only what counts as the repeat: a **directed edge** instead of a vertex. Growth is still
-doubly exponential, faster in fact, but the lengths of the walks to u are now every integer
-from dist(u) to A − dist(u), where A counts directed edges and stays **[Lean]**. So along the
-origin history "is this word a node of G_k?" takes time polynomial in the word, for a graph
-doubly exponentially larger **[proved, audit running]** ([`memories.md`](memories.md)). It
-is Euler's theorem doing the work, where the current rule faces Hamilton's problem.
+### 5. Explosive is not the same as unpredictable
 
-So there are separate questions, and the rules answer them differently. What a walk
-remembers is the knob; how fast the graphs grow and whether they can be checked are two
-different readings.
+Change only what counts as the repeat: a **directed edge** in place of a vertex. Growth is
+still doubly exponential, and the lengths of the walks to u become every integer from
+dist(u) to A − dist(u), where A counts directed edges and stays **[Lean]**. So along the
+origin history 0^ω, "does this word name a node of G_k?" takes time polynomial in the word,
+for a graph doubly exponentially larger **[proved, audited]** ([`memories.md`](memories.md)).
+Euler's theorem does the work, where the current rule faces Hamilton's problem.
 
 ![Rules placed by growth and by how they can be checked](../figures/plan/axes.svg)
 
-A memory shared by all walks is enough to lose the explosion: it gives Pell numbers
-**[proved]**.
+### 6. The sharpest open question
 
-### 4. For the current rule, the difficulty is in the longest walks
+**Does the current rule have a shortcut, or can we show it has none?** To build the next
+graph one needs D(u), the set of path lengths to every vertex u. For an arbitrary graph that
+step is NP-hard **[proved]** ([`shortcut.md`](shortcut.md)). For graphs grown from one vertex
+nothing is known either way. For a single history a proof of "none" needs a reduction, so
+the likelier negative results are relative: hard with the roots as input, or hard for one
+step on a class of graphs.
 
-To build the next graph one needs the set D(u) of path lengths at every vertex. For an
-arbitrary graph that step is NP-hard **[proved]** ([`shortcut.md`](shortcut.md)). On our own
-graphs nothing is known either way. Two signs that D is irregular there:
+Signs that D is irregular: it has no gaps up to G5 and has one in G6
+**[Lean, `native_decide`]** ([`gap-free.md`](gap-free.md)); and the longest length jumps by
+up to 21 across a single edge of G5, where the shortest always changes by 1 **[checked]**.
 
-- "No gaps in D(u)" holds up to G5 and fails in G6 **[Lean, `native_decide`]**
-  ([`gap-free.md`](gap-free.md)).
-- The nodes over u lie between a lower surface, the distance, which changes by exactly 1
-  across each edge, and an upper one, the longest path, which jumps by up to 21 on one edge
-  of G5 **[checked]** ([`geometry.md`](geometry.md)).
+This is the best question we have, not a boundary. It is one reading of "complexity";
+others are in [`complexity.md`](complexity.md).
 
-Nothing already built is disturbed: every earlier graph sits in every later one as a
-retract, with the same distances **[Lean]**.
+## Open questions, ranked by how much an answer would change the picture
 
-### 5. Chance does not find it
-
-A walk that picks each step uniformly is a random function applied again and again. On
-G_k it stops after at most 2^(k−1) + 1/2 steps on average, the logarithm of the size, while
-paths of nearly the size of G_k exist **[proved]**. Along 0^ω its mean length still grows
-without bound **[proved]** ([`walks.md`](walks.md)). So typical and extreme part ways:
-the walks that build the next graph's far nodes are exponentially unlikely.
-
-### 6. Whose clock?
-
-Doubly exponential counts steps k. But a later graph can start before an earlier one is
-finished: each layer needs only a known part of the one below. Counting one tick for each
-step of a walk, at most 2^(t−1) nodes are built at tick t **[proved]**
-([`causal.md`](causal.md)). The graphs are huge because they are **deep**, and their deep
-parts are built late. In its own time this universe only doubles.
-
-## Open questions, ranked by what they would teach
-
-| Rank | Question | A yes or no would tell us | Start from |
+| Rank | Question | An answer is, either way | Start from |
 | --- | --- | --- | --- |
-| 1 | **Is there a shortcut for the current rule** along one history? | whether our rule is complex or only large | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
-| 2 | **Does the repeated edge rule have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | the T-join bound, [`memories.md`](memories.md) 3.4 |
-| 3 | **Can a choice of roots compute?** First define what would count | hardness of the strongest kind | [`structure.md`](structure.md), [`literature.md`](literature.md) |
-| 4 | **Is there a slow rule with no shortcut?** The empty cell above | whether growth and difficulty are fully independent | cut walks, [`cuts.md`](cuts.md) |
-| 5 | **What does a typical place look like?** Does a random node's neighbourhood converge, and with what entropy? | whether the graphs are structured, noisy or repetitive up close | [`complexity.md`](complexity.md) 2 |
-| 6 | **How much way back is needed?** Walking back only along edges of the last one generation doubles; two grow by about 3 per step | where explosion starts | [`causal.md`](causal.md) 5 |
-| 7 | **Do histories leave a trace?** Is (G, r) recoverable from U(G, r), and is the origin fixed by every automorphism? | whether the past can be read off the present | [`memories.md`](memories.md) 5, [`geometry.md`](geometry.md) 7 |
-| 8 | **The growth constant**: continuous in the history? largest? almost surely one value for random histories? | what a choice of root is worth | [`growth-constant.md`](growth-constant.md) |
-| 9 | **What moves?** Depth moves one per step; nothing localised that persists has been found | whether there is anything like a particle | [`walks.md`](walks.md) 5 |
+| 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
+| 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | [`memories.md`](memories.md) 3.4 |
+| 3 | **What should "complexity" mean here?** | a measure that is low on tame rules and on noise, and high on ours, or proof that a candidate is not | [`complexity.md`](complexity.md) |
+| 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](structure.md), [`literature.md`](literature.md) |
+| 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](ingredients.md), [`cuts.md`](cuts.md), [`causal.md`](causal.md) 5 |
+| 6 | **Higher-order rules** (below) | a rule that does something no one history does, or a proof that it reduces to one | [`higher-order.md`](higher-order.md) |
+| 7 | **What does a typical place look like?** | the limit law of a random node's neighbourhood and its entropy, or no limit | [`complexity.md`](complexity.md) 2 |
+| 8 | **Do histories leave a trace?** Is (G, r) recoverable from U(G, r)? Is the origin intrinsic? | a proof, or two pasts with one present | [`memories.md`](memories.md) 5, [`geometry.md`](geometry.md) 7 |
+| 9 | **What is a root worth?** Which history grows fastest, and is the constant continuous? | bounds that meet, or separate histories | [`growth-constant.md`](growth-constant.md) |
+| 10 | **Does anything move?** | a persisting, travelling structure and a definition of motion, or an obstruction | [`walks.md`](walks.md) 5 |
 
-Worth finishing, though they teach less: gap-free from the origin (`Missing`,
-[`gap-origin.md`](gap-origin.md)), the recursion of the 01^ω limit
-([`limit.md`](limit.md)), a grammar with memory (hyperedge and vertex replacement are ruled
-out, [`structure.md`](structure.md)), the symmetry generators
-([`findings.md`](findings.md), section 5).
+## Openings by direction
 
-**Parked**, with nothing behind them yet: spacetime dimension, complex weights, graphon
-limits, unfolding hypergraphs or matrices.
+Not a checklist. Follow what connects, and add better ones.
 
-## Asked and answered (2026-12-27)
+| Direction | Have | Open |
+| --- | --- | --- |
+| causal structure ([`causal.md`](causal.md)) | earliest build times, asynchrony, every signature pattern occurs, birth order is history and not shape | what depends on the clock; what birth rules determine; the fraction 0.4496 |
+| lassos as functions ([`notation.md`](notation.md) 7, [`walks.md`](walks.md)) | the edges are the orbit steps **[Lean]**; the law of a random walk | something the function view proves that the walk view cannot |
+| chance, pairs, motion ([`walks.md`](walks.md)) | short walks, unbounded along 0^ω; meetings of independent walks are the glued nodes | limit laws; how two walks constrain each other; what persists |
+| geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; typical neighbourhoods; flat copies exactly two iff the root is on a bridge |
+| algebra and symmetry ([`structure.md`](structure.md), [`geometry.md`](geometry.md)) | height functions form a lattice; unfolding forgets its seed; twin swaps and local lifts | an identity that computes a step; generators of Aut U; what each asymmetry tells |
+| path lengths and limits ([`gap-origin.md`](gap-origin.md), [`path-lengths.md`](path-lengths.md), [`limit.md`](limit.md)) | gaps in general **[Lean]**; G₇ has 566,182 to 566,198 nodes; the 01^ω limit grows at rate 2 | gap-free from the origin (`Missing`); the exact size of G₇, which needs a new inequality; a(n) = 2a(n−1) + (−1)ⁿ; longest paths ℓ₍ₖ₊₁₎ ≥ ℓ_k²/3 |
+| what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md)) | sizes and merges by rule; shared memory gives Pell numbers | the edge rule's constant and shortcut; longer windows; no repeat at all |
+| grammar | hyperedge and confluent vertex replacement are ruled out **[proved]** | a grammar with memory |
 
-Max's questions that now have an answer.
+### Higher-order rules
+
+Left open on purpose. The total unfolding already holds every history, so it is the common
+reference: say what a rule adds to it or takes away.
+
+| Rule | First cases ([`higher-order.md`](higher-order.md)) |
+| --- | --- |
+| histories joined where labels agree | the union nearly fills the lattice **[checked]**; walking it goes beyond every history |
+| walks step back through macro steps, or macro steps merge | some variants reduce to the current rule **[proved]**; the growth exponent with free depth is between 2 and 3 |
+| granular walks across levels | contains U, so doubly exponential **[proved]**; sizes 1, 5, 40 |
+| never repeat at all | nothing grows from a vertex under the vertex rule; trail rules do **[checked]** |
+| constraints on the whole history, in space or time | a repeated depth gives Pell numbers **[proved]**; a repeated column is open |
+| anything else | |
+
+## Notation and formalization
+
+| Question | Now | Would settle it |
+| --- | --- | --- |
+| Best definition of U | join ud to w(d+1) for d in D(u), w = u or a neighbour ([`notation.md`](notation.md)), with the function form beside it | theorems that get shorter in one form |
+| Labels | lists of times; proofs, Lean and the store use depth words | one convention that serves both, or a clean translation |
+| One definition for every rule | total unfoldings: only what counts as the repeat changes | the same for higher-order rules |
+| Lean coverage | growth, ingredients, retract, the directed-edge shortcut | the total unfolding itself |
+
+A change of core definition or main notation is Max's to decide.
+
+## Connections
+
+Details and sources: [`literature.md`](literature.md). Not finding the rule does not show it is new.
+
+| Area | How it connects | Status |
+| --- | --- | --- |
+| Petri nets | the tree of lassos is the reachability tree; a global cut-off grows at most exponentially | match |
+| random mappings, spanning forests | a lasso is an orbit of a choice function; a determinant counts cycles | match |
+| event structures, antimatroids | each graph is its own causal order, with or-causality | match |
+| graph dynamics, self-avoiding walk trees | each ingredient is known | match in parts |
+| causal sets, spacetime | a causal order with exponential volume, so not flat spacetime | analogy |
+| statistical physics | height functions, two-colouring as chiral symmetry, self-avoiding walks as polymers | analogy |
+| the iterated, merged rule | not found in the search | apparently new |
+
+## Asked and answered
 
 | Question | Answer |
 | --- | --- |
 | Is the result independent of the order of building? | yes, nothing is ever removed; and each graph may lag the last by a fixed amount **[proved]** |
-| What is an edge signature? | the edge's causal biography: which end caused which at each level; every pattern occurs **[proved]** |
-| Lassos as one function applied again and again? | yes, exactly **[Lean]**; this gives the law of a random walk |
+| What is an edge signature? | the edge's causal biography: which end caused which at each level **[proved]** |
 | Projection, rejection, reflection? | the copy of G is a retract **[Lean]**; delay is the rejection; the spectrum is symmetric but there is no depth reversal **[checked]** |
 | Pairs of walks? | with one function they merge for good; meetings of independent walks are exactly the glued nodes **[proved]** |
 | The repeat is an edge? | still doubly exponential **[Lean]** |
-| Macro steps merging? | both towers are doubly exponential **[proved]** |
-| Is it published? | the rule was not found; its closest relative is the reachability tree of a Petri net, whose global cut-off gives at most exponential growth ([`literature.md`](literature.md)) |
 
 ## Worth showing the world
 
-1. **"Explosive is not complex."** One vertex, a stay, three ingredients, and two rules that
-   differ in one word: one solved, one open. Every piece but the open one has a proof.
-2. **"Large but invisible to chance"** (section 5).
-3. An interactive page: choose a root and a memory, watch G_k grow.
+The aim is a short chain of proved statements and clear figures, from the empty list to the
+deepest open question. Sections 1 to 6 are its draft.
+
+1. **"Explosive is not unpredictable"**: two rules that differ in what counts as the repeat, one solved, one open.
+2. **"Large but invisible to chance"** (section 4).
+3. An interactive page: choose a root and a rule, watch G_k grow.
 4. The Lean library beside them.

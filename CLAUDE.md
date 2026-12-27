@@ -8,6 +8,9 @@ The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), 
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
+**Start here** when orchestrating or opening a thread: the [master prompt](research/docs/master-prompt.md)
+(mission, standards of evidence, working cycle) and the [plan](research/docs/plan.md).
+
 **Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
 vertex, every infinite walk that jumps one graph further instead of repeating.
 
@@ -20,6 +23,7 @@ Read only what the task needs.
 
 | Task | Read |
 | --- | --- |
+| the mission, how to work, standards | [master-prompt](research/docs/master-prompt.md) |
 | what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
 | choosing what to do next | [plan](research/docs/plan.md): the argument so far, open questions ranked |
 | terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
