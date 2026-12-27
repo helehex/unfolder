@@ -202,7 +202,7 @@ condition alone is matching again. But two pieces that share a vertex cannot be 
 which is exactly what the proof above does at every step.
 
 So the rules keep the same growth class while the difficulty changes: **explosive does not
-mean unpredictable.** Whether the edge rule has a shortcut on its own histories is open.
+mean unpredictable.** Whether the edge rule has a shortcut on its own histories is open ([`edge-rule.md`](edge-rule.md)).
 
 ### 3.5 How the rules match
 

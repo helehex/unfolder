@@ -84,6 +84,13 @@ always-origin history 0^ω, "does this word name a node of G_k?" takes time poly
 for a graph doubly exponentially larger **[proved, audited]** ([`memories.md`](memories.md)).
 Euler's theorem does the work, where the current rule faces Hamilton's problem.
 
+A repeated **edge**, without direction, lies between, and keeps half of this. In a band of
+levels away from the two ends of a graph, the longest walk is Z − level or Z + level for one
+number Z, **[proved]** when a certain extra cost is small beside the band, which is seen on G5
+and not proved in general. Z now comes from a global pairing problem with no known formula. So
+whether this rule has a shortcut is open, both for Z and for words near the root. Along 0^ω its
+growth constant is below 0.731 **[proved, computed G4]** ([`edge-rule.md`](edge-rule.md)).
+
 ![Rules placed by growth and by how they can be checked](../figures/plan/axes.svg)
 
 ### 6. The sharpest open question
@@ -116,7 +123,7 @@ others are in [`complexity.md`](complexity.md).
 | Rank | Question | An answer is, either way | Start from |
 | --- | --- | --- | --- |
 | 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
-| 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | [`memories.md`](memories.md) 3.4 |
+| 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once. Half answered: one number per graph away from the ends; computing it, and the near end, are open | [`edge-rule.md`](edge-rule.md) 4 |
 | 3 | **What should "complexity" mean here?** | a measure that is low on tame rules and on noise, and high on ours, or proof that a candidate is not | [`complexity.md`](complexity.md) |
 | 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](structure.md), [`literature.md`](literature.md) |
 | 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](ingredients.md), [`cuts.md`](cuts.md), [`causal.md`](causal.md) 5 |
@@ -138,7 +145,7 @@ Not a checklist. Follow what connects, and add better ones.
 | geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; typical neighbourhoods; flat copies exactly two iff the root is on a bridge |
 | algebra and symmetry ([`structure.md`](structure.md), [`geometry.md`](geometry.md)) | height functions form a lattice; unfolding forgets its seed; twin swaps and local lifts | an identity that computes a step; generators of Aut U; what each asymmetry tells |
 | path lengths and limits ([`gap-origin.md`](gap-origin.md), [`path-lengths.md`](path-lengths.md), [`limit.md`](limit.md)) | gaps in general **[Lean]**; G₇ has 566,182 to 566,198 nodes; the 01^ω limit grows at rate 2 | gap-free from the origin (`Missing`); the exact size of G₇, which needs a new inequality; a(n) = 2a(n−1) + (−1)ⁿ; longest paths ℓ₍ₖ₊₁₎ ≥ ℓ_k²/3 |
-| what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md)) | sizes and merges by rule; shared memory gives Pell numbers | the edge rule's constant and shortcut; longer windows; no repeat at all |
+| what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md), [`edge-rule.md`](edge-rule.md)) | sizes and merges by rule; shared memory gives Pell numbers; the edge rule's band theorem, c < 0.731 | the edge rule's exact constant and shortcut; longer windows; no repeat at all |
 | grammar | hyperedge and confluent vertex replacement are ruled out **[proved]** | a grammar with memory |
 | other objects and weights | nothing yet **[idea]** | unfolding hypergraphs or matrices; complex weights on walks in place of probabilities |
 | limits and dimension ([`limit.md`](limit.md)) | the 01^ω limit's shells grow like 2ⁿ, so it has no finite dimension | graphon limits; some other notion of spacetime dimension |
