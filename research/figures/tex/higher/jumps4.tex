@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=1272bp,paperheight=992bp,margin=0pt]{geometry}
+\usepackage[paperwidth=1272bp,paperheight=972bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,8 +15,8 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (1272,992);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{16.0bp}{16.0bp}\selectfont\bfseries] at (20.0,24.0) {All walks that jump up, merged by label. Down is time.};
+\useasboundingbox (0,0) rectangle (1272,972);
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{16.0bp}{16.0bp}\selectfont\bfseries] at (20.0,24.0) {The total unfolding, its walks merged by label. Down is time.};
 \draw[ink,line width=0.4bp,dash pattern=on 1bp off 5bp,draw opacity=0.35] (60.0,96.0) -- (1242.0,96.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (20.0,100.0) {t = 0};
 \draw[ink,line width=0.4bp,dash pattern=on 1bp off 5bp,draw opacity=0.35] (60.0,172.0) -- (1242.0,172.0);
@@ -47,18 +47,18 @@
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (398.0,72.0) {7 nodes};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (864.0,56.0) {length 4};
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{10.0bp}{10.0bp}\selectfont] at (864.0,72.0) {39 nodes};
-\draw[accent1,line width=2.2bp] (94.3,98.5) -- (150.4,131.3);
-\draw[accent1,line width=2.2bp,-{Triangle[length=7.0bp,width=6.3bp]}] (159.6,136.7) -- (215.7,169.5);
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (155.0,137.1) {+};
+\draw[accent2,line width=0.8bp] (94.3,98.5) -- (150.4,131.3);
+\draw[accent2,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (159.6,136.7) -- (215.7,169.5);
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (155.0,137.1) {+};
 \draw[accent2,line width=0.8bp] (224.3,174.5) -- (277.7,205.8);
 \draw[accent2,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (292.3,214.2) -- (345.7,245.5);
 \node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (285.0,213.1) {0+};
-\draw[accent1,line width=2.2bp] (224.7,249.6) -- (303.1,276.0);
-\draw[accent1,line width=2.2bp,-{Triangle[length=7.0bp,width=6.3bp]}] (317.7,280.8) -- (441.3,322.4);
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (310.4,281.5) {0+};
-\draw[accent1,line width=2.2bp] (220.0,177.0) -- (220.0,203.8);
-\draw[accent1,line width=2.2bp,-{Triangle[length=7.0bp,width=6.3bp]}] (220.0,216.2) -- (220.0,243.0);
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (220.0,213.1) {+};
+\draw[accent2,line width=0.8bp] (224.7,249.6) -- (303.1,276.0);
+\draw[accent2,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (317.7,280.8) -- (441.3,322.4);
+\node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (310.4,281.5) {0+};
+\draw[ink,line width=0.8bp] (220.0,177.0) -- (220.0,203.8);
+\draw[ink,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (220.0,216.2) -- (220.0,243.0);
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (220.0,213.1) {+};
 \draw[accent2,line width=0.8bp] (354.7,249.6) -- (453.1,282.7);
 \draw[accent2,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (472.9,289.3) -- (571.3,322.4);
 \node[anchor=base,inner sep=0pt,text=accent2,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (463.0,289.1) {00+};
@@ -86,9 +86,9 @@
 \draw[ink,line width=0.8bp] (353.9,251.1) -- (390.7,280.3);
 \draw[ink,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (405.3,291.7) -- (442.1,320.9);
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (398.0,289.1) {++};
-\draw[accent1,line width=2.2bp] (446.0,329.0) -- (446.0,363.4);
-\draw[accent1,line width=2.2bp,-{Triangle[length=7.0bp,width=6.3bp]}] (446.0,375.8) -- (446.0,395.0);
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (446.0,372.7) {0+};
+\draw[ink,line width=0.8bp] (446.0,329.0) -- (446.0,363.4);
+\draw[ink,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (446.0,375.8) -- (446.0,395.0);
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (446.0,372.7) {0+};
 \draw[ink,line width=0.8bp] (353.9,396.9) -- (381.1,375.3);
 \draw[ink,line width=0.8bp,-{Triangle[length=5.0bp,width=4.5bp]}] (395.7,363.9) -- (442.1,327.1);
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{9.0bp}{9.0bp}\selectfont\bfseries] at (388.4,372.7) {+$-$};
@@ -344,9 +344,7 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (60.0,896.0) {a step along the graph};
 \draw[accent2,line width=1.2bp] (20.0,912.0) -- (52.0,912.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (60.0,916.0) {a jump, in place of a repeat};
-\draw[accent1,line width=2.4bp] (20.0,932.0) -- (52.0,932.0);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (60.0,936.0) {your walk};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,958.0) {Arrows point at birth: the first entry that differs increases.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,976.0) {Signature: how each entry after the first changes along the arrow.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,938.0) {Arrows point at birth: the first entry that differs increases.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,956.0) {Signature: the change of each entry after the first. A missing entry repeats the last.};
 \end{tikzpicture}
 \end{document}

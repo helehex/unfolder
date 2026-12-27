@@ -1,4 +1,4 @@
-"""The union of all walks that jump up (docs/higher-order.md, section 6).
+"""The union of all walks that jump up (docs/total-unfolding.md).
 
 A label is a list of times, such as [0, 2, 3]: each entry is the step at which
 the walk reached that much of the label. A walk runs along its graph G without
