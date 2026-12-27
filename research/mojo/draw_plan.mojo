@@ -1,6 +1,7 @@
 """Figures of docs/plan.md and docs/complexity.md: the rules placed by growth and
-by how they can be checked, and what a random walk sees of the next graph
-(numbers from ../experiments/complexity.mojo).
+by how they can be checked, what a random walk sees of the next graph
+(numbers from ../experiments/complexity.mojo), and what a typical place of a
+history graph looks like (../experiments/local_limit.mojo).
 
 Run from research/: mojo run -I mojo mojo/draw_plan.mojo
 """
@@ -95,6 +96,94 @@ def walk_sees() raises:
     save(s, "figures/plan/walk-entropy.svg", 760, 385)
 
 
+def bulk() raises:
+    """What U does to a place far from the ends of its length sets: G times the
+    line of lengths, and a dead stay leaf on every node."""
+    var s = Scene()
+    var r = 6.0
+    s.text(20, 26, "Far from the shortest and longest walks, U only copies the graph along time", 14, INK, "start", True)
+    var gx: List[Float64] = [50.0, 100.0, 150.0]
+    var names: List[String] = ["a", "b", "c"]
+    for i in range(2):
+        s.edge(gx[i], 180, gx[i + 1], 180, r, INK, 1.2, 0.0)
+    for i in range(3):
+        s.circle(gx[i], 180, r)
+        s.text(gx[i], 202, names[i], 12)
+    s.text(100, 150, "a piece of G", 12)
+
+    var x: List[Float64] = [300.0, 420.0, 540.0]
+    var top = 80.0
+    var dy = 55.0
+    for i in range(3):
+        s.text(x[i], 56, names[i], 12)
+    for row in range(5):
+        var y = top + dy * Float64(row)
+        s.text(240, y + 4, "d" if row == 0 else "d+" + String(row), 12, INK, "end")
+        for i in range(3):
+            if (i + row) % 2 != 0:
+                continue
+            s.circle(x[i], y, r)
+            if row < 4:
+                for j in [i - 1, i + 1]:
+                    if j >= 0 and j < 3:
+                        s.edge(x[i], y, x[j], y + dy, r, INK, 1.2, 7.0)
+                s.edge(x[i], y, x[i] - 34, y + dy * 0.62, r, ORANGE, 1.2, 7.0)
+                s.circle(x[i] - 34, y + dy * 0.62, r, ORANGE, 1.4, "", True)
+    s.text(600, 140, "degree in the next graph:", 12, INK, "start")
+    s.text(600, 160, "2 (degree in G) + 1", 12, INK, "start", True)
+    s.text(600, 200, "one stay leaf per node,", 12, ORANGE, "start")
+    s.text(600, 220, "so half the nodes are dead", 12, ORANGE, "start")
+    save(s, "figures/plan/bulk.svg", 780, 325)
+
+
+def degree_law() raises:
+    """The share of nodes of G_k with degree 1, 3, 7, 15 along 0^w, against
+    1/2, 1/4, 1/8, 1/16 (numbers from ../experiments/local_limit.mojo)."""
+    var s = Scene()
+    var one: List[Float64] = [1.0, 0.6, 0.4167, 0.4746, 0.4929, 0.4998]
+    var three: List[Float64] = [0.0, 0.2, 0.3333, 0.2203, 0.2422, 0.2461]
+    var seven: List[Float64] = [0.0, 0.0, 0.0, 0.0508, 0.0942, 0.1203]
+    var fifteen: List[Float64] = [0.0, 0.0, 0.0, 0.0, 0.0143, 0.0465]
+    var x0 = 70.0
+    var y0 = 330.0
+    var dx = 80.0
+    var dy = 280.0
+    s.text(20, 26, "The degree of a random node of G_k, 0^w", 14, INK, "start", True)
+    var limits: List[Float64] = [0.5, 0.25, 0.125, 0.0625]
+    var shown: List[String] = ["1/2", "1/4", "1/8", "1/16"]
+    s.line(x0, y0, x0 + dx * 5 + 20, y0, INK, 0.8)
+    for i in range(4):
+        var y = y0 - dy * limits[i]
+        s.line(x0, y, x0 + dx * 5 + 20, y, INK, 0.8, "4 3", 0.6)
+        s.text(x0 - 12, y + 4, shown[i], 12, INK, "end")
+    s.text(x0 - 12, y0 - dy + 4, "1", 12, INK, "end")
+    for k in range(6):
+        s.text(x0 + 10 + dx * Float64(k), y0 + 20, String(k + 2), 12)
+    s.text(x0 + 10 + dx * 2.5, y0 + 40, "step k", 12)
+
+    def series(values: List[Float64], color: String) {imm x0, imm y0, imm dx, imm dy, mut s}:
+        for k in range(6):
+            var x = x0 + 10 + dx * Float64(k)
+            var y = y0 - dy * values[k]
+            if k > 0:
+                s.line(x - dx, y0 - dy * values[k - 1], x, y, color, 2.0)
+            s.circle(x, y, 3.0, color, 1.8)
+
+    series(one, ORANGE)
+    series(three, BLUE)
+    series(seven, GREEN)
+    series(fifteen, PURPLE)
+    var right = x0 + dx * 5 + 30
+    s.text(right, y0 - dy * one[5] + 4, "degree 1 (stay leaves)", 12, ORANGE, "start")
+    s.text(right, y0 - dy * three[5] + 4, "degree 3", 12, BLUE, "start")
+    s.text(right, y0 - dy * seven[5] + 4, "degree 7", 12, GREEN, "start")
+    s.text(right, y0 - dy * fifteen[5] + 4, "degree 15", 12, PURPLE, "start")
+    s.text(20, 395, "Dashed: the limit 2^-(j+1) for degree 2^(j+1) - 1, proved if the length sets are full.", 12, INK, "start")
+    save(s, "figures/plan/degree-law.svg", 660, 412)
+
+
 def main() raises:
+    bulk()
+    degree_law()
     axes()
     walk_sees()

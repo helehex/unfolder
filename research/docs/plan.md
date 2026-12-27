@@ -108,11 +108,11 @@ others are in [`complexity.md`](complexity.md).
 | --- | --- | --- | --- |
 | 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut-histories.md`](shortcut-histories.md), [`window.md`](window.md) |
 | 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once | [`memories.md`](memories.md) 3.4 |
-| 3 | **What should "complexity" mean here?** | a measure that is low on tame rules and on noise, and high on ours, or proof that a candidate is not | [`complexity.md`](complexity.md) |
+| 3 | **What should "complexity" mean here?** Proposed: depth with a time bound; description length and local structure fail | Max's decision; then, is "word is a node" hard for E? | [`complexity.md`](complexity.md) |
 | 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](structure.md), [`literature.md`](literature.md) |
 | 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](ingredients.md), [`cuts.md`](cuts.md), [`causal.md`](causal.md) 5 |
 | 6 | **Higher-order rules** (below) | a rule that does something no one history does, or a proof that it reduces to one | [`higher-order.md`](higher-order.md) |
-| 7 | **What does a typical place look like?** | the limit law of a random node's neighbourhood and its entropy, or no limit | [`complexity.md`](complexity.md) 2 |
+| 7 | **Are the length sets full almost everywhere?** It would fix what a typical place looks like | a proof of hypothesis F, or a positive share of missing lengths | [`complexity.md`](complexity.md) 3 |
 | 8 | **Do histories leave a trace?** Is (G, r) recoverable from U(G, r)? Is the origin intrinsic? | a proof, or two pasts with one present | [`memories.md`](memories.md) 5, [`geometry.md`](geometry.md) 7 |
 | 9 | **What is a root worth?** Which history grows fastest, and is the constant continuous? | bounds that meet, or separate histories | [`growth-constant.md`](growth-constant.md) |
 | 10 | **Does anything move?** | a persisting, travelling structure and a definition of motion, or an obstruction | [`walks.md`](walks.md) 5 |
@@ -126,7 +126,7 @@ Not a checklist. Follow what connects, and add better ones.
 | causal structure ([`causal.md`](causal.md)) | earliest build times, asynchrony, every signature pattern occurs, birth order is history and not shape | what depends on the clock; what birth rules determine; the fraction 0.4496 |
 | lassos as functions ([`notation.md`](notation.md) 7, [`walks.md`](walks.md)) | the edges are the orbit steps **[Lean]**; the law of a random walk | something the function view proves that the walk view cannot |
 | chance, pairs, motion ([`walks.md`](walks.md)) | short walks, unbounded along 0^ω; meetings of independent walks are the glued nodes | limit laws; how two walks constrain each other; what persists |
-| geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; typical neighbourhoods; flat copies exactly two iff the root is on a bridge |
+| geometry ([`geometry.md`](geometry.md)) | retract, rejection as delay, spectral symmetry, no depth reversal, flat copies | curvature; flat copies exactly two iff the root is on a bridge |
 | algebra and symmetry ([`structure.md`](structure.md), [`geometry.md`](geometry.md)) | height functions form a lattice; unfolding forgets its seed; twin swaps and local lifts | an identity that computes a step; generators of Aut U; what each asymmetry tells |
 | path lengths and limits ([`gap-origin.md`](gap-origin.md), [`path-lengths.md`](path-lengths.md), [`limit.md`](limit.md)) | gaps in general **[Lean]**; G₇ has 566,182 to 566,198 nodes; the 01^ω limit grows at rate 2 | gap-free from the origin (`Missing`); the exact size of G₇, which needs a new inequality; a(n) = 2a(n−1) + (−1)ⁿ; longest paths ℓ₍ₖ₊₁₎ ≥ ℓ_k²/3 |
 | what counts as the repeat ([`total-unfolding-rules.md`](total-unfolding-rules.md), [`memories.md`](memories.md)) | sizes and merges by rule; shared memory gives Pell numbers | the edge rule's constant and shortcut; longer windows; no repeat at all |
