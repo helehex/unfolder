@@ -10,7 +10,7 @@ label is its signature, the change of each entry after the first.
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
 from figures.labels import Labeller
-from figures.levels import Level, jump_union, list_text
+from figures.levels import Level, jump_union, list_text, time
 
 
 def born_back(a: List[Int], b: List[Int]) -> Bool:
@@ -22,13 +22,13 @@ def born_back(a: List[Int], b: List[Int]) -> Bool:
 
 
 def signature(a: List[Int], b: List[Int]) raises -> String:
-    """The change of each entry after the first. A label that is one entry short
-    repeats its last, so a jump reads 0...0+. Every change is 0, + or -, and
+    """The change of each entry. A label that is one entry short repeats its last
+    ([] repeats 0), so a jump reads 0...0+. Every change is 0, + or -, and
     nothing is 0 after the first that is not."""
     var out = String("")
     var moved = False
-    for i in range(1, len(b)):
-        var d = b[i] - a[min(i, len(a) - 1)]
+    for i in range(len(b)):
+        var d = b[i] - (a[i] if i < len(a) else time(a))
         if d < -1 or d > 1 or (d == 0 and moved):
             raise Error("not a signature: " + list_text(a) + " to " + list_text(b))
         moved = moved or d != 0
@@ -86,11 +86,11 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
         var xs = List[Float64]()
         var ys = List[Float64]()
         for a in range(level.size()):
-            var t = level.words[a][k]
+            var t = time(level.words[a])
             deepest = max(deepest, t)
             var before = 0
             for b in range(level.size()):
-                var s = level.words[b][k]
+                var s = time(level.words[b])
                 if s < t or (s == t and col[b] < col[a]):
                     before += 1
             rank.append(before)
@@ -110,7 +110,7 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
         s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
         s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
     for k in range(depth):
-        s.text(heads[k], 56, String("length ", k + 1), 12)
+        s.text(heads[k], 56, String("length ", k), 12)
         s.text(heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
 
     var arrows = Arrows()
@@ -135,7 +135,7 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
     s.line(20, foot + 20, 52, foot + 20, BLUE, 1.2)
     s.text(60, foot + 24, "a jump, in place of a repeat", 12, INK, "start")
     s.text(20, foot + 46, "Arrows point at birth: the first entry that differs increases.", 12, INK, "start")
-    s.text(20, foot + 64, "Signature: the change of each entry after the first. A missing entry repeats the last.", 12, INK, "start")
+    s.text(20, foot + 64, "Signature: the change of each entry. A missing entry repeats the last.", 12, INK, "start")
     save(s, path, Int(max(width + 30, 520.0)), Int(foot + 80))
 
 
@@ -143,7 +143,7 @@ def main() raises:
     var levels = jump_union(4)
     var sizes: List[Int] = [1, 2, 7, 39]
     for k in range(4):
-        print("length", k + 1, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
+        print("length", k, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
         if levels[k].size() != sizes[k]:
             raise Error("sizes changed")
     figure(levels, 3, 120, "figures/higher/jumps.svg")

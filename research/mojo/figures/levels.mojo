@@ -1,6 +1,6 @@
 """The union of all walks that jump up (docs/total-unfolding.md).
 
-A label is a list of times, such as [0, 2, 3]: each entry is the step at which
+A label is a list of times, such as [2, 3]; the root is []: each entry is the step at which
 the walk reached that much of the label. A walk runs along its graph G without
 repeating a node. When it would repeat one (stay, or step back), it jumps from
 the node u where it stands to [u, t], the root of U(G, u), t being its step
@@ -77,14 +77,14 @@ def _walk(
         here.append(levels[k].node(word))
     for a in range(g.size()):
         for b in g.adj[a]:
-            if words[a][k] + 1 == words[b][k]:
+            if time(words[a]) + 1 == time(words[b]):
                 levels[k].arrow(here[a], here[b])
     if k + 1 == len(levels):
         return
     # a path reaches every node of a connected graph, and a stay is a repeat
     for u in range(g.size()):
         # the walk is at u, so its time is u's last entry
-        var t = words[u][k] + 1
+        var t = time(words[u]) + 1
         var target = words[u].copy()
         target.append(t)
         levels[k].jump(here[u], levels[k + 1].node(target))
@@ -105,12 +105,17 @@ def _walk(
             _walk(levels, k + 1, graph, next, done)
 
 
+def time(word: List[Int]) -> Int:
+    """A label's last entry; the empty label, the root, is at time 0."""
+    return word[len(word) - 1] if len(word) else 0
+
+
 def jump_union(depth: Int) raises -> List[Level]:
-    """Levels 1 .. depth, merged by label."""
+    """Labels of length 0 .. depth - 1, merged by label."""
     var levels = List[Level]()
     for _ in range(depth):
         levels.append(Level())
     var done = Dict[String, Bool]()
-    var words: List[List[Int]] = [[0]]
+    var words: List[List[Int]] = [List[Int]()]
     _walk(levels, 0, Graph(1), words, done)
     return levels^
