@@ -131,6 +131,10 @@ flowchart LR
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
+[`total-unfolding.md`](total-unfolding.md), "Random walks": 2 153 294 walks of 12 steps and 235 988 102 of 14; two walks
+with even choices are on average 8.1 apart after 16 steps, and 1.4 jumps apart (20 000 pairs). Cutting the merge
+later than time 12 changed no distance at steps up to 12, so shortest paths may never need later times (conjecture).
+
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 
 [`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under the repeated column rule and without repeats. Proved there by hand: the repeated depth rule gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).

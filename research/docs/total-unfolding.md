@@ -77,9 +77,44 @@ increases), so some point back up in time.
 
 ![the total unfolding to label length 3](../figures/total/length-3.svg)
 
+## Random walks
+
+A walk can be drawn at random in two ways, which give different walks. **Even choices**: at
+each step take one of the open moves (a new neighbour, or the jump), each as likely as the
+others. **Uniform walks**: make every walk of n steps as likely as every other.
+
+Neither needs the graphs built. For even choices, neighbours are looked up on demand
+([`lazy.mojo`](../mojo/unfolding/lazy.mojo)). For uniform walks they are counted exactly,
+from C(G, n) = the paths of n steps from the root, plus C(U(G, x), n − 1 − l) for each path
+of l < n steps ending at x ([`sample.mojo`](../mojo/unfolding/sample.mojo)): 2 153 294 walks
+of 12 steps and 235 988 102 of 14.
+
+![two walks drawn over the total unfolding](../figures/total/walk-pair.svg)
+
+**How far apart two walks get**, with even choices (measured on 20 000 pairs, up to 16
+steps). The distance is the fewest edges in the merge, either way along each, so it may take
+paths that no walk takes. The clock drift is the difference in the number of jumps.
+
+![distance and clock drift of two walks](../figures/total/walk-distance.svg)
+
+| steps | 4 | 8 | 12 | 16 |
+| --- | --- | --- | --- | --- |
+| mean distance | 2.1 | 4.3 | 6.3 | 8.1 |
+| mean jumps apart | 0.6 | 0.8 | 1.1 | 1.4 |
+| mean label times apart | 0 | 0.2 | 0.6 | 1.1 |
+
+- The distance is even, and at least both the jumps apart and the label times apart (by
+  hand: an edge changes the time by one and the length of the label by at most one).
+- A walk has stepped back in time at least once with probability 18.0% by 12 steps (every
+  walk) and about 30% by 16 (20 000 walks).
+- Searched in the merge cut at time 16. Raising the cut from 12 to 14 and 16 changed none of
+  26 000 distances at steps 0 to 12, so shortest paths do not seem to need later times
+  (conjecture).
+
 ## Reproduce
 
 The structure is built by [`total.mojo`](../mojo/unfolding/total.mojo): `total_unfolding(n)`
 gives the labels of length below n, the arrows between them and the jumps.
 [`test_total.mojo`](../mojo/test_total.mojo) checks it. To redraw, from `research/`:
-`mojo run -I mojo mojo/draw_total.mojo`.
+`mojo run -I mojo mojo/draw_total.mojo`, and `mojo run -I mojo mojo/draw_walk_pairs.mojo`
+(a minute or two) for the random walks.
