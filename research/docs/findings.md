@@ -107,6 +107,7 @@ flowchart LR
 | Each vertex-rule length l puts [l, 2l+1] into the trail rules' D(u); on a cycle the three rules' D(u) are explicit | [`memories.md`](memories.md) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`memories.md`](memories.md) |
 | Repeated run of m vertices (m fixed), or repeated edge: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`memories.md`](memories.md)) |
+| Repeated edge: in a band of levels of U(G, r), longest walks are Z − level (\|G\| even) or Z + level (\|G\| odd), one number Z, when the extra cost of the join is small beside the band; along 0^w, c ≤ 0.78 | theorem by hand, checked exactly on small prisms; the bound on c uses the computed G4 ([`edge-rule.md`](edge-rule.md)) |
 | Repeated directed edge along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
 | Total unfolding with arrows kept: the labels are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; their merges nest as the rules do | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
 | The merged total unfolding of the current rule is doubly exponential in the label length k: \|G_(k+1)\| <= T_k <= 2^(2^k+k-1) | [`total-unfolding-rules.md`](total-unfolding-rules.md) |

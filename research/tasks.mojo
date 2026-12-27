@@ -42,7 +42,7 @@ def figures() raises:
     for name in [
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
         "geometry", "walks", "cutoffs", "causal", "growth_constant",
-        "ingredients", "memories", "higher", "step_back", "granular",
+        "ingredients", "memories", "edge_rule", "higher", "step_back", "granular",
         "granular_walks", "jumps", "total_rules",
     ]:
         mojo("draw_" + name)

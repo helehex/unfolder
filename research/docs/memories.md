@@ -13,7 +13,7 @@ numbers.**
 | --- | --- | --- | --- |
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
-| it repeats an edge | 1, 3, 16, 369, then at least 17787 | → c, between the lines above and below | by hand |
+| it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c ≤ 0.78 | [`edge-rule.md`](edge-rule.md) |
 | it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
 | it repeats m vertices in a row, m = 3 | 1, 4, 104, then at least 24332 | → c | by hand |
 | never | 1, then infinite | | Lean |
@@ -191,7 +191,7 @@ differs is the smallest closed piece that can be added to a walk.
 **Edges, without direction.** The unused edges must give each vertex the right parity, so they
 form a [T-join](https://en.wikipedia.org/wiki/T-join), with T the odd vertices changed at r
 and u. So a walk has at most |E| + |V| − t steps, t the size of a smallest T-join, which
-matching finds in polynomial time. But the used edges must also be connected, and usually
+matching finds in polynomial time. (How far that goes is in [`edge-rule.md`](edge-rule.md).) But the used edges must also be connected, and usually
 removing the join disconnects them: the bound is not reached at 1187 of 2183 ends on small
 graphs, and at 18 of 20 on G1 to G3 of the edge history
 ([`edge_lengths.mojo`](../experiments/edge_lengths.mojo)). With directions, removing one
@@ -288,7 +288,8 @@ or 12 (projection), against 2 on G3.
 ## Open
 
 - Is U injective on rooted graphs?
-- The constant for edge trails, and whether their own histories have a shortcut. The longest
+- The constant for edge trails, and whether their own histories have a shortcut
+  ([`edge-rule.md`](edge-rule.md)). The longest
   trail is NP-hard in general (in a cubic graph a closed trail is a cycle).
 - Does a tower with the projection join have a larger constant than the current rule?
 - A window of 3 or more has no formula yet: line digraphs of irregular graphs are not
