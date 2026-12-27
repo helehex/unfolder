@@ -150,3 +150,22 @@ def main() raises:
                     rules[rule], ", step between levels costs ", cost, ", join ",
                     "copy" if copy_only else "all nodes", ": ", history(copy_only, cost, rule), sep="",
                 )
+
+    # depth is the time and the step costs 1: the walk never comes back down,
+    # so D is that of G alone, vertex by vertex (docs/higher-order.md)
+    var g: Adj = [List[Int]()]
+    for k in range(1, 6):
+        for copy_only in [True, False]:
+            var tower = Tower(g, copy_only, 1, CLOCK)
+            var alone = Tower(g, copy_only, 1, CLOCK)
+            for i in range(len(alone.join)):
+                alone.join[i] = List[Int]()
+            tower.visit(0, 0, 0)
+            alone.visit(0, 0, 0)
+            for v in range(len(g)):
+                if tower.seen[v] != alone.seen[v]:
+                    raise Error("a walk came back down")
+        var tower = Tower(g, False, 1, CLOCK)
+        tower.visit(0, 0, 0)
+        g = next_graph(g, tower.seen)
+        print("same D with and without the upper level on G", k, sep="")

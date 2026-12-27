@@ -109,6 +109,7 @@ flowchart LR
 | No directed edge twice along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
+| Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
 
 ## 4. Checked by computer only
 
