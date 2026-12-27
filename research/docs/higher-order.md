@@ -87,8 +87,25 @@ gives the edges ud — w(d+1) of G_(k+1) by the usual line. Sizes from G1:
 | is the time | free | 1, 2, 5, 19, 195 | 1, 2, 7, 42, ≥ 833 |
 | (no step back) | | 1, 2, 5, 12, 59, 1189 | |
 
-≥ marks a search that hit its budget. When the depth is the time and the step costs 1, the
-sizes equal the current rule's up to G6 (checked, not explained).
+≥ marks a search that hit its budget.
+
+![three walks that step between G3 and G4](../figures/higher/step_back.svg)
+
+### When the step back is never used
+
+**Theorem** (by hand). If the depth is the time and the step between levels costs 1, no walk
+comes back down. So D(u) is that of walks in G alone, and the rule **is** the current one:
+identical graphs, at every step of every history, for either join.
+
+*Proof.* A walk that has not switched is a path of G, so at v at time t it has t ∈ D(v). G is
+bipartite (in a history, by depth parity) and a path takes no stay, so every length in D(v)
+has the parity of t, and t+1 ∉ D(v). Stepping up lands on (v, t+1). The clock then allows only
+a neighbour of depth t+2, that is a child of (v, t+1), and there is none because
+t+1 ∉ D(v). The walk cannot move in G_(k+1), and the only way down is v, already used. ∎
+
+A free step lands on (v, t) instead, where t ∈ D(v), so it has children and walks do return.
+The cost of 1 acts like a stay: it flips the parity onto a dead node. The argument needs G
+bipartite. `step_back.mojo` also finds D equal vertex by vertex on G1 to G5.
 
 **Growth** (proved by hand). Every variant allows the walks that stay in G_k, so Theorem E
 ([`ingredients.md`](ingredients.md)) makes all of them at least doubly exponential. Let
@@ -149,4 +166,5 @@ test's ranges) concern walks that may go on, and hold in both columns. Statement
 ## Reproduce
 
 From `research/`: `mojo run experiments/higher.mojo` (searches stop at 50,000,000 walk steps),
-`mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000) and `mojo run -I mojo -I experiments mojo/draw_higher.mojo`.
+`mojo run -I mojo -I experiments experiments/step_back.mojo` (20,000,000), `mojo run -I mojo -I experiments mojo/draw_higher.mojo`
+and `mojo run -I mojo -I experiments mojo/draw_step_back.mojo`.

@@ -34,6 +34,7 @@ figures:
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
 	mojo run -I mojo -I experiments mojo/draw_memories.mojo
 	mojo run -I mojo -I experiments mojo/draw_higher.mojo
+	mojo run -I mojo -I experiments mojo/draw_step_back.mojo
 
 # Draw a history: make draw H="0 00 011 0110"
 draw:
