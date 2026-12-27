@@ -1,6 +1,6 @@
 # Notation: unfolding in one line
 
-**The definition of U was agreed with Max on 2026-12-26. The rest is a proposal (section 6).**
+**The definition of U was agreed with Max on 2026-12-26. The function form of section 7 stands beside it (2026-12-26). The rest is a proposal (section 6).**
 
 **Definition.** Let **D(u)** be the set of lengths of the self-avoiding paths from the
 root to u. Then the edges of the next graph are
@@ -274,10 +274,11 @@ Neither library needs a change.
 | Name a graph by its last root | not enough information | agreed for general histories; the full list instead |
 | The line **ud — w(d+1), d ∈ D(u), u ≃ w** as the official definition | a good definition of U | **agreed** |
 
-## 7. Lassos as one function applied again and again (proposal)
+## 7. Lassos as one function applied again and again
 
-Max's idea, 2026-12-27. **Recommendation: keep the line above as the definition, and put
-this form beside it as a second description of the same graph.** Max decides.
+Max's idea. Max, 2026-12-26: it is an important feature and lives alongside the other
+definitions for now, to be explored further whenever appropriate. So the line above stays,
+and this is a second description of the same graph.
 
 A **choice function** f sends each vertex to itself or to a neighbour; F(G) is the set of
 them. The orbit r, f(r), f²(r), … first repeats at time τ_f. Then
@@ -298,7 +299,7 @@ orbit that has not yet repeated is a path. ∎
 | Lean, `unfold_adj_iff_orbit` in [`Choice.lean`](../lean/Unfolding/Choice.lean) | every graph with one start, arrows kept or forgotten |
 | computer, [`choice.mojo`](../experiments/choice.mojo): every f enumerated | every connected graph up to 5 vertices and every root, and G1 to G4 of 0^ω, with and without stays |
 
-### Why beside, not instead
+### What each form is good for
 
 | | ud — w(d+1), d ∈ D(u) | union of orbits |
 | --- | --- | --- |
