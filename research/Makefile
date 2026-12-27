@@ -25,6 +25,7 @@ figures:
 	mojo run -I mojo mojo/draw_shortcut.mojo
 	mojo run -I mojo mojo/draw_no_stay.mojo
 	mojo run -I mojo mojo/draw_origin.mojo
+	mojo run -I mojo mojo/draw_causal.mojo
 	mojo run -I mojo mojo/draw_growth_constant.mojo
 	mojo run -I mojo -I experiments mojo/draw_ingredients.mojo
 

@@ -44,6 +44,8 @@ flowchart LR
 | `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
 | Without stays, every history from one edge has L(80x, 16x), x = 2^(2^j), in G'_(4130+j) | `theorem_G` | [`no-stay.md`](no-stay.md) |
 | On a two-coloured graph, all that stays add to U(G, r) are leaves | `stay_node_is_leaf` | [`no-stay.md`](no-stay.md) |
+| Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
+| Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -58,6 +60,9 @@ flowchart LR
 
 | Result | Also uses |
 | --- | --- |
+| The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](causal.md) |
+| At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](causal.md) |
+| Every signature pattern occurs at every birth level, in every history; \|edges of G_(k+1)\| >= 2 \|edges of G_k\| + \|G_k\| | [`causal.md`](causal.md) |
 | Depth two-colours every G_k; a node's distance from the origin is its depth | two-colouring also in Lean, `Rooted.twoColoured` |
 | Delta(v,d) is odd exactly for stays; the delay-0 nodes are a copy of G; a delay of 3 or more needs a cycle | |
 | Size at least doubles at every step, for every root | |
@@ -103,6 +108,8 @@ flowchart LR
 | G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
 | Shells of G_inf: 1, 2, 3, 5, 9, 15, 27, 55, 108, 210, 421, ... | to depth 16; rechecked to depth 10 |
+| Birth order is not determined by (G, origin): automorphisms reverse birth arrows | G3 to G6 of 0^w, 01^w ([`causal.md`](causal.md)) |
+| Walks backwards only on edges born in the latest graph: 5 2^(k-3) nodes; latest two: 2792, 9328 at G9, G10 | to G10 |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
 
@@ -119,6 +126,7 @@ Longest path from the root in G1..G6:
 
 | Statement | Evidence |
 | --- | --- |
+| Nodes of the origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
 | `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
 | a(n) = 2a(n-1) + (-1)^n in G_inf, n >= 10 | equality to n = 16 |
 | Twin swaps and local lifts generate Aut U; every automorphism preserves the copy of G | 1457 history cases, 490089 labelled rooted graphs up to 7 vertices, 100000 random graphs on 8 to 12. The second is false with odd cycles; swaps with lifts alone are not enough (square) |
