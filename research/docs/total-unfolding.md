@@ -85,7 +85,7 @@ and coloured by the `G_k` that node is in, to [`G4`](../figures/total/births-g4.
 ## Random walks
 
 [One walk with every open move equally likely](../figures/total/walk-events.svg), over the
-merged figure, each edge carrying its event.
+merged figure, each edge carrying its event, and [why it could take each step](../figures/total/walk-causes.svg).
 
 A walk can be drawn at random in two ways, which give different walks. **Even choices**: at
 each step take one of the open moves (a new neighbour, or the jump), each as likely as the

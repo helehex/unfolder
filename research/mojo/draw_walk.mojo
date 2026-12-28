@@ -13,6 +13,7 @@ from figures.labels import Labeller
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from figures.total_layout import born_back, layout
+from unfolding.causal import Causal
 from unfolding.lazy import Walker
 from unfolding.total import Level, total_unfolding, list_text, time
 
@@ -151,6 +152,66 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
     save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
+def causes(walk: List[String], roots: List[String], path: String) raises:
+    """The walk's steps as events, one column per G_k, with the edge each one
+    walks in the graph below (unfolding/causal.mojo)."""
+    var q = Causal()
+    var g = 0
+    for root in roots:
+        g = q.unfold(g, q.graphs[g].find(root))
+    var event = List[Int]()  # the event of each step
+    for i in range(1, len(walk)):
+        for e in range(1, len(q.events)):
+            var names = q.names(e)
+            if names[0] == walk[i - 1] and names[1] == walk[i] or names[1] == walk[i - 1] and names[0] == walk[i]:
+                event.append(e)
+                break
+    if len(event) != len(walk) - 1:
+        raise Error("a step without an event")
+
+    var s = Scene()
+    s.text(20, 28, "Why the walk could take each step", 17, INK, "start", True)
+    var x = List[Float64]()
+    var y = List[Float64]()
+    for i in range(len(event)):
+        ref e = q.events[event[i]]
+        x.append(130.0 + 150.0 * Float64(e.level - 2))
+        y.append(100.0 + 85.0 * Float64(i))
+    for k in range(2, len(roots) + 2):
+        s.text(130.0 + 150.0 * Float64(k - 2), 58, String("G", k), 15, INK, "middle", True)
+
+    def join(mut s: Scene, a: Int, b: Int, color: String, width: Float64, dash: String) {imm x, imm y}:
+        var dx = x[b] - x[a]
+        var dy = y[b] - y[a]
+        var f = 24.0 / max(abs(dx), abs(dy))
+        s.edge(x[a] + dx * f, y[a] + dy * f, x[b] - dx * f, y[b] - dy * f, 0, color, width, 7.0, dash)
+
+    for i in range(len(event)):
+        ref e = q.events[event[i]]
+        if i:
+            join(s, i - 1, i, ORANGE, 1.8, "7 4" if e.jump else "")
+        for j in range(len(event)):
+            if event[j] == e.walked:
+                join(s, j, i, INK, 1.3, "2 3")
+        var names = q.names(event[i])
+        var l = x[i] - 22
+        var r = x[i] + 22
+        var t = y[i] - 22
+        var b = y[i] + 22
+        s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), ORANGE, 1.8, "7 4" if e.jump else "")
+        s.text(x[i], y[i] - 3, names[0].replace(" ", ""), 9, ORANGE)
+        s.text(x[i], y[i] + 11, names[1].replace(" ", ""), 9, ORANGE)
+        s.text(l - 8, y[i] + 4, String(i + 1), 13, ORANGE, "end", True)
+    var foot = y[len(y) - 1] + 56
+    var notes: List[String] = [
+        "Orange: the walker had to be there (dashed: a jump).",
+        "Dotted: the edge a step walks, in the graph before.",
+    ]
+    for i in range(len(notes)):
+        s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, path, 500, Int(foot + 40))
+
+
 def main() raises:
     var args = argv()
     seed(atol(args[1]) if len(args) > 1 else 1)
@@ -162,3 +223,4 @@ def main() raises:
     print(" ".join(names))
     print("roots:", " ".join(roots))
     figure(total_unfolding(DEPTH), names, roots, "figures/total/walk-events.svg")
+    causes(names, roots, "figures/total/walk-causes.svg")
