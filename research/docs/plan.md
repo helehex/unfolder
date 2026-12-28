@@ -133,6 +133,9 @@ many; others, each with its own definition, are in [`complexity.md`](complexity.
 | 9 | **What is a root worth?** Which history grows fastest, and is the constant continuous? | bounds that meet, or separate histories | [`growth-constant.md`](growth-constant.md) |
 | 10 | **Does anything move?** | a persisting, travelling structure and a definition of motion, or an obstruction | [`walks.md`](walks.md) 5 |
 
+Also noted, not ranked: the two directions of an edge as independent causes of a walker's step
+([`causal.md`](causal.md)).
+
 ## Openings by direction
 
 Not a checklist. Follow what connects, and add better ones.

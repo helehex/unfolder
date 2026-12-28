@@ -41,7 +41,7 @@ def check() raises:
 def figures() raises:
     for name in [
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
-        "geometry", "walks", "cutoffs", "causal", "growth_constant",
+        "geometry", "walks", "cutoffs", "causal", "enabling", "growth_constant",
         "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
         "granular_walks", "total", "total_rules", "walk_pairs", "join", "walk", "pair", "tree", "trim", "enabling",
     ]:

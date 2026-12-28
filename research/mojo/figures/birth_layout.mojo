@@ -27,9 +27,6 @@ struct Item(Copyable, Movable):
     """Laid out under this item: the edges that crossed it, the node it makes
     and, from a node, the jumps."""
     var x: Float64
-    var back: Bool
-    """A box walked from y back to x."""
-
     def __init__(out self, event: Int, graph: Int, node: Int, time: Int):
         self.event = event
         self.graph = graph
@@ -38,7 +35,6 @@ struct Item(Copyable, Movable):
         self.dead = True
         self.children = List[Int]()
         self.x = 0.0
-        self.back = False
 
 
 struct Figure(Movable):
@@ -99,8 +95,9 @@ struct Figure(Movable):
         """The events marked in `keep`, which must hold what each of them
         crosses and an edge into the node it leaves. Nodes are drawn to
         G_levels. The events of `walk`, one for each of its steps in order, are
-        drawn as that walker takes them: step n at time n, from the node left
-        down to the node reached, even when it goes back along the edge."""
+        drawn as that walker takes them: step n at time n, its arrows from the
+        node left down to the node reached, even when it goes back along the
+        edge. The box keeps the edge's birth direction [x][y]."""
         var back = List[Bool](length=len(q.events), fill=False)
         var reached = List[Int](length=len(walk), fill=0)
         var graph = 0
@@ -134,7 +131,6 @@ struct Figure(Movable):
             if shown:
                 var from_ = e.head if back[i] else e.tail
                 var to = e.tail if back[i] else e.head
-                self.items[box].back = back[i]
                 self.link(self.node(q, e.graph, from_), box, False, False)
                 self.link(box, self.node(q, e.graph, to), False, True)
 
@@ -144,6 +140,13 @@ struct Figure(Movable):
             if q.events[walk[n]].level <= levels:
                 var node = self.node(q, q.events[walk[n]].graph, reached[n])
                 self.items[node].time = n + 1
+
+        # a node nothing drawn leads into goes over the edge that leaves it
+        for k in range(len(self.ends) // 2):
+            var a = self.ends[2 * k]
+            if a and self.items[a].event < 0 and String("under ", a) not in self.seen:
+                self.seen[String("under ", a)] = True
+                self.items[self.ends[2 * k + 1]].children.append(a)
 
     def place(mut self, i: Int, mut slot: Int):
         """A column for each leaf, a parent in the middle of its children."""
@@ -180,15 +183,13 @@ struct Figure(Movable):
                 continue
             ref e = q.events[item.event]
             var names = q.names(item.event)
-            var top = names[1] if item.back else names[0]
-            var bottom = names[0] if item.back else names[1]
             var l = x - HALF
             var r = x + HALF
             var t = y - HALF
             var b = y + HALF
             s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, 3.2 if thick[item.event] else 1.5, "7 4" if e.jump else "")
-            s.text(x, y - 3, top.replace(" ", ""), 8, color)
-            s.text(x, y + 11, bottom.replace(" ", ""), 8, color)
+            s.text(x, y - 3, names[0].replace(" ", ""), 8, color)
+            s.text(x, y + 11, names[1].replace(" ", ""), 8, color)
             if roots and e.level > 2 and not self.merged:
                 var root = g_root(q, e.graph)
                 s.text(x, b + 9, "root " + root, 7, INK)

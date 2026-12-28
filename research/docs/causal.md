@@ -272,27 +272,40 @@ walks, not the step that first made the edge, which went the other way (Max's po
 cause is earlier, and the past holds edges of the graphs below that the walk never crosses:
 [walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
 
-**Trimming.** Ask how much of the set of all walks can be removed so that a given step can
-still happen. Removing walks never makes a walk invalid, since a repeat is a matter of the walk
-alone, so there are smallest sets that will do (*minimal enablings* of an event structure,
-Winskel). To `G4` each event has exactly one, the necessary past. From `G5` an event can have
-several (up to 4 on every history to `G5`): what they share is the necessary past, which is
-then not enough by itself, and everything any way could use is more than is needed. Choose
-one walk, every step since `[]`, and up to `G5` there is again one: its past cone
-([two ways](../figures/causal/trim.svg), [`draw_trim.mojo`](../mojo/draw_trim.mojo);
-`Causal.smallest`; computed). The sets say which walks must exist, not how likely the step is.
+**Minimal enablings** (the term is Winskel's). Ask how short every walk of every history can
+be cut with a given walk still possible. Removing walks never makes a walk invalid, since a
+repeat is a matter of the walk alone, so there are smallest sets of edges that will do. An
+enabling of a walk is:
 
-**A step back is its own event**, later than the step before it: from the node left to the
-node reached, both drawn going down, and needing the edge crossed below (Max's point; drawn
-in the enabling figures, not yet in `Causal`, whose events are the edges as first made).
+- the walker's own steps and jumps, step `n` at time `n`;
+- for each edge walked along, what makes it: a walk on the graph below, to one end and then on
+  to the other, so **every** edge that walk crosses, and in turn what makes each of those.
 
-**The minimal enabling of a walk** is what is left when every walk of every history is cut as
-short as it can be with the walk still possible. To `G4` it is the walk's steps and their birth
-lines (computed on 4000 random walks), so the birth trees already hold it
-([seed 1](../figures/causal/enabling-1.svg), [seed 27](../figures/causal/enabling-27.svg),
-[`draw_enabling.mojo`](../mojo/draw_enabling.mojo)). From `G5`, **open**: an edge below the walk
-is charged here with the steps that made it at its own level, which by the same argument may be
-more than it needs.
+The steps of the making walk on the edge's own graph come with it and are not needed. So **a
+step back is its own event**, from the node left to the node reached, later than the step
+before it; it needs the edge, not the step that first made it, which went the other way (Max's
+point). Causes and effects then always run forward.
+
+| | How known |
+| --- | --- |
+| To `G4` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 260 walks to `G4`, against every choice of edges to keep |
+| From `G5` an edge off every birth line can be needed: a birth line keeps only the last edge each walk crossed (2 of 100 random walks to `G5`) | computed: every set given is enough, and each of its edges needed |
+| A single step, by any walker going down to it, can have several (up to 25; 4220 of the 7816 `G5` steps) | computed, every history to `G5` |
+| Whether a whole walk to `G5` can have several | open; none of 100 random ones does |
+
+The minimal enabling is not the causal graph of section 1, whose events are the edges as first
+made. Its figures show a walk, with causes running down and boxes labelled by birth direction:
+[seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
+[36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
+[327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines
+([`draw_enabling.mojo`](../mojo/draw_enabling.mojo); `Causal.enabling`, `past`, `smallest`;
+checked against the rule in [`test_enabling.mojo`](../mojo/test_enabling.mojo)). One step, two
+walkers, [two enablings](../figures/causal/trim.svg) ([`draw_trim.mojo`](../mojo/draw_trim.mojo)).
+
+**Open:** the two directions of an edge as independent causes. A walker going back along an
+edge is here allowed by the edge alone; giving each direction its own cause is another causal
+structure, worth exploring (Max). The other causal figures here still draw a step back as the
+edge first made, and need redrawing once this is settled.
 
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the

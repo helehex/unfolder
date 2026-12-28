@@ -77,6 +77,17 @@ def _either_with(a: List[List[Int]], b: List[List[Int]]) -> List[List[Int]]:
     return out^
 
 
+def _adding(sets: List[List[Int]], e: Int) -> List[List[Int]]:
+    """Each set with e."""
+    var out = List[List[Int]]()
+    for set in sets:
+        var with_e = set.copy()
+        if e not in with_e:
+            with_e.append(e)
+        out.append(with_e^)
+    return out^
+
+
 def _same(a: List[Int], b: List[Int]) -> Bool:
     if len(a) != len(b):
         return False
@@ -233,25 +244,62 @@ struct Causal(Movable):
             out[i] = row^
         return out^
 
-    def smallest(self) -> List[List[List[Int]]]:
-        """`smallest()[e]`: every set of events that lets e happen and has no
-        smaller such set inside it (e included): what is left of all the walks
-        after trimming all that can go. What the sets share is `before()[e]`."""
+    def makings(self) -> List[List[List[Int]]]:
+        """`makings()[e]`: every smallest set of edges of the graphs below with
+        which e's edge is made. A walk on the graph below makes it, to x and then
+        on to y: the edges it crosses, and in turn what makes each of those. The
+        events of e's own graph along that walk come with it and are not
+        needed."""
         var out = List[List[List[Int]]](length=len(self.events), fill=List[List[Int]]())
         for i in self.in_time():
             ref e = self.events[i]
+            if e.jump:
+                out[i] = [List[Int]()]
+                continue
             var found = List[List[Int]]()
-            if len(e.after) == 0:
-                found.append([i])
             for way in e.after:
-                var sets: List[List[Int]] = [[i]]
-                for f in way:
-                    sets = _either_with(sets, out[f])
-                if e.walked >= 0:
-                    sets = _either_with(sets, out[e.walked])
-                for s in sets:
-                    _keep_smallest(found, s)
+                var sets: List[List[Int]] = [List[Int]()]
+                for f in way + [i]:
+                    var w = self.events[f].walked
+                    if w >= 0:
+                        sets = _either_with(sets, _adding(out[w], w))
+                for set in sets:
+                    _keep_smallest(found, set)
             out[i] = found^
+        return out^
+
+    def enabling(self, taken: List[Int], makings: List[List[List[Int]]]) -> List[List[Int]]:
+        """Every smallest set of events with which the walk that took `taken`,
+        one event a step, can be made (its minimal enablings): its own steps and
+        jumps, the start from nothing, and what makes each edge it walks along.
+        A step back walks an edge the other way, so it needs the edge, not the
+        step that first made it."""
+        var own: List[Int] = [0]
+        for e in taken:
+            if e not in own:
+                own.append(e)
+        var sets: List[List[Int]] = [own^]
+        for e in taken:
+            sets = _either_with(sets, makings[e])
+        return sets^
+
+    def smallest(self) -> List[List[List[Int]]]:
+        """`smallest()[e]`: the smallest enablings over every walk that ends by
+        making e, each walk going down all the way. Such a walk may take any
+        path of a graph, also one that no single walk below made."""
+        var makings = self.makings()
+        var out = List[List[List[Int]]](length=len(self.events), fill=List[List[Int]]())
+        out[0] = [[0]]
+        for i in self.in_time():
+            if i == 0:
+                continue
+            ref e = self.events[i]
+            var graph = self.parent[e.graph] if e.jump else e.graph
+            var there = List[List[Int]]()  # the ways to the node left
+            for m in self.made[graph][e.tail]:
+                for set in out[m]:
+                    _keep_smallest(there, set)
+            out[i] = _either_with(there, _adding(makings[i], i))
         return out^
 
     def follow(mut self, walk: List[List[Int]]) raises -> List[Int]:
@@ -302,18 +350,22 @@ struct Causal(Movable):
         return out^
 
     def past(self, taken: List[Int], necessary: Bool = True) -> List[Int]:
-        """For each event, the first of the steps in `taken` that needs it,
-        counting from 1, or 0. A step needs the walker's own steps before it and
-        the edge it crosses, with all that made that edge: its minimal enabling,
-        where only one exists. It does not need the step that first made the edge
-        it walks along: stepping back, a walker goes the other way."""
-        var before = self.before(necessary)
+        """For each event, the first of the steps in `taken` after which the walk
+        needs it, counting from 1, or 0: in every enabling of the walk so far if
+        `necessary`, else in some."""
+        var makings = self.makings()
         var first = List[Int](length=len(self.events), fill=0)
-        first[0] = 1 if len(taken) else 0  # the walk starts from nothing
         for n in range(len(taken)):
-            var walked = self.events[taken[n]].walked
+            var walked = List[Int]()
+            for k in range(n + 1):
+                walked.append(taken[k])
+            var sets = self.enabling(walked, makings)
             for f in range(len(self.events)):
-                if (f == taken[n] or walked >= 0 and before[walked][f]) and first[f] == 0:
+                var found = 0
+                for set in sets:
+                    found += Int(f in set)
+                var needed = found == len(sets) if necessary else found > 0
+                if needed and first[f] == 0:
                     first[f] = n + 1
         return first^
 

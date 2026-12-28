@@ -16,8 +16,9 @@
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
 \useasboundingbox (0,0) rectangle (820,946);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{17.0bp}{17.0bp}\selectfont\bfseries] at (20.0,28.0) {The walk [] [1] [2] [2,3] [1,4] [2,5] [2,5,6] [2,5,7]};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (20.0,50.0) {needs these edges and jumps: 7. On no birth line of its steps: 0};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{17.0bp}{17.0bp}\selectfont\bfseries] at (20.0,24.0) {The walk [] [1] [2] [2,3] [1,4] [2,5] [2,5,6] [2,5,7]};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (20.0,44.0) {needs these edges and jumps: 7. On no birth line of its steps: 0};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (20.0,62.0) {Causes and effects flow from top to bottom.};
 \draw[ink,line width=0.6bp,dash pattern=on 1bp off 5bp,draw opacity=0.3] (60.0,90.0) -- (800.0,90.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,94.0) {t = 0};
 \draw[ink,line width=0.6bp,dash pattern=on 1bp off 5bp,draw opacity=0.3] (60.0,190.0) -- (800.0,190.0);
@@ -106,7 +107,7 @@
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (326.0,844.0) {G4};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,866.0) {Orange number: the step of the walk along this edge.};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,886.0) {Colour arrow (birth tree): from what was crossed to the step that crossed it. A birth line follows these up.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,906.0) {Grey arrows: from the node left, through the box, to the node reached. Dashed box: a jump.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,926.0) {Down is time: step n of the walk is at t = n, also when it goes back to a label with a smaller last number.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,906.0) {Box [x][y]: the edge in its birth direction. Grey arrows: from the node the walker left to the one reached.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,926.0) {Step n is at t = n, so a step back reaches [x] below [y]. Dashed box: a jump. Dashed circle: a lasso.};
 \end{tikzpicture}
 \end{document}

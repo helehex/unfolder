@@ -62,6 +62,7 @@ Tested with Mojo 1.3.0.
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |
 | `draw_events.mojo` | the causal graph, and the same over the walks, coloured by G_k |
 | `test_causal.mojo` | checks of `unfolding/causal.mojo`: the total unfolding's arrows, the asynchronous property, stays |
+| `test_enabling.mojo` | minimal enablings against the rule itself: unfold what is kept and see whether the walk can still be made |
 | `draw_origin.mojo` | figures of `docs/gap-origin.md` |
 | `draw_cutoffs.mojo` | the cut-off figure of `docs/literature.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |

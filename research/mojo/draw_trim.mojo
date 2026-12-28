@@ -61,13 +61,12 @@ def panel(mut s: Scene, q: Causal, set: List[Int], shared: List[Bool], left: Flo
         y[i] = TOP + TICK * Float64(q.events[i].time)
     for i in set:
         ref e = q.events[i]
-        for way in e.after:
-            var inside = True
-            for f in way:
-                inside = inside and f in set
-            if inside:
-                var tip = way[len(way) - 1]
-                arrow(s, x[tip], y[tip], x[i], y[i], INK, 0.9)
+        # from the box that leads into the node left
+        var graph = q.parent[e.graph] if e.jump else e.graph
+        for k in range(len(q.made[graph][e.tail]) if i else 0):
+            var m = q.made[graph][e.tail][k]
+            if m in set:
+                arrow(s, x[m], y[m], x[i], y[i], INK, 0.9)
                 break
         if e.walked >= 0:
             arrow(s, x[e.walked], y[e.walked], x[i], y[i], colour(e.level), 1.6)
@@ -88,7 +87,10 @@ def main() raises:
     q.every(LEVELS)
     var smallest = q.smallest()
     var step = pick(q, smallest)
-    var shared = q.before()[step].copy()
+    var shared = List[Bool](length=len(q.events), fill=True)
+    for set in smallest[step]:
+        for f in range(len(q.events)):
+            shared[f] = shared[f] and f in set
     var names = q.names(step)
 
     var last = q.events[step].time
