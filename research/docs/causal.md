@@ -332,7 +332,8 @@ longest prefix shared by the ends of every edge in it (checked on every history 
 the last entry at each end), and what is lost is which shapes share a history.
 
 **The total causal graph.** All nodes and edges together, merged by label:
-[to `G4`](../figures/causal/total-g4.svg). Read it as: a box (edge) needs every arrow into it,
+[to `G4`](../figures/causal/total-g4.svg), and [with one walk and its causal past picked
+out](../figures/causal/total-walk.svg). Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
 7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A

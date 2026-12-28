@@ -230,26 +230,41 @@ struct Figure(Movable):
     def row(self, i: Int) -> Int:
         return 2 * self.items[i].time - Int(self.items[i].event >= 0)
 
-    def paint(self, mut s: Scene, q: Causal, roots: Bool = True, lassos: Bool = True) raises:
+    def paint(
+        self, mut s: Scene, q: Causal, roots: Bool = True, lassos: Bool = True,
+        tint: List[String] = List[String](),
+    ) raises:
         """The arrows and then the shapes; with `roots` each box of a graph past G2
         has its root under it. With `lassos`, a node nothing grows from is
-        dashed; without, a node where the walk drawn could only jump."""
-        for k in range(len(self.ends) // 2):
-            var a = self.ends[2 * k]
-            var b = self.ends[2 * k + 1]
-            var event = self.items[b].event if self.items[b].event >= 0 else self.items[a].event
-            arrow(s, self, a, b, INK, 0.8, "7 4" if q.events[event].jump else "")
-        for k in range(len(self.birth) // 2):
-            var b = self.birth[2 * k + 1]
-            arrow(s, self, self.birth[2 * k], b, colour(q.events[self.items[b].event].level), 1.3, "")
+        dashed; without, a node where the walk drawn could only jump. A `tint`,
+        one colour for each item, replaces the colours of the graphs: an arrow
+        is grey if it leads to or from a grey box, else takes the colour of its
+        cause, and coloured arrows go on top."""
+        for top in [False, True]:
+            for k in range(len(self.ends) // 2):
+                var a = self.ends[2 * k]
+                var b = self.ends[2 * k + 1]
+                var box = b if self.items[b].event >= 0 else a
+                var color = tint[box] if len(tint) else INK
+                if (color != INK) == top:
+                    arrow(s, self, a, b, color, 1.8 if top else 0.8, "7 4" if q.events[self.items[box].event].jump else "")
+            for k in range(len(self.birth) // 2):
+                var a = self.birth[2 * k]
+                var b = self.birth[2 * k + 1]
+                var color = colour(q.events[self.items[b].event].level)
+                if len(tint):
+                    color = tint[a] if tint[b] != INK else INK
+                if len(tint) == 0 and not top or len(tint) and (color != INK) == top:
+                    arrow(s, self, a, b, color, 1.8 if len(tint) and top else 0.8 if len(tint) else 1.3, "")
         for i in range(len(self.items)):
             ref item = self.items[i]
             var x = item.x
             var y = self.y(i)
-            var color = colour(q.level[item.graph])
+            var color = tint[i] if len(tint) else colour(q.level[item.graph])
+            var width = 2.6 if len(tint) and color != INK else 1.0 if len(tint) else 0.0
             ref g = q.graphs[item.graph]
             if item.event < 0:
-                s.circle(x, y, R, color, 2.0, "", item.dead if lassos else String("n ", item.graph, " ", item.node) in self.stuck)
+                s.circle(x, y, R, color, width if width else 2.0, "", item.dead if lassos else String("n ", item.graph, " ", item.node) in self.stuck)
                 s.label(x, y, g.label(item.node).replace(" ", ""), R)
                 continue
             ref e = q.events[item.event]
@@ -258,7 +273,7 @@ struct Figure(Movable):
             var r = x + HALF
             var t = y - HALF
             var b = y + HALF
-            s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, 1.5, "7 4" if e.jump else "")
+            s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, width if width else 1.5, "7 4" if e.jump else "")
             s.text(x, y - 3, names[0].replace(" ", ""), 8, color)
             s.text(x, y + 11, names[1].replace(" ", ""), 8, color)
             if roots and e.level > 2 and not self.merged:
