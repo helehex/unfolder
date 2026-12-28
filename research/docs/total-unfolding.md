@@ -20,6 +20,9 @@ A stay is always open, so no walk has to stop, and no node is dead.
 
 ## The walks merged by label
 
+**The set of walks is the source of truth.** The merged figure is only a way to see it, and is
+not an accurate depiction of which walks exist.
+
 Drawing all the walks at once, with one node for each label, gives a graph with 1, 2, 7, 39
 nodes at label lengths 0 to 3 (checked). Every arrow goes one tick later, so it is a
 [Bratteli diagram](https://en.wikipedia.org/wiki/Bratteli_diagram). It joins the graphs of every
