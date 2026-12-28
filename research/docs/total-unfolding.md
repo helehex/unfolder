@@ -140,16 +140,12 @@ the mean is about 0.46 t + 0.65. The increments are still falling slowly.
 Call t the moves made and x the steps among them, so that the label has k = t − x entries. A
 move adds 0 or 1 to x.
 
-**Interval (proposed).** A move is a step or a jump, never back in either, so take these as the
-two directions of light. Then x and k are light-cone coordinates, and two nodes, one leading to
-the other, are at an interval τ with τ² = Δx · Δk. The walk that only jumps is a light ray, and
-equal steps and jumps is at rest. It is a choice: the merge is not a flat lattice, whose
-intervals would hold (Δx + 1)(Δk + 1) nodes.
+Labels alone do not say which nodes are causally related: that takes their pasts
+([causal](causal.md), "Interval").
 
 In the merge, the distance from the node [1, …, t] of the walk that only jumps to a node of the same time t is
-**2x** (by hand; also checked node by node to t = 16 by
-[`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo), which draws the nodes by x − k and t,
-with curves of equal τ, into `build/`).
+**2x** (by hand; also checked node by node to t = 16, and to t = 12 by
+[`test_sample.mojo`](../mojo/test_sample.mojo)).
 
 - At least 2x: a jump edge keeps x, so x must be raised by x step edges, each going one later
   in time, and as many edges must go back.

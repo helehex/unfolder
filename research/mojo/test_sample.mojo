@@ -4,6 +4,7 @@ builds no graph, the exact counts and uniform walks, and the merge cut in time.
 Run: mojo run -I mojo mojo/test_sample.mojo
 """
 
+from std.bit import pop_count
 from std.random import seed
 
 from unfolding.graph import Graph, unfold
@@ -204,9 +205,26 @@ def cut_in_time() raises:
     print("cut in time: matches the total unfolding to length 3; distances hold up")
 
 
+def steps_are_space(T: Int) raises:
+    """A node of time t whose label has t - x entries is 2x edges from
+    [1, .., t] in the merge (docs/total-unfolding.md, "Steps as space")."""
+    var g = merged_to(T)
+    var search = Search(g)
+    var rest = 0
+    var nodes = 0
+    for t in range(1, T + 1):
+        rest |= 1 << t
+        for m in range(1 << t, 1 << (t + 1)):
+            if g.near[m]:
+                nodes += 1
+                check(search.distance(g, rest, m) == 2 * (t - pop_count(m)), "distance from rest")
+    print("steps as space:", nodes, "nodes to time", T, "are twice their steps from rest")
+
+
 def main() raises:
     seed(2)
     against_built_graphs(60, 14)
     merged_walks()
     counts_and_uniform()
     cut_in_time()
+    steps_are_space(12)

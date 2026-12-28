@@ -48,24 +48,30 @@ two, which differ from `G5` on (computed, always-origin history): `f` **must** p
 if it does under every choice of walks, and **may** if it does under some. Which of the two
 should define time-like separation is open.
 
-**Causes and the light cone.** Give an event s steps and k jumps: the jumps are the number of
-its graph less one, and s + k is its time. With the proposed interval τ² = Δs · Δk
-([total unfolding](total-unfolding.md), "Steps as space"), every cause is inside the light
-cone of its effect, so related events always have τ² ≥ 0 (by hand, and checked to `G4` by
-`test_causal.mojo`):
+**Interval** (proposed). The **past** of a walk is its smallest enabling, the
+events it cannot be made without; to `G5` there is exactly one. Two walks, with pasts P and Q,
+are **timelike** if one past holds the other and **spacelike** if neither does:
 
-| Cause | Δs, Δk | τ² |
-| --- | --- | --- |
-| the walk at its tip, a step | 1, 0 | 0 |
-| the walk at its tip, a jump | 0, 1 | 0 |
-| the edge walked | ≥ 0, 1 | Δs |
+| Pasts | τ² |
+| --- | --- |
+| P within Q | (steps in Q and not P) × (jumps in Q and not P) |
+| neither within the other | −\|P not Q\| × \|Q not P\| |
 
-The edge walked lies one graph down, and its ends are no later than the walk that uses it, so
-Δs ≥ 0. The converse fails: in one history, two events in each other's cone need not be
-causally related. Of such pairs, 64% are related to `G4` and 40% to `G5` (computed, every
-history, in at least one way of causing). And the longest chain from the start to an event has
-length s + k, its time, not τ: the causal-set reading of proper time does not give this
-interval.
+- When the two differences are two independent chains of events this is the interval of 1+1
+  Minkowski space. It is a choice of measure, not a metric derived from the rule.
+- With down = \|Q\| − \|P\| and across = new steps − new jumps (timelike) or the events in just
+  one past (spacelike), τ² = (down² − across²) / 4 in both cases, so related pasts fall inside
+  the light cone and unrelated ones outside, by construction.
+  [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo) draws every past to `G5` around one
+  walk, into `build/`.
+
+**Labels do not decide this.** Give an event s steps and k jumps (its graph's number less one;
+s + k is its time). No cause has more of either than its effect (by hand: the walk's previous
+move adds one step or one jump, and the edge walked lies one graph down and ends no later; also
+checked to `G4` by `test_causal.mojo`). The converse fails: of the pairs in one history with
+neither s nor k lower, 64% are related to `G4` and 40% to `G5` (computed, every history, in at
+least one way of causing). For example `[] [1] [1,2]` and `[] [1] [2] [2,3]` differ by one
+step, but neither past holds the other: τ² = −2.
 
 The causal graph of `G1` to `G4` of the always-origin history, one box per event:
 

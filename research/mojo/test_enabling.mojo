@@ -13,7 +13,7 @@ G5 that ends with it.
 from std.random import seed
 from std.testing import assert_equal, assert_true
 
-from unfolding.history import Step, next_step
+from unfolding.history import Step, next_step, every_walk
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
 from unfolding.total import list_text
@@ -171,47 +171,6 @@ def brute(h: History) raises -> List[List[Bool]]:
         if h.enough(keep):
             found.append(mask)
             out.append(keep^)
-    return out^
-
-
-def walks(
-    mut walk: List[List[Int]], graphs: List[Step], at: Int, seen: List[Int],
-    repeated: Bool, levels: Int, mut out: List[List[List[Int]]],
-):
-    """Every walk of the total unfolding with no graph past G_levels, from `walk`
-    on. It stands at `at` of graphs[-1] = U(G, x); `seen` are the vertices of G
-    it has been over, and after a repeat it can only jump."""
-    ref h = graphs[len(graphs) - 1]
-    for e in range(len(h.tail) if not repeated else 0):
-        var v = -1
-        if h.tail[e] == at and h.depth[h.head[e]] > h.depth[at]:
-            v = h.head[e]
-        elif h.head[e] == at and h.depth[h.tail[e]] > h.depth[at]:
-            v = h.tail[e]
-        if v < 0:
-            continue
-        walk.append(h.times[v].copy())
-        out.append(walk.copy())
-        var now = seen.copy()
-        now.append(h.column[v])
-        walks(walk, graphs, v, now, h.column[v] in seen, levels, out)
-        _ = walk.pop()
-    if len(graphs) < levels:
-        var more = graphs.copy()
-        more.append(next_step(h, at))
-        ref top = more[len(more) - 1]
-        for v in range(top.size()):
-            if top.depth[v] == 0:
-                walk.append(top.times[v].copy())
-                out.append(walk.copy())
-                walks(walk, more, v, [top.column[v]], False, levels, out)
-                _ = walk.pop()
-
-
-def every_walk(levels: Int) -> List[List[List[Int]]]:
-    var walk: List[List[Int]] = [List[Int]()]
-    var out = List[List[List[Int]]]()
-    walks(walk, [Step()], 0, [], True, levels, out)
     return out^
 
 

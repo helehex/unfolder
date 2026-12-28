@@ -166,6 +166,49 @@ def _named(g: Step, u: Unfolding) -> Step:
     return s^
 
 
+def _walk_on(
+    mut walk: List[List[Int]], graphs: List[Step], at: Int, seen: List[Int],
+    repeated: Bool, levels: Int, mut out: List[List[List[Int]]],
+):
+    """Every walk of the total unfolding with no graph past G_levels, from `walk`
+    on. It stands at `at` of graphs[-1] = U(G, x); `seen` are the vertices of G
+    it has been over, and after a repeat it can only jump."""
+    ref h = graphs[len(graphs) - 1]
+    for e in range(len(h.tail) if not repeated else 0):
+        var v = -1
+        if h.tail[e] == at and h.depth[h.head[e]] > h.depth[at]:
+            v = h.head[e]
+        elif h.head[e] == at and h.depth[h.tail[e]] > h.depth[at]:
+            v = h.tail[e]
+        if v < 0:
+            continue
+        walk.append(h.times[v].copy())
+        out.append(walk.copy())
+        var now = seen.copy()
+        now.append(h.column[v])
+        _walk_on(walk, graphs, v, now, h.column[v] in seen, levels, out)
+        _ = walk.pop()
+    if len(graphs) < levels:
+        var more = graphs.copy()
+        more.append(next_step(h, at))
+        ref top = more[len(more) - 1]
+        for v in range(top.size()):
+            if top.depth[v] == 0:
+                walk.append(top.times[v].copy())
+                out.append(walk.copy())
+                _walk_on(walk, more, v, [top.column[v]], False, levels, out)
+                _ = walk.pop()
+
+
+def every_walk(levels: Int) -> List[List[List[Int]]]:
+    """Every walk of the total unfolding with no graph past G_levels, each the
+    labels it passes."""
+    var walk: List[List[Int]] = [List[Int]()]
+    var out = List[List[List[Int]]]()
+    _walk_on(walk, [Step()], 0, [], True, levels, out)
+    return out^
+
+
 def history(roots: List[String], store: String = "") raises -> List[Step]:
     """G1 and then one graph for each named root.
 
