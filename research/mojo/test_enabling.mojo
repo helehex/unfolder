@@ -296,6 +296,88 @@ def within(a: List[Int], b: List[Int]) -> Bool:
     return True
 
 
+def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
+    """The smallest sets of edges below with all a box needs, reading the causal
+    graph locally: the edge it walked, and the node it grows from."""
+    ref e = q.events[i]
+    var out: List[List[Int]] = [List[Int]()]
+    if e.jump:
+        return out^
+    if e.walked >= 0:
+        var with_walked = box_needs(q, e.walked, memo)
+        for ref set in with_walked:
+            if e.walked not in set:
+                set.append(e.walked)
+        out = with_walked^
+    var from_node = node_needs(q, e.graph, e.tail, memo)
+    var both = List[List[Int]]()
+    for a in out:
+        for b in from_node:
+            var set = a.copy()
+            for f in b:
+                if f not in set:
+                    set.append(f)
+            keep_smallest(both, set)
+    return both^
+
+
+def node_needs(q: Causal, g: Int, v: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
+    """What any one box into the node needs."""
+    var key = g * len(q.events) + v
+    if key not in memo:
+        var found = List[List[Int]]()
+        for f in q.made[g][v]:
+            for set in box_needs(q, f, memo):
+                keep_smallest(found, set)
+        memo[key] = found^
+    return memo[key].copy()
+
+
+def keep_smallest(mut sets: List[List[Int]], new: List[Int]):
+    var out = List[List[Int]]()
+    for old in sets:
+        if within(old, new):
+            return
+        if not within(new, old):
+            out.append(old.copy())
+    out.append(new.copy())
+    sets = out^
+
+
+def check_local(levels: Int) raises:
+    """Whether "a box needs every arrow into it, a circle any one" says the same
+    as the walks, in each history."""
+    var q = Causal()
+    q.every(levels)
+    var makings = q.makings()
+    var memo = Dict[Int, List[List[Int]]]()
+    var edges = List[Int](length=levels + 1, fill=0)
+    var same_ = List[Int](length=levels + 1, fill=0)
+    for i in range(1, len(q.events)):
+        if q.events[i].jump:
+            continue
+        var local = box_needs(q, i, memo)
+        var equal = len(local) == len(makings[i])
+        for a in local:
+            var there = False
+            for b in makings[i]:
+                there = there or len(a) == len(b) and within(a, b)
+            equal = equal and there
+        # it never misses a real way: each holds one that is allowed
+        for b in makings[i]:
+            var covered = False
+            for a in local:
+                covered = covered or within(a, b)
+            assert_true(covered)
+        edges[q.events[i].level] += 1
+        same_[q.events[i].level] += Int(equal)
+    for level in range(2, levels):
+        assert_equal(same_[level], edges[level])
+    assert_equal(edges[levels], 7690)
+    assert_equal(same_[levels], 4866)
+    print("local reading: as the walks for every edge to G", levels - 1, "; in G", levels, "for", same_[levels], "of", edges[levels])
+
+
 def main() raises:
     var walk: List[List[Int]] = [List[Int]()]
     var all_ = List[List[List[Int]]]()
@@ -350,3 +432,4 @@ def main() raises:
                 assert_true(not h.enough(less))
     print("enabling: walk 18758 has two, each enough and with nothing to spare")
     check_smallest(5)
+    check_local(5)

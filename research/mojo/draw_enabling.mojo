@@ -102,14 +102,15 @@ def graph(
             text += String("," if k else "", label[k])
         title += text + "]"
     s.text(20, 24, title, 17, INK, "start", True)
-    s.text(20, 44, String("needs these edges and jumps: ", boxes, ". On no birth line of its steps: ", extras), 14, INK, "start")
+    s.text(20, 44, String("needs these edges and jumps: ", boxes), 14, INK, "start")
     s.text(20, 62, "Causes and effects flow from top to bottom. " + which, 14, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
-    f.paint(s, q, extra, False, False)  # one history: no roots or lassos to mark
-    # a thick box leads to each box that cannot be made without it
+    var plain = List[Bool](length=len(q.events), fill=False)
+    f.paint(s, q, plain, False, False)  # one history: no roots or lassos to mark
+    # an edge off every birth line leads to each box that cannot be made without it
     var at = List[Int](length=len(q.events), fill=-1)
     for i in range(len(f.items)):
         if f.items[i].event >= 0:
@@ -138,12 +139,12 @@ def graph(
         "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.",
         "Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.",
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
-        "Thick box: on no birth line of a step, yet a walk that makes one crosses it. Dotted arrow: crossed earlier.",
+        "Dotted arrow: also crossed to make the box's edge, earlier on the way: it made the node the edge grows from.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
     save(s, path, Int(width), Int(foot + 106))
-    print(path, ":", boxes, "boxes,", extras, "on no birth line")
+    print(path, ":", boxes, "boxes,", extras, "reached only by dotted arrows")
 
 
 def main() raises:

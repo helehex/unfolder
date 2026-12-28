@@ -184,6 +184,53 @@ struct Figure(Movable):
             self.place(c, slot)
         self.items[i].x = (self.items[children[0]].x + self.items[children[len(children) - 1]].x) / 2
 
+    def place_tight(mut self, gap: Float64) raises:
+        """A tidy tree: as `place`, but each subtree moves left until some row of
+        it (a half tick of time) meets what is already there, so subtrees at
+        different times share columns. Children stay in order, their middles at
+        least `gap` apart."""
+        var right = Dict[Int, Float64]()
+        _ = self._tidy(0, gap, right)
+        var left = self.items[0].x
+        for item in self.items:
+            left = min(left, item.x)
+        for i in range(len(self.items)):
+            self.items[i].x += 90.0 - left
+
+    def _tidy(mut self, i: Int, gap: Float64, mut right: Dict[Int, Float64]) raises -> List[Int]:
+        """Places the subtree of i from x = 0 and returns its items; `right` gets
+        the largest x in each of its rows."""
+        var members: List[Int] = [i]
+        var children = self.items[i].children.copy()
+        var taken = Dict[Int, Float64]()
+        var first = 0.0
+        var last = 0.0
+        for n in range(len(children)):
+            var c = children[n]
+            var rows = Dict[Int, Float64]()
+            var sub = self._tidy(c, gap, rows)
+            var shift = 0.0 if n == 0 else last + gap - self.items[c].x
+            for m in sub:
+                var row = self.row(m)
+                if row in taken:
+                    shift = max(shift, taken[row] + SLOT - self.items[m].x)
+            for m in sub:
+                self.items[m].x += shift
+                var row = self.row(m)
+                taken[row] = max(taken.get(row, self.items[m].x), self.items[m].x)
+                members.append(m)
+            last = self.items[c].x
+            if n == 0:
+                first = last
+        self.items[i].x = (first + last) / 2
+        for m in members:
+            var row = self.row(m)
+            right[row] = max(right.get(row, self.items[m].x), self.items[m].x)
+        return members^
+
+    def row(self, i: Int) -> Int:
+        return 2 * self.items[i].time - Int(self.items[i].event >= 0)
+
     def paint(self, mut s: Scene, q: Causal, thick: List[Bool], roots: Bool = True, lassos: Bool = True) raises:
         """The arrows and then the shapes; the boxes of the events marked in
         `thick` get a heavy border, and with `roots` each box of a graph past G2
