@@ -32,6 +32,9 @@ The "and" is ordinary causality and the "some" is **or-causality**. Nothing is e
 removed, so no two events conflict: this is a general event structure without conflict
 (Winskel).
 
+The two kinds of arrow, over `G1` to `G4` of the always-origin history, with rows at the times
+of section 2: [the causal graph](../figures/causes.svg).
+
 Within one graph, the links `(u, d−1) → (v, d)` are exactly the
 edges of `G_{k+1}`, pointing down. So **each graph is the Hasse diagram of its own causal
 order**, and the causal arrow is the depth direction. The sets of nodes of one graph that

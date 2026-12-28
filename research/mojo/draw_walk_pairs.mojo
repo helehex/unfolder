@@ -111,6 +111,5 @@ def draw_distance(path: String) raises:
 def main() raises:
     var walks = example()
     draw_walk_pair(walks, "figures/total/walk-pair.svg")
-    draw_walk_pair(walks, "figures/total/walk-pair-causal.svg", True)
     draw_clocks("figures/total/walk-clocks.svg")
     draw_distance("figures/total/walk-distance.svg")

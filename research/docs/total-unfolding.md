@@ -135,26 +135,6 @@ as far as is used here beyond.
 Checked at time 16: the rule has 44 298 labels and 141 976 edges against 44 290 and 141 694,
 and 71 of 340 000 distances differ. It is not exact. The spatial drift uses it.
 
-## Intervals: the total unfolding and the causal graph
-
-A proposal, not yet adopted. The [causal graph](causal.md) has the same labels. Its arrows
-join neighbours along a graph, pointing later, and go from every node to each node that lies
-over it (a jump is the one-tick case). No path in it goes back in time.
-
-![the two walks on the causal graph](../figures/total/walk-pair-causal.svg)
-
-Read a jump as moving through time and a walked step as moving through space. Then:
-
-- **Time-like** (x causes y): τ = the jumps between them, the difference of the label
-  lengths. It is the same along every chain, and Δt = τ + (walked links).
-- **Null**: τ = 0, a walk down one graph. Each graph is the light cone of its root, since
-  depth is distance.
-- **Space-like** (neither causes the other): the distance in the total unfolding, which may
-  go up and down. Two walks at the same time, on different labels, are always space-like.
-
-This is not Minkowski's interval: times add (t = τ + walked), they do not combine as
-t² = τ² + x², and τ is a property of the two events, so there is no twin effect.
-
 ## Reproduce
 
 The structure is built by [`total.mojo`](../mojo/unfolding/total.mojo): `total_unfolding(n)`

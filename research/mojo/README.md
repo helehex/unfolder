@@ -39,7 +39,7 @@ Tested with Mojo 1.3.0.
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
 | `figures/total_layout.mojo` | where the nodes of the total unfolding go |
-| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding or its causal graph |
+| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
 | `figures/plot.mojo` | small line plots |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
