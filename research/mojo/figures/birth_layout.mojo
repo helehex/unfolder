@@ -50,8 +50,9 @@ struct Figure(Movable):
     """Nodes where the walk could only jump."""
     var tick: Float64
     """The height of one tick of time."""
-    var bends: Dict[String, List[Float64]]
-    """For the arrow "a b": the x, y, x, y ... that it goes round by."""
+    var beside: Dict[String, Float64]
+    """For the arrow "a b" between two items of one column with others between
+    them: how far to the side of the column it runs."""
 
     def __init__(out self, merged: Bool):
         self.items = List[Item]()
@@ -62,7 +63,7 @@ struct Figure(Movable):
         self.merged = merged
         self.stuck = Dict[String, Bool]()
         self.tick = TICK
-        self.bends = Dict[String, List[Float64]]()
+        self.beside = Dict[String, Float64]()
 
     def node(mut self, q: Causal, g: Int, v: Int) raises -> Int:
         var key = q.graphs[g].label(v) if self.merged else String("n ", g, " ", v)
@@ -305,27 +306,27 @@ def arrow(
     mut s: Scene, f: Figure, a: Int, b: Int, color: String, width: Float64, dash: String,
     opacity: Float64 = 1.0,
 ) raises:
-    """From the rim of item a to the rim of item b, through any bends."""
-    var bends = f.bends.get(String(a, " ", b), List[Float64]())
-    var xs: List[Float64] = [f.items[a].x]
-    var ys: List[Float64] = [f.y(a)]
-    for k in range(len(bends) // 2):
-        xs.append(bends[2 * k])
-        ys.append(bends[2 * k + 1])
-    xs.append(f.items[b].x)
-    ys.append(f.y(b))
-    var last = len(xs) - 1
-    for end in [0, last]:
-        var item = a if end == 0 else b
-        var next = 1 if end == 0 else last - 1
-        var dx = xs[next] - xs[end]
-        var dy = ys[next] - ys[end]
-        var part = HALF / max(abs(dx), abs(dy)) if f.items[item].event >= 0 else R / sqrt(dx * dx + dy * dy)
-        xs[end] += dx * part
-        ys[end] += dy * part
-    for k in range(last - 1):
-        s.line(xs[k], ys[k], xs[k + 1], ys[k + 1], color, width, dash, opacity)
-    s.edge(xs[last - 1], ys[last - 1], xs[last], ys[last], 0, color, width, 6.0, dash, opacity)
+    """A straight arrow from the rim of item a to the rim of item b; one listed
+    in `beside` curves round to that side."""
+    var x = f.items[a].x
+    var y = f.y(a)
+    var dx = f.items[b].x - x
+    var dy = f.y(b) - y
+    var side = f.beside.get(String(a, " ", b), 0.0)
+    if side != 0:
+        var sign = 1.0 if side > 0 else -1.0
+        var from_ = x + sign * (HALF if f.items[a].event >= 0 else R)
+        var to = x + sign * (HALF if f.items[b].event >= 0 else R)
+        # the curve peaks three quarters of the way to its control points
+        var out = x + side * 4 / 3
+        s.path(String("M ", from_, " ", y, " C ", out, " ", y, " ", out, " ", y + dy, " ", to, " ", y + dy), color, width, dash, opacity)
+        s.head(to, y + dy, -sign, 0.0, color, 6.0)
+        return
+    var length = sqrt(dx * dx + dy * dy)
+    var far = max(abs(dx), abs(dy))
+    var from_ = HALF / far if f.items[a].event >= 0 else R / length
+    var to = HALF / far if f.items[b].event >= 0 else R / length
+    s.edge(x + dx * from_, y + dy * from_, x + dx - dx * to, y + dy - dy * to, 0, color, width, 6.0, dash, opacity)
 
 
 def g_root(q: Causal, g: Int) -> String:

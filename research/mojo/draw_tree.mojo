@@ -13,8 +13,8 @@ middle.
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, colour, HALF, R, SLOT, TOP
-from figures.layered import Layout
+from figures.birth_layout import Figure, Item, colour, HALF, SLOT, TOP
+from figures.pinned import Pinned
 from figures.render import save
 from figures.scene import Scene, INK, BLUE, ORANGE
 from unfolding.causal import Causal
@@ -24,75 +24,98 @@ comptime WALK = 233
 """The seed of the walk shown: of walks 1, 27, 36 and 233, the longest past."""
 
 
-def tints(mut f: Figure, mut q: Causal, taken: List[Int]) raises -> List[String]:
-    """Orange for what the walk that took `taken` goes along and through, blue
-    for the rest of what it needs (its causal past: the minimal enabling, one
-    only to G4), grey for all else. `f` must hold every node and edge, merged."""
+def unroll(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) raises -> List[Int]:
+    """Puts the walk that took `taken` on the total graph, one step a level, and
+    returns its items in order. A step stays the graph's own box while the walk
+    has only gone down; from its first step back, each step is a new box, caused
+    by the node it leaves and the edge it goes along. `tint`: orange for the
+    walk, blue for the rest of what it needs (its causal past: the minimal
+    enabling, one only to G4), grey for all else."""
     var sets = q.enabling(taken, q.makings())
     if len(sets) != 1:
         raise Error("this walk has more than one causal past")
-    var out = List[String](length=len(f.items), fill=INK)
+    tint = List[String](length=len(f.items), fill=INK)
     for i in sets[0]:
         if i == 0:
             continue
         ref e = q.events[i]
-        var box = f.box(q, i)
         var from_ = f.node(q, q.parent[e.graph] if e.jump else e.graph, e.tail)
-        for item in [box, from_, f.node(q, e.graph, e.head)]:
-            out[item] = BLUE
+        for item in [f.box(q, i), from_, f.node(q, e.graph, e.head)]:
+            tint[item] = BLUE
     var graph = 0
     var at = 0
-    out[f.node(q, 0, 0)] = ORANGE
-    for i in taken:
-        ref e = q.events[i]
-        at = e.tail if not e.jump and e.graph == graph and e.head == at else e.head
-        graph = e.graph
-        out[f.box(q, i)] = ORANGE
-        out[f.node(q, graph, at)] = ORANGE
-    return out^
-
-
-def straighten(mut f: Figure, q: Causal, taken: List[Int]) raises -> Float64:
-    """A layered drawing with the walk down the middle: its boxes and nodes are
-    pinned there, side by side where it turns back to a row it has been in.
-    Returns the width, with the walk halfway across."""
     var walk: List[Int] = [f.node(q, 0, 0)]
-    var graph = 0
-    var at = 0
-    for i in taken:
+    tint[walk[0]] = ORANGE
+    var down = True
+    for n in range(len(taken)):
+        var i = taken[n]
         ref e = q.events[i]
+        var left = at
         at = e.tail if not e.jump and e.graph == graph and e.head == at else e.head
         graph = e.graph
-        walk.append(f.box(q, i))
-        walk.append(f.node(q, graph, at))
-    var row = List[Int]()
-    var half = List[Float64]()
+        var box = f.box(q, i)
+        var node = f.node(q, graph, at)
+        down = down and q.graphs[graph].time(at) == n + 1
+        if not down:
+            var made = box
+            box = len(f.items)
+            f.items.append(Item(i, graph, e.head, n + 1))
+            node = len(f.items)
+            f.items.append(Item(-1, graph, at, n + 1))
+            tint.append(ORANGE)
+            tint.append(ORANGE)
+            var start = walk[len(walk) - 1]
+            var end = node
+            if not e.jump:
+                if q.forwards(i) != (e.tail == left):
+                    start, end = end, start
+                f.link(made, box, True, False)
+            f.link(start, box, False, False)
+            f.link(box, end, False, False)
+        tint[box] = ORANGE
+        tint[node] = ORANGE
+        walk.append(box)
+        walk.append(node)
+    return walk^
+
+
+def straighten(mut f: Figure, walk: List[Int], tint: List[String]) raises -> Float64:
+    """The walk in a straight column, the rest placed for readable arrows.
+    Returns the width, with the walk halfway across."""
+    f.tick = 150.0
+    var y = List[Float64]()
     for i in range(len(f.items)):
-        row.append(f.row(i))
-        half.append(HALF if f.items[i].event >= 0 else R)
+        y.append(f.y(i))
     var edges = f.ends.copy()
     for i in f.birth:
         edges.append(i)
-    var layout = Layout(row, half, edges, walk, 16.0, 6.0)
-    layout.arrange(40, 40)
+    var weight = List[Float64]()
+    for k in range(len(edges) // 2):
+        var shown = tint[edges[2 * k]] != INK and tint[edges[2 * k + 1]] != INK
+        weight.append(3.0 if shown else 1.0)
+    var layout = Pinned(y, edges, weight, walk)
+    layout.arrange(1500000)
 
     var widest = 0.0
     for x in layout.x:
         widest = max(widest, abs(x))
     var middle = 90.0 + widest
-    f.tick = 150.0
     for i in range(len(f.items)):
         f.items[i].x = middle + layout.x[i]
-    for chain in layout.chains:
-        var bends = List[Float64]()
-        for k in range(1, len(chain) - 1):
-            bends.append(middle + layout.x[chain[k]])
-            bends.append(TOP + f.tick * Float64(layout.row[chain[k]]) / 2)
-        f.bends[String(chain[0], " ", chain[len(chain) - 1])] = bends^
+
+    # an arrow that would run along the walk goes beside it, left and right
+    # in turn
+    var side = 46.0
+    for k in range(len(f.birth) // 2):
+        var a = f.birth[2 * k]
+        var b = f.birth[2 * k + 1]
+        if a in walk and b in walk:
+            f.beside[String(a, " ", b)] = side
+            side = -side
     return 2 * middle
 
 
-def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = List[Int](), tint: List[String] = List[String]()) raises:
+def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = List[Int]()) raises:
     """Nodes to G_levels and every edge q holds. Where q goes no further than
     the nodes, this is the total causal graph, and no lasso is marked."""
     var edges = 0
@@ -101,6 +124,10 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     var total = edges == levels
     var f = Figure(merged)
     f.build(q, levels, List[Bool](length=len(q.events), fill=True))
+    var tint = List[String]()
+    var walk = List[Int]()
+    if len(taken):
+        walk = unroll(f, q, taken, tint)
     var last = 0
     var boxes = 0
     for item in f.items:
@@ -109,7 +136,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
 
     var width = 0.0
     if len(tint):
-        width = straighten(f, q, taken)
+        width = straighten(f, walk, tint)
     elif total:
         f.place_tight(SLOT / 2)
     else:
@@ -123,7 +150,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         title = String("Total causal graph to G", levels)
     if merged:
         title += ", merged by label"
-    if len(tint):
+    if len(taken):
         title = String("A walk (orange) and its causal past (blue), in the total causal graph to G", levels)
     s.text(20, 28, title, 17, INK, "start", True)
     for t in range(last + 1):
@@ -133,8 +160,8 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     # no walker here, so the total graph has no lasso of its own step to mark
     f.paint(s, q, lassos=not total, tint=tint)
     for n in range(len(taken)):
-        var i = f.box(q, taken[n])
-        s.text(f.items[i].x + HALF + 4, f.y(i) + 5, String(n + 1), 15, ORANGE, "start", True)
+        var i = walk[2 * n + 1]
+        s.text(f.items[i].x + HALF + 4, f.y(i) - HALF + 8, String(n + 1), 15, ORANGE, "start", True)
 
     var foot = TOP + f.tick * Float64(last) + 50
     var x = 20.0
@@ -160,8 +187,8 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time."
         notes[3] = "A box needs every arrow into it, a circle one. Histories are merged here, so not every such choice is a real walk."
     if len(tint):
-        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends."
-        notes[2] = "Down is time. Orange number: the step of the walk along that edge; a step back goes up the page."
+        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends, in birth direction, so some point up."
+        notes[2] = "Cause is above effect. The walk takes one level a step: after it first steps back, its steps are shapes of their own."
         notes[3] = "Causal past: the edges and jumps the walk cannot be made without, other than those it takes."
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
@@ -180,8 +207,4 @@ def main() raises:
     total.every(4)
     draw(total, 4, True, "figures/causal/total-g4.svg")
     seed(WALK)
-    var walk = walk_within(4)
-    var taken = total.follow(walk)
-    var f = Figure(True)
-    f.build(total, 4, List[Bool](length=len(total.events), fill=True))
-    draw(total, 4, True, "figures/causal/total-walk.svg", taken, tints(f, total, taken))
+    draw(total, 4, True, "figures/causal/total-walk.svg", total.follow(walk_within(4)))
