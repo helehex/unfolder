@@ -131,9 +131,10 @@ struct Figure(Movable):
             self.place(c, slot)
         self.items[i].x = (self.items[children[0]].x + self.items[children[len(children) - 1]].x) / 2
 
-    def paint(self, mut s: Scene, q: Causal, thick: List[Bool]) raises:
+    def paint(self, mut s: Scene, q: Causal, thick: List[Bool], roots: Bool = True) raises:
         """The arrows and then the shapes; the boxes of the events marked in
-        `thick` get a heavy border."""
+        `thick` get a heavy border, and with `roots` each box of a graph past G2
+        has its root under it."""
         for k in range(len(self.ends) // 2):
             var a = self.ends[2 * k]
             var b = self.ends[2 * k + 1]
@@ -161,7 +162,7 @@ struct Figure(Movable):
             s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, 3.2 if thick[item.event] else 1.5, "7 4" if e.jump else "")
             s.text(x, y - 3, names[0].replace(" ", ""), 8, color)
             s.text(x, y + 11, names[1].replace(" ", ""), 8, color)
-            if e.level > 2 and not self.merged:
+            if roots and e.level > 2 and not self.merged:
                 var root = g_root(q, e.graph)
                 s.text(x, b + 9, "root " + root, 7, INK)
 

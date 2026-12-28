@@ -70,7 +70,7 @@ def draw(number: Int) raises:
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
-    f.paint(s, q, extra)
+    f.paint(s, q, extra, False)  # one history, so no roots to tell apart
     for i in range(len(f.items)):
         ref item = f.items[i]
         if item.event < 0:
