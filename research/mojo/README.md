@@ -54,6 +54,7 @@ Tested with Mojo 1.3.0.
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
+| `unfolding/pasts.mojo` | the causal past of a walk read off its labels, and the pasts of every walk up to a number of moves |
 | `draw_tree.mojo` | (into `build/`) nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past |
 | `draw_enabling.mojo` | (into `build/`) the minimal enabling of a random walk, laid out like the birth trees |
 | `draw_trim.mojo` | (into `build/`) the smallest sets of events that are each enough for one step, side by side |
@@ -88,7 +89,7 @@ Tested with Mojo 1.3.0.
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 with names and to G5 without ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_cone.mojo` | every walk through one node of the total unfolding, red before it and green after (writes to `build/`) |
-| `draw_spacetime.mojo` | a spacetime diagram around one walk, from the causal past of every walk (writes to `build/`) |
+| `draw_spacetime.mojo` | a spacetime diagram around one walk, from the causal past of every walk up to a number of moves (writes to `build/`) |
 | `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |

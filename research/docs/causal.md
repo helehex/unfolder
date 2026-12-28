@@ -62,8 +62,12 @@ are **timelike** if one past holds the other and **spacelike** if neither does:
 - With down = \|Q\| − \|P\| and across = new steps − new jumps (timelike) or the events in just
   one past (spacelike), τ² = (down² − across²) / 4 in both cases, so related pasts fall inside
   the light cone and unrelated ones outside, by construction.
-  [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo) draws every past to `G5` around one
-  walk, into `build/`.
+- A past can be read off the walk's labels with no graph built
+  ([`pasts.mojo`](../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge
+  between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
+  are exactly the smallest enablings (computed, `test_causal.mojo`); beyond it, conjectured.
+- [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo) draws the past of every walk up to a
+  number of moves around one walk, into `build/`.
 
 **Labels do not decide this.** Give an event s steps and k jumps (its graph's number less one;
 s + k is its time). No cause has more of either than its effect (by hand: the walk's previous

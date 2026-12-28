@@ -8,6 +8,8 @@ from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
+from unfolding.history import every_walk
+from unfolding.pasts import Events, every_past
 from unfolding.total import total_unfolding, list_text, birth_node
 
 
@@ -265,6 +267,70 @@ def check_cone(q: Causal) raises:
     print("light cone: every cause inside it,", len(q.events), "events")
 
 
+def check_pasts(levels: Int) raises:
+    """The pasts read off labels (pasts.mojo) are the smallest enablings: as many
+    of them, with as many steps and jumps each."""
+    var q = Causal()
+    var taken = List[List[Int]]()
+    for w in every_walk(levels):
+        taken.append(q.follow(w))
+    var makings = q.makings()
+    var built = Dict[String, Bool]()
+    for t in taken:
+        var sets = q.enabling(t, makings)
+        var names = List[String]()
+        for e in sets[0]:
+            names.append(event_name(q, e))
+        sort(names)
+        built[String("|").join(names)] = True
+    # no walk to G_levels is longer than this
+    var events = Events()
+    var read = every_past(events, 100, levels)
+    var keys = List[String](length=len(events.jump), fill=String(""))
+    for entry in events.ids.items():
+        keys[entry.value] = entry.key
+    for past in read:
+        var names = List[String]()
+        for e in past:
+            names.append(keys[e])
+        sort(names)
+        if len(past) > 1:  # not the start, [], which is not followed
+            assert_true(String("|").join(names) in built, "a past no walk has")
+    # the start, [], is read as a walk too
+    assert_equal(len(read), len(built) + 1)
+    print("pasts from labels: all", len(read), String("of the walks to G", levels))
+
+
+def event_name(q: Causal, e: Int) raises -> String:
+    """Event e as pasts.mojo names it: the roots jumped to, and for a step the
+    edge's two labels, earlier first."""
+    if e == 0:
+        return String("")
+    ref event = q.events[e]
+    var roots = String("")
+    var g = event.graph
+    while g > 0:
+        for f in q.made[g][q.graphs[g].node(root_label(q, g))]:
+            if q.events[f].jump:
+                var here = list_text(q.graphs[g].times[q.events[f].head])
+                here += roots
+                roots = here^
+        g = q.parent[g]
+    if event.jump:
+        return roots
+    ref h = q.graphs[event.graph]
+    return roots + ":" + list_text(h.times[event.tail]) + list_text(h.times[event.head])
+
+
+def root_label(q: Causal, g: Int) -> List[Int]:
+    """The label of the node graph g starts at."""
+    ref h = q.graphs[g]
+    for v in range(h.size()):
+        if h.depth[v] == 0:
+            return h.times[v].copy()
+    return List[Int]()
+
+
 def main() raises:
     var q = Causal()
     q.every(4)
@@ -275,6 +341,7 @@ def main() raises:
     check_merge(q)
     check_birth(q)
     check_cone(q)
+    check_pasts(5)
     check_merging_walks()
     check_direction()
     check_follow()
