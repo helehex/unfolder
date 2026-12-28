@@ -258,6 +258,16 @@ struct Causal(Movable):
                     first[f] = n + 1
         return first^
 
+    def birth(self, i: Int) -> Int:
+        """The stay at the top of the chain of edges walked from event i: each
+        step's edge walks one edge of the graph before, down to one made by
+        staying. The vertex stayed on is the birth node of them all
+        (total.birth_node). A jump walks nothing."""
+        var e = i
+        while self.events[e].walked >= 0:
+            e = self.events[e].walked
+        return e
+
     def names(self, i: Int) raises -> Tuple[String, String]:
         """The labels [x][y] of event i."""
         ref e = self.events[i]

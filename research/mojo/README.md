@@ -53,6 +53,7 @@ Tested with Mojo 1.3.0.
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
+| `draw_tree.mojo` | the tree of edges with one birth node, each under the edge it walks; takes the birth node |
 | `draw_pair.mojo` | two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
 | `draw_walk.mojo` | one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed |
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |

@@ -271,3 +271,9 @@ step up the page, to an earlier time, but no cause ever points up: the edge it c
 earlier, and the walk's order is not one of the causal arrows. The past is not the path. After
 stepping back, walk 2 needs an event it never crosses:
 [walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
+
+**The tree of one birth node.** Every step's edge walks one edge of the graph before, so the
+edges form trees under "walks". The top of a tree is an edge made by staying, and the vertex
+stayed on is the longest prefix shared by the ends of every edge in it (checked on every
+history to `G4`). [The tree of `[]`](../figures/causal/birth-tree.svg), 45 edges to `G4`
+([`draw_tree.mojo`](../mojo/draw_tree.mojo)).

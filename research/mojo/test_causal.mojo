@@ -8,7 +8,7 @@ from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
-from unfolding.total import total_unfolding, list_text
+from unfolding.total import total_unfolding, list_text, birth_node
 
 
 def label(q: Causal, graph: Int, v: Int) -> String:
@@ -165,6 +165,21 @@ def check_merging_walks() raises:
     print("to G5:", len(q.events), "events,", several, "with a choice of walks,", only_may, "pairs that can but need not be ordered")
 
 
+def check_birth(q: Causal) raises:
+    """The labels of an edge share exactly the birth node at the top of its tree."""
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        if e.jump:
+            continue
+        ref top = q.events[q.birth(i)]
+        var below = q.parent[top.graph]
+        var vertex = q.graphs[top.graph].column[top.tail]
+        ref g = q.graphs[e.graph]
+        var born = birth_node(g.times[e.tail], g.times[e.head])
+        assert_equal(list_text(born), list_text(q.graphs[below].times[vertex]))
+    print("birth: every edge's shared prefix is the vertex stayed on at the top of its tree")
+
+
 def check_follow() raises:
     """Every sampled walk of the rule is followed; a path of the merge that
     crosses histories is not."""
@@ -206,5 +221,6 @@ def main() raises:
     check_asynchronous(q)
     check_stays(q)
     check_merge(q)
+    check_birth(q)
     check_merging_walks()
     check_follow()
