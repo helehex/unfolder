@@ -39,7 +39,7 @@ def draw(number: Int) raises:
         extra[i] = keep[i] and not born[i]
 
     var f = Figure(False)
-    f.build(q, LEVELS, keep)
+    f.build(q, LEVELS, keep, taken)
     var slot = 0
     f.place(0, slot)
     var last = 0
@@ -89,9 +89,9 @@ def draw(number: Int) raises:
         s.text(x + 36, foot + 4, String("G", k), 13, colour(k), "start")
     var notes: List[String] = [
         "Orange number: the step of the walk along this edge." + (" Thick box: on no birth line of a step." if extras else ""),
-        "Colour arrow (birth tree): from what a step crossed to the edge it made. A birth line follows these up.",
-        "Grey arrows: from x to the box to y. To cross or leave y, some box must lead into it. Dashed box: a jump.",
-        "No other edge of any history is needed, and a walk back along an edge needs no first trip along it. Down is time.",
+        "Colour arrow (birth tree): from what was crossed to the step that crossed it. A birth line follows these up.",
+        "Grey arrows: from the node left, through the box, to the node reached. Dashed box: a jump.",
+        "Down is time: step n of the walk is at t = n, also when it goes back to a label with a smaller last number.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")

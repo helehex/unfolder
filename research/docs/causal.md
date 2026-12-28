@@ -282,6 +282,10 @@ one walk, every step since `[]`, and up to `G5` there is again one: its past con
 ([two ways](../figures/causal/trim.svg), [`draw_trim.mojo`](../mojo/draw_trim.mojo);
 `Causal.smallest`; computed). The sets say which walks must exist, not how likely the step is.
 
+**A step back is its own event**, later than the step before it: from the node left to the
+node reached, both drawn going down, and needing the edge crossed below (Max's point; drawn
+in the enabling figures, not yet in `Causal`, whose events are the edges as first made).
+
 **The minimal enabling of a walk** is what is left when every walk of every history is cut as
 short as it can be with the walk still possible. To `G4` it is the walk's steps and their birth
 lines (computed on 4000 random walks), so the birth trees already hold it

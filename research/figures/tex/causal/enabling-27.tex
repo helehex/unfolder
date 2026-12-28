@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=820bp,paperheight=846bp,margin=0pt]{geometry}
+\usepackage[paperwidth=820bp,paperheight=946bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (820,846);
+\useasboundingbox (0,0) rectangle (820,946);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{17.0bp}{17.0bp}\selectfont\bfseries] at (20.0,28.0) {The walk [] [1] [1,2] [2,3] [2,3,4] [1,4,5] [2,3,6] [2,4,5]};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (20.0,50.0) {needs these edges and jumps: 10. On no birth line of its steps: 0};
 \draw[ink,line width=0.6bp,dash pattern=on 1bp off 5bp,draw opacity=0.3] (60.0,90.0) -- (800.0,90.0);
@@ -32,6 +32,8 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,594.0) {t = 5};
 \draw[ink,line width=0.6bp,dash pattern=on 1bp off 5bp,draw opacity=0.3] (60.0,690.0) -- (800.0,690.0);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,694.0) {t = 6};
+\draw[ink,line width=0.6bp,dash pattern=on 1bp off 5bp,draw opacity=0.3] (60.0,790.0) -- (800.0,790.0);
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{12.0bp}{12.0bp}\selectfont] at (20.0,794.0) {t = 7};
 \draw[ink,line width=0.8bp,dash pattern=on 7bp off 4bp,-{Triangle[length=6.0bp,width=5.4bp]}] (318.1,98.9) -- (268.0,127.5);
 \draw[ink,line width=0.8bp,dash pattern=on 7bp off 4bp,-{Triangle[length=6.0bp,width=5.4bp]}] (246.0,162.0) -- (246.0,172.0);
 \draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (263.3,194.9) -- (399.5,233.7);
@@ -50,15 +52,15 @@
 \draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (516.0,562.0) -- (516.0,572.0);
 \draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (529.2,602.2) -- (548.0,619.6);
 \draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (570.0,662.0) -- (570.0,672.0);
-\draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (173.5,594.4) -- (332.0,634.4);
-\draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (376.0,645.1) -- (552.5,685.9);
+\draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (552.5,694.1) -- (376.0,734.9);
+\draw[ink,line width=0.8bp,-{Triangle[length=6.0bp,width=5.4bp]}] (354.0,762.0) -- (354.0,772.0);
 \draw[accent2,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (342.8,105.5) -- (408.6,218.0);
 \draw[accent4,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (418.5,262.0) -- (411.0,318.0);
 \draw[accent4,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (327.0,308.0) -- (327.0,418.0);
 \draw[accent4,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (431.9,262.0) -- (505.6,418.0);
 \draw[accent1,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (516.0,462.0) -- (516.0,518.0);
 \draw[accent1,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (521.9,462.0) -- (564.1,618.0);
-\draw[accent1,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (330.0,462.0) -- (351.0,618.0);
+\draw[accent1,line width=1.3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (329.0,462.0) -- (352.0,718.0);
 \draw[ink,line width=2.0bp] (333.8,90.0) circle[radius=18.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{11.0bp}{11.0bp}\selectfont] at (333.8,94.0) {[]};
 \draw[accent2,line width=1.5bp,dash pattern=on 7bp off 4bp] (224.0,118.0) -- (268.0,118.0) -- (268.0,162.0) -- (224.0,162.0) -- (224.0,118.0);
@@ -106,29 +108,29 @@
 \node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (570.0,651.0) {[2,3,6]};
 \draw[accent1,line width=2.0bp,dash pattern=on 4bp off 3bp] (570.0,690.0) circle[radius=18.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (570.0,693.1) {[2,3,6]};
-\draw[accent1,line width=1.5bp] (332.0,618.0) -- (376.0,618.0) -- (376.0,662.0) -- (332.0,662.0) -- (332.0,618.0);
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (354.0,637.0) {[2,4,5]};
-\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (354.0,651.0) {[2,3,6]};
-\draw[accent1,line width=2.0bp] (156.0,590.0) circle[radius=18.0bp];
-\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (156.0,593.1) {[2,4,5]};
+\draw[accent1,line width=1.5bp] (332.0,718.0) -- (376.0,718.0) -- (376.0,762.0) -- (332.0,762.0) -- (332.0,718.0);
+\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (354.0,737.0) {[2,3,6]};
+\node[anchor=base,inner sep=0pt,text=accent1,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (354.0,751.0) {[2,4,5]};
+\draw[accent1,line width=2.0bp] (354.0,790.0) circle[radius=18.0bp];
+\node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{8.5bp}{8.5bp}\selectfont] at (354.0,793.1) {[2,4,5]};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (272.0,145.0) {1};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (272.0,245.0) {2};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (434.0,345.0) {3};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (434.0,445.0) {4};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (542.0,545.0) {5};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (596.0,645.0) {6};
-\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (380.0,645.0) {7};
-\draw[ink,line width=2.4bp] (20.0,740.0) -- (48.0,740.0);
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (56.0,744.0) {G1};
-\draw[accent2,line width=2.4bp] (110.0,740.0) -- (138.0,740.0);
-\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (146.0,744.0) {G2};
-\draw[accent4,line width=2.4bp] (200.0,740.0) -- (228.0,740.0);
-\node[anchor=base west,inner sep=0pt,text=accent4,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (236.0,744.0) {G3};
-\draw[accent1,line width=2.4bp] (290.0,740.0) -- (318.0,740.0);
-\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (326.0,744.0) {G4};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,766.0) {Orange number: the step of the walk along this edge.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,786.0) {Colour arrow (birth tree): from what a step crossed to the edge it made. A birth line follows these up.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,806.0) {Grey arrows: from x to the box to y. To cross or leave y, some box must lead into it. Dashed box: a jump.};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,826.0) {No other edge of any history is needed, and a walk back along an edge needs no first trip along it. Down is time.};
+\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (380.0,745.0) {7};
+\draw[ink,line width=2.4bp] (20.0,840.0) -- (48.0,840.0);
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (56.0,844.0) {G1};
+\draw[accent2,line width=2.4bp] (110.0,840.0) -- (138.0,840.0);
+\node[anchor=base west,inner sep=0pt,text=accent2,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (146.0,844.0) {G2};
+\draw[accent4,line width=2.4bp] (200.0,840.0) -- (228.0,840.0);
+\node[anchor=base west,inner sep=0pt,text=accent4,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (236.0,844.0) {G3};
+\draw[accent1,line width=2.4bp] (290.0,840.0) -- (318.0,840.0);
+\node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (326.0,844.0) {G4};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,866.0) {Orange number: the step of the walk along this edge.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,886.0) {Colour arrow (birth tree): from what was crossed to the step that crossed it. A birth line follows these up.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,906.0) {Grey arrows: from the node left, through the box, to the node reached. Dashed box: a jump.};
+\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,926.0) {Down is time: step n of the walk is at t = n, also when it goes back to a label with a smaller last number.};
 \end{tikzpicture}
 \end{document}
