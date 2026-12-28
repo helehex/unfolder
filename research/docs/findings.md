@@ -190,6 +190,7 @@ Longest path from the root in G1..G6:
 | Statement | Evidence |
 | --- | --- |
 | Two random walks of the total unfolding drift apart linearly, in jumps, in label time and in distance ([`total-unfolding.md`](total-unfolding.md)) | fits to 20 steps, 20 000 pairs; the distance by the edge rule, not exact |
+| A walk's smallest past is its birth lines, read off its labels, on every graph ([`causal.md`](causal.md), "Interval") | every walk to `G5` |
 | Shortest paths in the merged total unfolding never need times later than their ends ([`total-unfolding.md`](total-unfolding.md)) | 26 000 distances to step 12, cuts 12, 14, 16 |
 | Nodes of the always-origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
 | `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |
