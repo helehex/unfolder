@@ -24,6 +24,81 @@ comptime WALK = 233
 """The seed of the walk shown: of walks 1, 27, 36 and 233, the longest past."""
 
 
+def shape(mut f: Figure, key: String, item: Item) raises -> Int:
+    """The item under `key`, made if it is not there."""
+    if key not in f.index:
+        f.index[key] = len(f.items)
+        f.items.append(item.copy())
+    return f.index[key]
+
+
+def again(
+    mut f: Figure, q: Causal, i: Int, step: Int, left: Int, at: Int, start: Int,
+    key: String,
+) raises -> Tuple[Int, Int]:
+    """Event i taken as step `step` of a walk that has gone back in time, from
+    the item `start` of node `left` to node `at`: a box and a node of its own,
+    at that step, caused by the node left and by the edge gone along. Returns
+    them; the same `key` and step give the same two."""
+    ref e = q.events[i]
+    var made = f.box(q, i)
+    var names = q.names(i)
+    var box = shape(f, String(key, " ", names[0], names[1], " ", step), Item(i, e.graph, e.head, step))
+    var node = shape(f, String(key, " ", q.graphs[e.graph].label(at), " ", step), Item(-1, e.graph, at, step))
+    var from_ = start
+    var to = node
+    if not e.jump:
+        if q.forwards(i) != (e.tail == left):
+            from_, to = to, from_
+        f.link(made, box, True, False)
+    f.link(from_, box, False, False)
+    f.link(box, to, False, False)
+    return (box, node)
+
+
+def _walks(
+    mut f: Figure, q: Causal, moves: Dict[String, List[Int]], graph: Int, at: Int,
+    step: Int, item: Int, mut used: List[Int],
+) raises:
+    """Every way on from node `at`, drawn at `item`, as step `step`."""
+    for i in moves.get(String(graph, " ", at), List[Int]()):
+        ref e = q.events[i]
+        var to = e.head if e.jump or e.tail == at else e.tail
+        if not e.jump and to in used:
+            continue
+        var node: Int
+        if q.graphs[e.graph].time(to) == step:
+            node = f.node(q, e.graph, to)
+        else:
+            node = again(f, q, i, step, at, to, item, "every")[1]
+        if e.jump:
+            var fresh: List[Int] = [to]
+            _walks(f, q, moves, e.graph, to, step + 1, node, fresh)
+        else:
+            used.append(to)
+            _walks(f, q, moves, graph, to, step + 1, node, used)
+            _ = used.pop()
+
+
+def unroll_all(mut f: Figure, q: Causal) raises:
+    """Puts every walk of the graphs q holds on the total graph, one step a
+    level, so that each runs downward: the graph's own shapes while it has only
+    gone forward in time, and ones of their own from its first step back."""
+    var moves = Dict[String, List[Int]]()  # "graph node" -> events open there
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        var ends: List[String] = [String(q.parent[e.graph] if e.jump else e.graph, " ", e.tail)]
+        if not e.jump:
+            ends.append(String(e.graph, " ", e.head))
+        for key in ends:
+            if key not in moves:
+                moves[key] = List[Int]()
+            moves[key].append(i)
+
+    var used: List[Int] = [0]
+    _walks(f, q, moves, 0, 0, 1, f.node(q, 0, 0), used)
+
+
 def unroll(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) raises -> List[Int]:
     """Puts the walk that took `taken` on the total graph, one step a level, and
     returns its items in order. A step stays the graph's own box while the walk
@@ -57,21 +132,9 @@ def unroll(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) r
         var node = f.node(q, graph, at)
         down = down and q.graphs[graph].time(at) == n + 1
         if not down:
-            var made = box
-            box = len(f.items)
-            f.items.append(Item(i, graph, e.head, n + 1))
-            node = len(f.items)
-            f.items.append(Item(-1, graph, at, n + 1))
-            tint.append(ORANGE)
-            tint.append(ORANGE)
-            var start = walk[len(walk) - 1]
-            var end = node
-            if not e.jump:
-                if q.forwards(i) != (e.tail == left):
-                    start, end = end, start
-                f.link(made, box, True, False)
-            f.link(start, box, False, False)
-            f.link(box, end, False, False)
+            box, node = again(f, q, i, n + 1, left, at, walk[len(walk) - 1], "walk")
+            while len(tint) < len(f.items):
+                tint.append(ORANGE)
         tint[box] = ORANGE
         tint[node] = ORANGE
         walk.append(box)
@@ -115,6 +178,22 @@ def straighten(mut f: Figure, walk: List[Int], tint: List[String]) raises -> Flo
     return 2 * middle
 
 
+def check_downward(f: Figure) raises:
+    """Raises unless each colour arrow runs down the page and each box has an
+    end above it: no cause below its effect."""
+    for k in range(len(f.birth) // 2):
+        if f.y(f.birth[2 * k]) >= f.y(f.birth[2 * k + 1]):
+            raise Error("a cause is drawn below its effect")
+    var caused = List[Bool](length=len(f.items), fill=False)
+    for k in range(len(f.ends) // 2):
+        var a = f.ends[2 * k]
+        var b = f.ends[2 * k + 1]
+        caused[b if f.y(a) < f.y(b) else a] = True
+    for i in range(len(f.items)):
+        if f.items[i].event >= 0 and not caused[i]:
+            raise Error("a step is drawn above both ends of its edge")
+
+
 def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = List[Int]()) raises:
     """Nodes to G_levels and every edge q holds. Where q goes no further than
     the nodes, this is the total causal graph, and no lasso is marked."""
@@ -128,6 +207,10 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     var walk = List[Int]()
     if len(taken):
         walk = unroll(f, q, taken, tint)
+    if total and not len(taken):
+        unroll_all(f, q)
+    if total:
+        check_downward(f)
     var last = 0
     var boxes = 0
     for item in f.items:
@@ -150,13 +233,15 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         title = String("Total causal graph to G", levels)
     if merged:
         title += ", merged by label"
+    if total:
+        title += " and step"
     if len(taken):
         title = String("A walk (orange) and its causal past (blue), in the total causal graph to G", levels)
     s.text(20, 28, title, 17, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + f.tick * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
-        s.text(20, at + 4, String("t = ", t), 12, INK, "start")
+        s.text(20, at + 4, String("step " if total and not len(taken) else "t = ", t), 12, INK, "start")
     # no walker here, so the total graph has no lasso of its own step to mark
     f.paint(s, q, lassos=not total, tint=tint)
     for n in range(len(taken)):
@@ -182,11 +267,13 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     if merged:
         notes[0] = "Circle: a node label (dashed: a lasso in every history). Box: an edge label [x][y], halfway between the times of x and y."
         notes[3] = "Each arrow is real in some history. Shapes side by side need not exist in the same one."
-    if total:
-        notes[0] = "Circle: a node label. Box: an edge label [x][y], halfway between the times of x and y."
-        notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time; columns as in the total unfolding, in colex order."
-        notes[3] = "A box needs every arrow into it, a circle one. Histories are merged here, so not every such choice is a real walk."
+    if total and not len(tint):
+        notes[0] = "Circle: a node label. Box: a step along the edge [x][y]. Every walk runs downward, one row a step."
+        notes[1] = "Colour arrow: from what was crossed to make the edge, or, for a step again after going back in time, from the edge it goes along."
+        notes[2] = "Grey arrows join a box to its two ends, pointing in birth direction. Read causes downward, whichever way a head points."
+        notes[3] = "Columns as in the total unfolding, in colex order. Histories are merged, so not every downward path is a walk."
     if len(tint):
+        notes[0] = "Circle: a node label. Box: an edge label [x][y], halfway between the times of x and y."
         notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends, in birth direction, so some point up."
         notes[2] = "Cause is above effect. The walk takes one level a step: after it first steps back, its steps are shapes of their own."
         notes[3] = "Causal past: the edges and jumps the walk cannot be made without, other than those it takes."

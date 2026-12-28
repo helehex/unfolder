@@ -196,7 +196,8 @@ struct Figure(Movable):
     def place_colex(mut self, q: Causal, depth: Int) raises:
         """A merged total graph to G_depth in the total unfolding's columns: a
         node where that figure has it, a box midway between its ends, the boxes
-        of one row then moved apart in the same order."""
+        of one row then moved apart in the same order. A node or box there again
+        at a later step keeps its column."""
         var levels = total_unfolding(depth)
         var columns = layout(levels, depth, 90.0, 3.5 * SLOT, 3 * SLOT)
         self.tick = 2.4 * TICK
@@ -210,6 +211,10 @@ struct Figure(Movable):
                 self.items[i].x = at[q.graphs[item.graph].label(item.node).replace(" ", "")]
         var rows = Dict[Int, List[Int]]()
         for i in range(len(self.items)):
+            var row = self.row(i)
+            if row not in rows:
+                rows[row] = List[Int]()
+            rows[row].append(i)
             if self.items[i].event < 0:
                 continue
             var ends = 0.0
@@ -221,10 +226,6 @@ struct Figure(Movable):
                     ends += self.items[b if a == i else a].x
                     count += 1
             self.items[i].x = ends / Float64(count)
-            var row = self.row(i)
-            if row not in rows:
-                rows[row] = List[Int]()
-            rows[row].append(i)
         for entry in rows.items():
             self._spread(entry.value, 1.2 * SLOT)
 

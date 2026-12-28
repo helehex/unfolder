@@ -335,7 +335,8 @@ the last entry at each end), and what is lost is which shapes share a history.
 [to `G4`](../figures/causal/total-g4.svg), and [with one walk and its causal past picked
 out](../figures/causal/total-walk.svg) ([the same walk over the total
 unfolding](../figures/total/walk-causal.svg)). It holds 14 of the 274936 walks of 11 steps, those
-that never pass `G4` (computed). Read it as: a box (edge) needs every arrow into it,
+that never pass `G4` (computed). In the first figure a row is a walk's step count: after a step back
+in time, a walk's nodes and edges are drawn again lower down, so every walk runs downward. Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
 7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A
