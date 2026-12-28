@@ -20,6 +20,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
 | `Join.lean` | every root at once: no time of a path's end is skipped ([`../../docs/join.md`](../../docs/join.md)) |
 | `Total.lean` | the total unfolding: the walks, their labels and their merge ([`../../docs/total-unfolding.md`](../../docs/total-unfolding.md)) |
+| `Interval.lean` | the interval between two events: the longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order ([`../../docs/causal.md`](../../docs/causal.md), "Spacetime") |
 | `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
 | `Flat.lean` | the copy is a retract; flat copies of G form a lattice, two of them with a bridge at the root |

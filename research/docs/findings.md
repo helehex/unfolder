@@ -55,6 +55,7 @@ flowchart LR
 | Total unfolding: its walks are the self-avoiding paths of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](total-unfolding.md) |
+| The longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order, so a + b is a metric on events ([`causal.md`](causal.md), "Spacetime") | `Interval.lean` | [`causal.md`](causal.md) |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -147,7 +148,8 @@ mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65,
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
 
-[`causal.md`](causal.md), "Spacetime": with an event a move and its past, and the interval the longest causal chain,
+[`causal.md`](causal.md), "Spacetime": two events are timelike, spacelike or branchlike; of the pairs to t = 6,
+1038, 1825 and 8918. With the timelike interval the longest causal chain,
 69 of 1175 related pairs to `G4` are closer than their difference in time. The events up to t = 4 to 9 number
 19, 51, 154, 513, 1902, 8000.
 

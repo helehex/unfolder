@@ -55,6 +55,7 @@ Tested with Mojo 1.3.0.
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
 | `unfolding/pasts.mojo` | the causal past of a walk read off its labels, and the pasts of every walk up to a number of moves |
+| `unfolding/spacetime.mojo` | the events in causal order: timelike, spacelike or branchlike, and the interval |
 | `draw_tree.mojo` | (into `build/`) nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past |
 | `draw_enabling.mojo` | (into `build/`) the minimal enabling of a random walk, laid out like the birth trees |
 | `draw_trim.mojo` | (into `build/`) the smallest sets of events that are each enough for one step, side by side |

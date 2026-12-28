@@ -50,34 +50,52 @@ precede `e` if it does under every choice of walks, and **may** if it does under
 
 ### Spacetime
 
-| Term | Meaning |
-| --- | --- |
-| **event** | a move together with its **past**: the events it cannot be made without |
-| **comes before** | is in the past of. This is the causal order |
-| **timelike** | one comes before the other |
-| **spacelike** | neither does |
-| **interval** τ | for timelike events, the links in the longest causal chain between them |
+An **event** is a move together with its **past**: the events it cannot be made without.
+One event **comes before** another when it is in the other's past (the causal order). Two
+events p and q are exactly one of:
 
-This is the usual reading of a general event structure as a prime one (Winskel), and the
-[causal set](https://en.wikipedia.org/wiki/Causal_sets) reading of proper time.
+| Separation | When | Interval |
+| --- | --- | --- |
+| **timelike** | one comes before the other | τ, the links in the longest causal chain between them |
+| **spacelike** | neither does, and some history has both | σ = a(p, q) + a(q, p) |
+| **branchlike** | their pasts jump from different roots at some level, so no history has both | none within a spacetime; a + b is their distance across histories |
 
+Here **a(p, q)** is the longest chain of events in p's past (p included) that are not in
+q's: how far p has gone on its own since the two parted. The words are the usual ones:
+causality and conflict in an event structure (Winskel), timelike, spacelike and branchlike
+in [Wolfram's multiway causal graphs](https://www.wolframphysics.org/technical-introduction/),
+proper time as the longest chain in [causal sets](https://en.wikipedia.org/wiki/Causal_sets).
+
+- **a alone gives everything.** a(p, q) = 0 exactly when p is q or comes before it, and
+  a(p, start) = t. It obeys the triangle inequality, so it makes the events a
+  [Lawvere metric space](https://en.wikipedia.org/wiki/Metric_space#Lawvere_metric_spaces)
+  whose zero-distance order is the causal order, and a + b is an ordinary metric (proved:
+  [`Interval.lean`](../lean/Unfolding/Interval.lean); checked on the 154 events to t = 6).
+- **The choice of σ.** Order theory does not single out a spacelike distance, even for causal
+  sets ([Rideout and Wallden](https://arxiv.org/abs/0810.1768)). We take a + b, the way back
+  to the shared past and out again, which is the distance between two simultaneous points on
+  a flat 1 + 1 lattice. max(a, b) is a metric too. √(ab), the light-cone formula, is not
+  (triangle inequality fails on sampled triples). Nor is this a quadratic form: no Lorentz
+  invariance is claimed.
+- **Most pairs are branchlike**: of the pairs to t = 6, 1038 are timelike, 1825 spacelike and
+  8918 branchlike (computed).
 - **From the start, τ = t**, the moves made (by hand: every cause is earlier, and the walk is
   itself a chain of t links). So time runs down exactly as in the total unfolding.
 - **Between other events τ can be less than the difference in t**: the earlier one may be
   only an edge walked, far below. To `G4`, 69 of 1175 related pairs (checked,
   `test_causal.mojo`).
-- τ obeys the reverse triangle inequality, as a longest chain must.
-- **No spacelike interval.** The order alone does not give one easily, even for causal sets
-  ([Rideout and Wallden](https://arxiv.org/abs/0810.1768)).
+- τ obeys the reverse triangle inequality, as a longest chain must. For q before p,
+  a(p, q) is at least the difference in t, so at least τ(q, p).
 - **Not a flat spacetime.** A past is thin: each move brings at most one event from each
   graph, so it holds at most 1 + t(k + 1) events for k jumps. The events up to t are
   many: 19, 51, 154, 513, 1902, 8000 for t = 4 to 9 (computed), growing faster than any
   power so far, where flat spacetime of any dimension grows as a power.
 
-![Every event to t = 6 about one event p: its past red, its future green, the spacelike ones grey.](../figures/causal/spacetime.svg)
+![Every event to t = 6 about one event p: its past red, its future green, spacelike blue, branchlike grey.](../figures/causal/spacetime.svg)
 
 The diagram ([`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo)) is the causal order
-itself: down is t, and across has no meaning.
+itself: down is t, and across has no meaning. The order and both intervals are in
+[`spacetime.mojo`](../mojo/unfolding/spacetime.mojo).
 
 **Pasts from labels.** A past can be read off the walk's labels with no graph built
 ([`pasts.mojo`](../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge

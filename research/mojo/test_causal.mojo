@@ -10,6 +10,7 @@ from unfolding.causal import Causal
 from unfolding.lazy import walk_within
 from unfolding.history import every_walk
 from unfolding.pasts import Events, every_past
+from unfolding.spacetime import causal_order, TIMELIKE, SPACELIKE, BRANCHLIKE
 from unfolding.total import total_unfolding, list_text, birth_node
 
 
@@ -351,6 +352,31 @@ def check_chains(levels: Int) raises:
     print("chains:", short, "of", related, "related pairs closer than their difference in time")
 
 
+def check_interval(depth: Int) raises:
+    """a + b is a metric on all events: zero only on the same one, and no detour
+    is shorter. a is 0 exactly on the causal order, and t from the start."""
+    var order = causal_order(depth)
+    var n = len(order.t)
+    var a = List[List[Int]](length=n, fill=List[Int](length=n, fill=0))
+    for p in range(n):
+        for q in range(n):
+            a[p][q] = order.apart(p, q)
+    var kinds: List[Int] = [0, 0, 0]
+    for p in range(n):
+        assert_equal(a[p][0], order.t[p])
+        for q in range(n):
+            assert_equal(a[p][q] == 0, order.under[q][p])
+            assert_equal(a[p][q] + a[q][p] == 0, p == q)
+            if q < p:
+                kinds[order.kind(p, q)] += 1
+            for r in range(n):
+                assert_true(a[p][r] <= a[p][q] + a[q][r])
+    print(
+        "interval: a metric on", n, "events; pairs timelike", kinds[TIMELIKE],
+        ", spacelike", kinds[SPACELIKE], ", branchlike", kinds[BRANCHLIKE],
+    )
+
+
 def event_name(q: Causal, e: Int) raises -> String:
     """Event e as pasts.mojo names it: the roots jumped to, and for a step the
     edge's two labels, earlier first."""
@@ -393,6 +419,7 @@ def main() raises:
     check_cone(q)
     check_pasts(5)
     check_chains(4)
+    check_interval(6)
     check_merging_walks()
     check_direction()
     check_follow()

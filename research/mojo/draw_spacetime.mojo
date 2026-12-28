@@ -8,13 +8,14 @@ An event is a move together with its past, the events it cannot be made without.
 One event comes before another when it is in the other's past. Down is t, the
 longest causal chain from the start; across means nothing, and is chosen to keep
 the links short. About one event p, chosen among those with the most on both
-sides, the others are in its past, in its future, or neither: spacelike. The
-interval between p and a related event is the longest causal chain between them.
+sides, the others are in its past, in its future, spacelike (some history has
+both), or branchlike (none has). The number beside one is its interval from p
+(unfolding/spacetime.mojo).
 
 The same p is also drawn over the total unfolding to G5 merged by label, written
 to build/figures/spacetime-total.svg: a red edge is a move of p's past, a green
 one is the move of some event in its future. Such an edge stands for many events,
-so one that is green may be spacelike in another walk.
+so one that is green may not be after p in another walk.
 """
 
 from std.random import random_ui64, seed
@@ -24,80 +25,8 @@ from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, RED, PURPLE
 from figures.render import save
 from figures.total_layout import born_back, by_column
 from unfolding.pasts import Events, every_past
+from unfolding.spacetime import causal_order, Order, TIMELIKE, SPACELIKE
 from unfolding.total import total_unfolding, list_text
-
-
-@fieldwise_init
-struct Order(Movable):
-    """The events to some depth, each known by its past, in causal order."""
-
-    var head: List[List[Int]]
-    """The label each event leads to."""
-    var jump: List[Bool]
-    var t: List[Int]
-    var below: List[List[Int]]
-    """The events before each one."""
-    var links: List[List[Int]]
-    """Those of `below` with nothing between: its direct causes."""
-    var past: List[List[Int]]
-    """Each event's past, as event numbers of `events`."""
-    var events: Events
-
-    def chain(self, p: Int) -> List[Int]:
-        """For each event after p, the links in the longest chain from p to it;
-        -1 for the rest."""
-        var far = List[Int](length=len(self.t), fill=-1)
-        far[p] = 0
-        var last = 0
-        for t in self.t:
-            last = max(last, t)
-        for t in range(self.t[p] + 1, last + 1):
-            for i in range(len(self.t)):
-                if self.t[i] != t:
-                    continue
-                for j in self.links[i]:
-                    if far[j] >= 0:
-                        far[i] = max(far[i], far[j] + 1)
-        return far^
-
-
-def causal_order(depth: Int) raises -> Order:
-    var events = Events()
-    var pasts = every_past(events, depth)
-    var n = len(pasts)
-    var head = List[List[Int]]()
-    var jump = List[Bool]()
-    var t = List[Int]()
-    var has = List[List[Bool]]()
-    for i in range(n):
-        var e = events.top(pasts[i])
-        head.append(events.head[e].copy())
-        jump.append(events.jump[e])
-        t.append(events.time(e))
-        var row = List[Bool](length=len(events.jump), fill=False)
-        for f in pasts[i]:
-            row[f] = True
-        has.append(row^)
-    var below = List[List[Int]](length=n, fill=List[Int]())
-    for i in range(n):
-        for j in range(n):
-            if t[j] >= t[i]:
-                continue
-            var inside = True
-            for f in pasts[j]:
-                inside = inside and has[i][f]
-            if inside:
-                below[i].append(j)
-    var links = List[List[Int]](length=n, fill=List[Int]())
-    for i in range(n):
-        var through = List[Bool](length=n, fill=False)
-        for j in below[i]:
-            for k in below[j]:
-                through[k] = True
-        for j in below[i]:
-            if not through[j]:
-                links[i].append(j)
-    return Order(head^, jump^, t^, below^, links^, pasts^, events^)
 
 
 def columns(order: Order, sweeps: Int) -> List[Float64]:
@@ -150,7 +79,7 @@ def over_total(mut events: Events, mine: List[Int], levels: Int) raises:
     for e in mine:
         is_mine[e] = True
 
-    # 1 spacelike, 2 future, 3 past, 4 p; and the edges seen as each
+    # 1 neither, 2 future, 3 past, 4 p; and the edges seen as each
     var colour = List[Int](length=len(events.jump), fill=1)
     for past in pasts:
         var common = 0
@@ -210,14 +139,14 @@ def over_total(mut events: Events, mine: List[Int], levels: Int) raises:
     for key in later.keys():
         mixed += Int(key in apart)
     var notes: List[String] = [
-        "Orange: p. Red: the moves p cannot be made without. Green: moves of some event in p's future. Grey: the rest, spacelike.",
+        "Orange: p. Red: the moves p cannot be made without. Green: moves of some event in p's future. Grey: the rest, spacelike or branchlike.",
         "Solid: a step. Dashed: a jump. Every move goes one row down; arrows point at birth.",
-        String("An edge stands for every event that makes that move: ", mixed, " of the green ones are spacelike to p in other walks."),
+        String("An edge stands for every event that makes that move: ", mixed, " of the green ones are not in p's future in other walks."),
     ]
     for i in range(len(notes)):
         s.text(20, place.foot + 20 * Float64(i), notes[i], 13, INK, "start")
     save(s, "build/figures/spacetime-total.svg", Int(place.width), Int(place.foot + 60))
-    print("over the total unfolding: past", count[3], "edges, future", count[2], ", spacelike", count[1], "; green and also spacelike", mixed)
+    print("over the total unfolding: past", count[3], "edges, future", count[2], ", spacelike", count[1], "; green and also not after p", mixed)
 
 
 def main() raises:
@@ -248,11 +177,20 @@ def main() raises:
     for j in order.below[p]:
         past[j] = True
 
-    # 0 spacelike, 1 past, 2 future, 3 p
+    # 0 branchlike, 1 past, 2 future, 3 p, 4 spacelike
     var kind = List[Int](length=n, fill=0)
-    var count: List[Int] = [0, 0, 0, 0]
+    var count: List[Int] = [0, 0, 0, 0, 0]
+    var sigma = List[Int](length=n, fill=0)
     for i in range(n):
-        kind[i] = 3 if i == p else 1 if past[i] else 2 if far[i] > 0 else 0
+        if i == p:
+            kind[i] = 3
+        elif past[i]:
+            kind[i] = 1
+        elif far[i] > 0:
+            kind[i] = 2
+        elif order.kind(p, i) == SPACELIKE:
+            kind[i] = 4
+            sigma[i] = order.apart(p, i) + order.apart(i, p)
         count[kind[i]] += 1
 
     var x = columns(order, 60)
@@ -270,12 +208,12 @@ def main() raises:
     var name = list_text(order.head[p]).replace(" ", "")
     s.text(20, 28, String("Spacetime of the unfolder: every event to t = ", depth, ", around the event p into ", name), 17, INK, "start", True)
     s.text(20, 50, "Down: t, the longest causal chain from the start. Across has no meaning.", 12, INK, "start")
-    s.text(20, 68, String("Red: the past of p (", count[1], "). Green: its future (", count[2], "), numbered by the interval from p. Grey: spacelike (", count[0], ")."), 12, INK, "start")
+    s.text(20, 68, String("Red: the past of p (", count[1], "). Green: its future (", count[2], "). Blue: spacelike (", count[4], "). Grey: branchlike (", count[0], ")."), 12, INK, "start")
     for t in range(last + 1):
         var y = top + tall * Float64(t)
         s.line(52, y, width - 20, y, INK, 0.4, "1 5", 0.3)
         s.text(20, y + 4, String("t = ", t), 11, INK, "start")
-    var colours: List[String] = [INK, RED, GREEN, ORANGE]
+    var colours: List[String] = [INK, RED, GREEN, ORANGE, BLUE]
     # the links of the two cones over the rest
     for pass_ in range(2):
         for i in range(n):
@@ -303,20 +241,23 @@ def main() raises:
         s.circle(px, py, 6.0 if i == p else 3.5, colours[kind[i]], 2.6 if i == p else 1.4)
         if kind[i] == 2:
             s.text(px + 4.5, py - 4, String(far[i]), 8, GREEN, "start")
+        if kind[i] == 4:
+            s.text(px + 4.5, py - 4, String(sigma[i]), 8, BLUE, "start")
         if i == p:
             s.text(px + 9, py - 6, "p", 13, ORANGE, "start", True)
     var foot = top + tall * Float64(last) + 30
     var notes: List[String] = [
         "A circle is an event: a move, with the past that caused it. Solid link: the walk's previous move. Dashed: the edge walked.",
-        "Timelike: joined by a chain going down. Spacelike: neither is in the other's past. Arrows are birth arrows.",
+        "Timelike: joined by a chain going down; number: the longest, tau. Branchlike: jumps from different roots, so no history has both.",
+        "Spacelike: the rest; number: sigma = a + b, the longest chains in each past outside the other. Arrows are birth arrows.",
         "Pasts are read off labels: checked against the graphs to G5, conjectured beyond.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 19 * Float64(i), notes[i], 12, INK, "start")
-    save(s, "figures/causal/spacetime.svg", Int(width), Int(foot + 64))
+    save(s, "figures/causal/spacetime.svg", Int(width), Int(foot + 83))
     var late = 0
     for i in range(n):
         late += Int(far[i] > 0 and far[i] < order.t[i] - order.t[p])
-    print(n, "events; p into", name, ": past", count[1], "future", count[2], "spacelike", count[0], "; chain shorter than the difference in t:", late)
+    print(n, "events; p into", name, ": past", count[1], "future", count[2], "spacelike", count[4], "branchlike", count[0], "; chain shorter than the difference in t:", late)
     var mine = order.past[p].copy()
     over_total(order.events, mine, 5)
