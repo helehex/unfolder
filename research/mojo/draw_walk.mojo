@@ -1,8 +1,10 @@
 """One random walk, every open move equally likely, over the total unfolding to
-G4 merged by label. Each edge carries its event: the node the step was made
-from over the node it made.
+G4 merged by label. Each edge carries its event: its two ends, the one its birth
+arrow leaves over the one it points to.
 
-    mojo run -I mojo mojo/draw_walk.mojo [seed]
+    mojo run -I mojo mojo/draw_walk.mojo [seed [figure.svg]]
+
+With a figure named, only the walk over the total unfolding is drawn, there.
 """
 
 from std.random import seed
@@ -49,13 +51,13 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
     def add(k: Int, a: Int, m: Int, b: Int, dash: String) raises {mut lab, mut from_, mut to, mut dashes, imm y, imm place, imm levels}:
         ref u = levels[k].words[a]
         ref v = levels[m].words[b]
-        if born_back(u, v):
+        var back = born_back(u, v)
+        if back:
             lab.add(place.x[m][b], y[m][b], place.x[k][a], y[k][a])
         else:
             lab.add(place.x[k][a], y[k][a], place.x[m][b], y[m][b])
-        var later = time(v) > time(u)
-        from_.append(list_text(u) if later else list_text(v))
-        to.append(list_text(v) if later else list_text(u))
+        from_.append(list_text(v) if back else list_text(u))
+        to.append(list_text(u) if back else list_text(v))
         dashes.append(dash)
 
     for k in range(len(levels)):
@@ -100,7 +102,7 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
     var notes: List[String] = [
         history + ".",
         "Orange: the walk, its steps numbered. It starts at [] and ends where its next move would jump into G5.",
-        "Box: the edge's event, the input node on top of the output node. Dashed: a jump. Down is time.",
+        "Box: the edge's two ends, the birth arrow going from the top one to the bottom one. Dashed: a jump. Down is time.",
         "Arrows point at birth, not along the walk: follow the numbers.",
     ]
     for i in range(len(notes)):
@@ -168,5 +170,8 @@ def main() raises:
         names.append(list_text(word))
     print(" ".join(names))
     print("roots:", " ".join(roots))
-    figure(total_unfolding(DEPTH), names, roots, "figures/total/walk-events.svg")
-    causes(q, event, "figures/total/walk-causes.svg")
+    var named = len(args) > 2
+    var path = String(args[2]) if named else String("figures/total/walk-events.svg")
+    figure(total_unfolding(DEPTH), names, roots, path)
+    if not named:
+        causes(q, event, "figures/total/walk-causes.svg")
