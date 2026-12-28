@@ -16,7 +16,6 @@ from std.testing import assert_equal, assert_true
 from figures.history import Step, next_step
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
-from unfolding.order import Order
 from unfolding.total import list_text
 
 
@@ -140,91 +139,6 @@ def library(mut q: Causal, walk: List[List[Int]], h: History) raises -> List[Lis
             assert_true(found, "an edge outside the walk's history")
         out.append(keep^)
     return out^
-
-
-def reached(g: Step, root: Int) -> List[Bool]:
-    """The nodes joined to the root."""
-    var out = List[Bool](length=g.size(), fill=False)
-    out[root] = True
-    var changed = True
-    while changed:
-        changed = False
-        for e in range(len(g.tail)):
-            if out[g.tail[e]] != out[g.head[e]]:
-                out[g.tail[e]] = True
-                out[g.head[e]] = True
-                changed = True
-    return out^
-
-
-def survivors(h: History, keep: List[Bool]) raises -> List[Bool]:
-    """The kept edges that stay when those not made by unfolding what is below,
-    or cut off from the root of their graph, are removed, until none is."""
-    var left = keep.copy()
-    var changed = True
-    while changed:
-        changed = False
-        var root = 0  # of the graph at hand, or -1 once it is cut off
-        var joined: List[Bool] = [True]
-        for level in range(2, len(h.graphs) + 1):
-            var names = List[String]()
-            var on = List[String]()
-            ref from_ = h.graphs[level - 2]
-            if joined[h.roots[level - 2]]:
-                var made = next_step(kept(from_, level - 1, h.edges, left), h.roots[level - 2])
-                for e in range(len(made.tail)):
-                    names.append(name_of(made, made.tail[e], made.head[e]))
-            var g = kept(h.graphs[level - 1], level, h.edges, left)
-            for v in range(g.size()):
-                if g.depth[v] == 0:
-                    root = v
-            var now = reached(g, root)
-            if not joined[h.roots[level - 2]]:
-                now = List[Bool](length=g.size(), fill=False)
-            for e in range(len(g.tail)):
-                if now[g.tail[e]]:
-                    on.append(name_of(g, g.tail[e], g.head[e]))
-            for i in range(len(h.edges)):
-                if left[i] and h.edges[i].level == level:
-                    if h.edges[i].name not in names or h.edges[i].name not in on:
-                        left[i] = False
-                        changed = True
-            joined = now^
-    return left^
-
-
-def check_order(mut q: Causal, walk: List[List[Int]], h: History) raises -> Int:
-    """Each set's `needs` against the rule: take an edge away and see which go
-    with it. Returns the number of pairs."""
-    var taken = q.follow(walk)
-    var makings = q.makings()
-    var pairs = 0
-    for set in q.enabling(taken, makings):
-        var order = Order(q, set, makings)
-        var index = List[Int](length=len(set), fill=-1)  # of each event's edge
-        var keep = List[Bool](length=len(h.edges), fill=False)
-        for p in range(len(set)):
-            ref e = q.events[set[p]]
-            if e.jump:
-                continue
-            var names = q.names(set[p])
-            for i in range(len(h.edges)):
-                if h.edges[i].level == e.level and h.edges[i].name == names[0] + names[1]:
-                    index[p] = i
-                    keep[i] = True
-        var all_ = survivors(h, keep)
-        for x in range(len(set)):
-            if index[x] < 0:
-                continue
-            var less = keep.copy()
-            less[index[x]] = False
-            var left = survivors(h, less)
-            for p in range(len(set)):
-                if p != x and index[p] >= 0:
-                    assert_true(all_[index[p]])
-                    assert_equal(order.needs[p][x], not left[index[p]])
-                    pairs += 1
-    return pairs
 
 
 def on_birth_lines(q: Causal, taken: List[Int], h: History, keep: List[Bool]) raises -> Bool:
@@ -485,18 +399,6 @@ def main() raises:
             assert_true(on_birth_lines(q, q.follow(w), h, set), "an edge off every birth line")
     print("enabling:", len(all_), "walks to G4, each as by trying every set of edges, and on its birth lines; most sets", most)
 
-    var pairs = 0
-    for w in all_:
-        var h = History(w)
-        pairs += check_order(q, w, h)
-    for n in range(100):
-        seed(n)
-        var w = walk_within(5)
-        var h = History(w)
-        var fresh = Causal()
-        pairs += check_order(fresh, w, h)
-    print("order:", pairs, "pairs of edges, needed exactly when the rule loses one without the other")
-
     var sampled = 100
     var several = 0
     var off = 0
@@ -521,8 +423,6 @@ def main() raises:
     var h = History(w)
     var given = library(q, w, h)
     assert_equal(len(given), 2)
-    var two = Causal()
-    _ = check_order(two, w, h)
     for keep in given:
         assert_true(h.enough(keep))
         for i in range(len(h.edges)):

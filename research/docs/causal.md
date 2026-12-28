@@ -280,10 +280,10 @@ of `G5` point from a later label to an earlier one, such as `[2,4,5,12] → [2,4
 (`Causal.forwards`; checked in [`test_causal.mojo`](../mojo/test_causal.mojo)). An event's
 `[x][y]` is written along it.
 
-**Direct causes** ([`unfolding/order.mojo`](../mojo/unfolding/order.mojo)). Within one minimal
-enabling, an event needs another if without it that edge is no longer made, or is cut off from
-the root of its graph. Each step of the walk also needs the step before. A figure draws an
-arrow only where no third event lies between (the covering relation).
+**Direct causes** (Max). A box has two: the edge its step walked, drawn as a coloured arrow,
+and the node the step was taken from. Another edge can be needed and still not be direct: the
+making walk crosses its edges one after another, so each acts on the box through the ones after
+it, ending with the edge walked. Figures draw no arrow for it.
 
 **Minimal enablings** (the term is Winskel's). Ask how short every walk of every history can
 be cut with a given walk still possible. Removing walks never makes a walk invalid, since a
@@ -309,10 +309,7 @@ point). Causes and effects then always run forward.
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
 way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
-only jump: every neighbour in its graph was used, so any move would close a lasso. A dotted arrow is a direct cause in a graph below, besides the
-edge walked: round a loop, each edge stays joined to the root without the others, so none of
-them stands for the rest.
-[seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
+only jump: every neighbour in its graph was used, so any move would close a lasso. [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
 [36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
 [327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines, and two smallest
 causal graphs for 18758, [one](../figures/causal/enabling-g5-18758-1.svg) and

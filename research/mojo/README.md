@@ -53,7 +53,6 @@ Tested with Mojo 1.3.0.
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
-| `unfolding/order.mojo` | within one minimal enabling, what each event cannot do without, and its direct causes |
 | `draw_tree.mojo` | nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth |
 | `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees |
 | `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side |

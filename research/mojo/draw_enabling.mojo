@@ -15,12 +15,11 @@ Each is the smallest such among the first 400 and 20000 seeds.
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, arrow, colour, HALF, SLOT, TICK, TOP
+from figures.birth_layout import Figure, colour, HALF, SLOT, TICK, TOP
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
-from unfolding.order import Order
 
 
 def draw(levels: Int, number: Int) raises:
@@ -38,12 +37,12 @@ def draw(levels: Int, number: Int) raises:
         if len(sets) > 1:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
-        graph(q, levels, walk, taken, sets[k], Order(q, sets[k], makings), which, String("figures/causal/enabling-", file, ".svg"))
+        graph(q, levels, walk, taken, sets[k], which, String("figures/causal/enabling-", file, ".svg"))
 
 
 def graph(
     q: Causal, levels: Int, walk: List[List[Int]], taken: List[Int],
-    set: List[Int], order: Order, which: String, path: String,
+    set: List[Int], which: String, path: String,
 ) raises:
     var keep = List[Bool](length=len(q.events), fill=False)
     for i in set:
@@ -80,23 +79,6 @@ def graph(
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
     f.paint(s, q, False, False)  # one history: no roots or lassos to mark
-    # a direct cause in a graph below, other than the edge walked
-    var at = Dict[Int, Int]()
-    for i in range(len(f.items)):
-        if f.items[i].event >= 0:
-            at[f.items[i].event] = i
-    var causes = order.direct(taken)
-    var dotted = 0
-    for p in range(len(order.events)):
-        var i = order.events[p]
-        ref e = q.events[i]
-        if e.jump:
-            continue
-        for c in causes[p]:
-            var x = order.events[c]
-            if q.events[x].level < e.level and x != e.walked:
-                arrow(s, f, at[x], at[i], colour(e.level), 1.3, "1.5 3")
-                dotted += 1
     for i in range(len(f.items)):
         ref item = f.items[i]
         if item.event < 0:
@@ -118,12 +100,10 @@ def graph(
         "Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.",
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
     ]
-    if dotted:
-        notes.append("Dotted arrow: a direct cause in a graph below, besides the edge walked.")
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(width), Int(foot + 26) + 20 * len(notes))
-    print(path, ":", boxes, "boxes,", dotted, "dotted arrows")
+    save(s, path, Int(width), Int(foot + 86))
+    print(path, ":", boxes, "boxes")
 
 
 def main() raises:

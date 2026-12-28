@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand\familydefault{\sfdefault}
-\usepackage[paperwidth=820bp,paperheight=1146bp,margin=0pt]{geometry}
+\usepackage[paperwidth=820bp,paperheight=1126bp,margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{848A93}
@@ -15,7 +15,7 @@
 \parindent=0pt\topskip=0pt
 \begin{document}
 \begin{tikzpicture}[x=1bp,y=-1bp]
-\useasboundingbox (0,0) rectangle (820,1146);
+\useasboundingbox (0,0) rectangle (820,1126);
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{17.0bp}{17.0bp}\selectfont\bfseries] at (20.0,24.0) {The walk [] [1] [2] [2,3] [1,4] [1,4,5] [1,4,5,6] [2,3,6,7] [1,4,7,8] [1,5,6,7]};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont] at (20.0,44.0) {needs these edges and jumps: 14};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{14.0bp}{14.0bp}\selectfont\bfseries] at (20.0,62.0) {Causes and effects flow from top to bottom. };
@@ -147,7 +147,6 @@
 \node[anchor=base,inner sep=0pt,text=accent3,font=\fontsize{8.0bp}{8.0bp}\selectfont] at (300.0,951.0) {[1,5,6,7]};
 \draw[accent3,line width=2.0bp] (300.0,990.0) circle[radius=18.0bp];
 \node[anchor=base,inner sep=0pt,text=ink,font=\fontsize{6.6bp}{6.6bp}\selectfont] at (300.0,992.4) {[1,5,6,7]};
-\draw[accent3,line width=1.3bp,dash pattern=on 1.5bp off 3bp,-{Triangle[length=6.0bp,width=5.4bp]}] (250.0,662.0) -- (296.0,918.0);
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (272.0,145.0) {1};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (454.3,245.0) {2};
 \node[anchor=base west,inner sep=0pt,text=accent1,font=\fontsize{15.0bp}{15.0bp}\selectfont\bfseries] at (380.0,345.0) {3};
@@ -170,6 +169,5 @@
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,1066.0) {Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,1086.0) {Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.};
 \node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,1106.0) {Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).};
-\node[anchor=base west,inner sep=0pt,text=ink,font=\fontsize{13.0bp}{13.0bp}\selectfont] at (20.0,1126.0) {Dotted arrow: a direct cause in a graph below, besides the edge walked.};
 \end{tikzpicture}
 \end{document}
