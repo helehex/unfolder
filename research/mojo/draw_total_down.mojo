@@ -1,12 +1,12 @@
-"""The total unfolding with walks that only go down: after a jump a walk stands
-at the root of U(G, u), each step goes down one row and traces a path of G, and
-when G would repeat it jumps, unfolding the graph it stands in at its node.
-It starts from the single vertex [0].
+"""The total unfolding with walks that only go down. A walk is a walk of the
+rule U on the graph below, each step one row down, and it takes the repeating
+step: there it dies, and jumps by unfolding the graph it stands in about that
+node. It starts from the single vertex [0].
 
-    mojo run -I mojo mojo/draw_total_down.mojo [n, default 4]
+    mojo run -I mojo mojo/draw_total_down.mojo [n, default 3]
 
-Draws every node and step of the walks that stay within G_n, one node a label,
-and prints those walks.
+Draws every node and step of the walks up to G_n, one node a label, and prints
+those walks.
 """
 
 from std.sys import argv
@@ -62,7 +62,9 @@ struct Total(Movable):
     var jumps: List[Bool]
     var seen: Dict[String, Bool]
     var walks: List[String]
-    """Each walk that goes on no further within G_levels."""
+    """Each walk up to where it dies in G_levels."""
+    var dies: List[Bool]
+    """Whether some walk dies at the node."""
 
     def __init__(out self, levels: Int) raises:
         var q = Causal()
@@ -89,15 +91,17 @@ struct Total(Movable):
         self.jumps = List[Bool]()
         self.seen = Dict[String, Bool]()
         self.walks = List[String]()
-        var used: List[Int] = [0]
+        self.dies = List[Bool]()
         var start: List[Int] = [0]
-        self._walk(0, 0, used, self._node(start), _name(start))
+        # the seed: nothing to step to, so the walk starts by jumping
+        self._jump(0, 0, self._node(start), _name(start))
 
     def _node(mut self, label: List[Int]) raises -> Int:
         var name = _name(label)
         if name not in self.index:
             self.index[name] = len(self.label)
             self.label.append(label.copy())
+            self.dies.append(False)
         return self.index[name]
 
     def _move(mut self, at: Int, graph: Int, node: Int, jumped: Bool) raises -> Int:
@@ -116,26 +120,30 @@ struct Total(Movable):
     def _walk(
         mut self, graph: Int, x: Int, mut used: List[Int], at: Int, path: String,
     ) raises:
-        """Every move of a walk at node x of `graph`, having been over the
+        """Every step of a walk at node x of `graph`, having been over the
         vertices `used` of the graph below."""
-        var stuck = True
         for y in self.down.get(String(graph, " ", x), List[Int]()):
             var below = self.q.graphs[graph].column[y]
-            if below in used:
-                continue
-            stuck = False
             var to = self._move(at, graph, y, False)
+            var on = path + " " + _name(self.label[to])
+            if below in used:
+                self._jump(graph, y, to, on)
+                continue
             used.append(below)
-            self._walk(graph, y, used, to, path + " " + _name(self.label[to]))
+            self._walk(graph, y, used, to, on)
             _ = used.pop()
-        if self.q.level[graph] < self.levels:
-            stuck = False
-            var next = self.jump[String(graph, " ", x)]
-            var to = self._move(at, next, 0, True)
-            var fresh: List[Int] = [x]
-            self._walk(next, 0, fresh, to, path + " jump " + _name(self.label[to]))
-        if stuck:
+
+    def _jump(mut self, graph: Int, x: Int, at: Int, path: String) raises:
+        """The walk dies at node x of `graph`, and goes on from the root of the
+        graph unfolded about it."""
+        self.dies[at] = at > 0
+        if self.q.level[graph] == self.levels:
             self.walks.append(path)
+            return
+        var next = self.jump[String(graph, " ", x)]
+        var to = self._move(at, next, 0, True)
+        var fresh: List[Int] = [x]
+        self._walk(next, 0, fresh, to, path + " jump " + _name(self.label[to]))
 
 
 def draw(t: Total, path: String) raises:
@@ -184,11 +192,11 @@ def draw(t: Total, path: String) raises:
         s.edge(x[a], y(a), x[b], y(b), R, color, 1.4, 8.0, "7 4" if t.jumps[e] else "")
     for i in range(n):
         var color = colours[(len(t.label[i]) - 1) % 5]
-        s.circle(x[i], y(i), R, color, 2.0)
+        s.circle(x[i], y(i), R, color, 2.0, "", t.dies[i])
         s.label(x[i], y(i), _name(t.label[i]), R)
 
     var notes: List[String] = [
-        "Solid: a step down, along a path of the graph below. Dashed: a jump, when that graph would repeat.",
+        "Solid: a step down, along the graph before. Dashed circle: a walk repeats there and dies. Dashed arrow: its jump.",
         "Arrows point in birth direction. Time runs down, and it counts a walk's steps.",
     ]
     for i in range(len(notes)):
@@ -198,7 +206,7 @@ def draw(t: Total, path: String) raises:
 
 def main() raises:
     var args = argv()
-    var levels = atol(args[1]) if len(args) > 1 else 4
+    var levels = atol(args[1]) if len(args) > 1 else 3
     var t = Total(levels)
     var count = List[Int](length=levels, fill=0)
     for label in t.label:
