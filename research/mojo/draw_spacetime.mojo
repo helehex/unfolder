@@ -10,16 +10,21 @@ longest causal chain from the start; across means nothing, and is chosen to keep
 the links short. About one event p, chosen among those with the most on both
 sides, the others are in its past, in its future, or neither: spacelike. The
 interval between p and a related event is the longest causal chain between them.
+
+The same p is also drawn over the total unfolding to G5 merged by label, written
+to build/figures/spacetime-total.svg: a red edge is a move of p's past, a green
+one is the move of some event in its future. Such an edge stands for many events,
+so one that is green may be spacelike in another walk.
 """
 
 from std.random import random_ui64, seed
 from std.sys import argv
 
-from figures.scene import Scene, INK, ORANGE, GREEN, RED
+from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, RED, PURPLE
 from figures.render import save
-from figures.total_layout import born_back
+from figures.total_layout import born_back, by_column
 from unfolding.pasts import Events, every_past
-from unfolding.total import list_text
+from unfolding.total import total_unfolding, list_text
 
 
 @fieldwise_init
@@ -34,6 +39,9 @@ struct Order(Movable):
     """The events before each one."""
     var links: List[List[Int]]
     """Those of `below` with nothing between: its direct causes."""
+    var past: List[List[Int]]
+    """Each event's past, as event numbers of `events`."""
+    var events: Events
 
     def chain(self, p: Int) -> List[Int]:
         """For each event after p, the links in the longest chain from p to it;
@@ -89,7 +97,7 @@ def causal_order(depth: Int) raises -> Order:
         for j in below[i]:
             if not through[j]:
                 links[i].append(j)
-    return Order(head^, jump^, t^, below^, links^)
+    return Order(head^, jump^, t^, below^, links^, pasts^, events^)
 
 
 def columns(order: Order, sweeps: Int) -> List[Float64]:
@@ -130,6 +138,86 @@ def columns(order: Order, sweeps: Int) -> List[Float64]:
                     b -= 1
             spread(rows[r])
     return x^
+
+
+def over_total(mut events: Events, mine: List[Int], levels: Int) raises:
+    """The past and future of the event whose past is `mine`, on the merged total
+    unfolding to G_levels."""
+    var pasts = every_past(events, 100, levels)
+    var merged = total_unfolding(levels)
+    var p = events.top(mine)
+    var is_mine = List[Bool](length=len(events.jump), fill=False)
+    for e in mine:
+        is_mine[e] = True
+
+    # 1 spacelike, 2 future, 3 past, 4 p; and the edges seen as each
+    var colour = List[Int](length=len(events.jump), fill=1)
+    for past in pasts:
+        var common = 0
+        for e in past:
+            common += Int(is_mine[e])
+        if common == len(mine) and len(past) > len(mine):
+            colour[events.top(past)] = 2
+    for e in mine:
+        colour[e] = 3
+    colour[p] = 4
+    var edge = Dict[String, Int]()  # the strongest colour of each edge
+    var seen = Dict[String, Int]()  # one event of it
+    var apart = Dict[String, Bool]()
+    var later = Dict[String, Bool]()
+    for e in range(1, len(events.jump)):
+        if len(events.head[e]) >= levels:
+            continue
+        var key = list_text(events.tail[e]) + list_text(events.head[e])
+        if key not in edge or colour[e] > edge[key]:
+            edge[key] = colour[e]
+        seen[key] = e
+        if colour[e] == 1:
+            apart[key] = True
+        if colour[e] == 2:
+            later[key] = True
+
+    var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
+    var place = by_column(merged, levels)
+    var s = Scene()
+    var name = list_text(events.head[p]).replace(" ", "")
+    place.frame(s, String("The past and future of the event p into ", name, ", over the total unfolding"), palette)
+    var colours: List[String] = [INK, INK, GREEN, RED, ORANGE]
+    var count: List[Int] = [0, 0, 0, 0, 0]
+    for layer in range(1, 5):
+        for entry in edge.items():
+            if entry.value != layer:
+                continue
+            count[layer] += 1
+            var e = seen[entry.key]
+            var u = events.tail[e].copy()
+            var v = events.head[e].copy()
+            if born_back(u, v):
+                swap(u, v)
+            var i = merged[len(u)].find(u)
+            var j = merged[len(v)].find(v)
+            s.edge(
+                place.x[len(u)][i], place.y[len(u)][i], place.x[len(v)][j], place.y[len(v)][j],
+                3, colours[layer], 0.6 if layer == 1 else 3.0 if layer == 4 else 1.6,
+                4.0 if layer == 1 else 5.0, "6 4" if events.jump[e] else "", 0.3 if layer == 1 else 1.0,
+            )
+    for k in range(levels):
+        for a in range(merged[k].size()):
+            s.circle(place.x[k][a], place.y[k][a], 3, INK, 1.0)
+    var at = merged[len(events.head[p])].find(events.head[p])
+    s.text(place.x[len(events.head[p])][at] + 9, place.y[len(events.head[p])][at] + 4, "p", 13, ORANGE, "start", True)
+    var mixed = 0
+    for key in later.keys():
+        mixed += Int(key in apart)
+    var notes: List[String] = [
+        "Orange: p. Red: the moves p cannot be made without. Green: moves of some event in p's future. Grey: the rest, spacelike.",
+        "Solid: a step. Dashed: a jump. Every move goes one row down; arrows point at birth.",
+        String("An edge stands for every event that makes that move: ", mixed, " of the green ones are spacelike to p in other walks."),
+    ]
+    for i in range(len(notes)):
+        s.text(20, place.foot + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, "build/figures/spacetime-total.svg", Int(place.width), Int(place.foot + 60))
+    print("over the total unfolding: past", count[3], "edges, future", count[2], ", spacelike", count[1], "; green and also spacelike", mixed)
 
 
 def main() raises:
@@ -230,3 +318,5 @@ def main() raises:
     for i in range(n):
         late += Int(far[i] > 0 and far[i] < order.t[i] - order.t[p])
     print(n, "events; p into", name, ": past", count[1], "future", count[2], "spacelike", count[0], "; chain shorter than the difference in t:", late)
+    var mine = order.past[p].copy()
+    over_total(order.events, mine, 5)

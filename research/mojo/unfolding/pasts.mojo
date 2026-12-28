@@ -18,14 +18,17 @@ struct Events(Movable):
 
     var ids: Dict[String, Int]
     var jump: List[Bool]
+    var tail: List[List[Int]]
     var head: List[List[Int]]
-    """The label each event leads to: its edge's later end, or the root jumped
-    to. Its last entry is the event's time."""
+    """The labels each event leads from and to: its edge's ends, earlier first,
+    or the node jumped from and the root jumped to. The head's last entry is the
+    event's time."""
 
     def __init__(out self):
         """The jump from nothing onto G1 is event 0."""
         self.ids = Dict[String, Int]()
         self.jump = [True]
+        self.tail = [List[Int]()]
         self.head = [List[Int]()]
 
     def time(self, e: Int) -> Int:
@@ -40,11 +43,13 @@ struct Events(Movable):
         return best
 
     def _add(
-        mut self, key: String, jump: Bool, head: List[Int], mut past: List[Int],
+        mut self, key: String, jump: Bool, tail: List[Int], head: List[Int],
+        mut past: List[Int],
     ) raises:
         if key not in self.ids:
             self.ids[key] = len(self.jump)
             self.jump.append(jump)
+            self.tail.append(tail.copy())
             self.head.append(head.copy())
         var e = self.ids[key]
         if e not in past:
@@ -63,12 +68,12 @@ struct Events(Movable):
             so_far += list_text(r)
             history.append(so_far)
         if len(head) > len(tail):
-            self._add(history[len(head)], True, head, past)
+            self._add(history[len(head)], True, tail, head, past)
             return
         while len(head) and tail != head:
             if time(tail) > time(head):
                 swap(tail, head)
-            self._add(history[len(head)] + ":" + list_text(tail) + list_text(head), False, head, past)
+            self._add(history[len(head)] + ":" + list_text(tail) + list_text(head), False, tail, head, past)
             _ = tail.pop()
             _ = head.pop()
 
