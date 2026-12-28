@@ -9,7 +9,7 @@ label is its signature, the change of each entry after the first.
 
 from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE
 from figures.render import save
-from figures.total_layout import WIDE, born_back, by_column, layout
+from figures.total_layout import born_back, draw_columns, layout
 from figures.labels import Labeller
 from unfolding.total import Level, total_unfolding, birth_node, list_text, time
 
@@ -170,37 +170,6 @@ def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: 
     save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
-def columns(levels: List[Level], depth: Int, path: String) raises:
-    """The merged total unfolding to G_depth with no node or edge named, for
-    sizes where names would not be read."""
-    var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
-    var place = by_column(levels, depth)
-    var s = Scene()
-    place.frame(s, String("The total unfolding to G", depth, ", merged by label. Down is time."), palette)
-    for k in range(depth):
-        ref level = levels[k]
-        for e in range(len(level.tail)):
-            var a = level.tail[e]
-            var b = level.head[e]
-            var born = birth_node(level.words[a], level.words[b])
-            if born_back(level.words[a], level.words[b]):
-                a, b = b, a
-            # long arrows cross many columns: fainter, so the near ones can be followed
-            var far = abs(place.x[k][b] - place.x[k][a]) > 3.5 * WIDE
-            s.edge(place.x[k][a], place.y[k][a], place.x[k][b], place.y[k][b], 3, palette[len(born)], 0.7 if far else 1.0, 5.0, opacity=0.4 if far else 1.0)
-    for k in range(depth):
-        for a in range(levels[k].size()):
-            s.circle(place.x[k][a], place.y[k][a], 3, palette[k], 1.3)
-    var notes: List[String] = [
-        "A node's label is its column's name followed by its time. Arrows point at birth; no names on nodes or arrows.",
-        "The jump from a node is not drawn: it lands on the top node of the column with that node's name.",
-        "Arrow colour: the G_k of its birth node. Columns are ordered for short arrows, not in colex order; the longest arrows are faint.",
-    ]
-    for i in range(len(notes)):
-        s.text(20, place.foot + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(place.width), Int(place.foot + 60))
-
-
 def main() raises:
     var levels = total_unfolding(5)
     var sizes: List[Int] = [1, 2, 7, 39, 386]
@@ -212,4 +181,9 @@ def main() raises:
     figure(levels, 4, 96, "figures/total/length-3.svg")
     births(levels, 4, 110, 100, "build/figures/total/births-g4.svg")
     births(levels, 5, 110, 140, "build/figures/total/births-g5.svg")
-    columns(levels, 5, "figures/total/total-g5.svg")
+    var notes: List[String] = [
+        "A node's label is its column's name followed by its time. Arrows point at birth; no names on nodes or arrows.",
+        "The jump from a node is not drawn: it lands on the top node of the column with that node's name.",
+        "Arrow colour: the G_k of its birth node. Columns are ordered for short arrows, not in colex order; the longest arrows are faint.",
+    ]
+    draw_columns(levels, 5, "The total unfolding to G5, merged by label. Down is time.", notes, "figures/total/total-g5.svg")

@@ -137,6 +137,8 @@ flowchart LR
 
 ## 4. Checked by computer only
 
+[`memories.md`](memories.md), section 7: a walk ending on its first repeated vertex **or** birth node gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
+
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
 causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
 

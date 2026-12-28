@@ -35,7 +35,7 @@ Tested with Mojo 1.3.0.
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
-| `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
+| `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps; under any repeat rule, with the clock kept or reset |
 | `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
@@ -93,6 +93,7 @@ Tested with Mojo 1.3.0.
 | `draw_cone.mojo` | every walk through one node of the total unfolding, red before it and green after (writes to `build/`) |
 | `draw_spacetime.mojo` | the spacetime diagram of [`../docs/causal.md`](../docs/causal.md): the causal order of the events up to a number of moves, about one of them |
 | `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |

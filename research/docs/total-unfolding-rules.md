@@ -76,6 +76,34 @@ walk of another, its merge contains the other's, label for label.
     no stays ⊂ current ⊂ repeated edge ⊂ repeated directed edge ⊂ three in a row
     arrows kept ⊂ current,  arrows kept ⊂ loops closed
 
+## Edges by birth node
+
+[`memories.md`](memories.md), section 7: edges born at one node count as one edge. Two rules, one
+where a walk ends on its first repeated birth node, one where it ends on its first repeated vertex
+or birth node.
+
+![the total unfolding to G4 when edges are repeated by birth node](../figures/total/birth-g4.svg)
+
+| Rule | Nodes of the merge to G1, G2, …, G5 | With the clock reset |
+| --- | --- | --- |
+| a repeated vertex (current) | 1, 3, 10, 49, 435 | 1, 3, 9, 39, 317 |
+| a repeated birth node | 1, 4, 22, 195, 3187 | 1, 4, 19, 154, 2437 |
+| either | 1, 3, 10, 49, 340 | 1, 3, 9, 39, 239 |
+
+Counts are totals over label lengths, checked by computer. With the clock kept, "either" first
+differs from the current rule in G5. `mojo run -I mojo mojo/draw_variants.mojo` draws each of
+these, with both clocks.
+
+## The two clocks
+
+A jump starts a new graph. Its nodes can be timed from the start (the standard labels) or from
+that jump (**reset**: the label is the word of depths, and graphs reached from different roots
+merge). Resetting moves each graph by its own amount, so it changes which nodes are simultaneous.
+Charging 0 instead of 1 for a jump also moves them, by the number of jumps made, but changes no
+step and no causal order ([`causal.md`](causal.md), "What a jump costs").
+
+![the graphs jumped to from the nodes of G3, under one clock and under reset clocks](../figures/total/clocks.svg)
+
 ## Arrows kept: solved
 
 Here a walk can only repeat by staying, and every graph is a tree below its root.

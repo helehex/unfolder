@@ -2,8 +2,9 @@
 per label length, and in a group one column for each node of the level before, in
 its reading order (by time, then column)."""
 
-from figures.scene import Scene, INK
-from unfolding.total import Level, list_text, time
+from figures.scene import Scene, INK, BLUE, GREEN, ORANGE, PURPLE
+from figures.render import save
+from unfolding.total import Level, birth_node, list_text, time
 
 comptime WIDE = 38.0
 """Between the columns of `by_column`."""
@@ -118,14 +119,14 @@ struct Columns(Movable):
     var foot: Float64
     """Where the notes under the drawing start."""
 
-    def frame(self, mut s: Scene, title: String, palette: List[String]) raises:
+    def frame(self, mut s: Scene, title: String, palette: List[String], axis: String = "t = ") raises:
         """The title, the times and the column heads."""
         s.text(20, 28, title, 18, INK, "start", True)
         var t = 0
         while TOP + TALL * Float64(t) < self.foot - 40:
             var at = TOP + TALL * Float64(t)
             s.line(52, at, self.width - 30, at, INK, 0.4, "1 5", 0.3)
-            s.text(16, at + 4, String("t = ", t), 11, INK, "start")
+            s.text(16, at + 4, String(axis, t), 11, INK, "start")
             t += 1
         for k in range(len(self.middle)):
             s.text(self.middle[k], 56, String("G", k + 1), 15, palette[k], "middle", True)
@@ -180,3 +181,34 @@ def by_column(levels: List[Level], depth: Int) raises -> Columns:
         middle.append(at + WIDE * Float64(above - 1) / 2)
         at += WIDE * Float64(above - 1) + 70
     return Columns(x^, y^, heads^, names^, middle^, max(at - 10, 760.0), TOP + TALL * Float64(deepest) + 44)
+
+
+def draw_columns(
+    levels: List[Level], depth: Int, title: String, notes: List[String], path: String,
+    axis: String = "t = ", named: Bool = False,
+) raises:
+    """The first `depth` levels of a merged total unfolding by column, arrows
+    coloured by the G_k of their birth node. `named` labels every node."""
+    var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
+    var place = by_column(levels, depth)
+    var s = Scene()
+    place.frame(s, title, palette, axis)
+    for k in range(depth):
+        ref level = levels[k]
+        for e in range(len(level.tail)):
+            var a = level.tail[e]
+            var b = level.head[e]
+            var born = birth_node(level.words[a], level.words[b])
+            if born_back(level.words[a], level.words[b]):
+                a, b = b, a
+            # long arrows cross many columns: fainter, so the near ones can be followed
+            var far = abs(place.x[k][b] - place.x[k][a]) > 3.5 * WIDE
+            s.edge(place.x[k][a], place.y[k][a], place.x[k][b], place.y[k][b], 3, palette[len(born)], 0.7 if far else 1.0, 5.0, opacity=0.4 if far else 1.0)
+    for k in range(depth):
+        for a in range(levels[k].size()):
+            s.circle(place.x[k][a], place.y[k][a], 3, palette[k], 1.3)
+            if named:
+                s.text(place.x[k][a] + 5, place.y[k][a] - 4, list_text(levels[k].words[a]).replace(" ", ""), 7, INK, "start")
+    for i in range(len(notes)):
+        s.text(20, place.foot + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, path, Int(place.width), Int(place.foot + 20 * Float64(len(notes))))

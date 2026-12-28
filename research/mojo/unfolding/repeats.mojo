@@ -14,8 +14,8 @@ comptime TRAIL = 0
 
 
 trait Rule(Copyable, Movable, Deinitable):
-    def key(self, g: Adj, walk: List[Int], w: Int) -> Int:
-        """What appending w to `walk` uses, or -1 when it uses nothing."""
+    def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
+        """Appends what adding w to `walk` uses, as numbers of 0 or more."""
         ...
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
@@ -30,13 +30,13 @@ struct Runs(Rule):
 
     var length: Int
 
-    def key(self, g: Adj, walk: List[Int], w: Int) -> Int:
+    def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
         if len(walk) + 1 < self.length:
-            return -1
+            return
         var code = 0
         for i in range(len(walk) - self.length + 1, len(walk)):
             code = code * len(g) + walk[i]
-        return code * len(g) + w
+        out.append(code * len(g) + w)
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         return self.copy()
@@ -46,11 +46,10 @@ struct Runs(Rule):
 struct Trail(Rule):
     """No edge twice, in either direction; a stay is a loop, used once."""
 
-    def key(self, g: Adj, walk: List[Int], w: Int) -> Int:
-        if not walk:
-            return -1
-        var u = walk[len(walk) - 1]
-        return min(u, w) * len(g) + max(u, w)
+    def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
+        if walk:
+            var u = walk[len(walk) - 1]
+            out.append(min(u, w) * len(g) + max(u, w))
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         return self.copy()
@@ -81,8 +80,9 @@ struct Birth(Rule):
                 return self.classes[u][i]
         return -1
 
-    def key(self, g: Adj, walk: List[Int], w: Int) -> Int:
-        return self.of(g, walk[len(walk) - 1], w) if walk else -1
+    def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
+        if walk:
+            out.append(self.of(g, walk[len(walk) - 1], w))
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         var classes = Adj()
@@ -102,6 +102,29 @@ struct Birth(Rule):
         return len(seen)
 
 
+struct Both[A: Rule, B: Rule](Rule):
+    """A walk may use nothing twice under either rule."""
+
+    var first: Self.A
+    var second: Self.B
+
+    def __init__(out self, var first: Self.A, var second: Self.B):
+        self.first = first^
+        self.second = second^
+
+    def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
+        # even and odd numbers keep the two rules' uses apart
+        var at = len(out)
+        self.first.uses(g, walk, w, out)
+        var middle = len(out)
+        self.second.uses(g, walk, w, out)
+        for i in range(at, len(out)):
+            out[i] = 2 * out[i] + (1 if i >= middle else 0)
+
+    def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
+        return Self(self.first.over(g, h, vertex), self.second.over(g, h, vertex))
+
+
 struct Search[R: Rule](Movable):
     """Every walk the rule admits from one root, keeping only where they end."""
 
@@ -113,6 +136,8 @@ struct Search[R: Rule](Movable):
     var longest: List[Int]
     """The first of the longest admitted walks, as its vertices."""
     var steps: Int
+    var spent: List[Int]
+    """What the walk has used, in order."""
 
     def __init__(out self, n: Int, var rule: Self.R):
         self.rule = rule^
@@ -123,13 +148,20 @@ struct Search[R: Rule](Movable):
         self.walk = List[Int]()
         self.longest = List[Int]()
         self.steps = 0
+        self.spent = List[Int]()
 
     def visit(mut self, g: Adj, w: Int) raises:
         if self.steps >= BUDGET:
             return
-        var k = self.rule.key(g, self.walk, w)
-        if k >= 0:
+        var mark = len(self.spent)
+        self.rule.uses(g, self.walk, w, self.spent)
+        for i in range(mark, len(self.spent)):
+            var k = self.spent[i]
             if k in self.used and self.used[k]:
+                # undo this step's earlier uses
+                for j in range(mark, i):
+                    self.used[self.spent[j]] = False
+                self.spent.shrink(mark)
                 return
             self.used[k] = True
         self.steps += 1
@@ -144,8 +176,9 @@ struct Search[R: Rule](Movable):
         for x in g[w]:
             self.visit(g, x)
         _ = self.walk.pop()
-        if k >= 0:
-            self.used[k] = False
+        for i in range(mark, len(self.spent)):
+            self.used[self.spent[i]] = False
+        self.spent.shrink(mark)
 
 
 struct Step(Movable):

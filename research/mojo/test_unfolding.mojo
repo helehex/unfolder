@@ -6,7 +6,7 @@ Run from research/: mojo run -I mojo mojo/test_unfolding.mojo
 from std.testing import assert_equal
 
 from unfolding.graph import Graph, Unfolding, unfold
-from unfolding.repeats import Adj, Runs, Birth, advance, unfold_under, edges as adj_edges
+from unfolding.repeats import Adj, Runs, Birth, Both, advance, unfold_under, edges as adj_edges
 from unfolding.symmetry import (
     isomorphic,
     lift_generators,
@@ -129,7 +129,21 @@ def birth_rule() raises:
         path = other.graph.copy()
 
 
+def both_rules() raises:
+    """No vertex and no birth node twice, along the always-origin history."""
+    var g: Adj = [List[Int]()]
+    var rule = Both(Runs(1), Birth())
+    var nodes = 1
+    for k in range(2, 10):
+        var step = advance(g, rule, 0)
+        nodes = 2 if k == 2 else 2 * nodes + 1
+        assert_equal(len(g), nodes, "both rules nodes")
+        assert_equal(adj_edges(g), (1 << k) - k - 1, "both rules edges")
+        assert_equal(step.longest, k - 2, "both rules longest path")
+
+
 def main() raises:
+    both_rules()
     birth_rule()
     history(0, [1, 2, 5, 12, 59, 1189], [0, 1, 4, 13, 79, 2115], "0^w ")
     history(1, [1, 2, 5, 13, 42, 365], [0, 1, 4, 13, 51, 586], "01^w")

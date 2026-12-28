@@ -5,13 +5,15 @@ and what if the graphs merge so that walks can pass between them?
 
 **What counts as the repeat in the graph walked decides a constant, and in one case gives a closed
 formula, but not the growth class. Two things do change the class: one memory shared by all walks
-(Pell numbers), and counting edges born at one node as the same edge (section 7).**
+(Pell numbers), and counting edges born at one node as the same edge (section 7). With that and
+the vertex rule together, the always-origin history grows only as 2^k.**
 
 ![G3 under three memories](../figures/memories/worlds.svg)
 
 | A walk stops when | Sizes of G1, G2, … | log₂\|G_k\| / 2^k | How known |
 | --- | --- | --- | --- |
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
+| it repeats a vertex or a birth node (section 7) | 1, 2, 5, 11, 23, 47, …, 3·2^(k−2) − 1 | → 0 | checked to G13 |
 | it uses a birth node twice (section 7) | 1, 3, 12, 73, 776, then at least 9600 | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
 | it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c < 0.731 | [`edge-rule.md`](edge-rule.md) |
@@ -309,6 +311,21 @@ So log |G_(k+1)| ≤ log |G_k| + log |G_(k-1)| + O(log k). The logarithm grows a
 Fibonacci numbers, φ^k with φ = 1.618…, and **log₂|G_k| / 2^k → 0**. The vertex rule's limit is
 positive (Theorem D), so it overtakes this rule, although it starts far behind it.
 
+**Both at once.** Max's aim is to strip away whatever logically repeats: a walk ends on its first
+repeated vertex **or** birth node. A stay repeats its vertex, so the walks that go on are the
+[rainbow paths](https://en.wikipedia.org/wiki/Rainbow_coloring). The bound above still holds, and
+the computer finds far less, along the always-origin history to G13:
+
+| | G1 | G2 | G3 | G4 | G5 | G6 | G_k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| nodes | 1 | 2 | 5 | 11 | 23 | 47 | 3·2^(k−2) − 1 (k ≥ 2) |
+| edges | 0 | 1 | 4 | 11 | 26 | 57 | 2^k − k − 1 |
+| longest path | 0 | 1 | 2 | 3 | 4 | 5 | k − 1 |
+
+Exactly 2^(k−1) nodes of G_k have a path to them, each of one length only; the rest are dead ends.
+So neither rule alone removes the explosive growth, and the two together appear to (conjectured for
+all k). Other choices of root give other sizes and longer paths.
+
 The memory of a walk is here about the graphs below the one it is on: it may spend each earlier
 node once.
 
@@ -324,6 +341,7 @@ G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
 
 ## Open
 
+- Both rules: prove the formulas, and bound the other histories.
 - Birth node rule: a lower bound on the growth. Is it doubly exponential with base φ? Are the
   longest walks 2^k - 1 for longer? Which other histories behave like this?
 - Is U injective on rooted graphs?
