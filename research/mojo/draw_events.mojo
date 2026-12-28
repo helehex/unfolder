@@ -277,9 +277,9 @@ def main() raises:
     var g = 0
     for name in ["0", "00", "000"]:
         g = one.unfold(g, one.graphs[g].find(name))
-    walks(one, "figures/causal/walks-history.svg")
+    walks(one, "build/figures/causal/walks-history.svg")
     causes(one, "figures/causal/events-history.svg")
     var all = Causal()
     all.every(4)
-    walks(all, "figures/causal/walks-all.svg")
-    merged(all, "figures/causal/events-merged.svg")
+    walks(all, "build/figures/causal/walks-all.svg")
+    merged(all, "build/figures/causal/events-merged.svg")

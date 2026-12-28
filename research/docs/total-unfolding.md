@@ -78,14 +78,13 @@ increases), so some point back up in time.
 ![the total unfolding to label length 3](../figures/total/length-3.svg)
 
 Each edge has a **birth node**: the longest prefix its two ends share, the node whose stay
-made it (for a jump, the node left). The same figure with every edge named by its birth node
-and coloured by the `G_k` that node is in, to [`G4`](../figures/total/births-g4.svg) and to
-[`G5`](../figures/total/births-g5.svg).
+made it (for a jump, the node left). [`draw_total.mojo`](../mojo/draw_total.mojo) also draws the figure with every edge named by
+its birth node and coloured by the `G_k` that node is in, to `G4` and `G5`, into `build/`.
 
 ## Random walks
 
-[One walk with every open move equally likely](../figures/total/walk-events.svg), over the
-merged figure, each edge carrying its event, and [why it could take each step](../figures/total/walk-causes.svg).
+[`draw_walk.mojo`](../mojo/draw_walk.mojo) draws one walk with every open move equally likely
+over the merged figure, each edge carrying its event, and why it could take each step.
 
 A walk can be drawn at random in two ways, which give different walks. **Even choices**: at
 each move take one of the open ones (a neighbour, a stay or the jump), each as likely as the

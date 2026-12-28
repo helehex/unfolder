@@ -179,5 +179,5 @@ def main() raises:
             raise Error("sizes changed")
     figure(levels, 3, 120, "figures/total/length-2.svg")
     figure(levels, 4, 96, "figures/total/length-3.svg")
-    births(levels, 4, 110, 100, "figures/total/births-g4.svg")
-    births(levels, 5, 110, 140, "figures/total/births-g5.svg")
+    births(levels, 4, 110, 100, "build/figures/total/births-g4.svg")
+    births(levels, 5, 110, 140, "build/figures/total/births-g5.svg")

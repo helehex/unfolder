@@ -52,10 +52,8 @@ The causal graph of `G1` to `G4` of the always-origin history, one box per event
 
 ![Events of G1 to G4 of the always-origin history, coloured by graph; solid arrows are the walk's tip, dotted arrows the edge walked.](../figures/causal/events-history.svg)
 
-The [same causes drawn over the walks](../figures/causal/walks-history.svg), where the node
-is a circle and the event an edge, and both figures for every choice of roots:
-[over the walks](../figures/causal/walks-all.svg),
-[events merged](../figures/causal/events-merged.svg). Library:
+Every choice of roots, over the walks and with events merged, is drawn by
+[`draw_events.mojo`](../mojo/draw_events.mojo) into `build/`. Library:
 [`../mojo/unfolding/causal.mojo`](../mojo/unfolding/causal.mojo), checks
 [`test_causal.mojo`](../mojo/test_causal.mojo), figures
 [`draw_events.mojo`](../mojo/draw_events.mojo).
@@ -254,16 +252,14 @@ does a single old two-way edge family (born in `G2`) already give it?
 
 ## Two walks on the three structures
 
-Two walks with every open move equally likely, up to `G4`, on their own graphs, unmerged:
-[the graphs](../figures/causal/pair-graphs.svg), [the causal graph](../figures/causal/pair-causal.svg)
-and [the multiway causal graph](../figures/causal/pair-multiway.svg)
+Two walks with every open move equally likely, up to `G4`, on their own graphs, unmerged: the
+graphs, the causal graph and the multiway causal graph
 ([`draw_pair.mojo`](../mojo/draw_pair.mojo); seeds 1 and 2).
 
 **The past cone.** The causal past of a walk after `n` moves is what its `n` moves need: its
 own steps and jumps so far, and each edge of the graph before that they cross, with all that
 made it. It only grows. Every cause is earlier, and the past holds edges of the graphs below
-that the walk never crosses: [walk 1](../figures/causal/pair-cone-1.svg),
-[walk 2](../figures/causal/pair-cone-2.svg).
+that the walk never crosses (`draw_pair.mojo` draws both cones).
 
 **Birth direction.** Compare the labels at the two ends of an edge entry by entry: the arrow
 goes from the smaller to the larger at the first entry where they differ. Equivalently, an edge
@@ -299,12 +295,9 @@ The steps of the making walk on the edge's own graph come with it and are not ne
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
 way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
-only jump. [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
-[36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
-[327](../figures/causal/enabling-g5-327.svg)
-([`draw_enabling.mojo`](../mojo/draw_enabling.mojo); `Causal.enabling`, `past`, `smallest`;
-checked against the rule in [`test_enabling.mojo`](../mojo/test_enabling.mojo)). One step, two
-walks, [two enablings](../figures/causal/trim.svg) ([`draw_trim.mojo`](../mojo/draw_trim.mojo)).
+only jump. [`draw_enabling.mojo`](../mojo/draw_enabling.mojo) draws it for any random walk, and
+[`draw_trim.mojo`](../mojo/draw_trim.mojo) one step with two enablings (`Causal.enabling`,
+`past`, `smallest`; checked against the rule in [`test_enabling.mojo`](../mojo/test_enabling.mojo)).
 
 **Open:** the two directions of an edge as independent causes. A walk going back along an edge
 of G is here allowed by the edge alone; giving each direction its own cause is another causal
@@ -313,15 +306,12 @@ structure, worth exploring (Max).
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the
 longest prefix shared by the ends of every edge in it (checked on every history to `G4`).
-[Nodes to `G3`, edges to `G4`](../figures/causal/birth-tree.svg), and the same
-[merged by label](../figures/causal/birth-tree-merged.svg)
-([`draw_tree.mojo`](../mojo/draw_tree.mojo)). Merged, a label still gives its parent (drop
+[`draw_tree.mojo`](../mojo/draw_tree.mojo) draws them, unmerged and merged by label.
+Merged, a label still gives its parent (drop
 the last entry at each end), and what is lost is which shapes share a history.
 
-**The total causal graph.** All nodes and edges together, merged by label:
-[to `G4`](../figures/causal/total-g4.svg), and [with one walk and its causal past picked
-out](../figures/causal/total-walk.svg) ([the same walk over the total
-unfolding](../figures/total/walk-causal.svg)). It holds every walk that never passes `G4`: the longest
+**The total causal graph.** All nodes and edges together, merged by label (`draw_tree.mojo`,
+plain and with one walk and its causal past picked out). It holds every walk that never passes `G4`: the longest
 has 10 moves (computed, 152 walks counting every shorter one). Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of

@@ -36,7 +36,7 @@ def draw(levels: Int, number: Int) raises:
         if len(sets) > 1:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
-        graph(q, levels, taken, sets[k], which, String("figures/causal/enabling-", file, ".svg"))
+        graph(q, levels, taken, sets[k], which, String("build/figures/causal/enabling-", file, ".svg"))
 
 
 def graph(

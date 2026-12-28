@@ -171,7 +171,7 @@ def main() raises:
     print(" ".join(names))
     print("roots:", " ".join(roots))
     var named = len(args) > 2
-    var path = String(args[2]) if named else String("figures/total/walk-events.svg")
+    var path = String(args[2]) if named else String("build/figures/total/walk-events.svg")
     figure(total_unfolding(DEPTH), names, roots, path)
     if not named:
-        causes(q, event, "figures/total/walk-causes.svg")
+        causes(q, event, "build/figures/total/walk-causes.svg")

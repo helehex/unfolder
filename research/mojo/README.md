@@ -54,11 +54,11 @@ Tested with Mojo 1.3.0.
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
-| `draw_tree.mojo` | nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past |
-| `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees |
-| `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side |
-| `draw_pair.mojo` | two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
-| `draw_walk.mojo` | one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
+| `draw_tree.mojo` | (into `build/`) nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past |
+| `draw_enabling.mojo` | (into `build/`) the minimal enabling of a random walk, laid out like the birth trees |
+| `draw_trim.mojo` | (into `build/`) the smallest sets of events that are each enough for one step, side by side |
+| `draw_pair.mojo` | (into `build/`) two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
+| `draw_walk.mojo` | (into `build/`) one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
 | `figures/birth_layout.mojo` | nodes and edges laid out as birth trees, for `draw_tree` and `draw_enabling` |
 | `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing, rows kept in a given order if asked |
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |
