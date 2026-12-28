@@ -353,7 +353,7 @@ def check_chains(levels: Int) raises:
 
 
 def check_interval(depth: Int) raises:
-    """a + b is a metric on all events: zero only on the same one, and no detour
+    """The sum a + b is a metric on all events: zero only on the same one, and no detour
     is shorter. a is 0 exactly on the causal order, and t from the start."""
     var order = causal_order(depth)
     var n = len(order.t)

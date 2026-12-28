@@ -13,7 +13,8 @@ and N, M of G_{k+1} up to j follow from those of G_k up to j + 1.
 
 from std.math import log2
 
-from memories import closed_form, distances, edges, Adj
+from memories import closed_form
+from unfolding.repeats import distances, edges, Adj
 
 
 comptime BASE = 1_000_000_000

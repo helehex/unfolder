@@ -8,7 +8,7 @@ Run from research/:
 from std.math import sqrt
 from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE
 from figures.render import save
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 from step_back import Tower, ANY, CLOCK
 
 

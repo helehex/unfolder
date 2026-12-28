@@ -5,7 +5,7 @@
 
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 from granular import higher, Union
 
 

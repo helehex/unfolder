@@ -12,7 +12,7 @@ listed at both ends. Depth is the distance from the root.
 
 from unfolding.graph import Graph, unfold as vertex_unfold, unfold_without_stays
 from unfolding.total import Level, list_text, time
-from memories import unfold as memory_unfold, BUDGET, TRAIL, Adj
+from unfolding.repeats import unfold as memory_unfold, BUDGET, TRAIL, Adj
 
 
 comptime KEPT = 0

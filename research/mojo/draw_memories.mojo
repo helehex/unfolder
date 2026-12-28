@@ -5,9 +5,9 @@ Run from research/:
     mojo run -I mojo -I experiments mojo/draw_memories.mojo
 """
 
-from figures.scene import Scene, INK, ORANGE, BLUE
+from figures.scene import Scene, INK, ORANGE, BLUE, GREEN
 from figures.render import save
-from memories import Search, unfold, distances, Adj, TRAIL
+from unfolding.repeats import unfold, distances, Adj, TRAIL, length_sets, has, Birth, Search, advance, length_sets_under
 
 
 def f(x: Int) -> Float64:
@@ -22,8 +22,7 @@ def panel(mut s: Scene, memory: Int, x0: Float64, title: String, note: String) r
     var point: Adj = [List[Int]()]
     var two = unfold(point, 0, memory)
     var three = unfold(two.graph, 0, memory)
-    var search = Search(len(two.graph), memory)
-    search.visit(two.graph, 0)
+    var reach = length_sets(two.graph, 0, memory)
     var width = len(two.graph)
     var r = 4.0
     var dx = 58.0
@@ -44,7 +43,7 @@ def panel(mut s: Scene, memory: Int, x0: Float64, title: String, note: String) r
     for i in range(n):
         var a = three.vertex[i]
         var d = three.depth[i]
-        var alive = d < len(search.seen[a]) and search.seen[a][d]
+        var alive = has(reach, a, d)
         s.circle(px(a), py(d), r, INK, 2.8 if d == 0 else 1.4, "", not alive)
         for j in three.graph[i]:
             var b = three.vertex[j]
@@ -113,14 +112,13 @@ def joined(mut s: Scene, copy: Bool, x0: Float64, title: String, note: String) r
                     var ty = 39.0
                     var length = (tx * tx + ty * ty) ** 0.5
                     s.head(px(b) - 2, top - 5, tx / length, ty / length, BLUE, 6.0)
-    var search = Search(3, 1)
-    search.visit(h, root)
+    var reach = length_sets(h, root, 1)
     var n = len(next.graph)
     var first = List[Bool](length=3, fill=True)
     for i in range(n):
         var a = next.vertex[i]
         var d = next.depth[i]
-        var alive = d < len(search.seen[a]) and search.seen[a][d]
+        var alive = has(reach, a, d)
         s.circle(px(a), py(d), r, INK, 2.8 if d == 0 else 1.4, "", not alive)
         var join = True
         if copy:
@@ -192,11 +190,9 @@ def lengths() raises:
         s.text(x0 + dx * f(d), 146, String(d), 11)
     s.text(28, 146, "u", 12)
     var dist = distances(g, 0)
-    var searches = List[Search]()
+    var reach = List[List[List[Bool]]]()
     for memory in memories:
-        var search = Search(6, memory)
-        search.visit(g, 0)
-        searches.append(search^)
+        reach.append(length_sets(g, 0, memory))
     for u in range(6):
         var top = 164.0 + 40.0 * f(u)
         s.text(28, top + 14, "r" if u == 0 else String(u), 12)
@@ -204,7 +200,7 @@ def lengths() raises:
         for i in range(3):
             var y = top + 10.0 * f(i)
             for d in range(total + 1):
-                var found = d < len(searches[i].seen[u]) and searches[i].seen[u][d]
+                var found = has(reach[i], u, d)
                 if found:
                     s.circle(x0 + dx * f(d), y, 3.5, colors[i], 2.0)
                 if i == 2 and found != (dist[u] <= d and d <= total - dist[u]):
@@ -222,14 +218,12 @@ def square() raises:
     var g: Adj = [[1, 3], [0, 2], [1, 3], [2, 0]]
     var memories: List[Int] = [1, TRAIL, 2]
     var colors: List[String] = [ORANGE, BLUE, INK]
-    var searches = List[Search]()
+    var reach = List[List[List[Bool]]]()
     for memory in memories:
-        var search = Search(4, memory)
-        search.visit(g, 0)
-        searches.append(search^)
+        reach.append(length_sets(g, 0, memory))
 
-    def found(i: Int, u: Int, d: Int) {imm searches} -> Bool:
-        return d < len(searches[i].seen[u]) and searches[i].seen[u][d]
+    def found(i: Int, u: Int, d: Int) {imm reach} -> Bool:
+        return has(reach[i], u, d)
 
     var s = Scene()
     s.text(20, 22, "One graph, a colour for each rule", 16, INK, "start", True)
@@ -350,6 +344,65 @@ def walks() raises:
     save(s, "figures/memories/walks.svg", 600, 278)
 
 
+# ----------------------------------------------------- no two edges from one node
+
+
+def birth() raises:
+    """G3 under `Birth`, coloured by birth node, with one of its longest walks."""
+    var g: Adj = [List[Int]()]
+    var rule = Birth()
+    _ = advance(g, rule, 0)
+    var step = advance(g, rule, 0)  # g is now G3, `step` the unfolding onto it
+    var search = Search(len(g), rule.copy())
+    search.visit(g, 0)
+    var walk = search.longest.copy()
+    var reach = length_sets_under(g, 0, rule)
+
+    var s = Scene()
+    s.text(20, 22, "Each birth node once: a longest walk on G3", 16, INK, "start", True)
+
+    def px(a: Int) {imm step} -> Float64:
+        return 90.0 + 110.0 * f(step.vertex[a])
+
+    def py(a: Int) {imm step} -> Float64:
+        return 70.0 + 62.0 * f(step.depth[a])
+
+    # a colour per birth node, in the order the nodes were born
+    var colours: List[String] = [BLUE, ORANGE, GREEN]
+    for a in range(len(g)):
+        for i in range(len(g[a])):
+            var b = g[a][i]
+            # arrows point at birth: the first differing coordinate increases
+            if (step.vertex[a], step.depth[a]) >= (step.vertex[b], step.depth[b]):
+                continue
+            var walked = False
+            for t in range(1, len(walk)):
+                if min(walk[t - 1], walk[t]) == a and max(walk[t - 1], walk[t]) == b:
+                    walked = True
+            s.edge(px(a), py(a), px(b), py(b), 6, colours[rule.classes[a][i]], 4.0 if walked else 1.2, 6.0, "", 1.0)
+    for a in range(len(g)):
+        s.circle(px(a), py(a), 6.0, INK, 1.8, "", not has(reach, step.vertex[a], step.depth[a]))
+    # number the steps; a stay is a small ring beside its node
+    for t in range(1, len(walk)):
+        var a = walk[t - 1]
+        var b = walk[t]
+        if a == b:
+            s.circle(px(a) - 13, py(a), 6.0, INK, 1.4)
+            s.text(px(a) - 26, py(a) + 4, String(t), 12, INK, "end", True)
+        else:
+            # off the middle of a slanted edge, where edges cross
+            var along = 0.5 if px(a) == px(b) else 0.72
+            s.text(px(a) + along * (px(b) - px(a)) + 9, py(a) + along * (py(b) - py(a)) - 5, String(t), 12, INK, "start", True)
+
+    var names: List[String] = ["born on G1", "born on G2, at its node 0", "born on G2, at its node 1"]
+    for i in range(3):
+        var y = 362.0 + 18.0 * f(i)
+        s.line(24, y - 4, 52, y - 4, colours[i], 2.5)
+        s.text(60, y, names[i], 12, colours[i], "start")
+    s.text(20, 424, "Thick: walked. Ring: a stay. Dashed: no walk goes on. Every further step would use a birth node again.", 11, INK, "start")
+    save(s, "figures/memories/birth.svg", 560, 440)
+
+
 # ----------------------------------------------------------------- on a cycle
 
 
@@ -361,8 +414,7 @@ def check_cycles() raises:
             g.append([(u + n - 1) % n, (u + 1) % n])
         var memories: List[Int] = [1, TRAIL, 2]
         for i in range(3):
-            var search = Search(n, memories[i])
-            search.visit(g, 0)
+            var reach = length_sets(g, 0, memories[i])
             for u in range(n):
                 var a = min(u, n - u)
                 for d in range(3 * n + 2):
@@ -374,7 +426,7 @@ def check_cycles() raises:
                             want = d <= 1 or (n <= d and d <= 2 * n)
                         else:
                             want = (a <= d and d <= 2 * a + 1) or (n - a <= d and d <= 2 * (n - a) + 1)
-                    var found = d < len(search.seen[u]) and search.seen[u][d]
+                    var found = has(reach, u, d)
                     if found != want:
                         raise Error("cycle formula fails at n = " + String(n))
     print("cycle formulas hold on C_3 .. C_7")
@@ -382,6 +434,7 @@ def check_cycles() raises:
 
 def main() raises:
     check_cycles()
+    birth()
     square()
     walks()
     lengths()

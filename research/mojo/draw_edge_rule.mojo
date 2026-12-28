@@ -10,7 +10,7 @@ from std.random import seed
 from edge_band import Prism, Join, longest, odd_vertices
 from figures.scene import Scene, INK, ORANGE
 from figures.render import save
-from memories import Adj, edges
+from unfolding.repeats import Adj, edges
 
 
 def f(x: Int) -> Float64:

@@ -12,7 +12,7 @@ See docs/edge-rule.md. From research/, about two minutes:
 
 from std.random import random_ui64, seed
 
-from memories import unfold, distances, edges, Adj, TRAIL
+from unfolding.repeats import unfold, distances, edges, Adj, TRAIL
 
 
 # ------------------------------------------------ 1. exact values on small prisms

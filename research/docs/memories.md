@@ -3,15 +3,16 @@
 2026-12-27. Max asked: what if edges never repeat, what if a history can also go backwards,
 and what if the graphs merge so that walks can pass between them?
 
-**What counts as the repeat decides a constant, and in one case gives a closed formula. It does not
-change the growth class. Who remembers does: one memory shared by all walks gives the Pell
-numbers.**
+**What counts as the repeat in the graph walked decides a constant, and in one case gives a closed
+formula, but not the growth class. Two things do change the class: one memory shared by all walks
+(Pell numbers), and counting edges born at one node as the same edge (section 7).**
 
 ![G3 under three memories](../figures/memories/worlds.svg)
 
 | A walk stops when | Sizes of G1, G2, … | log₂\|G_k\| / 2^k | How known |
 | --- | --- | --- | --- |
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
+| it uses a birth node twice (section 7) | 1, 3, 12, 73, 776, then at least 9600 | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
 | it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c < 0.731 | [`edge-rule.md`](edge-rule.md) |
 | it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
@@ -285,8 +286,46 @@ Above, |H_(k+1)| ≤ |H_k| (|H_k| + 2) as for any memory of this kind. ∎
 Walking between levels already lengthens the longest path: on the third graph it is 6 (copy)
 or 12 (projection), against 2 on G3.
 
+## 7. One use of each birth node
+
+Max, 2026-12-28: what if edges with the same birth node are considered the same?
+
+The **birth node** of an edge is the node whose stay made it: a stay at u is born at u, and every
+other edge of U(G, r) is born where the edge of G under it was. A walk ends before the first step
+whose birth node it has used. This replaces the vertex rule, so a walk may come back to a vertex
+along edges born elsewhere. With birth nodes as colours, the walks are **rainbow walks**.
+
+![A longest walk on G3 alternates stays and new birth nodes](../figures/memories/birth.svg)
+
+**Bound (by hand).** Let B_k be the number of birth nodes on the edges of G_k.
+
+- A walk on G_k uses at most B_k edges, so it visits at most B_k + 1 vertices, and stays at most
+  once at each. So it has **at most 2 B_k + 1 steps**.
+- Hence |G_(k+1)| ≤ |G_k| (2 B_k + 3).
+- A new birth node is a node of G_k that was stayed on, so B_(k+1) ≤ B_k + |G_k|, and
+  B_k ≤ |G_1| + … + |G_(k-1)|.
+
+So log |G_(k+1)| ≤ log |G_k| + log |G_(k-1)| + O(log k). The logarithm grows at most like the
+Fibonacci numbers, φ^k with φ = 1.618…, and **log₂|G_k| / 2^k → 0**. The vertex rule's limit is
+positive (Theorem D), so it overtakes this rule, although it starts far behind it.
+
+The memory of a walk is here about the graphs below the one it is on: it may spend each earlier
+node once.
+
+| | G1 | G2 | G3 | G4 | G5 | G6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| nodes | 1 | 3 | 12 | 73 | 776 | ≥ 9600 |
+| edges | 0 | 2 | 13 | 102 | 1412 | ≥ 23022 |
+| birth nodes B_k | 0 | 1 | 3 | 8 | 29 | |
+| longest walk | 1 | 3 | 7 | 15 | ≥ 31 | |
+
+Always-origin history, checked by computer; G6 is where the search stopped. The longest walks on
+G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
+
 ## Open
 
+- Birth node rule: a lower bound on the growth. Is it doubly exponential with base φ? Are the
+  longest walks 2^k - 1 for longer? Which other histories behave like this?
 - Is U injective on rooted graphs?
 - The constant for edge trails, and whether their own histories have a shortcut
   ([`edge-rule.md`](edge-rule.md)). The longest

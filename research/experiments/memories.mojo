@@ -10,141 +10,12 @@ of vertices. A row marked "cut off" holds lower bounds only.
 
 from unfolding.graph import Graph
 from unfolding.symmetry import isomorphic
+from unfolding.repeats import (
+    Adj, Runs, Trail, Birth, Search, unfold, advance, Step, distances, edges, top_degree, TRAIL, BUDGET
+)
 
 
-# A memory: 1 = no repeated vertex (the current rule), m >= 2 = no repeated m
-# vertices in a row, TRAIL = a repeated edge, in either direction.
-comptime TRAIL = 0
-comptime BUDGET = 100_000_000
 comptime VERTEX_CAP = 3000
-
-comptime Adj = List[List[Int]]
-
-
-struct Search(Movable):
-    var n: Int
-    var memory: Int
-    var seen: List[List[Bool]]
-    """Entry `seen[v]`: by length d, whether an admitted walk of d steps ends at v."""
-    var used: Dict[Int, Bool]
-    var walk: List[Int]
-    var steps: Int
-
-    def __init__(out self, n: Int, memory: Int):
-        self.n = n
-        self.memory = memory
-        self.seen = List[List[Bool]]()
-        for _ in range(n):
-            self.seen.append(List[Bool]())
-        self.used = Dict[Int, Bool]()
-        self.walk = List[Int]()
-        self.steps = 0
-
-    def key(self, w: Int) -> Int:
-        """What appending w to the walk uses, to see if it repeats, or -1."""
-        var size = len(self.walk)
-        if self.memory == TRAIL:
-            if size == 0:
-                return -1
-            var u = self.walk[size - 1]
-            return min(u, w) * self.n + max(u, w)
-        if size + 1 < self.memory:
-            return -1
-        var code = 0
-        for i in range(size - self.memory + 1, size):
-            code = code * self.n + self.walk[i]
-        return code * self.n + w
-
-    def visit(mut self, g: Adj, w: Int) raises:
-        if self.steps >= BUDGET:
-            return
-        var k = self.key(w)
-        if k >= 0:
-            if k in self.used and self.used[k]:
-                return
-            self.used[k] = True
-        self.steps += 1
-        var d = len(self.walk)
-        while len(self.seen[w]) <= d:
-            self.seen[w].append(False)
-        self.seen[w][d] = True
-        self.walk.append(w)
-        self.visit(g, w)  # a stay
-        for x in g[w]:
-            self.visit(g, x)
-        _ = self.walk.pop()
-        if k >= 0:
-            self.used[k] = False
-
-
-struct Step(Movable):
-    var graph: Adj
-    var vertex: List[Int]
-    var depth: List[Int]
-    var longest: Int
-    var steps: Int
-
-    def __init__(out self, var graph: Adj, var vertex: List[Int], var depth: List[Int], longest: Int, steps: Int):
-        self.graph = graph^
-        self.vertex = vertex^
-        self.depth = depth^
-        self.longest = longest
-        self.steps = steps
-
-
-def edges(g: Adj) -> Int:
-    var total = 0
-    for row in g:
-        total += len(row)
-    return total // 2
-
-
-def top_degree(g: Adj) -> Int:
-    var top = 0
-    for row in g:
-        top = max(top, len(row))
-    return top
-
-
-def unfold(g: Adj, r: Int, memory: Int) raises -> Step:
-    """U(G, r) under `memory`: ud - w(d+1) for d in D(u) and w in N[u]."""
-    var s = Search(len(g), memory)
-    s.visit(g, r)
-    var deepest = 0
-    for row in s.seen:
-        deepest = max(deepest, len(row))
-    var n = len(g)
-    var index = List[Int](length=(deepest + 1) * n, fill=-1)
-    index[r] = 0
-    for u in range(n):
-        for d in range(len(s.seen[u])):
-            if s.seen[u][d]:
-                index[(d + 1) * n + u] = 0
-                for w in g[u]:
-                    index[(d + 1) * n + w] = 0
-    var vertex = List[Int]()
-    var depth = List[Int]()
-    for d in range(deepest + 1):
-        for v in range(n):
-            if index[d * n + v] == 0:
-                index[d * n + v] = len(vertex)
-                vertex.append(v)
-                depth.append(d)
-    var h = Adj()
-    for _ in range(len(vertex)):
-        h.append(List[Int]())
-    for u in range(n):
-        for d in range(len(s.seen[u])):
-            if s.seen[u][d]:
-                var a = index[d * n + u]
-                var b = index[(d + 1) * n + u]
-                h[a].append(b)
-                h[b].append(a)
-                for w in g[u]:
-                    var c = index[(d + 1) * n + w]
-                    h[a].append(c)
-                    h[c].append(a)
-    return Step(h^, vertex^, depth^, deepest - 1, s.steps)
 
 
 def name(memory: Int) -> String:
@@ -155,21 +26,41 @@ def name(memory: Int) -> String:
     return String("repeated run of ", memory, " vertices")
 
 
+def print_row(k: Int, step: Step, extra: String = ""):
+    """One graph of a history."""
+    print(
+        "  G", k, ": nodes ", len(step.graph), ", edges ", edges(step.graph), ", max degree ",
+        top_degree(step.graph), ", longest walk on G", k - 1, " ", step.longest, extra,
+        "  [cut off]" if step.steps >= BUDGET else "", sep="",
+    )
+
+
 def history(memory: Int) raises:
     """Sizes along the history that always roots at the origin."""
     print(name(memory))
     var g: Adj = [List[Int]()]
     for k in range(2, 12):
         var next = unfold(g, 0, memory)
-        var cut = next.steps >= BUDGET
-        print(
-            "  G", k, ": nodes ", len(next.graph), ", edges ", edges(next.graph),
-            ", max degree ", top_degree(next.graph), ", longest walk on G", k - 1,
-            " ", next.longest, "  [cut off]" if cut else "", sep="",
-        )
-        if cut or len(next.graph) > VERTEX_CAP:
+        print_row(k, next)
+        if next.steps >= BUDGET or len(next.graph) > VERTEX_CAP:
             return
         g = next.graph.copy()
+
+
+def birth_history() raises:
+    """The same under `Birth`, checking the two bounds of docs/memories.md."""
+    print("birth node (no two edges born at one node)")
+    var g: Adj = [List[Int]()]
+    var rule = Birth()
+    for k in range(2, 12):
+        var below = len(g)
+        var classes = rule.count()
+        var next = advance(g, rule, 0)
+        print_row(k, next, String(", birth nodes on G", k - 1, " ", classes))
+        if next.longest > 2 * classes + 1 or len(g) > below * (2 * classes + 3):
+            raise Error("the birth node bound fails")
+        if next.steps >= BUDGET or len(next.graph) > VERTEX_CAP:
+            return
 
 
 # -------------------------------------- repeated directed edge, in closed form
@@ -184,7 +75,7 @@ def interval_theorem(most: Int, arcs: Int) raises:
         var total = 2 * edges(g) + len(g)
         if total > arcs:
             continue
-        var s = Search(len(g), 2)
+        var s = Search(len(g), Runs(2))
         s.visit(g, 0)
         if s.steps >= BUDGET:
             continue
@@ -196,21 +87,6 @@ def interval_theorem(most: Int, arcs: Int) raises:
                     raise Error("interval theorem fails: " + describe(g))
         checked += 1
     print("interval theorem holds on", checked, "rooted graphs with at most", most, "vertices and", arcs, "directed edges")
-
-
-def distances(g: Adj, r: Int) -> List[Int]:
-    var dist = List[Int](length=len(g), fill=-1)
-    dist[r] = 0
-    var queue: List[Int] = [r]
-    var head = 0
-    while head < len(queue):
-        var v = queue[head]
-        head += 1
-        for w in g[v]:
-            if dist[w] < 0:
-                dist[w] = dist[v] + 1
-                queue.append(w)
-    return dist^
 
 
 def closed_form(g: Adj, r: Int) -> Adj:
@@ -495,6 +371,7 @@ def main() raises:
     var memories: List[Int] = [1, TRAIL, 2, 3]
     for memory in memories:
         history(memory)
+    birth_history()
     shared_history()
     interval_theorem(4, 16)
     interval_theorem(6, 18)

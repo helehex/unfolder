@@ -6,6 +6,7 @@ Tested with Mojo 1.3.0.
 | File | What it does |
 | --- | --- |
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
+| `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the repeat rule: vertex runs, trails, birth nodes |
 | `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
