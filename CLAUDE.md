@@ -8,6 +8,9 @@ The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), 
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
+The causal graph has events (steps and jumps) as its nodes, not the nodes of the graphs:
+[causal](research/docs/causal.md), section 1.
+
 **Start here** when orchestrating or opening a thread: the [master prompt](research/docs/master-prompt.md)
 (mission, standards of evidence, working cycle) and the [plan](research/docs/plan.md).
 

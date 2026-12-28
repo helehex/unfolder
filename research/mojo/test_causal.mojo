@@ -1,0 +1,174 @@
+"""Checks of unfolding/causal.mojo.
+
+Run from research/: mojo run -I mojo mojo/test_causal.mojo
+"""
+
+from std.testing import assert_equal, assert_true
+
+from unfolding.causal import Causal
+from unfolding.total import total_unfolding, list_text
+
+
+def label(q: Causal, graph: Int, v: Int) -> String:
+    return q.graphs[graph].label(v)
+
+
+def arrows(q: Causal) -> List[String]:
+    """The distinct labelled edges and jumps, without the jump from nothing."""
+    var out = List[String]()
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        var from_ = label(q, q.parent[e.graph] if e.jump else e.graph, e.tail)
+        var pair = from_ + label(q, e.graph, e.head)
+        if pair not in out:
+            out.append(pair)
+    return out^
+
+
+def check_total(q: Causal) raises:
+    """Every history's events, by label, are the total unfolding's arrows."""
+    var levels = total_unfolding(4)
+    var mine = arrows(q)
+    var theirs = 0
+    for k in range(len(levels)):
+        ref level = levels[k]
+        for e in range(len(level.tail)):
+            var a = level.words[level.tail[e]].copy()
+            var b = level.words[level.head[e]].copy()
+            if a[len(a) - 1] > b[len(b) - 1]:
+                swap(a, b)
+            assert_true(list_text(a) + list_text(b) in mine)
+            theirs += 1
+        for e in range(len(level.from_) if k + 1 < len(levels) else 0):
+            var a = list_text(level.words[level.from_[e]])
+            assert_true(a + list_text(levels[k + 1].words[level.to[e]]) in mine)
+            theirs += 1
+    assert_equal(len(mine), theirs)
+    print("events to G4, by label: the", theirs, "arrows of the total unfolding")
+
+
+def check_asynchronous(q: Causal) raises:
+    """Every cause is at least one tick earlier, the walk's tip exactly one; and
+    a step to depth d of G_(k+1) walks no deeper than depth delta + d of G_k."""
+    var moves = 0
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        for f in q.tips(i):
+            if e.jump:
+                assert_equal(q.events[f].time + 1, e.time)
+            else:
+                assert_equal(q.events[f].time, e.time - 1)
+        if e.walked >= 0:
+            ref w = q.events[e.walked]
+            assert_true(w.time < e.time)
+            var p = q.parent[e.graph]
+            var delta = q.graphs[p].depth[q.root[e.graph]]
+            assert_true(q.graphs[p].depth[w.head] <= delta + q.graphs[e.graph].depth[e.head])
+            moves += 1
+    print("asynchronous:", len(q.events), "events,", moves, "walked edges, all earlier and no deeper than allowed")
+
+
+def check_stays(q: Causal) raises:
+    """The vertex a stay is on is already needed by the walk that got there."""
+    var must = q.before()
+    var stays = 0
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        if e.jump or e.walked >= 0:
+            continue
+        stays += 1
+        var p = q.parent[e.graph]
+        var vertex = q.graphs[e.graph].column[e.tail]
+        for way in e.after:
+            var has = False
+            for f in way:
+                for m in q.made[p][vertex]:
+                    has = has or must[f][m]
+            assert_true(has)
+    print("stays:", stays, "each on a vertex its walk already needs")
+
+
+def chains(q: Causal, of: List[Int]) raises -> Dict[String, Bool]:
+    """The labelled chains of events from event 0, after merging the events that
+    `of` numbers alike."""
+    var n = 0
+    for c in of:
+        n = max(n, c + 1)
+    var next = List[List[Int]](length=n, fill=List[Int]())
+    var names = List[String](length=n, fill=String())
+    var following = q.following()
+    for i in range(len(q.events)):
+        var pair = q.names(i)
+        names[of[i]] = pair[0] + pair[1]
+        for j in following[i]:
+            if of[j] not in next[of[i]]:
+                next[of[i]].append(of[j])
+    var out = Dict[String, Bool]()
+    _chains(next, names, of[0], "", out)
+    return out^
+
+
+def _chains(next: List[List[Int]], names: List[String], i: Int, so_far: String, mut out: Dict[String, Bool]) raises:
+    var text = so_far + names[i]
+    out[text] = True
+    for j in next[i]:
+        _chains(next, names, j, text, out)
+
+
+def check_merge(q: Causal) raises:
+    """Merging by class keeps the walks exactly; by label it invents some."""
+    var apart = List[Int]()
+    var labels = List[Int]()
+    var ids = Dict[String, Int]()
+    for i in range(len(q.events)):
+        apart.append(i)
+        var pair = q.names(i)
+        var key = pair[0] + pair[1]
+        if key not in ids:
+            ids[key] = len(ids)
+        labels.append(ids[key])
+    var real = chains(q, apart)
+    var of = q.classes()
+    var merged = chains(q, of)
+    assert_equal(len(merged), len(real))
+    for c in real:
+        assert_true(c in merged)
+    var loose = chains(q, labels)
+    assert_true(len(loose) > len(real))
+    var classes = 0
+    for c in of:
+        classes = max(classes, c + 1)
+    print("merged:", classes, "events with the", len(real), "chains of the walks; by label,", len(loose) - len(real), "of", len(loose), "are false")
+
+
+def check_merging_walks() raises:
+    """A node two paths reach: either path is enough, and neither is needed."""
+    var q = Causal()
+    var g = 0
+    for name in ["0", "00", "000", "0000"]:
+        g = q.unfold(g, q.graphs[g].find(name))
+    var several = 0
+    for e in q.events:
+        several += Int(len(e.after) > 1)
+    var must = q.before()
+    var may = q.before(False)
+    var only_may = 0
+    for i in range(len(q.events)):
+        for f in range(len(q.events)):
+            assert_true(may[i][f] or not must[i][f])
+            only_may += Int(may[i][f] and not must[i][f])
+    assert_true(several > 0 and only_may > 0)
+    check_asynchronous(q)
+    check_stays(q)
+    print("to G5:", len(q.events), "events,", several, "with a choice of walks,", only_may, "pairs that can but need not be ordered")
+
+
+def main() raises:
+    var q = Causal()
+    q.every(4)
+    assert_equal(len(q.graphs), 14)
+    check_total(q)
+    check_asynchronous(q)
+    check_stays(q)
+    check_merge(q)
+    check_merging_walks()

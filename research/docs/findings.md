@@ -70,6 +70,7 @@ flowchart LR
 | Result | Also uses |
 | --- | --- |
 | c <= 0.1455 after six origin roots: every path length of G_k gives G_(k+1) a leaf, and a path uses two leaves at most | the table of D on G6 and the bound on \|G7\|; [`growth-constant.md`](growth-constant.md) |
+| Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](causal.md) |
 | A history's labels (lists of times) are its depth words plus one vector per graph, so edges, signatures, birth nodes and orders agree; merged over histories they are the total unfolding | the merge checked to label length 3, [`notation.md`](notation.md) |
@@ -128,6 +129,9 @@ flowchart LR
 | Φ (every root, merged by time) iterated from one vertex contains every history and is doubly exponential, \|W_(k+1)\| ≤ 3 \|W_k\|², so c_W = lim log₂\|W_k\| / 2^k exists, with 0.1219 ≤ c_W < 0.340 (the range uses computed lattices and sizes) | [`join.md`](join.md) |
 
 ## 4. Checked by computer only
+
+[`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
+causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 

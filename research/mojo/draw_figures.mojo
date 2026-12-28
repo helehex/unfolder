@@ -283,66 +283,6 @@ def space() raises:
     save(s, "figures/space.svg", 900, 624)
 
 
-def place(h: List[Step], k: Int, v: Int, mut xs: List[List[Float64]], mut slot: Float64):
-    """A node sits over the middle of the nodes of the next graph in its column."""
-    if k == 3:
-        xs[k][v] = 80 + 62 * slot
-        slot += 1
-        return
-    var total = 0.0
-    var count = 0
-    for c in range(h[k + 1].size()):
-        if h[k + 1].column[c] == v:
-            place(h, k + 1, c, xs, slot)
-            total += xs[k + 1][c]
-            count += 1
-    xs[k][v] = total / f(count)
-
-
-def causes() raises:
-    """G1 to G4 placed by t = level − 1 + depth, which every cause precedes."""
-    var h = history(strings("0", "00", "000"))
-    var xs = List[List[Float64]]()
-    for k in range(4):
-        xs.append(List[Float64](length=h[k].size(), fill=0.0))
-    # Order by the tree of projections: a node's children lie over it.
-    var next_slot = 0.0
-
-    place(h, 0, 0, xs, next_slot)
-    var colors = [String(INK), BLUE, GREEN, ORANGE]
-    var s = Scene()
-    var y0 = 40.0
-    var dy = 78.0
-
-    def yy(k: Int, v: Int) {imm h, imm y0, imm dy} -> Float64:
-        return y0 + dy * f(k + h[k].depth[v])
-
-    for t in range(7):
-        s.line(62, y0 + dy * f(t), 80 + 62 * next_slot, y0 + dy * f(t), INK, 0.8, "", 0.45)
-        s.text(30, y0 + dy * f(t) + 4, "t = " + String(t), 13)
-    for k in range(1, 4):
-        for v in range(h[k].size()):
-            var u = h[k].column[v]
-            s.edge(xs[k - 1][u], yy(k - 1, u), xs[k][v], yy(k, v), NODE, colors[k], 1.5, 8)
-        for e in range(len(h[k].tail)):
-            var a = h[k].tail[e]
-            var b = h[k].head[e]
-            if h[k].depth[a] > h[k].depth[b]:
-                a, b = b, a
-            s.edge(xs[k][a], yy(k, a), xs[k][b], yy(k, b), NODE, INK, 1.1, 8, "5 4")
-    for k in range(4):
-        for v in range(h[k].size()):
-            s.circle(xs[k][v], yy(k, v), NODE, colors[k], 2.2 if v == 0 else 1.3, "", not h[k].alive[v])
-            s.label(xs[k][v], yy(k, v), h[k].names[v])
-    var y = y0 + dy * 6 + 48
-    for k in range(4):
-        legend_ring(s, 62 + 90 * f(k), y, colors[k], 2, "G" + String(k + 1))
-    legend_line(s, 430, y, INK, "projects to")
-    legend_line(s, 560, y, INK, "edge within a graph", "5 4")
-    s.text(62, y + 24, "Arrows here are causes, not birth arrows, and all point down. Rows are t = level − 1 + depth, not depth.", 13, INK, "start")
-    s.dead_key(62, y + 48)
-    save(s, "figures/causes.svg", Int(110 + 62 * next_slot), Int(y) + 60)
-
 
 def glossary() raises:
     var s = Scene()
@@ -950,7 +890,6 @@ def main() raises:
     replay()
     settle()
     space()
-    causes()
     glossary()
     lassos()
     rule()

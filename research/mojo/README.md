@@ -51,7 +51,10 @@ Tested with Mojo 1.3.0.
 | `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth-constant.md) |
 | `growth_constants.mojo` | bounds on the growth constant of histories, with and without stays |
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
-| `draw_causal.mojo` | figures of `docs/causal.md` |
+| `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
+| `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
+| `draw_events.mojo` | the causal graph, and the same over the walks, coloured by G_k |
+| `test_causal.mojo` | checks of `unfolding/causal.mojo`: the total unfolding's arrows, the asynchronous property, stays |
 | `draw_origin.mojo` | figures of `docs/gap-origin.md` |
 | `draw_cutoffs.mojo` | the cut-off figure of `docs/literature.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |

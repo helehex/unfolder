@@ -1,0 +1,267 @@
+"""The causal graph of a set of histories (docs/causal.md, section 1).
+
+An event is an edge of a graph, made by a step of a walk on the graph before,
+or a jump: the empty walk that starts a new graph. A step (u, d) to (v, d + 1)
+needs two things:
+
+- the walk at its tip: all the events of one path of length d to u, and the jump
+  before them;
+- the thing walked: the edge u v of the graph before. A stay walks no edge, and
+  its vertex is already needed by the walk that reached it.
+
+A jump from a node needs one of the events that made the node.
+"""
+
+from figures.history import Step, next_step
+
+
+struct Event(Copyable, Movable):
+    var graph: Int
+    """Which graph of `Causal.graphs` this is an edge of."""
+    var level: Int
+    """k for an edge of a G_k, or for the jump that starts one."""
+    var tail: Int
+    """The node left: of this graph, or for a jump of the graph before."""
+    var head: Int
+    """The node made, of this graph."""
+    var jump: Bool
+    var time: Int
+    var walked: Int
+    """The event that made the edge walked, or -1."""
+    var after: List[List[Int]]
+    """Alternatives: every event of one of these lists has happened."""
+
+    def __init__(out self, graph: Int, level: Int, tail: Int, head: Int, time: Int):
+        self.graph = graph
+        self.level = level
+        self.tail = tail
+        self.head = head
+        self.jump = False
+        self.time = time
+        self.walked = -1
+        self.after = List[List[Int]]()
+
+
+struct Causal(Movable):
+    """The events of a tree of histories. Histories that begin alike share the
+    graphs, and so the events, of their common beginning."""
+
+    var events: List[Event]
+    """Event 0 is the jump from nothing to the vertex of G1."""
+    var graphs: List[Step]
+    var parent: List[Int]
+    """The graph each graph was unfolded from, -1 for G1."""
+    var root: List[Int]
+    """The root it was unfolded about, a node of the parent."""
+    var level: List[Int]
+    var made: List[List[List[Int]]]
+    """`made[g][v]`: the events that make node v of graph g."""
+    var edge: List[Dict[Int, Int]]
+    """`edge[g][a * size + b]`: the event of the edge of g from a down to b."""
+
+    def __init__(out self):
+        """G1."""
+        var start = Event(0, 1, -1, 0, 0)
+        start.jump = True
+        self.events = [start^]
+        self.graphs = [Step()]
+        self.parent = [-1]
+        self.root = [-1]
+        self.level = [1]
+        self.made = [[[0]]]
+        self.edge = [Dict[Int, Int]()]
+
+    def unfold(mut self, p: Int, root: Int) raises -> Int:
+        """Adds U(graph p, root) and its events. Returns the graph's number."""
+        var below = self.graphs[p].copy()
+        var g = next_step(below, root)
+        var at = len(self.graphs)
+        var level = self.level[p] + 1
+
+        var node = Dict[Int, Int]()
+        for v in range(g.size()):
+            node[g.depth[v] * below.size() + g.column[v]] = v
+        var top = node[root]
+
+        var made = List[List[Int]](length=g.size(), fill=List[Int]())
+        var jump = Event(at, level, root, top, g.time(top))
+        jump.jump = True
+        for m in self.made[p][root]:
+            jump.after.append([m])
+        made[top].append(len(self.events))
+        var first = len(self.events)
+        self.events.append(jump^)
+
+        var edge = Dict[Int, Int]()
+        for e in range(len(g.tail)):
+            var a = g.tail[e]
+            var b = g.head[e]
+            if g.depth[a] > g.depth[b]:
+                a, b = b, a
+            var event = Event(at, level, a, b, g.time(b))
+            var x = g.column[a]
+            var y = g.column[b]
+            if x != y:
+                var key = x * below.size() + y
+                if key not in self.edge[p]:
+                    key = y * below.size() + x
+                event.walked = self.edge[p][key]
+            edge[a * g.size() + b] = len(self.events)
+            made[b].append(len(self.events))
+            self.events.append(event^)
+
+        # every path from the root, and the events it takes
+        var graph = below.graph()
+        var used = List[Bool](length=below.size(), fill=False)
+        used[root] = True
+        var taken: List[Int] = [first]
+        self._walk(graph.adj, root, node, edge, g.size(), below.size(), used, taken)
+
+        self.graphs.append(g^)
+        self.parent.append(p)
+        self.root.append(root)
+        self.level.append(level)
+        self.made.append(made^)
+        self.edge.append(edge^)
+        return at
+
+    def _walk(
+        mut self, adj: List[List[Int]], u: Int, node: Dict[Int, Int],
+        edge: Dict[Int, Int], size: Int, width: Int,
+        mut used: List[Bool], mut taken: List[Int],
+    ) raises:
+        """Each step from u, a stay or a move, is an event after the path to u."""
+        var d = len(taken) - 1
+        var tip = node[d * width + u]
+        var next = adj[u].copy()
+        next.append(u)
+        for v in next:
+            var e = edge[tip * size + node[(d + 1) * width + v]]
+            if taken not in self.events[e].after:
+                self.events[e].after.append(taken.copy())
+            if not used[v]:
+                used[v] = True
+                taken.append(e)
+                self._walk(adj, v, node, edge, size, width, used, taken)
+                _ = taken.pop()
+                used[v] = False
+
+    def every(mut self, levels: Int) raises:
+        """Every choice of roots, up to the graphs G_levels."""
+        var g = 0
+        while g < len(self.graphs):
+            if self.level[g] < levels:
+                for root in range(self.graphs[g].size()):
+                    _ = self.unfold(g, root)
+            g += 1
+
+    def in_time(self) -> List[Int]:
+        """The events, every cause before what needs it."""
+        var last = 0
+        for e in self.events:
+            last = max(last, e.time)
+        var out = List[Int]()
+        for t in range(last + 1):
+            for i in range(len(self.events)):
+                if self.events[i].time == t:
+                    out.append(i)
+        return out^
+
+    def before(self, necessary: Bool = True) -> List[List[Bool]]:
+        """`before()[e][f]`: f is e or comes before it. Necessary: however e is
+        caused. Otherwise: in some way of causing it."""
+        var n = len(self.events)
+        var out = List[List[Bool]](length=n, fill=List[Bool]())
+        for i in self.in_time():
+            ref e = self.events[i]
+            var row = List[Bool](length=n, fill=necessary and len(e.after) > 0)
+            for way in e.after:
+                var has = List[Bool](length=n, fill=False)
+                for f in way:
+                    for k in range(n):
+                        has[k] = has[k] or out[f][k]
+                for k in range(n):
+                    row[k] = (row[k] and has[k]) if necessary else (row[k] or has[k])
+            if e.walked >= 0:
+                for k in range(n):
+                    row[k] = row[k] or out[e.walked][k]
+            row[i] = True
+            out[i] = row^
+        return out^
+
+    def names(self, i: Int) raises -> Tuple[String, String]:
+        """The labels [x][y] of event i."""
+        ref e = self.events[i]
+        var from_ = String("nothing")
+        if i:
+            var g = self.parent[e.graph] if e.jump else e.graph
+            from_ = self.graphs[g].label(e.tail)
+        return (from_, self.graphs[e.graph].label(e.head))
+
+    def ends_walk(self, i: Int) -> Bool:
+        """Whether the walk is a lasso after event i, so it can only jump."""
+        return not self.graphs[self.events[i].graph].alive[self.events[i].head]
+
+    def following(self) -> List[List[Int]]:
+        """`following()[f]`: the events that can come next on a walk after f."""
+        var out = List[List[Int]](length=len(self.events), fill=List[Int]())
+        for j in range(len(self.events)):
+            for f in self.tips(j):
+                out[f].append(j)
+        return out^
+
+    def classes(self) raises -> List[Int]:
+        """A number for each event, the same for events that one box can stand
+        for: the same label, open or ended, the same classes can follow, and the
+        same class is walked (bisimulation). Merging by class adds no chain of
+        events that no walk takes, and loses none. The label alone does both."""
+        var n = len(self.events)
+        var following = self.following()
+        var out = List[Int](length=n, fill=0)
+        var count = 0
+        while True:
+            var ids = Dict[String, Int]()
+            var new = List[Int](length=n, fill=0)
+            for i in range(n):
+                ref e = self.events[i]
+                var names = self.names(i)
+                var key = String(e.jump, names[0], names[1], self.ends_walk(i), ":")
+                var after = List[Int]()
+                for j in following[i]:
+                    if out[j] not in after:
+                        after.append(out[j])
+                sort(after)
+                for c in after:
+                    key += String(c, ",")
+                if e.walked >= 0:
+                    key += String(" walked ", out[e.walked])
+                if key not in ids:
+                    ids[key] = len(ids)
+                new[i] = ids[key]
+            out = new^
+            # a round that splits nothing is the last
+            if len(ids) == count:
+                return out^
+            count = len(ids)
+
+    def tips(self, i: Int) -> List[Int]:
+        """The events that can be the last thing before event i on its walk."""
+        var out = List[Int]()
+        for way in self.events[i].after:
+            var last = way[len(way) - 1]
+            if last not in out:
+                out.append(last)
+        return out^
+
+    def walked_is_implied(self, i: Int, must: List[List[Bool]]) -> Bool:
+        """Whether every walk to event i has already needed the edge it walks."""
+        var w = self.events[i].walked
+        if w < 0:
+            return False
+        for way in self.events[i].after:
+            var has = False
+            for f in way:
+                has = has or must[f][w]
+            if not has:
+                return False
+        return True

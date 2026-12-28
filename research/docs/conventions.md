@@ -17,6 +17,7 @@
 | label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history, or origin history | the root chosen at each step, any choice. 0^ω, which always takes the origin, is the always-origin history; anchored if each root is the old root plus one letter |
+| event, causal graph | an event is an edge made by a step, or a jump; the causal graph has the events as nodes and an arrow from each cause. Not the graphs with a direction added ([`causal.md`](causal.md)) |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation

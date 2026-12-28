@@ -8,6 +8,8 @@ root `r_k` in `G_k`.
 
 | Result | How known |
 | --- | --- |
+| An event is caused by the walk to its tip and, unless it is a stay, the edge walked; every cause is earlier, and `G_{k+1}` may lag `G_k` by at most `δ_k` layers (section 1) | by hand; checked to `G4`, always-origin to `G5` |
+| Merging events by label invents causal chains; merging by bisimulation invents and loses none | computed, every history to `G4` |
 | The earliest time a node can be built is `depth + Σ (δ_j + 1)`, for every history | proof below; the inequality in Lean (`Traced.later`); times checked |
 | At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | Lean (`labels_at_time`, over all histories merged) |
 | Birth arrows are graded: each raises an integer height `h` by exactly 1 | Lean (`Traced.diagonal`) |
@@ -18,29 +20,64 @@ root `r_k` in `G_k`.
 Lean: [`../lean/Unfolding/Causal.lean`](../lean/Unfolding/Causal.lean). Checks:
 [`../experiments/causal.mojo`](../experiments/causal.mojo).
 
-## 1. What causes a node
+## 1. Events and what causes them
 
-Call every node of every graph of a history an **event**. The node `(v, d)` of `G_{k+1}`
-needs the vertex `v`, and for `d > 0` also one walk of length `d − 1` to grow from:
+An **event** is one thing happening: an edge `[x][y]` of a graph, made by one step of a walk
+on the graph before, or a **jump** `[x][y]`, the empty walk that starts the next graph at
+`x`. The causal graph has the events as its nodes and answers, for each, "why could this
+step be taken?" It is not the graphs' own edges with a direction added.
 
-```
-(v, d)  needs  v  and  ( (u, d−1) for some u equal or next to v that a path reaches )
-(r, 0)  needs  r
-```
+A step from `x` to `y` in `G_{k+1}` needs two things:
 
-The "and" is ordinary causality and the "some" is **or-causality**. Nothing is ever
-removed, so no two events conflict: this is a general event structure without conflict
-(Winskel).
+| Cause | What it is |
+| --- | --- |
+| the walk at its tip | every step of one walk from the root to `x`, and the jump before it |
+| the thing walked | the edge of `G_k` between the vertices under `x` and `y`, so an event of the graph before |
 
-The two kinds of arrow, over `G1` to `G4` of the always-origin history, with rows at the times
-of section 2: [the causal graph](../figures/causes.svg).
+- A **stay** walks no edge. The vertex it stays on is already needed by the walk that
+  reached `x`, so the tip is its only direct cause.
+- A **jump** from `x` needs any one of the events that made `x`. The first event, the jump
+  from nothing to the vertex of `G1`, needs nothing.
+- A lasso can take no further step, so only a jump can follow it.
 
-Within one graph, the links `(u, d−1) → (v, d)` are exactly the
-edges of `G_{k+1}`, pointing down. So **each graph is the Hasse diagram of its own causal
-order**, and the causal arrow is the depth direction. The sets of nodes of one graph that
-can be built, each with a parent in the set, form an antimatroid
-([`literature.md`](literature.md), "Or-causality and antimatroids"). The clock below is what
-that statement leaves open: the order between graphs.
+The causes of the tip are ordinary causality when one walk reaches `x`. When several do,
+any one of them is enough: **or-causality**. Nothing is ever removed, so no two events
+conflict: a general event structure without conflict (Winskel). This splits the order in
+two, which differ from `G5` on (computed, always-origin history): `f` **must** precede `e`
+if it does under every choice of walks, and **may** if it does under some. Which of the two
+should define time-like separation is open.
+
+The causal graph of `G1` to `G4` of the always-origin history, one box per event:
+
+![Events of G1 to G4 of the always-origin history, coloured by graph; solid arrows are the walk's tip, dotted arrows the edge walked.](../figures/causal/events-history.svg)
+
+The [same causes drawn over the walks](../figures/causal/walks-history.svg), where the node
+is a circle and the event an edge, and both figures for every choice of roots:
+[over the walks](../figures/causal/walks-all.svg),
+[events merged](../figures/causal/events-merged.svg). Library:
+[`../mojo/unfolding/causal.mojo`](../mojo/unfolding/causal.mojo), checks
+[`test_causal.mojo`](../mojo/test_causal.mojo), figures
+[`draw_events.mojo`](../mojo/draw_events.mojo).
+
+**The asynchronous property.** Each step to depth `d` of `G_{k+1}` needs its tip, one tick
+earlier, and an edge of `G_k` no deeper than `δ_k + d`, strictly earlier. So `G_{k+1}` can
+be built layer by layer while `G_k` is still being built, never more than `δ_k` layers
+behind (by hand: a walk of length `d` moves at most `d` from the root; checked on every
+history to `G4` and the always-origin history to `G5`).
+
+**Merging histories.** Labels do not identify events. `[2,3][1,4]` ends the walk in the
+history rooted at `[1]` of `G2` and continues it in the history rooted at `[2]`. Merging by
+label therefore makes chains of events that no walk takes: 518 of 671 to `G4`. Merging
+instead the events with the same label, open or ended alike, the same classes following and
+the same class walked (**bisimulation**) keeps the chains exactly: 97 events with the 153
+chains of the walks (computed to `G4`).
+
+**Nodes.** A node is there once one event has made it, so the node `(v, d)` of `G_{k+1}`
+needs the vertex `v` and, for `d > 0`, one walk of length `d − 1` to grow from. The clock
+below counts in these terms. Within one graph the steps `(u, d−1) → (v, d)` are exactly the
+edges of `G_{k+1}`, so **each graph is the Hasse diagram of its own causal order of nodes**.
+The sets of nodes of one graph that can be built, each with a parent in the set, form an
+antimatroid ([`literature.md`](literature.md), "Or-causality and antimatroids").
 
 ## 2. The clock
 

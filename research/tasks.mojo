@@ -34,7 +34,7 @@ def mojo(program: String, args: String = "", limit: String = "") raises:
 def check() raises:
     mojo("check_docs")
     mojo("check_figures")
-    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample"]:
+    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample", "causal"]:
         mojo("test_" + name)
 
 
@@ -42,7 +42,7 @@ def figures() raises:
     for name in [
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
         "geometry", "walks", "cutoffs", "causal", "growth_constant",
-        "ingredients", "memories", "edge_rule", "higher", "step_back", "granular",
+        "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
         "granular_walks", "total", "total_rules", "walk_pairs", "join",
     ]:
         mojo("draw_" + name)
