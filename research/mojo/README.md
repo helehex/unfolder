@@ -59,7 +59,7 @@ Tested with Mojo 1.3.0.
 | `draw_pair.mojo` | two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
 | `draw_walk.mojo` | one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
 | `figures/birth_layout.mojo` | nodes and edges laid out as birth trees, for `draw_tree` and `draw_enabling` |
-| `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing |
+| `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing, rows kept in a given order if asked |
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |
 | `draw_events.mojo` | the causal graph, and the same over the walks, coloured by G_k |
 | `test_causal.mojo` | checks of `unfolding/causal.mojo`: the total unfolding's arrows, the asynchronous property, stays |

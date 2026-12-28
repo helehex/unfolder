@@ -223,6 +223,34 @@ struct Figure(Movable):
             if item[0] not in walked and item[2] >= 0 and self.y(item[2]) >= y:
                 raise Error("an edge is drawn above the node it grows from")
 
+    def colex(self, q: Causal) -> List[Int]:
+        """The place of each item in colex order: labels are compared from
+        their last entries, and an edge by the later of its ends, then the
+        earlier."""
+        var keys = List[List[Int]]()
+        for item in self.items:
+            ref g = q.graphs[item.graph]
+            if item.event < 0:
+                keys.append(_reversed(g.times[item.node]))
+                continue
+            ref e = q.events[item.event]
+            var left = q.graphs[q.parent[e.graph] if e.jump else e.graph].times[e.tail].copy()
+            var a = _reversed(left)
+            var b = _reversed(g.times[e.head])
+            if _before(a, b):
+                a, b = b.copy(), a.copy()
+            # -1 ends the later label, so that a shorter one still comes first
+            a.append(-1)
+            a.extend(b^)
+            keys.append(a^)
+        var rank = List[Int]()
+        for i in range(len(keys)):
+            var before = 0
+            for j in range(len(keys)):
+                before += Int(_before(keys[j], keys[i]) or (j < i and not _before(keys[i], keys[j])))
+            rank.append(before)
+        return rank^
+
     def place(mut self, i: Int, mut slot: Int):
         """A column for each leaf, a parent in the middle of its children."""
         var children = self.items[i].children.copy()
@@ -361,6 +389,21 @@ struct Figure(Movable):
         """A node at its time, a box halfway between the times of its ends."""
         var half = 0.5 if self.items[i].event >= 0 else 0.0
         return TOP + self.tick * (Float64(self.items[i].time) - half)
+
+
+def _reversed(label: List[Int]) -> List[Int]:
+    var out = List[Int]()
+    for k in range(len(label)):
+        out.append(label[len(label) - 1 - k])
+    return out^
+
+
+def _before(a: List[Int], b: List[Int]) -> Bool:
+    """Lexicographic order."""
+    for k in range(min(len(a), len(b))):
+        if a[k] != b[k]:
+            return a[k] < b[k]
+    return len(a) < len(b)
 
 
 def colour(level: Int) -> String:

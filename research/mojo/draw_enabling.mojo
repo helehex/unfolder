@@ -1,6 +1,6 @@
 """The smallest causal graphs of a walk: every walk of every history is cut as
 short as it can be with this walk still possible, and what is left is drawn,
-laid out like the birth trees (its minimal enablings). Where one edge or another
+each row in colex order (its minimal enablings). Where one edge or another
 will do, there is a figure for each.
 
 The walk is random up to G_n (every open move equally likely).
@@ -15,7 +15,8 @@ Each is the smallest such among the first 400 and 20000 seeds.
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, colour, HALF, SLOT, TICK, TOP
+from figures.birth_layout import Figure, colour, HALF, TICK, TOP
+from figures.pinned import Pinned
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from unfolding.causal import Causal
@@ -50,19 +51,30 @@ def graph(
 
     var f = Figure(False)
     f.build(q, levels, keep, taken)
-    var slot = 0
-    f.place(0, slot)
     var last = 0
     var boxes = 0
-    for item in f.items:
-        last = max(last, item.time)
-        boxes += Int(item.event >= 0)
-
-    # room for the notes, with the trees in the middle
-    var width = max(90.0 + SLOT * Float64(slot) + 40, 820.0)
-    var shift = (width - SLOT * Float64(slot) - 130) / 2
+    var y = List[Float64]()
     for i in range(len(f.items)):
-        f.items[i].x += shift
+        last = max(last, f.items[i].time)
+        boxes += Int(f.items[i].event >= 0)
+        y.append(f.y(i))
+    # every row in colex order; how far left or right, for readable arrows
+    var edges = f.ends.copy()
+    for i in f.birth:
+        edges.append(i)
+    var weight = List[Float64](length=len(edges) // 2, fill=1.0)
+    var layout = Pinned(y, edges, weight, List[Int](), f.colex(q))
+    layout.arrange(300000)
+
+    var low = 0.0
+    var high = 0.0
+    for x in layout.x:
+        low = min(low, x)
+        high = max(high, x)
+    # room for the notes, with the drawing in the middle
+    var width = max(high - low + 200, 820.0)
+    for i in range(len(f.items)):
+        f.items[i].x = layout.x[i] - (low + high) / 2 + width / 2 + 20
 
     var s = Scene()
     var title = String("A random walk of ", len(taken), " steps and its causal past, to G", levels)

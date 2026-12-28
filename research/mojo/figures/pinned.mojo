@@ -1,7 +1,7 @@
 """A drawing with straight arrows: every vertex keeps its height, some are
 pinned to a middle column, and the others are moved between slots either side of
 it for few arrows through shapes, few crossings and short arrows (simulated
-annealing).
+annealing). Given ranks, each row also stays in their order.
 """
 
 from std.random import seed, random_float64, random_si64
@@ -23,10 +23,12 @@ struct Pinned(Movable):
     var weight: List[Float64]
     """How much a crossing or a hit of each arrow counts."""
     var fixed: List[Bool]
+    var rank: List[Int]
+    """Vertices of one row stay left to right by rank; empty leaves them free."""
 
     def __init__(
         out self, y: List[Float64], edges: List[Int], weight: List[Float64],
-        pinned: List[Int],
+        pinned: List[Int], rank: List[Int] = List[Int](),
     ):
         """`y` holds the height of each vertex, `edges` pairs of vertices."""
         var n = len(y)
@@ -39,9 +41,17 @@ struct Pinned(Movable):
             if fixed[i]:
                 continue
             var before = 0
-            for j in range(i):
-                before += Int(not fixed[j] and y[j] == y[i])
-            x[i] = _place(before // 2 + 1 if before % 2 == 0 else -(before // 2 + 1))
+            var row = 0
+            for j in range(n):
+                if not fixed[j] and y[j] == y[i]:
+                    row += 1
+                    before += Int(rank[j] < rank[i] if len(rank) else j < i)
+            if len(rank):
+                # left to right by rank, about the middle
+                var slot = before - row // 2
+                x[i] = _place(slot if slot < 0 else slot + 1)
+            else:
+                x[i] = _place(before // 2 + 1 if before % 2 == 0 else -(before // 2 + 1))
         var from_ = List[Int]()
         var to = List[Int]()
         for k in range(len(edges) // 2):
@@ -53,6 +63,7 @@ struct Pinned(Movable):
         self.to = to^
         self.weight = weight.copy()
         self.fixed = fixed^
+        self.rank = rank.copy()
 
     def arrange(mut self, moves: Int):
         """Tries `moves` moves of a vertex to another slot of its row, taking the
@@ -88,6 +99,8 @@ struct Pinned(Movable):
             for j in range(n):
                 if j != v and self.y[j] == self.y[v] and self.x[j] == place:
                     other = j
+            if len(self.rank) and (other >= 0 or not self._in_order(v, place)):
+                continue
             var moved = touching[v].copy()
             if other >= 0:
                 for e in touching[other]:
@@ -110,6 +123,13 @@ struct Pinned(Movable):
                 if other >= 0:
                     self.x[other] = place
         self.x = best^
+
+    def _in_order(self, v: Int, place: Float64) -> Bool:
+        """Whether v at `place` keeps its row in the order of the ranks."""
+        for j in range(len(self.x)):
+            if j != v and self.y[j] == self.y[v] and (self.rank[j] < self.rank[v]) != (self.x[j] < place):
+                return False
+        return True
 
     def _cost(self, moved: List[Int], v: Int, w: Int) -> Float64:
         """The part of the cost that a move of v (and w) can change: everything
