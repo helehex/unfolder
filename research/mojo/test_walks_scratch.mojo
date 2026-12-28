@@ -245,4 +245,5 @@ def main() raises:
     for c in count:
         sizes += String(" ", c)
     print("nodes by graph:" + sizes + ", moves:", len(walks.tail), ", walks:", walks.ends)
-    draw(walks, last, "figures/total/scratch-walks.svg")
+    if last <= 4:  # a picture of G5 would be unreadable
+        draw(walks, last, "figures/total/scratch-walks.svg")
