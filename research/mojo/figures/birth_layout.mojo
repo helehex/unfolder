@@ -143,6 +143,9 @@ struct Figure(Movable):
         if len(walk):
             self.stick(q, graph, at, used)
         _ = self.node(q, 0, 0)
+        # for each box: it, what was crossed to make it (-1 for a jump), and the
+        # nodes at its ends, left and made (-1 where not drawn)
+        var made = List[List[Int]]()
         for i in range(1, len(q.events)):
             if not keep[i]:
                 continue
@@ -153,6 +156,7 @@ struct Figure(Movable):
                     var box = self.box(q, i)
                     self.link(self.node(q, q.parent[e.graph], e.tail), box, False, True)
                     self.link(box, self.node(q, e.graph, e.head), False, True)
+                    made.append([box, -1, self.node(q, q.parent[e.graph], e.tail), self.node(q, e.graph, e.head)])
                 continue
             var box = self.box(q, i)
             var crossed: Int
@@ -162,25 +166,62 @@ struct Figure(Movable):
                 var below = q.parent[e.graph]
                 crossed = self.node(q, below, q.graphs[e.graph].column[e.tail])
             self.link(crossed, box, True, True)
+            made.append([box, crossed, -1, -1])
             if shown:
                 var tail = self.node(q, e.graph, e.tail)
                 var head = self.node(q, e.graph, e.head)
                 self.link(tail if q.forwards(i) else head, box, False, False)
                 self.link(box, head if q.forwards(i) else tail, False, False)
                 self.adopt(box, tail if back[i] else head)  # the node reached
+                made[len(made) - 1][2] = tail
+                made[len(made) - 1][3] = head
 
+        var walked: List[Int] = [0]  # the items the walker's steps hold
         for n in range(len(walk)):
             var box = self.box(q, walk[n])
             self.items[box].time = n + 1
+            walked.append(box)
             if q.events[walk[n]].level <= levels:
                 var node = self.node(q, q.events[walk[n]].graph, reached[n])
                 self.items[node].time = n + 1
+                walked.append(node)
+        if len(walk):
+            self._sink(made, walked)
 
         # a node nothing drawn leads into goes over the edge that leaves it
         for k in range(len(self.ends) // 2):
             var a = self.ends[2 * k]
             if a and self.items[a].event < 0:
                 self.adopt(self.ends[2 * k + 1], a)
+
+    def _sink(mut self, made: List[List[Int]], walked: List[Int]) raises:
+        """A walker may reach a node long after its time, so whatever that node
+        causes moves down with it: every other box below what was crossed and
+        the node it grows from, and the node it makes below it."""
+        var moved = True
+        while moved:
+            moved = False
+            for item in made:
+                var box = item[0]
+                if box in walked:
+                    continue
+                var time = self.items[box].time
+                for cause in [item[1], item[2]]:
+                    if cause >= 0:
+                        time = max(time, self.items[cause].time + 1)
+                if time > self.items[box].time:
+                    self.items[box].time = time
+                    moved = True
+                var node = item[3]
+                if node >= 0 and node not in walked and self.items[node].time < time:
+                    self.items[node].time = time
+                    moved = True
+        for item in made:
+            var y = self.y(item[0])
+            if item[1] >= 0 and self.y(item[1]) >= y:
+                raise Error("an edge is drawn above the edge it walked")
+            if item[0] not in walked and item[2] >= 0 and self.y(item[2]) >= y:
+                raise Error("an edge is drawn above the node it grows from")
 
     def place(mut self, i: Int, mut slot: Int):
         """A column for each leaf, a parent in the middle of its children."""

@@ -37,11 +37,11 @@ def draw(levels: Int, number: Int) raises:
         if len(sets) > 1:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
-        graph(q, levels, walk, taken, sets[k], which, String("figures/causal/enabling-", file, ".svg"))
+        graph(q, levels, taken, sets[k], which, String("figures/causal/enabling-", file, ".svg"))
 
 
 def graph(
-    q: Causal, levels: Int, walk: List[List[Int]], taken: List[Int],
+    q: Causal, levels: Int, taken: List[Int],
     set: List[Int], which: String, path: String,
 ) raises:
     var keep = List[Bool](length=len(q.events), fill=False)
@@ -65,19 +65,14 @@ def graph(
         f.items[i].x += shift
 
     var s = Scene()
-    var title = String("The walk")
-    for label in walk:
-        var text = String(" [")
-        for k in range(len(label)):
-            text += String("," if k else "", label[k])
-        title += text + "]"
+    var title = String("A random walk of ", len(taken), " steps and its causal past, to G", levels)
     s.text(20, 24, title, 17, INK, "start", True)
     s.text(20, 44, String("needs these edges and jumps: ", boxes), 14, INK, "start")
     s.text(20, 62, "Causes and effects flow from top to bottom. " + which, 14, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
-        s.text(20, at + 4, String("t = ", t), 12, INK, "start")
+        s.text(20, at + 4, String("step ", t), 12, INK, "start")
     f.paint(s, q, False, False)  # one history: no roots or lassos to mark
     for i in range(len(f.items)):
         ref item = f.items[i]
@@ -96,7 +91,7 @@ def graph(
         s.line(x, foot, x + 28, foot, colour(k), 2.4)
         s.text(x + 36, foot + 4, String("G", k), 13, colour(k), "start")
     var notes: List[String] = [
-        "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.",
+        "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it. Cause is above effect.",
         "Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.",
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
     ]
