@@ -141,7 +141,7 @@ Call t the moves made and x the steps among them, so that the label has k = t âˆ
 move adds 0 or 1 to x.
 
 Labels alone do not say which nodes are causally related: that takes their pasts
-([causal](causal.md), "Interval").
+([causal](causal.md), "Spacetime").
 
 In the merge, the distance from the node [1, â€¦, t] of the walk that only jumps to a node of the same time t is
 **2x** (by hand; also checked node by node to t = 16, and to t = 12 by

@@ -43,39 +43,52 @@ A step from `x` to `y` in `G_{k+1}` needs two things:
 
 The causes of the tip are ordinary causality when one walk reaches `x`. When several do,
 any one of them is enough: **or-causality**. Nothing is ever removed, so no two events
-conflict: a general event structure without conflict (Winskel). This splits the order in
-two, which differ from `G5` on (computed, always-origin history): `f` **must** precede `e`
-if it does under every choice of walks, and **may** if it does under some. Which of the two
-should define time-like separation is open.
+conflict: a general event structure without conflict (Winskel). Over boxes this splits the
+order in two, which differ from `G5` on (computed, always-origin history): `f` **must**
+precede `e` if it does under every choice of walks, and **may** if it does under some.
+"Spacetime" below makes each way of causing a box its own event, so there is one order.
 
-**Interval** (proposed). The **past** of a walk is its smallest enabling, the
-events it cannot be made without; to `G5` there is exactly one. Two walks, with pasts P and Q,
-are **timelike** if one past holds the other and **spacelike** if neither does:
+### Spacetime
 
-| Pasts | τ² |
+| Term | Meaning |
 | --- | --- |
-| P within Q | (steps in Q and not P) × (jumps in Q and not P) |
-| neither within the other | −\|P not Q\| × \|Q not P\| |
+| **event** | a move together with its **past**: the events it cannot be made without |
+| **comes before** | is in the past of. This is the causal order |
+| **timelike** | one comes before the other |
+| **spacelike** | neither does |
+| **interval** τ | for timelike events, the links in the longest causal chain between them |
 
-- When the two differences are two independent chains of events this is the interval of 1+1
-  Minkowski space. It is a choice of measure, not a metric derived from the rule.
-- With down = \|Q\| − \|P\| and across = new steps − new jumps (timelike) or the events in just
-  one past (spacelike), τ² = (down² − across²) / 4 in both cases, so related pasts fall inside
-  the light cone and unrelated ones outside, by construction.
-- A past can be read off the walk's labels with no graph built
-  ([`pasts.mojo`](../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge
-  between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
-  are exactly the smallest enablings (computed, `test_causal.mojo`); beyond it, conjectured.
-- [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo) draws the past of every walk up to a
-  number of moves around one walk, into `build/`.
+This is the usual reading of a general event structure as a prime one (Winskel), and the
+[causal set](https://en.wikipedia.org/wiki/Causal_sets) reading of proper time.
 
-**Labels do not decide this.** Give an event s steps and k jumps (its graph's number less one;
-s + k is its time). No cause has more of either than its effect (by hand: the walk's previous
-move adds one step or one jump, and the edge walked lies one graph down and ends no later; also
-checked to `G4` by `test_causal.mojo`). The converse fails: of the pairs in one history with
-neither s nor k lower, 64% are related to `G4` and 40% to `G5` (computed, every history, in at
-least one way of causing). For example `[] [1] [1,2]` and `[] [1] [2] [2,3]` differ by one
-step, but neither past holds the other: τ² = −2.
+- **From the start, τ = t**, the moves made (by hand: every cause is earlier, and the walk is
+  itself a chain of t links). So time runs down exactly as in the total unfolding.
+- **Between other events τ can be less than the difference in t**: the earlier one may be
+  only an edge walked, far below. To `G4`, 69 of 1175 related pairs (checked,
+  `test_causal.mojo`).
+- τ obeys the reverse triangle inequality, as a longest chain must.
+- **No spacelike interval.** The order alone does not give one easily, even for causal sets
+  ([Rideout and Wallden](https://arxiv.org/abs/0810.1768)).
+- **Not a flat spacetime.** A past is thin: each move brings at most one event from each
+  graph, so it holds at most 1 + t(k + 1) events for k jumps. The events up to t are
+  many: 19, 51, 154, 513, 1902, 8000 for t = 4 to 9 (computed), growing faster than any
+  power so far, where flat spacetime of any dimension grows as a power.
+
+![Every event to t = 6 about one event p: its past red, its future green, the spacelike ones grey.](../figures/causal/spacetime.svg)
+
+The diagram ([`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo)) is the causal order
+itself: down is t, and across has no meaning.
+
+**Pasts from labels.** A past can be read off the walk's labels with no graph built
+([`pasts.mojo`](../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge
+between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
+are exactly the smallest enablings, one for each walk (computed, `test_causal.mojo`); beyond
+it, conjectured.
+
+**Labels do not decide the order.** Give an event s steps and k jumps (its graph's number
+less one; s + k = t). No cause has more of either than its effect, but the converse fails: of
+the pairs in one history with neither s nor k lower, 64% are related to `G4` and 40% to `G5`
+(computed, every history, in at least one way of causing).
 
 The causal graph of `G1` to `G4` of the always-origin history, one box per event:
 

@@ -147,6 +147,10 @@ mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65,
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
 
+[`causal.md`](causal.md), "Spacetime": with an event a move and its past, and the interval the longest causal chain,
+69 of 1175 related pairs to `G4` are closer than their difference in time. The events up to t = 4 to 9 number
+19, 51, 154, 513, 1902, 8000.
+
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 
 [`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under the repeated column rule and without repeats. Proved there by hand: the repeated depth rule gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).
@@ -190,7 +194,7 @@ Longest path from the root in G1..G6:
 | Statement | Evidence |
 | --- | --- |
 | Two random walks of the total unfolding drift apart linearly, in jumps, in label time and in distance ([`total-unfolding.md`](total-unfolding.md)) | fits to 20 steps, 20 000 pairs; the distance by the edge rule, not exact |
-| A walk's smallest past is its birth lines, read off its labels, on every graph ([`causal.md`](causal.md), "Interval") | every walk to `G5` |
+| A walk's smallest past is its birth lines, read off its labels, on every graph ([`causal.md`](causal.md), "Spacetime") | every walk to `G5` |
 | Shortest paths in the merged total unfolding never need times later than their ends ([`total-unfolding.md`](total-unfolding.md)) | 26 000 distances to step 12, cuts 12, 14, 16 |
 | Nodes of the always-origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](causal.md)) | t <= 16 |
 | `Missing`: one unfolding step keeps gap-freeness at the origin if the old origin does not split the graph ([`gap-origin.md`](gap-origin.md)). It gives: every G_k of every 0/1 history is gap-free from its next root | all graphs to 8 vertices (some larger cases skipped), random graphs at short lengths |

@@ -89,7 +89,7 @@ Tested with Mojo 1.3.0.
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 with names and to G5 without ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_cone.mojo` | every walk through one node of the total unfolding, red before it and green after (writes to `build/`) |
-| `draw_spacetime.mojo` | a spacetime diagram around one walk, from the causal past of every walk up to a number of moves (writes to `build/`) |
+| `draw_spacetime.mojo` | the spacetime diagram of [`../docs/causal.md`](../docs/causal.md): the causal order of the events up to a number of moves, about one of them |
 | `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |

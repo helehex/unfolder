@@ -1,234 +1,232 @@
-"""A spacetime diagram of the unfolder, from causal pasts (docs/causal.md).
+"""A spacetime diagram of the unfolder: the causal order of its events around
+one of them (docs/causal.md, "Spacetime").
 
-    mojo run -I mojo mojo/draw_spacetime.mojo           # walks of at most 12 moves, p of 8
-    mojo run -I mojo mojo/draw_spacetime.mojo 14 9 2    # of 14, p of 9, seed 2
+    mojo run -I mojo mojo/draw_spacetime.mojo          # every event to t = 6
+    mojo run -I mojo mojo/draw_spacetime.mojo 7 2      # to t = 7, seed 2
 
-The past of a walk is its smallest enabling: the steps and jumps it cannot be
-made without. Take one walk p: of the walks of
-so many moves, one furthest in interval from [], whose past has the most steps
-times jumps. Every other walk's past Q is placed by
-what it has that P lacks, b events, and what it lacks, a events: down is b - a,
-the difference in size. If one past holds the other the two are timelike, and
-across is the new steps less the new jumps; otherwise they are spacelike, across
-is a + b, on both sides alike. Either way tau^2 = (down^2 - across^2) / 4. So
-related pasts fall in the light cone and unrelated ones outside it. Written to
-build/figures/spacetime.svg.
+An event is a move together with its past, the events it cannot be made without.
+One event comes before another when it is in the other's past. Down is t, the
+longest causal chain from the start; across means nothing, and is chosen to keep
+the links short. About one event p, chosen among those with the most on both
+sides, the others are in its past, in its future, or neither: spacelike. The
+interval between p and a related event is the longest causal chain between them.
 """
 
-from std.math import log, sqrt
 from std.random import random_ui64, seed
 from std.sys import argv
 
-from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE
+from figures.scene import Scene, INK, ORANGE, GREEN, RED
 from figures.render import save
-from unfolding.pasts import Events, Walk, every_past
+from figures.total_layout import born_back
+from unfolding.pasts import Events, every_past
 from unfolding.total import list_text
 
 
 @fieldwise_init
-struct Chosen(Movable):
-    var labels: List[List[Int]]
-    var past: List[Int]
+struct Order(Movable):
+    """The events to some depth, each known by its past, in causal order."""
+
+    var head: List[List[Int]]
+    """The label each event leads to."""
+    var jump: List[Bool]
+    var t: List[Int]
+    var below: List[List[Int]]
+    """The events before each one."""
+    var links: List[List[Int]]
+    """Those of `below` with nothing between: its direct causes."""
+
+    def chain(self, p: Int) -> List[Int]:
+        """For each event after p, the links in the longest chain from p to it;
+        -1 for the rest."""
+        var far = List[Int](length=len(self.t), fill=-1)
+        far[p] = 0
+        var last = 0
+        for t in self.t:
+            last = max(last, t)
+        for t in range(self.t[p] + 1, last + 1):
+            for i in range(len(self.t)):
+                if self.t[i] != t:
+                    continue
+                for j in self.links[i]:
+                    if far[j] >= 0:
+                        far[i] = max(far[i], far[j] + 1)
+        return far^
 
 
-def furthest(mut events: Events, moves: Int, which: Int) raises -> Chosen:
-    """Of the walks of `moves` moves, one whose past has the most steps times
-    jumps, picked by the seed among those."""
-    var walks: List[Walk] = [Walk()]
-    var paths: List[List[List[Int]]] = [List[List[Int]]()]
-    var best = List[List[List[Int]]]()
-    var pasts = List[List[Int]]()
-    var most = -1
-    while walks:
-        var walk = walks.pop()
-        var labels = paths.pop()
-        if len(labels) == moves:
-            var steps = 0
-            for e in walk.past:
-                steps += Int(not events.jump[e])
-            var square = steps * (len(walk.past) - steps)
-            if square > most:
-                most = square
-                best.clear()
-                pasts.clear()
-            if square == most:
-                best.append(labels^)
-                pasts.append(walk.past.copy())
-            continue
-        var open = walk.walker.moves()
-        for i in range(len(open) + 1):
-            var next = walk.copy()
-            next.take(events, open, i)
-            var more = labels.copy()
-            more.append(next.walker.label())
-            walks.append(next^)
-            paths.append(more^)
-    if not best:
-        raise Error("no walk of " + String(moves) + " moves")
-    seed(which)
-    var i = Int(random_ui64(0, UInt64(len(best) - 1)))
-    return Chosen(best[i].copy(), pasts[i].copy())
+def causal_order(depth: Int) raises -> Order:
+    var events = Events()
+    var pasts = every_past(events, depth)
+    var n = len(pasts)
+    var head = List[List[Int]]()
+    var jump = List[Bool]()
+    var t = List[Int]()
+    var has = List[List[Bool]]()
+    for i in range(n):
+        var e = events.top(pasts[i])
+        head.append(events.head[e].copy())
+        jump.append(events.jump[e])
+        t.append(events.time(e))
+        var row = List[Bool](length=len(events.jump), fill=False)
+        for f in pasts[i]:
+            row[f] = True
+        has.append(row^)
+    var below = List[List[Int]](length=n, fill=List[Int]())
+    for i in range(n):
+        for j in range(n):
+            if t[j] >= t[i]:
+                continue
+            var inside = True
+            for f in pasts[j]:
+                inside = inside and has[i][f]
+            if inside:
+                below[i].append(j)
+    var links = List[List[Int]](length=n, fill=List[Int]())
+    for i in range(n):
+        var through = List[Bool](length=n, fill=False)
+        for j in below[i]:
+            for k in below[j]:
+                through[k] = True
+        for j in below[i]:
+            if not through[j]:
+                links[i].append(j)
+    return Order(head^, jump^, t^, below^, links^)
 
 
-struct Pasts(Movable):
-    """The distinct pasts of every walk, and the walk p."""
+def columns(order: Order, sweeps: Int) -> List[Float64]:
+    """Where each event goes across, in units of one place: each row is sorted by
+    the mean of its neighbours, over and over, and centred."""
+    var n = len(order.t)
+    var last = 0
+    for t in order.t:
+        last = max(last, t)
+    var rows = List[List[Int]](length=last + 1, fill=List[Int]())
+    for i in range(n):
+        rows[order.t[i]].append(i)
+    var near = order.links.copy()
+    for i in range(n):
+        for j in order.links[i]:
+            near[j].append(i)
+    var x = List[Float64](length=n, fill=0.0)
 
-    var events: Events
-    var past: List[List[Int]]
-    var mine: List[Bool]
-    """Whether each event is in p's past."""
-    var size: Int
-    var steps: Int
-    """The events of p's past that are steps."""
-    var name: String
-    """The labels walk p passes."""
+    def spread(row: List[Int]) {mut x}:
+        for at in range(len(row)):
+            x[row[at]] = Float64(at) - Float64(len(row) - 1) / 2
 
-    def __init__(out self, depth: Int, moves: Int, which: Int) raises:
-        self.events = Events()
-        self.past = every_past(self.events, depth)
-        var walk = furthest(self.events, moves, which)
-        self.name = String("[]")
-        for label in walk.labels:
-            self.name += list_text(label).replace(" ", "")
-        self.mine = List[Bool](length=len(self.events.jump), fill=False)
-        self.size = len(walk.past)
-        self.steps = 0
-        for e in walk.past:
-            self.mine[e] = True
-            self.steps += Int(not self.events.jump[e])
-
-    def place(self, i: Int) -> Tuple[Int, Int, Bool]:
-        """(across, down, related) of past i, from p's."""
-        var common = 0
-        var common_steps = 0
-        var steps = 0
-        for e in self.past[i]:
-            var step = Int(not self.events.jump[e])
-            steps += step
-            if self.mine[e]:
-                common += 1
-                common_steps += step
-        var a = self.size - common
-        var b = len(self.past[i]) - common
-        if a and b:
-            return (a + b, b - a, False)
-        # one holds the other: the new events are on one side only
-        var new_steps = steps - self.steps
-        var across = new_steps - (b - a - new_steps)
-        return (across, b - a, True)
+    for row in rows:
+        spread(row)
+    for _ in range(sweeps):
+        for r in range(len(rows)):
+            var want = List[Float64](length=n, fill=0.0)
+            for i in rows[r]:
+                var sum = x[i]
+                for j in near[i]:
+                    sum += x[j]
+                want[i] = sum / Float64(len(near[i]) + 1)
+            # insertion sort, which keeps ties as they are
+            for a in range(1, len(rows[r])):
+                var b = a
+                while b and want[rows[r][b - 1]] > want[rows[r][b]]:
+                    rows[r].swap_elements(b - 1, b)
+                    b -= 1
+            spread(rows[r])
+    return x^
 
 
 def main() raises:
     var args = argv()
-    var depth = atol(args[1]) if len(args) > 1 else 12
-    var moves = atol(args[2]) if len(args) > 2 else 8
-    var which = atol(args[3]) if len(args) > 3 else 1
-    var pasts = Pasts(depth, moves, which)
+    var depth = atol(args[1]) if len(args) > 1 else 6
+    var which = atol(args[2]) if len(args) > 2 else 1
+    var order = causal_order(depth)
+    var n = len(order.t)
 
-    # how many pasts at each place
-    var count = Dict[String, Int]()
-    var places = List[Tuple[Int, Int, Bool]]()
-    var wide = 0
-    var up = 0
-    var low = 0
-    var kinds: List[Int] = [0, 0, 0]  # before, after, spacelike
-    for i in range(len(pasts.past)):
-        var at = pasts.place(i)
-        if at[0] == 0 and at[1] == 0:
-            continue  # p's own past
-        var across = at[0]
-        var down = at[1]
-        if at[2] and abs(across) > abs(down) or not at[2] and across <= abs(down):
-            raise Error("the light cone does not part related pasts from unrelated")
-        kinds[(1 if down > 0 else 0) if at[2] else 2] += 1
-        for side in range(1 if at[2] else 2):
-            var x = across if side == 0 else -across
-            var key = String(x, " ", down)
-            if key not in count:
-                count[key] = 0
-                places.append((x, down, at[2]))
-            count[key] += 1
-        wide = max(wide, abs(across))
-        up = min(up, down)
-        low = max(low, down)
+    var after = List[Int](length=n, fill=0)
+    for i in range(n):
+        for j in order.below[i]:
+            after[j] += 1
+    var best = List[Int]()
+    var most = -1
+    for i in range(n):
+        var both = min(len(order.below[i]), after[i])
+        if both > most:
+            most = both
+            best.clear()
+        if both == most:
+            best.append(i)
+    seed(which)
+    var p = best[Int(random_ui64(0, UInt64(len(best) - 1)))]
+    var far = order.chain(p)
+    var past = List[Bool](length=n, fill=False)
+    past[p] = True
+    for j in order.below[p]:
+        past[j] = True
 
-    var unit = 15.0
-    var left = 90.0 + unit * Float64(wide)  # across 0
-    var top = 130.0 - unit * Float64(up)  # down 0
+    # 0 spacelike, 1 past, 2 future, 3 p
+    var kind = List[Int](length=n, fill=0)
+    var count: List[Int] = [0, 0, 0, 0]
+    for i in range(n):
+        kind[i] = 3 if i == p else 1 if past[i] else 2 if far[i] > 0 else 0
+        count[kind[i]] += 1
+
+    var x = columns(order, 60)
+    var wide = 0.0
+    var last = 0
+    for i in range(n):
+        wide = max(wide, abs(x[i]))
+        last = max(last, order.t[i])
+    var unit = 13.0
+    var tall = 110.0
+    var middle = 70.0 + unit * wide
+    var top = 110.0
     var s = Scene()
-
-    def px(x: Float64) {imm left, imm unit} -> Float64:
-        return left + unit * x
-
-    def py(t: Float64) {imm top, imm unit} -> Float64:
-        return top + unit * t
-
-    s.text(20, 28, String("Spacetime of the unfolder around one walk p, from every walk of at most ", depth, " moves"), 18, INK, "start", True)
-    s.text(20, 50, String("p: ", pasts.name), 12, ORANGE, "start")
-    s.text(20, 70, "Down: how many more events the past holds than p's. Circles count pasts.", 12, INK, "start")
-    var t = up - up % 5
-    while t <= low:
-        s.line(52, py(Float64(t)), px(Float64(wide)), py(Float64(t)), INK, 0.4, "1 5", 0.3)
-        s.text(20, py(Float64(t)) + 4, String("+" if t > 0 else "", t), 11, INK, "start")
-        t += 5
-    for side in range(2):
-        var sx = 1.0 if side else -1.0
-        for half in range(2):
-            var end = Float64(low if half else -up)
-            var far = min(end, Float64(wide))
-            var sy = 1.0 if half else -1.0
-            s.line(px(0), py(0), px(sx * far), py(sy * far), ORANGE, 1.2, "6 4")
-    # equal intervals: down^2 - across^2 = 4 tau^2, one curve through each
-    for square in [25, -25, 100, -100]:
-        var c = Float64(4 * abs(square))
-        for half in range(2):
-            var sign = 1.0 if half else -1.0
-            # along: the free coordinate, across for timelike and down for spacelike
-            var lo = -Float64(wide)
-            var hi = Float64(wide)
-            if square < 0:
-                lo = Float64(up)
-                hi = Float64(low)
-                if sqrt(c) > Float64(wide):
+    var width = max(middle + unit * wide + 40, 820.0)
+    var name = list_text(order.head[p]).replace(" ", "")
+    s.text(20, 28, String("Spacetime of the unfolder: every event to t = ", depth, ", around the event p into ", name), 17, INK, "start", True)
+    s.text(20, 50, "Down: t, the longest causal chain from the start. Across has no meaning.", 12, INK, "start")
+    s.text(20, 68, String("Red: the past of p (", count[1], "). Green: its future (", count[2], "), numbered by the interval from p. Grey: spacelike (", count[0], ")."), 12, INK, "start")
+    for t in range(last + 1):
+        var y = top + tall * Float64(t)
+        s.line(52, y, width - 20, y, INK, 0.4, "1 5", 0.3)
+        s.text(20, y + 4, String("t = ", t), 11, INK, "start")
+    var colours: List[String] = [INK, RED, GREEN, ORANGE]
+    # the links of the two cones over the rest
+    for pass_ in range(2):
+        for i in range(n):
+            for j in order.links[i]:
+                var mine = past[i] and past[j]
+                var theirs = far[i] >= 0 and far[j] >= 0
+                if Int(mine or theirs) != pass_:
                     continue
-            var parts = 96
-            for i in range(parts):
-                var u = lo + (hi - lo) * Float64(i) / Float64(parts)
-                var v = lo + (hi - lo) * Float64(i + 1) / Float64(parts)
-                var fu = sign * sqrt(u * u + c)
-                var fv = sign * sqrt(v * v + c)
-                if square > 0:
-                    if min(fu, fv) >= Float64(up) and max(fu, fv) <= Float64(low):
-                        s.line(px(u), py(fu), px(v), py(fv), GREEN, 0.9, "", 0.7)
-                elif max(abs(fu), abs(fv)) <= Float64(wide):
-                    s.line(px(fu), py(u), px(fv), py(v), GREEN, 0.9, "", 0.7)
-    # each curve's value: in the middle for timelike, at its top end for spacelike
-    for tau in [5, 10]:
-        for down in [2 * tau, -2 * tau]:
-            if up <= down <= low:
-                s.text(px(0), py(Float64(down)) - 4, String("τ² = ", tau * tau), 10, GREEN, "middle")
-        var x = sqrt(Float64(4 * tau * tau + up * up))
-        if x <= Float64(wide):
-            for side in [-1.0, 1.0]:
-                s.text(px(side * x), py(Float64(up)) - 6, String("−", tau * tau), 10, GREEN, "middle")
-    for at in places:
-        var x = at[0]
-        var down = at[1]
-        var n = count[String(x, " ", down)]
-        var r = 1.8 + 0.7 * log(Float64(n))
-        s.circle(px(Float64(x)), py(Float64(down)), r, BLUE if at[2] else PURPLE, 1.3)
-    s.circle(px(0), py(0), 6, ORANGE, 2.6)
-    s.text(px(0) + 9, py(0) - 7, "p", 13, ORANGE, "start", True)
-
-    var foot = py(Float64(low)) + 34
+                var a = j
+                var b = i
+                # arrows are birth arrows; causes are always above
+                if born_back(order.head[j], order.head[i]):
+                    a, b = b, a
+                var walked = not order.jump[i] and len(order.head[j]) < len(order.head[i])
+                s.edge(
+                    middle + unit * x[a], top + tall * Float64(order.t[a]),
+                    middle + unit * x[b], top + tall * Float64(order.t[b]),
+                    3.5, RED if mine else GREEN if theirs else INK,
+                    1.3 if mine or theirs else 0.6, 4.5 if mine or theirs else 3.5,
+                    "4 3" if walked else "", 1.0 if mine or theirs else 0.3,
+                )
+    for i in range(n):
+        var px = middle + unit * x[i]
+        var py = top + tall * Float64(order.t[i])
+        s.circle(px, py, 6.0 if i == p else 3.5, colours[kind[i]], 2.6 if i == p else 1.4)
+        if kind[i] == 2:
+            s.text(px + 4.5, py - 4, String(far[i]), 8, GREEN, "start")
+        if i == p:
+            s.text(px + 9, py - 6, "p", 13, ORANGE, "start", True)
+    var foot = top + tall * Float64(last) + 30
     var notes: List[String] = [
-        "Blue: one past holds the other (timelike; on the dashed line only steps or only jumps are new). Across: new steps less new jumps.",
-        "Purple: neither holds the other (spacelike). Across: the events in just one of the two; drawn on both sides alike.",
-        "Green: the places with τ² = 25, 100 (timelike) and −25, −100 (spacelike), where τ² = (down² − across²) / 4.",
-        "A past is read off the walk's labels. That it is the smallest one is checked to G5 and conjectured beyond.",
+        "A circle is an event: a move, with the past that caused it. Solid link: the walk's previous move. Dashed: the edge walked.",
+        "Timelike: joined by a chain going down. Spacelike: neither is in the other's past. Arrows are birth arrows.",
+        "Pasts are read off labels: checked against the graphs to G5, conjectured beyond.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 19 * Float64(i), notes[i], 12, INK, "start")
-    save(s, "build/figures/spacetime.svg", Int(max(px(Float64(wide)) + 40, 800.0)), Int(foot + 85))
-    print(len(pasts.past), "pasts; from p:", kinds[0], "before,", kinds[1], "after,", kinds[2], "spacelike")
-    print("across to", wide, ", down", up, "to", low)
+    save(s, "figures/causal/spacetime.svg", Int(width), Int(foot + 64))
+    var late = 0
+    for i in range(n):
+        late += Int(far[i] > 0 and far[i] < order.t[i] - order.t[p])
+    print(n, "events; p into", name, ": past", count[1], "future", count[2], "spacelike", count[0], "; chain shorter than the difference in t:", late)

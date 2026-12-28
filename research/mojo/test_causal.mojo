@@ -301,6 +301,56 @@ def check_pasts(levels: Int) raises:
     print("pasts from labels: all", len(read), String("of the walks to G", levels))
 
 
+def check_chains(levels: Int) raises:
+    """With an event a past, the longest chain between two related events is at
+    most their difference in time, and sometimes less."""
+    var events = Events()
+    var pasts = every_past(events, 100, levels)
+    var t = List[Int]()
+    var has = List[List[Bool]]()
+    for past in pasts:
+        t.append(events.time(events.top(past)))
+        var row = List[Bool](length=len(events.jump), fill=False)
+        for e in past:
+            row[e] = True
+        has.append(row^)
+
+    def within_(a: Int, b: Int) {imm pasts, imm has} -> Bool:
+        for e in pasts[a]:
+            if not has[b][e]:
+                return False
+        return True
+
+    var related = 0
+    var short = 0
+    for i in range(1, len(pasts)):
+        # the events before event i, itself last, earliest first
+        var under = List[Int]()
+        var last = t[i]
+        for time_ in range(last + 1):
+            for j in range(len(pasts)):
+                if t[j] == time_ and within_(j, i):
+                    under.append(j)
+        for a in range(len(under) - 1):
+            var far = List[Int](length=len(under), fill=-1)
+            far[a] = 0
+            for b in range(a + 1, len(under)):
+                for c in range(a, b):
+                    if far[c] >= 0 and within_(under[c], under[b]):
+                        far[b] = max(far[b], far[c] + 1)
+            var gap = last - t[under[a]]
+            assert_true(far[len(under) - 1] <= gap)
+            if under[a]:  # not from the start
+                related += 1
+                short += Int(far[len(under) - 1] < gap)
+            else:
+                assert_equal(far[len(under) - 1], gap)
+    if levels == 4:
+        assert_equal(related + len(pasts) - 1, 1175)
+        assert_equal(short, 69)
+    print("chains:", short, "of", related, "related pairs closer than their difference in time")
+
+
 def event_name(q: Causal, e: Int) raises -> String:
     """Event e as pasts.mojo names it: the roots jumped to, and for a step the
     edge's two labels, earlier first."""
@@ -342,6 +392,7 @@ def main() raises:
     check_birth(q)
     check_cone(q)
     check_pasts(5)
+    check_chains(4)
     check_merging_walks()
     check_direction()
     check_follow()
