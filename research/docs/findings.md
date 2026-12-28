@@ -128,6 +128,8 @@ flowchart LR
 | The join of all roots of a graph, and of all histories at one label length, has its arrows from v at every other time from t(v) + 1 to a largest one: no gaps; finding that largest is NP-hard on arbitrary graphs | [`join.md`](join.md) |
 | Φ (every root, merged by time) iterated from one vertex contains every history and is doubly exponential, \|W_(k+1)\| ≤ 3 \|W_k\|², so c_W = lim log₂\|W_k\| / 2^k exists, with 0.1219 ≤ c_W < 0.340 (the range uses computed lattices and sizes) | [`join.md`](join.md) |
 
+[`total-unfolding.md`](total-unfolding.md), "Steps as space": in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute (also checked on all 44 289 nodes to t = 16).
+
 ## 4. Checked by computer only
 
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
@@ -142,8 +144,6 @@ with even choices are on average 8.0 edges and 1.3 jumps apart after 16 moves (2
 mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65, over moves
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
-
-[`total-unfolding.md`](total-unfolding.md): in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t] (all 44 289 nodes to t = 16; at least 2x by hand).
 
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 

@@ -6,10 +6,8 @@
 Time t is the number of moves. The walk at rest is the one that only jumps,
 through [1], [1, 2], [1, 2, 3], ... Across is the number of steps x = t - jumps,
 and twice x is the distance from the walk at rest (fewest edges in the merge).
-At least 2x, by hand: from the walk at rest, x must go up by one on x of the
-edges, each a step one row down, and as many more edges are needed to climb back
-to the same time. That it is never more is checked here, node by node. A move
-changes x by 0 or 1: a light cone. Written to build/figures/spacetime.svg.
+It is proved by hand there ("Steps as space") and checked here, node by node.
+A move changes x by 0 or 1: a light cone. Written to build/figures/spacetime.svg.
 """
 
 from std.bit import pop_count

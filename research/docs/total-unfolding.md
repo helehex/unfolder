@@ -141,10 +141,22 @@ Call t the moves made and x the steps among them, so that the label has t − x 
 that only jumps has x = 0: it is at rest. A move adds 0 or 1 to x, a light cone.
 
 In the merge, the distance from the node of the walk at rest to a node of the same time t is
-**2x**. It is at least 2x (by hand): a jump edge keeps x, so x must be raised by x step edges,
-each going one later in time, and as many edges must go back. It is at most 2x for every node
-to t = 16 (checked, [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo), which draws the nodes
-by t and x into `build/`).
+**2x** (by hand; also checked node by node to t = 16 by
+[`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo), which draws the nodes by t and x into
+`build/`).
+
+- At least 2x: a jump edge keeps x, so x must be raised by x step edges, each going one later
+  in time, and as many edges must go back.
+- **A step and a jump commute.** For a step c → d one later, write c' = (c, t(c) + 1) for the
+  node a jump from c reaches. Then c' → d' is a step: it is the step c → d recorded in U(H, c).
+- So every label w of length k is x steps down from [1, …, k]. Say w lies in U(H, a). It is
+  t − t(a) − 1 steps down from a'. By induction on k, a is t(a) − k + 1 steps down from
+  [1, …, k − 1], and jumping commutes past them: a' is as many steps down from [1, …, k].
+  The two counts add to t − k = x.
+- At most 2x: go back x jumps from [1, …, t] to [1, …, k], then x steps down to w.
+
+The two sides of a square end at one label but in different graphs, so this is a fact about the
+merge and not about any one walk.
 
 ### A rule for the edges of the merge
 
