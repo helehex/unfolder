@@ -11,6 +11,7 @@ comptime ORANGE = "#d2691e"
 comptime BLUE = "#2f81f7"
 comptime PURPLE = "#a371f7"
 comptime GREEN = "#2da44e"
+comptime RED = "#e5484d"
 
 comptime NODE = 11.0
 """The radius of a node that carries a name. One size across a picture: a longer

@@ -9,7 +9,7 @@ label is its signature, the change of each entry after the first.
 
 from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE
 from figures.render import save
-from figures.total_layout import born_back, layout, span, span_order
+from figures.total_layout import WIDE, born_back, by_column, layout
 from figures.labels import Labeller
 from unfolding.total import Level, total_unfolding, birth_node, list_text, time
 
@@ -172,71 +172,11 @@ def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: 
 
 def columns(levels: List[Level], depth: Int, path: String) raises:
     """The merged total unfolding to G_depth with no node or edge named, for
-    sizes where names would not be read. A node is at (the node of the level
-    before that its label extends, its time): the first names its column, and the
-    jump from there lands on the column's first node, so no jump is drawn. Each
-    group of columns is ordered for short arrows."""
+    sizes where names would not be read."""
     var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
-    var wide = 38.0
-    var tall = 88.0
-    var top = 108.0
-    var y = List[List[Float64]]()
-    var x = List[List[Float64]]()
-    var heads = List[Float64]()  # of each column, in drawing order
-    var names = List[String]()
-    var middle = List[Float64]()
-    var at = 70.0
-    var deepest = 0
-    for k in range(depth):
-        ref level = levels[k]
-        var above = 1 if k == 0 else levels[k - 1].size()
-        var column = List[Int]()  # of each node: a node of the level before
-        for w in level.words:
-            var prefix = w.copy()
-            if k:
-                _ = prefix.pop()
-            column.append(levels[k - 1].find(prefix) if k else 0)
-        var weight = List[List[Int]]()
-        for _ in range(above):
-            weight.append(List[Int](length=above, fill=0))
-        for e in range(len(level.tail)):
-            var a = column[level.tail[e]]
-            var b = column[level.head[e]]
-            weight[a][b] += 1
-            weight[b][a] += 1
-        var order = span_order(weight)
-        var colex = List[Int]()
-        for i in range(above):
-            colex.append(i)
-        print("G" + String(k + 1), ": span", span(colex, weight), "in colex order,", span(order, weight), "reordered")
-        var place = List[Float64](length=above, fill=0.0)
-        for i in range(above):
-            place[order[i]] = at + wide * Float64(i)
-            heads.append(place[order[i]])
-            names.append(list_text(levels[k - 1].words[order[i]]).replace(" ", "") if k else String(""))
-        var xs = List[Float64]()
-        var ys = List[Float64]()
-        for a in range(level.size()):
-            deepest = max(deepest, time(level.words[a]))
-            xs.append(place[column[a]])
-            ys.append(top + tall * Float64(time(level.words[a])))
-        x.append(xs^)
-        y.append(ys^)
-        middle.append(at + wide * Float64(above - 1) / 2)
-        at += wide * Float64(above - 1) + 70
-
+    var place = by_column(levels, depth)
     var s = Scene()
-    var width = at - 40
-    var foot = top + tall * Float64(deepest) + 44
-    s.text(20, 28, String("The total unfolding to G", depth, ", merged by label. Down is time."), 18, INK, "start", True)
-    for t in range(deepest + 1):
-        s.line(52, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.3)
-        s.text(16, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
-    for k in range(depth):
-        s.text(middle[k], 56, String("G", k + 1), 15, palette[k], "middle", True)
-    for i in range(len(heads)):
-        # in two rows, so that neighbouring names do not run together
-        s.text(heads[i], 74 + 12 * Float64(i % 2), names[i], 8, INK, "middle")
+    place.frame(s, String("The total unfolding to G", depth, ", merged by label. Down is time."), palette)
     for k in range(depth):
         ref level = levels[k]
         for e in range(len(level.tail)):
@@ -246,19 +186,19 @@ def columns(levels: List[Level], depth: Int, path: String) raises:
             if born_back(level.words[a], level.words[b]):
                 a, b = b, a
             # long arrows cross many columns: fainter, so the near ones can be followed
-            var far = abs(x[k][b] - x[k][a]) > 3.5 * wide
-            s.edge(x[k][a], y[k][a], x[k][b], y[k][b], 3, palette[len(born)], 0.7 if far else 1.0, 5.0, opacity=0.4 if far else 1.0)
+            var far = abs(place.x[k][b] - place.x[k][a]) > 3.5 * WIDE
+            s.edge(place.x[k][a], place.y[k][a], place.x[k][b], place.y[k][b], 3, palette[len(born)], 0.7 if far else 1.0, 5.0, opacity=0.4 if far else 1.0)
     for k in range(depth):
         for a in range(levels[k].size()):
-            s.circle(x[k][a], y[k][a], 3, palette[k], 1.3)
+            s.circle(place.x[k][a], place.y[k][a], 3, palette[k], 1.3)
     var notes: List[String] = [
         "A node's label is its column's name followed by its time. Arrows point at birth; no names on nodes or arrows.",
         "The jump from a node is not drawn: it lands on the top node of the column with that node's name.",
         "Arrow colour: the G_k of its birth node. Columns are ordered for short arrows, not in colex order; the longest arrows are faint.",
     ]
     for i in range(len(notes)):
-        s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 60))
+        s.text(20, place.foot + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, path, Int(place.width), Int(place.foot + 60))
 
 
 def main() raises:

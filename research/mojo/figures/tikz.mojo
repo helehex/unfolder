@@ -1,7 +1,7 @@
 """Writes a Scene as a standalone TikZ document whose page is the drawing."""
 
 from figures.scene import (
-    Scene, Item, segments, num, INK, ORANGE, BLUE, PURPLE, GREEN,
+    Scene, Item, segments, num, INK, ORANGE, BLUE, PURPLE, GREEN, RED,
     CIRCLE, PATH, EDGE, HEAD, TEXT,
 )
 
@@ -17,6 +17,8 @@ def _colour(hex: String) raises -> String:
         return "accent3"
     if hex == GREEN:
         return "accent4"
+    if hex == RED:
+        return "accent5"
     raise Error("colour outside the palette: " + hex)
 
 
@@ -127,6 +129,11 @@ def tikz(scene: Scene, width: Int, height: Int) raises -> String:
     out += "\\definecolor{ink}{HTML}{848A93}\n\\definecolor{accent1}{HTML}{D2691E}\n"
     out += "\\definecolor{accent2}{HTML}{2F81F7}\n\\definecolor{accent3}{HTML}{A371F7}\n"
     out += "\\definecolor{accent4}{HTML}{2DA44E}\n"
+    for it in scene.items:
+        # only where used, so that the other figures' sources stay as they are
+        if it.color == RED:
+            out += "\\definecolor{accent5}{HTML}{E5484D}\n"
+            break
     out += "\\pagestyle{empty}\n\\parindent=0pt\\topskip=0pt\n"
     out += "\\begin{document}\n\\begin{tikzpicture}[x=1bp,y=-1bp]\n"
     out += "\\useasboundingbox (0,0) rectangle (" + w + "," + h + ");\n"

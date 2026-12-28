@@ -9,7 +9,7 @@ up on demand and remembered, so a walk only pays for what it passes.
 from std.random import random_ui64
 
 
-struct _Level(Movable):
+struct _Level(Copyable, Movable):
     """What one walk has found out about one of its graphs."""
 
     var root: Int
@@ -30,7 +30,7 @@ struct _Level(Movable):
         self.path = Dict[Int, Bool]()
 
 
-struct Walker(Movable):
+struct Walker(Copyable, Movable):
     """One walk of the total unfolding (docs/total-unfolding.md).
 
     It runs along a graph G from a node x, recording itself in H = U(G, x): each

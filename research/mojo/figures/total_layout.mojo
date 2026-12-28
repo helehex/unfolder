@@ -2,7 +2,11 @@
 per label length, and in a group one column for each node of the level before, in
 its reading order (by time, then column)."""
 
-from unfolding.total import Level, time
+from figures.scene import Scene, INK
+from unfolding.total import Level, list_text, time
+
+comptime WIDE = 38.0
+"""Between the columns of `by_column`."""
 
 
 def born_back(a: List[Int], b: List[Int]) -> Bool:
@@ -93,3 +97,86 @@ def span_order(weight: List[List[Int]]) -> List[Int]:
                     order = next^
                     moved = True
     return order^
+
+
+@fieldwise_init
+struct Columns(Movable):
+    """The merged total unfolding with every name left to the column heads. A node
+    is at (the node of the level before that its label extends, its time): the
+    first names its column, and the jump from there lands on the column's first
+    node. Each group of columns is ordered for short arrows."""
+
+    var x: List[List[Float64]]
+    """`x[k][a]`: where node a of level k goes."""
+    var y: List[List[Float64]]
+    var heads: List[Float64]
+    """Where each column is, left to right."""
+    var names: List[String]
+    var middle: List[Float64]
+    """The middle of each level."""
+    var width: Float64
+    var foot: Float64
+    """Where the notes under the drawing start."""
+
+    def frame(self, mut s: Scene, title: String, palette: List[String]) raises:
+        """The title, the times and the column heads."""
+        s.text(20, 28, title, 18, INK, "start", True)
+        var t = 0
+        while TOP + TALL * Float64(t) < self.foot - 40:
+            var at = TOP + TALL * Float64(t)
+            s.line(52, at, self.width - 30, at, INK, 0.4, "1 5", 0.3)
+            s.text(16, at + 4, String("t = ", t), 11, INK, "start")
+            t += 1
+        for k in range(len(self.middle)):
+            s.text(self.middle[k], 56, String("G", k + 1), 15, palette[k], "middle", True)
+        for i in range(len(self.heads)):
+            # in two rows, so that neighbouring names do not run together
+            s.text(self.heads[i], 74 + 12 * Float64(i % 2), self.names[i], 8, INK, "middle")
+
+
+comptime TOP = 108.0
+comptime TALL = 88.0
+
+
+def by_column(levels: List[Level], depth: Int) raises -> Columns:
+    var y = List[List[Float64]]()
+    var x = List[List[Float64]]()
+    var heads = List[Float64]()
+    var names = List[String]()
+    var middle = List[Float64]()
+    var at = 70.0
+    var deepest = 0
+    for k in range(depth):
+        ref level = levels[k]
+        var above = 1 if k == 0 else levels[k - 1].size()
+        var column = List[Int]()  # of each node: a node of the level before
+        for w in level.words:
+            var prefix = w.copy()
+            if k:
+                _ = prefix.pop()
+            column.append(levels[k - 1].find(prefix) if k else 0)
+        var weight = List[List[Int]]()
+        for _ in range(above):
+            weight.append(List[Int](length=above, fill=0))
+        for e in range(len(level.tail)):
+            var a = column[level.tail[e]]
+            var b = column[level.head[e]]
+            weight[a][b] += 1
+            weight[b][a] += 1
+        var order = span_order(weight)
+        var place = List[Float64](length=above, fill=0.0)
+        for i in range(above):
+            place[order[i]] = at + WIDE * Float64(i)
+            heads.append(place[order[i]])
+            names.append(list_text(levels[k - 1].words[order[i]]).replace(" ", "") if k else String(""))
+        var xs = List[Float64]()
+        var ys = List[Float64]()
+        for a in range(level.size()):
+            deepest = max(deepest, time(level.words[a]))
+            xs.append(place[column[a]])
+            ys.append(TOP + TALL * Float64(time(level.words[a])))
+        x.append(xs^)
+        y.append(ys^)
+        middle.append(at + WIDE * Float64(above - 1) / 2)
+        at += WIDE * Float64(above - 1) + 70
+    return Columns(x^, y^, heads^, names^, middle^, max(at - 10, 760.0), TOP + TALL * Float64(deepest) + 44)
