@@ -71,16 +71,16 @@ def draw_distance(path: String) raises:
     var s = Scene()
     s.text(20, 26, "Spatial drift between two typical walks", 18, INK, "start", True)
     s.text(20, 46, String("Shortest distance in the total unfolding, over ", PAIRS, " pairs of random walks."), 12, INK, "start")
-    var p = Plot(60, 420, 26, 26, STEPS, 14)
+    var p = Plot(60, 450, 26, 26, STEPS, 14)
     p.axes(s, 2, "Edges")
     p.curve(s, middle, INK, 2.6)
     p.curve(s, percentile(counts, 10), INK, 1.0, "2 3")
     p.curve(s, percentile(counts, 90), INK, 1.0, "2 3")
     trend(s, p, line, first, BLUE)
-    key(s, 20, 490, "mean", INK, 2.6)
-    key(s, 140, 490, "10th and 90th percentile", INK, 1.0, "2 3")
-    key(s, 360, 490, String("fit: ", formula(line)), BLUE, 1.2, "7 4")
-    save(s, path, 600, 508)
+    key(s, 20, 520, "mean", INK, 2.6)
+    key(s, 140, 520, "10th and 90th percentile", INK, 1.0, "2 3")
+    key(s, 360, 520, String("fit: ", formula(line)), BLUE, 1.2, "7 4")
+    save(s, path, 600, 538)
 
 
 def main() raises:
