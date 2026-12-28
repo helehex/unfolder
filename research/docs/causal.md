@@ -291,13 +291,17 @@ point). Causes and effects then always run forward.
 | To `G4` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 260 walks to `G4`, against every choice of edges to keep |
 | From `G5` an edge off every birth line can be needed: a birth line keeps only the last edge each walk crossed (2 of 100 random walks to `G5`) | computed: every set given is enough, and each of its edges needed |
 | A single step, by any walker going down to it, can have several (up to 25; 4220 of the 7816 `G5` steps) | computed, every history to `G5` |
-| Whether a whole walk to `G5` can have several | open; none of 100 random ones does |
+| A whole walk to `G5` can have two: either way round a loop of `G4` makes the edge its last step walks back along (walk 18758, 37 of 20000) | computed: both enough, each edge needed |
 
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
-made. Its figures show a walk, with causes running down and boxes labelled by birth direction:
+made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
+way; causes and effects run from top to bottom. A thick box is on no birth line: a walk that
+makes one of the edges crosses it on the way, and cannot be cut shorter.
 [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
 [36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
-[327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines
+[327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines, and two smallest
+causal graphs for 18758, [one](../figures/causal/enabling-g5-18758-1.svg) and
+[the other](../figures/causal/enabling-g5-18758-2.svg)
 ([`draw_enabling.mojo`](../mojo/draw_enabling.mojo); `Causal.enabling`, `past`, `smallest`;
 checked against the rule in [`test_enabling.mojo`](../mojo/test_enabling.mojo)). One step, two
 walkers, [two enablings](../figures/causal/trim.svg) ([`draw_trim.mojo`](../mojo/draw_trim.mojo)).

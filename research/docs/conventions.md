@@ -115,6 +115,9 @@ Draw arrows unless there is a reason not to. A figure that departs from a conven
 says why on the drawing or in its caption. `draw.mojo` dashes dead nodes unless given
 `--no-dead`.
 
+**Causal figures** (Max): causes and effects flow from top to bottom, and the figure says so.
+Arrows along edges keep their birth direction, so some point up.
+
 ### LaTeX first
 - **TikZ is the source of every diagram**, normally written by the Mojo tool (`mojo/draw.mojo`
   draws any history; `mojo/README.md` lists the figure programs). No diagram is drawn

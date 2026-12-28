@@ -1,29 +1,51 @@
-"""The minimal enabling of a walk, laid out like the birth trees: the fewest
-events, from every history, with which the walk could still have been made. A
-random walk up to G_n (every open move equally likely), one figure for each seed.
-To G4 there is one, the walk's past cone (Causal.past).
+"""The smallest causal graphs of a walk: every walk of every history is cut as
+short as it can be with this walk still possible, and what is left is drawn,
+laid out like the birth trees (its minimal enablings). Where one edge or another
+will do, there is a figure for each.
+
+The walk is random up to G_n (every open move equally likely).
 
     mojo run -I mojo mojo/draw_enabling.mojo [n seed ...]
 
-By default walks 1, 27, 36 and 233 to G4, and 327 to G5, the first of the short
-ones found that needs an edge off every birth line.
+By default walks 1, 27, 36 and 233 to G4, and to G5 walk 327, which needs an
+edge off every birth line, and walk 18758, which has two smallest causal graphs.
+Each is the smallest such among the first 400 and 20000 seeds.
 """
 
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, colour, HALF, SLOT, TICK, TOP
+from figures.birth_layout import Figure, arrow, colour, HALF, SLOT, TICK, TOP
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
+
+
+def needs(q: Causal, keep: List[Bool], i: Int, x: Int) -> Bool:
+    """Whether no walk can make event i from what is kept without the edge x."""
+    var some = False
+    for way in q.events[i].after:
+        var inside = True
+        var uses = False
+        for f in way + [i]:
+            var w = q.events[f].walked
+            if w >= 0:
+                inside = inside and keep[w]
+                uses = uses or w == x
+        if inside:
+            if not uses:
+                return False
+            some = True
+    return some
+
 
 def draw(levels: Int, number: Int) raises:
     var q = Causal()
     seed(number)
     var walk = walk_within(levels)
     var taken = q.follow(walk)
-    var past = q.past(taken)
+    var sets = q.enabling(taken, q.makings())
 
     # the edges on a birth line of a step: the step's own, what it crossed, ...
     var born = List[Bool](length=len(q.events), fill=False)
@@ -32,11 +54,26 @@ def draw(levels: Int, number: Int) raises:
         while e >= 0:
             born[e] = True
             e = q.events[e].walked
+    var name = String("" if levels == 4 else String("g", levels, "-"), number)
+    for k in range(len(sets)):
+        var which = String()
+        var file = name
+        if len(sets) > 1:
+            which = String("Smallest causal graph ", k + 1, " of ", len(sets))
+            file += "-" + String(k + 1)
+        graph(q, levels, walk, taken, sets[k], born, which, String("figures/causal/enabling-", file, ".svg"))
+
+
+def graph(
+    q: Causal, levels: Int, walk: List[List[Int]], taken: List[Int],
+    set: List[Int], born: List[Bool], which: String, path: String,
+) raises:
     var keep = List[Bool](length=len(q.events), fill=False)
     var extra = List[Bool](length=len(q.events), fill=False)
-    for i in range(1, len(q.events)):
-        keep[i] = past[i] > 0
-        extra[i] = keep[i] and not born[i]
+    for i in set:
+        if i:
+            keep[i] = True
+            extra[i] = not born[i]
 
     var f = Figure(False)
     f.build(q, levels, keep, taken)
@@ -66,12 +103,21 @@ def draw(levels: Int, number: Int) raises:
         title += text + "]"
     s.text(20, 24, title, 17, INK, "start", True)
     s.text(20, 44, String("needs these edges and jumps: ", boxes, ". On no birth line of its steps: ", extras), 14, INK, "start")
-    s.text(20, 62, "Causes and effects flow from top to bottom.", 14, INK, "start", True)
+    s.text(20, 62, "Causes and effects flow from top to bottom. " + which, 14, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
-    f.paint(s, q, extra, False)  # one history, so no roots to tell apart
+    f.paint(s, q, extra, False, False)  # one history: no roots or lassos to mark
+    # a thick box leads to each box that cannot be made without it
+    var at = List[Int](length=len(q.events), fill=-1)
+    for i in range(len(f.items)):
+        if f.items[i].event >= 0:
+            at[f.items[i].event] = i
+    for x in range(len(q.events)):
+        for i in range(len(q.events)):
+            if extra[x] and keep[i] and not q.events[i].jump and q.events[i].walked != x and needs(q, keep, i, x):
+                arrow(s, f, at[x], at[i], colour(q.events[i].level), 1.3, "1.5 3")
     for i in range(len(f.items)):
         ref item = f.items[i]
         if item.event < 0:
@@ -89,14 +135,13 @@ def draw(levels: Int, number: Int) raises:
         s.line(x, foot, x + 28, foot, colour(k), 2.4)
         s.text(x + 36, foot + 4, String("G", k), 13, colour(k), "start")
     var notes: List[String] = [
-        "Orange number: the step of the walk along this edge." + (" Thick box: needed, but on no birth line of a step." if extras else ""),
-        "Colour arrow (birth tree): from what was crossed to the step that crossed it. A birth line follows these up.",
-        "Box [x][y]: the edge in its birth direction. Grey arrows: from the node the walker left to the one reached.",
-        "Step n is at t = n, so a step back reaches [x] below [y]. Dashed box: a jump. Dashed circle: a lasso.",
+        "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.",
+        "Grey arrows: its birth direction, x to y. A walk goes either way, so some point up.",
+        "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
+        "Thick box: on no birth line of a step, yet a walk that makes one crosses it. Dotted arrow: crossed earlier.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
-    var path = String("figures/causal/enabling-", "" if levels == 4 else String("g", levels, "-"), number, ".svg")
     save(s, path, Int(width), Int(foot + 106))
     print(path, ":", boxes, "boxes,", extras, "on no birth line")
 
@@ -106,6 +151,7 @@ def main() raises:
     if len(args) < 3:
         for number in [1, 27, 36, 233]:
             draw(4, number)
-        draw(5, 327)
+        for number in [327, 18758]:
+            draw(5, number)
     for i in range(2, len(args)):
         draw(atol(args[1]), atol(args[i]))

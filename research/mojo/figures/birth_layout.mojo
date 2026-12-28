@@ -86,18 +86,22 @@ struct Figure(Movable):
             self.ends.append(a)
             self.ends.append(b)
         if child:
-            var under = String("under ", b)
-            if under not in self.seen:
-                self.seen[under] = True
-                self.items[a].children.append(b)
+            self.adopt(a, b)
+
+    def adopt(mut self, a: Int, b: Int) raises:
+        """Lays b out under a, if it is not under something already."""
+        var under = String("under ", b)
+        if under not in self.seen:
+            self.seen[under] = True
+            self.items[a].children.append(b)
 
     def build(mut self, q: Causal, levels: Int, keep: List[Bool], walk: List[Int] = List[Int]()) raises:
         """The events marked in `keep`, which must hold what each of them
         crosses and an edge into the node it leaves. Nodes are drawn to
         G_levels. The events of `walk`, one for each of its steps in order, are
-        drawn as that walker takes them: step n at time n, its arrows from the
-        node left down to the node reached, even when it goes back along the
-        edge. The box keeps the edge's birth direction [x][y]."""
+        drawn where that walker takes them: step n at time n, the node reached
+        below the node left, even when it goes back along the edge. Arrows keep
+        the edge's birth direction, x to box to y, so then they point up."""
         var back = List[Bool](length=len(q.events), fill=False)
         var reached = List[Int](length=len(walk), fill=0)
         var graph = 0
@@ -129,10 +133,12 @@ struct Figure(Movable):
                 crossed = self.node(q, below, q.graphs[e.graph].column[e.tail])
             self.link(crossed, box, True, True)
             if shown:
-                var from_ = e.head if back[i] else e.tail
-                var to = e.tail if back[i] else e.head
-                self.link(self.node(q, e.graph, from_), box, False, False)
-                self.link(box, self.node(q, e.graph, to), False, True)
+                var tail = self.node(q, e.graph, e.tail)
+                var head = self.node(q, e.graph, e.head)
+                self.link(tail, box, False, False)
+                self.link(box, head, False, not back[i])
+                if back[i]:
+                    self.adopt(box, tail)  # the node reached goes under
 
         for n in range(len(walk)):
             var box = self.box(q, walk[n])
@@ -144,9 +150,8 @@ struct Figure(Movable):
         # a node nothing drawn leads into goes over the edge that leaves it
         for k in range(len(self.ends) // 2):
             var a = self.ends[2 * k]
-            if a and self.items[a].event < 0 and String("under ", a) not in self.seen:
-                self.seen[String("under ", a)] = True
-                self.items[self.ends[2 * k + 1]].children.append(a)
+            if a and self.items[a].event < 0:
+                self.adopt(self.ends[2 * k + 1], a)
 
     def place(mut self, i: Int, mut slot: Int):
         """A column for each leaf, a parent in the middle of its children."""
@@ -159,10 +164,11 @@ struct Figure(Movable):
             self.place(c, slot)
         self.items[i].x = (self.items[children[0]].x + self.items[children[len(children) - 1]].x) / 2
 
-    def paint(self, mut s: Scene, q: Causal, thick: List[Bool], roots: Bool = True) raises:
+    def paint(self, mut s: Scene, q: Causal, thick: List[Bool], roots: Bool = True, lassos: Bool = True) raises:
         """The arrows and then the shapes; the boxes of the events marked in
         `thick` get a heavy border, and with `roots` each box of a graph past G2
-        has its root under it."""
+        has its root under it. With `lassos`, a node nothing grows from is
+        dashed."""
         for k in range(len(self.ends) // 2):
             var a = self.ends[2 * k]
             var b = self.ends[2 * k + 1]
@@ -178,7 +184,7 @@ struct Figure(Movable):
             var color = colour(q.level[item.graph])
             ref g = q.graphs[item.graph]
             if item.event < 0:
-                s.circle(x, y, R, color, 2.0, "", item.dead)
+                s.circle(x, y, R, color, 2.0, "", lassos and item.dead)
                 s.label(x, y, g.label(item.node).replace(" ", ""), R)
                 continue
             ref e = q.events[item.event]

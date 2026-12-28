@@ -334,4 +334,18 @@ def main() raises:
                     less[i] = False
                     assert_true(not h.enough(less), "an edge it can do without")
     print("enabling:", sampled, "random walks to G5, every set enough and with nothing to spare;", several, "have more than one,", off, "leave the birth lines")
+    # a walk with two: either way round a loop of G4 makes its last edge
+    seed(18758)
+    var w = walk_within(5)
+    var h = History(w)
+    var given = library(q, w, h)
+    assert_equal(len(given), 2)
+    for keep in given:
+        assert_true(h.enough(keep))
+        for i in range(len(h.edges)):
+            if keep[i]:
+                var less = keep.copy()
+                less[i] = False
+                assert_true(not h.enough(less))
+    print("enabling: walk 18758 has two, each enough and with nothing to spare")
     check_smallest(5)
