@@ -138,7 +138,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     if len(tint):
         width = straighten(f, walk, tint)
     elif total:
-        f.place_tight(SLOT / 2)
+        f.place_colex(q, levels)
     else:
         var slot = 0
         f.place(0, slot)
@@ -184,7 +184,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         notes[3] = "Each arrow is real in some history. Shapes side by side need not exist in the same one."
     if total:
         notes[0] = "Circle: a node label. Box: an edge label [x][y], halfway between the times of x and y."
-        notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time."
+        notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time; columns as in the total unfolding, in colex order."
         notes[3] = "A box needs every arrow into it, a circle one. Histories are merged here, so not every such choice is a real walk."
     if len(tint):
         notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends, in birth direction, so some point up."

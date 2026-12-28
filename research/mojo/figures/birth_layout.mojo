@@ -4,7 +4,9 @@ crossed, an edge of the graph before, or for a stay a node. Down is time."""
 from std.math import sqrt
 
 from figures.scene import Scene, INK, BLUE, GREEN, ORANGE, PURPLE
+from figures.total_layout import layout
 from unfolding.causal import Causal
+from unfolding.total import list_text, total_unfolding
 
 comptime SLOT = 54.0
 comptime TICK = 100.0
@@ -191,49 +193,72 @@ struct Figure(Movable):
             self.place(c, slot)
         self.items[i].x = (self.items[children[0]].x + self.items[children[len(children) - 1]].x) / 2
 
-    def place_tight(mut self, gap: Float64) raises:
-        """A tidy tree: as `place`, but each subtree moves left until some row of
-        it (a half tick of time) meets what is already there, so subtrees at
-        different times share columns. Children stay in order, their middles at
-        least `gap` apart."""
-        var right = Dict[Int, Float64]()
-        _ = self._tidy(0, gap, right)
-        var left = self.items[0].x
-        for item in self.items:
-            left = min(left, item.x)
+    def place_colex(mut self, q: Causal, depth: Int) raises:
+        """A merged total graph to G_depth in the total unfolding's columns: a
+        node where that figure has it, a box midway between its ends, the boxes
+        of one row then moved apart in the same order."""
+        var levels = total_unfolding(depth)
+        var columns = layout(levels, depth, 90.0, 3.5 * SLOT, 3 * SLOT)
+        self.tick = 2.4 * TICK
+        var at = Dict[String, Float64]()
+        for k in range(depth):
+            for a in range(levels[k].size()):
+                at[list_text(levels[k].words[a]).replace(" ", "")] = columns.x[k][a]
         for i in range(len(self.items)):
-            self.items[i].x += 90.0 - left
+            ref item = self.items[i]
+            if item.event < 0:
+                self.items[i].x = at[q.graphs[item.graph].label(item.node).replace(" ", "")]
+        var rows = Dict[Int, List[Int]]()
+        for i in range(len(self.items)):
+            if self.items[i].event < 0:
+                continue
+            var ends = 0.0
+            var count = 0
+            for k in range(len(self.ends) // 2):
+                var a = self.ends[2 * k]
+                var b = self.ends[2 * k + 1]
+                if a == i or b == i:
+                    ends += self.items[b if a == i else a].x
+                    count += 1
+            self.items[i].x = ends / Float64(count)
+            var row = self.row(i)
+            if row not in rows:
+                rows[row] = List[Int]()
+            rows[row].append(i)
+        for entry in rows.items():
+            self._spread(entry.value, 1.2 * SLOT)
 
-    def _tidy(mut self, i: Int, gap: Float64, mut right: Dict[Int, Float64]) raises -> List[Int]:
-        """Places the subtree of i from x = 0 and returns its items; `right` gets
-        the largest x in each of its rows."""
-        var members: List[Int] = [i]
-        var children = self.items[i].children.copy()
-        var taken = Dict[Int, Float64]()
-        var first = 0.0
-        var last = 0.0
-        for n in range(len(children)):
-            var c = children[n]
-            var rows = Dict[Int, Float64]()
-            var sub = self._tidy(c, gap, rows)
-            var shift = 0.0 if n == 0 else last + gap - self.items[c].x
-            for m in sub:
-                var row = self.row(m)
-                if row in taken:
-                    shift = max(shift, taken[row] + SLOT - self.items[m].x)
-            for m in sub:
-                self.items[m].x += shift
-                var row = self.row(m)
-                taken[row] = max(taken.get(row, self.items[m].x), self.items[m].x)
-                members.append(m)
-            last = self.items[c].x
-            if n == 0:
-                first = last
-        self.items[i].x = (first + last) / 2
-        for m in members:
-            var row = self.row(m)
-            right[row] = max(right.get(row, self.items[m].x), self.items[m].x)
-        return members^
+    def _spread(mut self, row: List[Int], gap: Float64):
+        """Moves the items of one row at least `gap` apart, keeping their order
+        and moving them as little as possible (pool adjacent violators)."""
+        var order = List[Int]()
+        for i in row:
+            var k = len(order)
+            while k and self.items[order[k - 1]].x > self.items[i].x:
+                k -= 1
+            order.insert(k, i)
+        # runs of touching items: their length, and the sum of where each
+        # would put the run's first
+        var size = List[Int]()
+        var sum = List[Float64]()
+        for n in range(len(order)):
+            size.append(1)
+            sum.append(self.items[order[n]].x)
+            while len(size) > 1:
+                var last = len(size) - 1
+                var before = sum[last - 1] / Float64(size[last - 1])
+                if before + gap * Float64(size[last - 1]) <= sum[last] / Float64(size[last]):
+                    break
+                var more = size.pop()
+                var total = sum.pop()
+                sum[last - 1] += total - gap * Float64(more * size[last - 1])
+                size[last - 1] += more
+        var n = 0
+        for r in range(len(size)):
+            var first = sum[r] / Float64(size[r])
+            for m in range(size[r]):
+                self.items[order[n]].x = first + gap * Float64(m)
+                n += 1
 
     def row(self, i: Int) -> Int:
         return 2 * self.items[i].time - Int(self.items[i].event >= 0)
