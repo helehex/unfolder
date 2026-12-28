@@ -86,7 +86,7 @@ Tested with Mojo 1.3.0.
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
-| `draw_total.mojo` | the total unfolding, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 for the note and to G5 without names (in `build/`) ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |

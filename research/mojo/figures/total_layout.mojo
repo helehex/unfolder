@@ -57,3 +57,39 @@ def layout(levels: List[Level], depth: Int, left: Float64, wide: Float64, gap: F
         heads.append(at + wide * Float64(columns - 1) / 2)
         at += wide * Float64(columns - 1) + gap
     return Layout(x^, heads^, at)
+
+
+def span(order: List[Int], weight: List[List[Int]]) -> Int:
+    """The total number of columns the arrows cross, with column order[i] i-th."""
+    var total = 0
+    for i in range(len(order)):
+        for j in range(i + 1, len(order)):
+            total += (j - i) * weight[order[i]][order[j]]
+    return total
+
+
+def span_order(weight: List[List[Int]]) -> List[Int]:
+    """An order of the columns with a short total span, `weight[a][b]` arrows
+    joining columns a and b: from the given order, move one column at a time to
+    wherever it helps, until none does."""
+    var order = List[Int]()
+    for i in range(len(weight)):
+        order.append(i)
+    var best = span(order, weight)
+    var moved = True
+    while moved:
+        moved = False
+        for c in range(len(order)):
+            for to in range(len(order)):
+                var next = order.copy()
+                var at = 0
+                while next[at] != c:
+                    at += 1
+                _ = next.pop(at)
+                next.insert(to, c)
+                var cost = span(next, weight)
+                if cost < best:
+                    best = cost
+                    order = next^
+                    moved = True
+    return order^
