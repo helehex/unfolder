@@ -125,7 +125,7 @@ flowchart TD
 | a polynomial-in-k algorithm for membership in G_k, some history | **unknown**, nothing found |
 | a proof that none exists | **out of reach** for a fixed history without a reduction (section 1) |
 | membership is hard when the roots r_1, …, r_(k−1) are input | **unknown**; needs a history that encodes an instance, which is the plan's "history as program" |
-| if D(v) has no gaps from the origin, G_(k+1)'s nodes follow from the longest path ℓ(v) of each G_k vertex | conditional; the premise is open ([gap-free](gap-free.md)) |
+| if D(v) has no gaps from the origin, G_(k+1)'s nodes follow from the longest path ℓ(v) of each G_k vertex | conditional; the premise is open ([gap-origin](gap-origin.md)) |
 | ℓ(v) for G_k: computable in time polynomial in \|G_k\| | **unknown**: no hardness (one graph per k), no algorithm |
 
 ## 5. What would settle more
@@ -134,7 +134,9 @@ flowchart TD
    class {U(G, r)}? A reduction has to make D_G easy to read while keeping a hard K inside U(G).
    Unfoldings are layered (edges join depth d to d + 1, a graph of the form
    "G° × time restricted to the sets S_d"), and when all D(v) are full intervals the graph
-   is a product that has no hard instances, so a reduction needs thin sets S_d. Not found.
+   is solid, and solid shapes are plausibly easy (not proved:
+   [`shortcut-histories.md`](shortcut-histories.md), section 2), so a reduction likely needs thin
+   sets S_d. Not found.
 2. **A bridge from arbitrary graphs to a history.** Theorem 1's G need not occur in any G_k.
    Showing that some history realises arbitrary pieces (for instance any bipartite graph as a
    far region of G_k, with D computable there) would turn Theorem 1 into a statement about a
