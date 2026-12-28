@@ -1,11 +1,12 @@
-"""The tree of edges with one birth node, over every history to G4, unmerged.
+"""The trees of edges with the given birth nodes, over every history to G4.
 An edge's parent is the edge of the graph before that it walks, so the top is
-the edge made by staying on the birth node.
+an edge made by staying on the birth node. A birth node stayed on in several
+graphs has a tree for each.
 
 It is drawn twice: as it is, and with edges of one label merged, which keeps
 each edge's parent (its label gives it) and loses which edges share a history.
 
-    mojo run -I mojo mojo/draw_tree.mojo [birth node, such as "[1]"]
+    mojo run -I mojo mojo/draw_tree.mojo [birth nodes, such as "[]" "[1]" "[2]"]
 """
 
 from std.sys import argv
@@ -32,39 +33,47 @@ def place(q: Causal, children: List[List[Int]], i: Int, mut x: List[Float64], mu
     x[i] = (x[children[i][0]] + x[children[i][len(children[i]) - 1]]) / 2
 
 
-def figure(q: Causal, birth: String, merged: Bool, path: String) raises:
+def figure(q: Causal, births: List[String], merged: Bool, path: String) raises:
     var members = List[Int]()
     var children = List[List[Int]](length=len(q.events), fill=List[Int]())
-    var tops = List[Int]()
-    var shown = Dict[String, Int]()  # merged: the event drawn for each label
-    var rep = List[Int](length=len(q.events), fill=-1)
-    for i in range(1, len(q.events)):
-        if q.events[i].jump:
-            continue
-        ref top = q.events[q.birth(i)]
-        var vertex = q.graphs[top.graph].column[top.tail]
-        if q.graphs[q.parent[top.graph]].label(vertex).replace(" ", "") != birth:
-            continue
-        rep[i] = i
-        if merged:
-            var pair = q.names(i)
-            var key = pair[0] + pair[1]
-            if key in shown:
-                rep[i] = shown[key]
-                continue
-            shown[key] = i
-        members.append(i)
-        if q.events[i].walked < 0:
-            tops.append(i)
-        else:
-            children[rep[q.events[i].walked]].append(i)
-    if len(members) == 0:
-        raise Error("no edge of a graph to G4 has birth node " + birth)
     var x = List[Float64](length=len(q.events), fill=0.0)
     var y = List[Float64](length=len(q.events), fill=0.0)
     var slot = 0
-    for t in tops:
-        place(q, children, t, x, slot)
+    var middles = List[Float64]()  # of the trees of each birth node
+    for birth in births:
+        var tops = List[Int]()
+        var shown = Dict[String, Int]()  # merged: the event drawn for each label
+        var rep = List[Int](length=len(q.events), fill=-1)
+        var had = len(members)
+        for i in range(1, len(q.events)):
+            if q.events[i].jump:
+                continue
+            ref top = q.events[q.birth(i)]
+            var vertex = q.graphs[top.graph].column[top.tail]
+            if q.graphs[q.parent[top.graph]].label(vertex).replace(" ", "") != birth:
+                continue
+            rep[i] = i
+            if merged:
+                var pair = q.names(i)
+                var key = pair[0] + pair[1]
+                if key in shown:
+                    rep[i] = shown[key]
+                    continue
+                shown[key] = i
+            members.append(i)
+            if q.events[i].walked < 0:
+                tops.append(i)
+            else:
+                children[rep[q.events[i].walked]].append(i)
+        if len(members) == had:
+            raise Error("no edge of a graph to G4 has birth node " + birth)
+        var first = slot
+        for t in tops:
+            place(q, children, t, x, slot)
+        middles.append(90.0 + SLOT * Float64(first + slot - 1) / 2)
+        print("birth", birth, ":", len(members) - had, "edges in", len(tops), "trees", "(merged)" if merged else "")
+        slot += 1  # a gap before the next birth node
+    slot -= 1
     var last = 0
     for i in members:
         ref e = q.events[i]
@@ -74,7 +83,7 @@ def figure(q: Causal, birth: String, merged: Bool, path: String) raises:
 
     var s = Scene()
     var width = 90.0 + SLOT * Float64(slot) + 20
-    var title = String("The tree of edges with birth node ", birth, ", every history to G4")
+    var title = String("Trees of edges by birth node, every history to G4")
     if merged:
         title += ", merged by label"
     s.text(20, 28, title, 17, INK, "start", True)
@@ -82,6 +91,8 @@ def figure(q: Causal, birth: String, merged: Bool, path: String) raises:
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
+    for b in range(len(births)):
+        s.text(middles[b], TOP + TICK - 20, "birth node " + births[b], 15, INK, "middle", True)
     var colours: List[String] = [INK, BLUE, GREEN, ORANGE]
     for i in members:
         for c in children[i]:
@@ -123,16 +134,16 @@ def figure(q: Causal, birth: String, merged: Bool, path: String) raises:
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
     save(s, path, Int(max(width, 760.0)), Int(foot + 86))
-    var counts = List[Int](length=LEVELS + 1, fill=0)
-    for i in members:
-        counts[q.events[i].level] += 1
-    print("birth", birth, ":", len(members), "edges, in G2, G3, G4:", counts[2], counts[3], counts[4])
 
 
 def main() raises:
     var args = argv()
-    var birth = String(args[1]) if len(args) > 1 else String("[]")
+    var births = List[String]()
+    for i in range(1, len(args)):
+        births.append(String(args[i]))
+    if len(births) == 0:
+        births = ["[]", "[1]", "[2]"]
     var q = Causal()
     q.every(LEVELS)
-    figure(q, birth, False, "figures/causal/birth-tree.svg")
-    figure(q, birth, True, "figures/causal/birth-tree-merged.svg")
+    figure(q, births, False, "figures/causal/birth-tree.svg")
+    figure(q, births, True, "figures/causal/birth-tree-merged.svg")

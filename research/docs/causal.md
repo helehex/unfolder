@@ -275,8 +275,8 @@ stepping back, walk 2 needs an event it never crosses:
 **The tree of one birth node.** Every step's edge walks one edge of the graph before, so the
 edges form trees under "walks". The top of a tree is an edge made by staying, and the vertex
 stayed on is the longest prefix shared by the ends of every edge in it (checked on every
-history to `G4`). [The tree of `[]`](../figures/causal/birth-tree.svg), 45 edges to `G4`
+history to `G4`). [The trees of `[]`, `[1]` and `[2]`](../figures/causal/birth-tree.svg); that of `[]` has 45 edges to `G4`
 ([`draw_tree.mojo`](../mojo/draw_tree.mojo)).
-[Merged by label](../figures/causal/birth-tree-merged.svg) it has 18 boxes and is still a
-tree, because a label gives its parent: drop the last entry at each end. What is lost is
+[Merged by label](../figures/causal/birth-tree-merged.svg) the tree of `[]` has 18 boxes and is
+still a tree, because a label gives its parent: drop the last entry at each end. What is lost is
 which edges share a history.
