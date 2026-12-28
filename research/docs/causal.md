@@ -277,3 +277,6 @@ edges form trees under "walks". The top of a tree is an edge made by staying, an
 stayed on is the longest prefix shared by the ends of every edge in it (checked on every
 history to `G4`). [The tree of `[]`](../figures/causal/birth-tree.svg), 45 edges to `G4`
 ([`draw_tree.mojo`](../mojo/draw_tree.mojo)).
+[Merged by label](../figures/causal/birth-tree-merged.svg) it has 18 boxes and is still a
+tree, because a label gives its parent: drop the last entry at each end. What is lost is
+which edges share a history.

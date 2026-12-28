@@ -2,6 +2,9 @@
 An edge's parent is the edge of the graph before that it walks, so the top is
 the edge made by staying on the birth node.
 
+It is drawn twice: as it is, and with edges of one label merged, which keeps
+each edge's parent (its label gives it) and loses which edges share a history.
+
     mojo run -I mojo mojo/draw_tree.mojo [birth node, such as "[1]"]
 """
 
@@ -29,10 +32,12 @@ def place(q: Causal, children: List[List[Int]], i: Int, mut x: List[Float64], mu
     x[i] = (x[children[i][0]] + x[children[i][len(children[i]) - 1]]) / 2
 
 
-def figure(q: Causal, birth: String, path: String) raises:
+def figure(q: Causal, birth: String, merged: Bool, path: String) raises:
     var members = List[Int]()
     var children = List[List[Int]](length=len(q.events), fill=List[Int]())
     var tops = List[Int]()
+    var shown = Dict[String, Int]()  # merged: the event drawn for each label
+    var rep = List[Int](length=len(q.events), fill=-1)
     for i in range(1, len(q.events)):
         if q.events[i].jump:
             continue
@@ -40,11 +45,19 @@ def figure(q: Causal, birth: String, path: String) raises:
         var vertex = q.graphs[top.graph].column[top.tail]
         if q.graphs[q.parent[top.graph]].label(vertex).replace(" ", "") != birth:
             continue
+        rep[i] = i
+        if merged:
+            var pair = q.names(i)
+            var key = pair[0] + pair[1]
+            if key in shown:
+                rep[i] = shown[key]
+                continue
+            shown[key] = i
         members.append(i)
         if q.events[i].walked < 0:
             tops.append(i)
         else:
-            children[q.events[i].walked].append(i)
+            children[rep[q.events[i].walked]].append(i)
     if len(members) == 0:
         raise Error("no edge of a graph to G4 has birth node " + birth)
     var x = List[Float64](length=len(q.events), fill=0.0)
@@ -61,7 +74,10 @@ def figure(q: Causal, birth: String, path: String) raises:
 
     var s = Scene()
     var width = 90.0 + SLOT * Float64(slot) + 20
-    s.text(20, 28, String("The tree of edges with birth node ", birth, ", every history to G4"), 17, INK, "start", True)
+    var title = String("The tree of edges with birth node ", birth, ", every history to G4")
+    if merged:
+        title += ", merged by label"
+    s.text(20, 28, title, 17, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
@@ -85,7 +101,7 @@ def figure(q: Causal, birth: String, path: String) raises:
         s.text(x[i], y[i] - 3, names[0].replace(" ", ""), 8, color)
         s.text(x[i], y[i] + 11, names[1].replace(" ", ""), 8, color)
         # which history: the root its graph was unfolded about
-        if e.level > 2:
+        if e.level > 2 and not merged:
             var root = q.graphs[q.parent[e.graph]].label(q.root[e.graph]).replace(" ", "")
             s.text(x[i], b + 11, "root " + root, 7, INK)
     var foot = TOP + TICK * Float64(last) + 60
@@ -99,6 +115,11 @@ def figure(q: Causal, birth: String, path: String) raises:
         "Arrow: from an edge to each edge of the next graph that walks it. Down is time.",
         "The same labels in two boxes are edges of different histories.",
     ]
+    if merged:
+        notes = [
+            "Box: a label [x][y], once. Arrow: from an edge to the edges that walk it. Down is time.",
+            "Each arrow is real in some history. Boxes side by side need not exist in the same one.",
+        ]
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
     save(s, path, Int(max(width, 760.0)), Int(foot + 86))
@@ -113,4 +134,5 @@ def main() raises:
     var birth = String(args[1]) if len(args) > 1 else String("[]")
     var q = Causal()
     q.every(LEVELS)
-    figure(q, birth, "figures/causal/birth-tree.svg")
+    figure(q, birth, False, "figures/causal/birth-tree.svg")
+    figure(q, birth, True, "figures/causal/birth-tree-merged.svg")
