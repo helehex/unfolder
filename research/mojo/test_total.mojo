@@ -8,7 +8,7 @@ Run: mojo run -I mojo mojo/test_total.mojo
 """
 
 from unfolding.graph import Graph, unfold
-from unfolding.total import Level, total_unfolding, list_text, time
+from unfolding.total import Level, total_unfolding, birth_node, list_text, time
 
 
 def check(ok: Bool, what: String) raises:
@@ -61,4 +61,13 @@ def main() raises:
             var a = list_text(levels[k].words[levels[k].tail[e]])
             var b = list_text(levels[k].words[levels[k].head[e]])
             check(a + b in arrows[k], "the same arrows")
+    for k in range(len(levels)):
+        ref level = levels[k]
+        for e in range(len(level.tail)):
+            var born = birth_node(level.words[level.tail[e]], level.words[level.head[e]])
+            check(len(born) < k and list_text(born) in nodes[len(born)], "born of a node of an earlier graph")
+        for e in range(len(level.from_) if k + 1 < len(levels) else 0):
+            var u = level.words[level.from_[e]].copy()
+            var born = birth_node(u, levels[k + 1].words[level.to[e]])
+            check(list_text(born) == list_text(u), "a jump is born of the node it leaves")
     print("total unfolding: matches the", graphs, "histories' graphs")

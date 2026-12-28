@@ -140,6 +140,18 @@ def time(word: List[Int]) -> Int:
 # Nobody drew the petals.
 
 
+def birth_node(a: List[Int], b: List[Int]) -> List[Int]:
+    """The birth node of the edge or jump between labels a and b: the longest
+    prefix they share, the node whose stay made the edge. For a jump it is the
+    node left. A node whose label has n entries is in G_(n+1)."""
+    var out = List[Int]()
+    for i in range(min(len(a), len(b))):
+        if a[i] != b[i]:
+            break
+        out.append(a[i])
+    return out^
+
+
 def total_unfolding(depth: Int) raises -> List[Level]:
     """Labels of length 0 .. depth - 1, merged by label."""
     var levels = List[Level]()

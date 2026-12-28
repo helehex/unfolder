@@ -7,11 +7,11 @@ born: the first entry that differs increases, so some point back up in time. Its
 label is its signature, the change of each entry after the first.
 """
 
-from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE, RED, TEAL, PINK, GOLD, BROWN
+from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE
 from figures.render import save
 from figures.total_layout import born_back, layout
 from figures.labels import Labeller
-from unfolding.total import Level, total_unfolding, list_text, time
+from unfolding.total import Level, total_unfolding, birth_node, list_text, time
 
 
 def signature(a: List[Int], b: List[Int]) raises -> String:
@@ -104,22 +104,10 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
     save(s, path, Int(max(width + 30, 520.0)), Int(foot + 80))
 
 
-def birth(a: List[Int], b: List[Int]) -> List[Int]:
-    """The birth node of an edge or jump from a to b: the longest prefix the two
-    labels share, the node whose stay made the edge. For a jump it is the node left."""
-    var out = List[Int]()
-    for i in range(min(len(a), len(b))):
-        if a[i] != b[i]:
-            break
-        out.append(a[i])
-    return out^
-
-
 def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: String) raises:
-    """The merged total unfolding, each edge named and coloured by its birth node."""
-    var palette: List[String] = [
-        BLUE, ORANGE, GREEN, PURPLE, RED, TEAL, PINK, GOLD, BROWN
-    ]
+    """The merged total unfolding, each edge named by its birth node and coloured by that node's G_k."""
+    # one colour for each G_k, as in draw_events.mojo
+    var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
     var top = 100.0
     var place = layout(levels, depth, 90.0, wide, 150.0)
     var y = List[List[Float64]]()
@@ -131,27 +119,21 @@ def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: 
             ys.append(top + tall * Float64(time(word)))
         y.append(ys^)
 
-    # birth nodes take colours in turn, shortest label first
-    var colour = Dict[String, String]()
-    for k in range(depth - 1):
-        for word in levels[k].words:
-            colour[list_text(word)] = palette[len(colour) % len(palette)]
-
     var lab = Labeller()
     var names = List[String]()
     var colours = List[String]()
     var dashes = List[String]()
 
-    def add(k: Int, a: Int, m: Int, b: Int, dash: String) raises {mut lab, mut names, mut colours, mut dashes, imm y, imm place, imm levels, imm colour}:
+    def add(k: Int, a: Int, m: Int, b: Int, dash: String) raises {mut lab, mut names, mut colours, mut dashes, imm y, imm place, imm levels, imm palette}:
         ref u = levels[k].words[a]
         ref v = levels[m].words[b]
-        var parent = list_text(birth(u, v))
+        var parent = birth_node(u, v)
         if born_back(u, v):
             lab.add(place.x[m][b], y[m][b], place.x[k][a], y[k][a])
         else:
             lab.add(place.x[k][a], y[k][a], place.x[m][b], y[m][b])
-        names.append(parent.replace(" ", ""))
-        colours.append(colour[parent])
+        names.append(list_text(parent).replace(" ", ""))
+        colours.append(palette[len(parent)])
         dashes.append(dash)
 
     for k in range(depth):
@@ -168,24 +150,24 @@ def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: 
         s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
         s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
     for k in range(depth):
-        s.text(place.heads[k], 62, String("G", k + 1), 15, INK, "middle", True)
+        s.text(place.heads[k], 62, String("G", k + 1), 15, palette[k], "middle", True)
     for e in range(len(names)):
         lab.draw(s, e, names[e], 5, colours[e], 0.9, 5.0, 8, dashes[e])
     for k in range(depth):
         for a in range(levels[k].size()):
             var name = list_text(levels[k].words[a])
-            var parent = k + 1 < depth
-            s.circle(place.x[k][a], y[k][a], 5, colour[name] if parent else INK, 3.0 if parent else 1.2)
+            s.circle(place.x[k][a], y[k][a], 5, palette[k], 2.0)
             s.text(place.x[k][a] + 7, y[k][a] - 5, name.replace(" ", ""), 8, INK, "start")
 
     var notes: List[String] = [
-        "Edge label and colour: the birth node, the longest prefix its two ends share. That node's ring has the same colour.",
+        "Edge label: its birth node, the longest prefix its two ends share. Colour: the G_k the birth node is in.",
+        "Node rings have the colour of their own G_k.",
         "Solid: a step along a graph. Dashed: a jump, born of the node it leaves. Down is time.",
-        "Arrows point at birth: the first entry that differs increases. Colours repeat, so read the label.",
+        "Arrows point at birth: the first entry that differs increases.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 70))
+    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
 def back_in_time(path: String) raises:
