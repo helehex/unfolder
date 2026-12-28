@@ -116,7 +116,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time."
         notes[3] = "A box needs every arrow into it, a circle one. Histories are merged here, so not every such choice is a real walk."
     if len(tint):
-        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends. A coloured arrow has its cause's colour."
+        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends."
         notes[2] = "Down is time. Orange number: the step of the walk along that edge; a step back goes up the page."
         notes[3] = "Causal past: the edges and jumps the walk cannot be made without, other than those it takes."
     for i in range(len(notes)):
