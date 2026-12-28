@@ -282,6 +282,14 @@ one walk, every step since `[]`, and up to `G5` there is again one: its past con
 ([two ways](../figures/causal/trim.svg), [`draw_trim.mojo`](../mojo/draw_trim.mojo);
 `Causal.smallest`; computed). The sets say which walks must exist, not how likely the step is.
 
+**The minimal enabling of a walk** is what is left when every walk of every history is cut as
+short as it can be with the walk still possible. Against the birth trees: a birth line follows
+only what each step crossed, while an enabling also needs a box into every node it leaves. So
+it can hold an edge on no birth line of any step: none for the walk of seed 1, one for seed 27,
+whose last step goes back along an edge reached from the other end
+([seed 1](../figures/causal/enabling-1.svg), [seed 27](../figures/causal/enabling-27.svg),
+[`draw_enabling.mojo`](../mojo/draw_enabling.mojo)).
+
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the
 longest prefix shared by the ends of every edge in it (checked on every history to `G4`).

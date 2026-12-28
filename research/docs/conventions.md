@@ -18,6 +18,7 @@
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history, or origin history | the root chosen at each step, any choice. 0^ω, which always takes the origin, is the always-origin history; anchored if each root is the old root plus one letter |
 | event, causal graph | an event is an edge made by a step, or a jump; the causal graph has the events as nodes and an arrow from each cause. Not the graphs with a direction added ([`causal.md`](causal.md)) |
+| minimal enabling | a smallest set of events with which a step, or a walk, can still happen: the walks of all histories cut as short as they can be. The term is Winskel's, for event structures. To `G4` there is one, the past cone |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
