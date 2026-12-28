@@ -143,6 +143,8 @@ mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65,
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
 
+[`total-unfolding.md`](total-unfolding.md): in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t] (all 44 289 nodes to t = 16; at least 2x by hand).
+
 [`total-unfolding-rules.md`](total-unfolding-rules.md): sizes of the merged total unfoldings of the other rules.
 
 [`higher-order.md`](higher-order.md): the union of all histories has 30 of its graphs' nodes and 76 of 88 allowed edges at k = 4 (to k = 5); sizes under the repeated column rule and without repeats. Proved there by hand: the repeated depth rule gives the Pell numbers, and walking the union contains it. Walks that step back: every variant is at least doubly exponential, and those where the depth above never falls, or is the time, have the current rule's squaring (by hand, Theorem D); merging histories on the causal clock fills the lattice less (to k = 5). Max's higher-order rule on granular walks gives 1, 5, 40 nodes from a point; it contains U of its input, so it is at least doubly exponential (by hand, Theorem E).

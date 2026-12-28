@@ -135,6 +135,17 @@ the mean is about 0.46 t + 0.65. The increments are still falling slowly.
 - Raising the cut of the merge from 12 to 14 and 16 changed none of 26 000 distances at moves
   0 to 12, so shortest paths do not seem to need later times (conjecture).
 
+### Steps as space
+
+Call t the moves made and x the steps among them, so that the label has t − x entries. The walk
+that only jumps has x = 0: it is at rest. A move adds 0 or 1 to x, a light cone.
+
+In the merge, the distance from the node of the walk at rest to a node of the same time t is
+**2x**. It is at least 2x (by hand): a jump edge keeps x, so x must be raised by x step edges,
+each going one later in time, and as many edges must go back. It is at most 2x for every node
+to t = 16 (checked, [`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo), which draws the nodes
+by t and x into `build/`).
+
 ### A rule for the edges of the merge
 
 Unfolding every graph stops near time 16. The merge very nearly follows a rule that goes
