@@ -280,3 +280,5 @@ history to `G4`). [The trees of `[]`, `[1]` and `[2]`](../figures/causal/birth-t
 [Merged by label](../figures/causal/birth-tree-merged.svg) the tree of `[]` has 18 boxes and is
 still a tree, because a label gives its parent: drop the last entry at each end. What is lost is
 which edges share a history.
+The same figure carries the nodes `[]`, `[1]`, `[2]`: a node is the parent of the edges made by
+staying on it, and `[][1]`, `[1][2]` join the three.
