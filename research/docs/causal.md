@@ -264,3 +264,10 @@ and [the multiway causal graph](../figures/causal/pair-multiway.svg)
 ([`draw_pair.mojo`](../mojo/draw_pair.mojo)). The first is the walk of seed 1; the second the
 first later seed whose walk steps back in time. Its step back moves between two events that
 make the same node, so neither is a cause of the other (computed).
+
+**The past cone.** The causal past of a walk after `n` steps is the events its `n` edges need:
+closed under causes (a *configuration* of the event structure), so it only grows. A walker may
+step up the page, to an earlier time, but no cause ever points up: the edge it crosses was made
+earlier, and the walk's order is not one of the causal arrows. The past is not the path. After
+stepping back, walk 2 needs an event it never crosses:
+[walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).

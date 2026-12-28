@@ -245,6 +245,19 @@ struct Causal(Movable):
             at = v
         return out^
 
+    def past(self, taken: List[Int], necessary: Bool = True) -> List[Int]:
+        """For each event, the first of the steps in `taken` whose causal past
+        holds it, counting from 1, or 0. The past after n steps is the events
+        marked 1 to n: closed under causes, so it only grows. It is not the path:
+        a walker that steps back crosses edges made by events off its path."""
+        var before = self.before(necessary)
+        var first = List[Int](length=len(self.events), fill=0)
+        for n in range(len(taken)):
+            for f in range(len(self.events)):
+                if before[taken[n]][f] and first[f] == 0:
+                    first[f] = n + 1
+        return first^
+
     def names(self, i: Int) raises -> Tuple[String, String]:
         """The labels [x][y] of event i."""
         ref e = self.events[i]

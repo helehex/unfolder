@@ -106,6 +106,72 @@ def tail_of(q: Causal, i: Int) -> Int:
     return q.parent[q.events[i].graph] if q.events[i].jump else q.events[i].graph
 
 
+# --------------------------------------------------------- the past cone
+
+
+def cone(q: Causal, taken: List[Int], color: String, walk: Int, path: String) raises:
+    """The causal graph, with the past cone of one walk: each event numbered by
+    the first step that needs it."""
+    var at = Layout(q, 100.0, 110.0)
+    var s = Scene()
+    frame(s, q, at, String("Past cone of walk ", walk, ": what had to happen before each step"))
+    var first = q.past(taken)
+    var must = q.before()
+    var x = List[Float64]()
+    var y = List[Float64]()
+    for i in range(len(q.events)):
+        ref e = q.events[i]
+        var same = 0
+        var mine = 0
+        for j in range(len(q.events)):
+            if q.events[j].graph == e.graph and q.events[j].head == e.head:
+                mine += Int(j < i)
+                same += 1
+        x.append(at.x(q, e.graph, e.head) + (2 * HALF + 4) * (Float64(mine) - Float64(same - 1) / 2))
+        y.append(at.y(q, e.graph, e.head))
+
+    def join(mut s: Scene, a: Int, b: Int, dash: String) {imm x, imm y, imm first, imm color}:
+        var dx = x[b] - x[a]
+        var dy = y[b] - y[a]
+        var f = HALF / max(abs(dx), abs(dy))
+        var inside = first[a] > 0 and first[b] > 0
+        s.edge(x[a] + dx * f, y[a] + dy * f, x[b] - dx * f, y[b] - dy * f, 0, color if inside else String(INK), 2.0 if inside else 0.7, 7.0, dash)
+
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        var tips = q.tips(i)
+        for f in tips:
+            join(s, f, i, "2 2" if len(tips) > 1 else ("7 4" if e.jump else ""))
+        if e.walked >= 0 and not q.walked_is_implied(i, must):
+            join(s, e.walked, i, "2 3")
+    for i in range(len(q.events)):
+        ref e = q.events[i]
+        var names = q.names(i)
+        var on = i in taken
+        var tint = color if first[i] else String(INK)
+        var from_ = names[0].replace(" ", "")
+        var to = names[1].replace(" ", "")
+        var l = x[i] - HALF
+        var r = x[i] + HALF
+        var t = y[i] - HALF
+        var b = y[i] + HALF
+        s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), tint, 3.2 if on else (1.6 if first[i] else 0.8), "7 4" if e.jump else "")
+        var size = 10 if max(from_.byte_length(), to.byte_length()) < 8 else 8
+        s.text(x[i], y[i] - 3, from_, size, tint)
+        s.text(x[i], y[i] + 11, to, size, tint)
+        if first[i]:
+            s.text(l - 4, y[i] + 4, String(first[i]), 13, color, "end", True)
+    var notes: List[String] = [
+        "Coloured: in the past cone. Number: the first step of the walk that needs the event.",
+        "Thick box: the walk crosses that edge. Thin coloured box: needed, but the walk never crosses it.",
+        "Arrows are causes, and every one points down. Solid: the tip. Dashed: a jump. Dotted: the edge walked.",
+    ]
+    var y0 = at.bottom + 60
+    for i in range(len(notes)):
+        s.text(20, y0 + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, path, Int(max(at.width, 860.0)), Int(y0 + 70))
+
+
 # ------------------------------------------- the graphs, and with their events
 
 
@@ -281,6 +347,19 @@ def main() raises:
         for word in walk:
             names.append(list_text(word).replace(" ", ""))
         print("seed", n, ":", " ".join(names))
+    var colours: List[String] = [ORANGE, BLUE]
+    for w in range(len(events)):
+        var first = q.past(events[w])
+        var may = q.past(events[w], False)
+        var needed = 0
+        var possible = 0
+        var off = 0
+        for i in range(len(first)):
+            needed += Int(first[i] > 0)
+            possible += Int(may[i] > 0)
+            off += Int(first[i] > 0 and i not in events[w])
+        print("walk", w + 1, ": past", needed, "events,", off, "off its path,", possible, "counting either-or")
+        cone(q, events[w], colours[w], w + 1, String("figures/causal/pair-cone-", w + 1, ".svg"))
     var walks = Walks(events^)
     graphs(q, walks, False, "figures/causal/pair-graphs.svg")
     causal(q, walks, "figures/causal/pair-causal.svg")
