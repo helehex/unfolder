@@ -60,6 +60,8 @@ Code and folder map: [research/README.md](research/README.md).
 Every figure, including a copy sent to the author, follows this list
 ([conventions](research/docs/conventions.md) has the details):
 
+- [ ] added to the repo only if it clearly explains a single idea and a note shows it, with
+      the text that gives its context; otherwise written to `build/`
 - [ ] TikZ first, made with the Mojo tool ([mojo](research/mojo/README.md)), never drawn as
       SVG or PNG
 - [ ] rendered only when needed: SVG for a note, transparent PNG for chat, nothing for a draft

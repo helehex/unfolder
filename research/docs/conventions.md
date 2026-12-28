@@ -64,9 +64,10 @@ Letters that used to have two meanings, settled 2026-12-27:
 Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
-Draw a figure to go with any piece of reasoning, but add it to the repo only when it helps
-explain an idea it is connected to. A figure in the repo belongs to a note, has a source (its
-program and TikZ), and shows just enough for that one idea. Name nodes by whatever makes that idea clearest.
+Draw a figure to go with any piece of reasoning, but add it to the repo only when it clearly
+explains a single idea and a note says what that idea is: never out of context. Every other
+figure goes to `build/`, since unused ones go stale and slow the work down (Max). A figure in
+the repo has a source (its program and TikZ) and shows just enough for its idea. Name nodes by whatever makes that idea clearest.
 
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. A thicker outline on the node marks the next root; no second

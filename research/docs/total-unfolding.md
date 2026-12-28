@@ -41,6 +41,13 @@ It has more paths than there are walks: [1, 2] → [2, 3] → [1, 4] → [1, 5] 
 path, but its first and last steps lie in no one graph, and no walk takes it (Lean,
 `merged_path` and `no_walk`). "Total unfolding" means the walks.
 
+The merge grows fast. One graph further, to `G5`, it has 386 more nodes, at times up to 19
+where `G4` stops at 10. Names are left off: a node is its column's name followed by its time,
+and the jumps are not drawn, since the jump from a node lands on the top of the column with its
+name.
+
+![the merged total unfolding to G5](../figures/total/total-g5.svg)
+
 ## In Lean
 
 [`Total.lean`](../lean/Unfolding/Total.lean), standard axioms only. A history is any choice

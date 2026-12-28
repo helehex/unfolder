@@ -272,4 +272,4 @@ def main() raises:
     figure(levels, 4, 96, "figures/total/length-3.svg")
     births(levels, 4, 110, 100, "build/figures/total/births-g4.svg")
     births(levels, 5, 110, 140, "build/figures/total/births-g5.svg")
-    columns(levels, 5, "build/figures/total/total-g5.svg")
+    columns(levels, 5, "figures/total/total-g5.svg")
