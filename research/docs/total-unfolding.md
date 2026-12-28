@@ -77,6 +77,11 @@ increases), so some point back up in time.
 
 ![the total unfolding to label length 3](../figures/total/length-3.svg)
 
+Each edge has a **birth node**: the longest prefix its two ends share, the node whose stay
+made it (for a jump, the node left). The same figure with every edge named and coloured by
+its birth node, to [`G4`](../figures/total/births-g4.svg) and to
+[`G5`](../figures/total/births-g5.svg).
+
 ## Random walks
 
 A walk can be drawn at random in two ways, which give different walks. **Even choices**: at

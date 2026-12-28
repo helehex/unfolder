@@ -2,6 +2,7 @@
 
 from figures.scene import (
     Scene, Item, segments, num, INK, ORANGE, BLUE, PURPLE, GREEN,
+    RED, TEAL, PINK, GOLD, BROWN,
     CIRCLE, PATH, EDGE, HEAD, TEXT,
 )
 
@@ -17,6 +18,16 @@ def _colour(hex: String) raises -> String:
         return "accent3"
     if hex == GREEN:
         return "accent4"
+    if hex == RED:
+        return "accent5"
+    if hex == TEAL:
+        return "accent6"
+    if hex == PINK:
+        return "accent7"
+    if hex == GOLD:
+        return "accent8"
+    if hex == BROWN:
+        return "accent9"
     raise Error("colour outside the palette: " + hex)
 
 
@@ -126,7 +137,9 @@ def tikz(scene: Scene, width: Int, height: Int) raises -> String:
     out += "\\usepackage{tikz}\n\\usetikzlibrary{arrows.meta}\n"
     out += "\\definecolor{ink}{HTML}{848A93}\n\\definecolor{accent1}{HTML}{D2691E}\n"
     out += "\\definecolor{accent2}{HTML}{2F81F7}\n\\definecolor{accent3}{HTML}{A371F7}\n"
-    out += "\\definecolor{accent4}{HTML}{2DA44E}\n"
+    out += "\\definecolor{accent4}{HTML}{2DA44E}\n\\definecolor{accent5}{HTML}{E5484D}\n"
+    out += "\\definecolor{accent6}{HTML}{0EA5A4}\n\\definecolor{accent7}{HTML}{D6409F}\n"
+    out += "\\definecolor{accent8}{HTML}{B08800}\n\\definecolor{accent9}{HTML}{8D6E63}\n"
     out += "\\pagestyle{empty}\n\\parindent=0pt\\topskip=0pt\n"
     out += "\\begin{document}\n\\begin{tikzpicture}[x=1bp,y=-1bp]\n"
     out += "\\useasboundingbox (0,0) rectangle (" + w + "," + h + ");\n"
