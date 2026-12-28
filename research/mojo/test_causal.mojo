@@ -210,7 +210,7 @@ def check_follow() raises:
         seed(n)
         var events = q.follow(walk_within(4))
         taken += len(events)
-        # the past cone holds the walk, and everything its events walk or need
+        # the past cone holds the walk, what it crosses and what made that
         var first = q.past(events)
         for n in range(len(events)):
             assert_true(first[events[n]] > 0 and first[events[n]] <= n + 1)
@@ -221,8 +221,9 @@ def check_follow() raises:
             if e.walked >= 0:
                 assert_true(first[e.walked] > 0 and first[e.walked] <= first[i])
                 assert_true(q.events[e.walked].time < e.time)
+            # a step of the walk needs the step before it, not the edge's maker
             var tips = q.tips(i)
-            if len(tips) == 1:
+            if len(tips) == 1 and i not in events:
                 assert_true(first[tips[0]] > 0 and first[tips[0]] <= first[i])
     var crossing: List[List[Int]] = [List[Int](), [1], [1, 2], [2, 3], [1, 4], [2, 5]]
     var rejected = False

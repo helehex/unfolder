@@ -265,11 +265,11 @@ and [the multiway causal graph](../figures/causal/pair-multiway.svg)
 first later seed whose walk steps back in time. Its step back moves between two events that
 make the same node, so neither is a cause of the other (computed).
 
-**The past cone.** The causal past of a walk after `n` steps is the events its `n` edges need:
-closed under causes (a *configuration* of the event structure), so it only grows. A walker may
-step up the page, to an earlier time, but no cause ever points up: the edge it crosses was made
-earlier, and the walk's order is not one of the causal arrows. The past is not the path. After
-stepping back, walk 2 needs an event it never crosses:
+**The past cone.** The causal past of a walk after `n` steps is what its `n` steps need: the
+walker's own steps so far, and each edge crossed with all that made it. It only grows. A step
+back up the page is the walker's own step along an edge, so it needs that edge and what it
+walks, not the step that first made the edge, which went the other way (Max's point). Every
+cause is earlier, and the past holds edges of the graphs below that the walk never crosses:
 [walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
 
 **Trimming.** Ask how much of the set of all walks can be removed so that a given step can
@@ -283,12 +283,12 @@ one walk, every step since `[]`, and up to `G5` there is again one: its past con
 `Causal.smallest`; computed). The sets say which walks must exist, not how likely the step is.
 
 **The minimal enabling of a walk** is what is left when every walk of every history is cut as
-short as it can be with the walk still possible. Against the birth trees: a birth line follows
-only what each step crossed, while an enabling also needs a box into every node it leaves. So
-it can hold an edge on no birth line of any step: none for the walk of seed 1, one for seed 27,
-whose last step goes back along an edge reached from the other end
+short as it can be with the walk still possible. To `G4` it is the walk's steps and their birth
+lines (computed on 4000 random walks), so the birth trees already hold it
 ([seed 1](../figures/causal/enabling-1.svg), [seed 27](../figures/causal/enabling-27.svg),
-[`draw_enabling.mojo`](../mojo/draw_enabling.mojo)).
+[`draw_enabling.mojo`](../mojo/draw_enabling.mojo)). From `G5`, **open**: an edge below the walk
+is charged here with the steps that made it at its own level, which by the same argument may be
+more than it needs.
 
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the

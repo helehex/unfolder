@@ -302,15 +302,18 @@ struct Causal(Movable):
         return out^
 
     def past(self, taken: List[Int], necessary: Bool = True) -> List[Int]:
-        """For each event, the first of the steps in `taken` whose causal past
-        holds it, counting from 1, or 0. The past after n steps is the events
-        marked 1 to n: closed under causes, so it only grows. It is not the path:
-        a walker that steps back crosses edges made by events off its path."""
+        """For each event, the first of the steps in `taken` that needs it,
+        counting from 1, or 0. A step needs the walker's own steps before it and
+        the edge it crosses, with all that made that edge: its minimal enabling,
+        where only one exists. It does not need the step that first made the edge
+        it walks along: stepping back, a walker goes the other way."""
         var before = self.before(necessary)
         var first = List[Int](length=len(self.events), fill=0)
+        first[0] = 1 if len(taken) else 0  # the walk starts from nothing
         for n in range(len(taken)):
+            var walked = self.events[taken[n]].walked
             for f in range(len(self.events)):
-                if before[taken[n]][f] and first[f] == 0:
+                if (f == taken[n] or walked >= 0 and before[walked][f]) and first[f] == 0:
                     first[f] = n + 1
         return first^
 

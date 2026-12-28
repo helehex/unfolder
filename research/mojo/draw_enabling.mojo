@@ -1,7 +1,7 @@
 """The minimal enabling of a walk, laid out like the birth trees: the fewest
 events, from every history, with which the walk could still have been made. A
 random walk up to G4 (every open move equally likely), one figure for each seed.
-To G4 it is the walk's past cone.
+To G4 there is one, the walk's past cone (Causal.past).
 
     mojo run -I mojo mojo/draw_enabling.mojo [seed ..., default 1 27]
 """
@@ -88,10 +88,10 @@ def draw(number: Int) raises:
         s.line(x, foot, x + 28, foot, colour(k), 2.4)
         s.text(x + 36, foot + 4, String("G", k), 13, colour(k), "start")
     var notes: List[String] = [
-        "Orange number: the step of the walk along this edge. Thick box: needed, but on no birth line of any step.",
+        "Orange number: the step of the walk along this edge." + (" Thick box: on no birth line of a step." if extras else ""),
         "Colour arrow (birth tree): from what a step crossed to the edge it made. A birth line follows these up.",
         "Grey arrows: from x to the box to y. To cross or leave y, some box must lead into it. Dashed box: a jump.",
-        "An enabling follows both kinds up. Every other edge of every history is trimmed away. Down is time.",
+        "No other edge of any history is needed, and a walk back along an edge needs no first trip along it. Down is time.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
