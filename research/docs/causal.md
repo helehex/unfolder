@@ -280,6 +280,11 @@ of `G5` point from a later label to an earlier one, such as `[2,4,5,12] → [2,4
 (`Causal.forwards`; checked in [`test_causal.mojo`](../mojo/test_causal.mojo)). An event's
 `[x][y]` is written along it.
 
+**Direct causes** ([`unfolding/order.mojo`](../mojo/unfolding/order.mojo)). Within one minimal
+enabling, an event needs another if without it that edge is no longer made, or is cut off from
+the root of its graph. Each step of the walk also needs the step before. A figure draws an
+arrow only where no third event lies between (the covering relation).
+
 **Minimal enablings** (the term is Winskel's). Ask how short every walk of every history can
 be cut with a given walk still possible. Removing walks never makes a walk invalid, since a
 repeat is a matter of the walk alone, so there are smallest sets of edges that will do. An
@@ -304,8 +309,9 @@ point). Causes and effects then always run forward.
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
 way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
-only jump: every neighbour in its graph was used, so any move would close a lasso. A thick box is on no birth line: a walk that
-makes one of the edges crosses it on the way, and cannot be cut shorter.
+only jump: every neighbour in its graph was used, so any move would close a lasso. A dotted arrow is a direct cause in a graph below, besides the
+edge walked: round a loop, each edge stays joined to the root without the others, so none of
+them stands for the rest.
 [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
 [36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
 [327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines, and two smallest
@@ -329,8 +335,7 @@ longest prefix shared by the ends of every edge in it (checked on every history 
 the last entry at each end), and what is lost is which shapes share a history.
 
 **The total causal graph.** All nodes and edges together, merged by label:
-[to `G4`](../figures/causal/total-g4.svg), [to `G5`](../figures/causal/total-g5.svg) (435
-nodes, 735 edges and jumps; wide, zoom in; time is stretched further down). Read it as: a box (edge) needs every arrow into it,
+[to `G4`](../figures/causal/total-g4.svg). Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
 7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A

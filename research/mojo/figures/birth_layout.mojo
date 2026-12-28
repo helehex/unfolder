@@ -48,12 +48,6 @@ struct Figure(Movable):
     var merged: Bool
     var stuck: Dict[String, Bool]
     """Nodes where the walk could only jump."""
-    var stretch: Float64
-    """How much each tick of time is taller than the one before, in ticks: for
-    wide figures, whose arrows lie flat lower down."""
-    var labels: Bool
-    """Whether circles have their node's label; without, they are dots."""
-
     def __init__(out self, merged: Bool):
         self.items = List[Item]()
         self.index = Dict[String, Int]()
@@ -62,15 +56,6 @@ struct Figure(Movable):
         self.seen = Dict[String, Bool]()
         self.merged = merged
         self.stuck = Dict[String, Bool]()
-        self.stretch = 0.0
-        self.labels = True
-
-    def radius(self) -> Float64:
-        return R if self.labels else R / 3
-
-    def down(self, time: Float64) -> Float64:
-        """The height of a time in the figure."""
-        return TOP + TICK * (time + self.stretch * time * time / 2)
 
     def node(mut self, q: Causal, g: Int, v: Int) raises -> Int:
         var key = q.graphs[g].label(v) if self.merged else String("n ", g, " ", v)
@@ -245,9 +230,8 @@ struct Figure(Movable):
     def row(self, i: Int) -> Int:
         return 2 * self.items[i].time - Int(self.items[i].event >= 0)
 
-    def paint(self, mut s: Scene, q: Causal, thick: List[Bool], roots: Bool = True, lassos: Bool = True) raises:
-        """The arrows and then the shapes; the boxes of the events marked in
-        `thick` get a heavy border, and with `roots` each box of a graph past G2
+    def paint(self, mut s: Scene, q: Causal, roots: Bool = True, lassos: Bool = True) raises:
+        """The arrows and then the shapes; with `roots` each box of a graph past G2
         has its root under it. With `lassos`, a node nothing grows from is
         dashed; without, a node where the walk drawn could only jump."""
         for k in range(len(self.ends) // 2):
@@ -265,9 +249,8 @@ struct Figure(Movable):
             var color = colour(q.level[item.graph])
             ref g = q.graphs[item.graph]
             if item.event < 0:
-                s.circle(x, y, self.radius(), color, 2.0, "", item.dead if lassos else String("n ", item.graph, " ", item.node) in self.stuck)
-                if self.labels:
-                    s.label(x, y, g.label(item.node).replace(" ", ""), R)
+                s.circle(x, y, R, color, 2.0, "", item.dead if lassos else String("n ", item.graph, " ", item.node) in self.stuck)
+                s.label(x, y, g.label(item.node).replace(" ", ""), R)
                 continue
             ref e = q.events[item.event]
             var names = q.names(item.event)
@@ -275,7 +258,7 @@ struct Figure(Movable):
             var r = x + HALF
             var t = y - HALF
             var b = y + HALF
-            s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, 3.2 if thick[item.event] else 1.5, "7 4" if e.jump else "")
+            s.path(String("M ", l, " ", t, " L ", r, " ", t, " L ", r, " ", b, " L ", l, " ", b, " L ", l, " ", t), color, 1.5, "7 4" if e.jump else "")
             s.text(x, y - 3, names[0].replace(" ", ""), 8, color)
             s.text(x, y + 11, names[1].replace(" ", ""), 8, color)
             if roots and e.level > 2 and not self.merged:
@@ -285,7 +268,7 @@ struct Figure(Movable):
     def y(self, i: Int) -> Float64:
         """A node at its time, a box halfway between the times of its ends."""
         var half = 0.5 if self.items[i].event >= 0 else 0.0
-        return self.down(Float64(self.items[i].time) - half)
+        return TOP + TICK * (Float64(self.items[i].time) - half)
 
 
 def colour(level: Int) -> String:
@@ -298,8 +281,8 @@ def arrow(mut s: Scene, f: Figure, a: Int, b: Int, color: String, width: Float64
     var dy = f.y(b) - f.y(a)
     var length = sqrt(dx * dx + dy * dy)
     var far = max(abs(dx), abs(dy))
-    var from_ = HALF / far if f.items[a].event >= 0 else f.radius() / length
-    var to = HALF / far if f.items[b].event >= 0 else f.radius() / length
+    var from_ = HALF / far if f.items[a].event >= 0 else R / length
+    var to = HALF / far if f.items[b].event >= 0 else R / length
     s.edge(f.items[a].x + dx * from_, f.y(a) + dy * from_, f.items[b].x - dx * to, f.y(b) - dy * to, 0, color, width, 6.0, dash)
 
 

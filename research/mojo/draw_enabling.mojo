@@ -20,54 +20,7 @@ from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
-
-
-def needs(q: Causal, keep: List[Bool], i: Int, x: Int) -> Bool:
-    """Whether no walk can make event i from what is kept without the edge x."""
-    var some = False
-    for way in q.events[i].after:
-        var inside = True
-        var uses = False
-        for f in way + [i]:
-            var w = q.events[f].walked
-            if w >= 0:
-                inside = inside and keep[w]
-                uses = uses or w == x
-        if inside:
-            if not uses:
-                return False
-            some = True
-    return some
-
-
-def reaches(q: Causal, keep: List[Bool], x: Int, i: Int) -> Bool:
-    """Whether the arrows of the figure lead from box x to box i: an edge to
-    the boxes that crossed it, and a box to those growing from the node it
-    makes."""
-    var seen = List[Bool](length=len(q.events), fill=False)
-    var todo: List[Int] = [x]
-    while len(todo):
-        var y = todo.pop()
-        ref a = q.events[y]
-        for z in range(len(q.events)):
-            ref b = q.events[z]
-            if keep[z] and not seen[z] and (b.walked == y or a.graph == b.graph and a.head == b.tail):
-                if z == i:
-                    return True
-                seen[z] = True
-                todo.append(z)
-    return False
-
-
-def implied(q: Causal, keep: List[Bool], i: Int, x: Int) -> Bool:
-    """Whether x causes box i through arrows already there: its own, or those
-    into another edge that i cannot be made without."""
-    if reaches(q, keep, x, i):
-        return True
-    for y in range(len(q.events)):
-        if y != x and keep[y] and needs(q, keep, i, y) and reaches(q, keep, x, y):
-            return True
-    return False
+from unfolding.order import Order
 
 
 def draw(levels: Int, number: Int) raises:
@@ -75,15 +28,9 @@ def draw(levels: Int, number: Int) raises:
     seed(number)
     var walk = walk_within(levels)
     var taken = q.follow(walk)
-    var sets = q.enabling(taken, q.makings())
+    var makings = q.makings()
+    var sets = q.enabling(taken, makings)
 
-    # the edges on a birth line of a step: the step's own, what it crossed, ...
-    var born = List[Bool](length=len(q.events), fill=False)
-    for t in taken:
-        var e = t
-        while e >= 0:
-            born[e] = True
-            e = q.events[e].walked
     var name = String("" if levels == 4 else String("g", levels, "-"), number)
     for k in range(len(sets)):
         var which = String()
@@ -91,19 +38,16 @@ def draw(levels: Int, number: Int) raises:
         if len(sets) > 1:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
-        graph(q, levels, walk, taken, sets[k], born, which, String("figures/causal/enabling-", file, ".svg"))
+        graph(q, levels, walk, taken, sets[k], Order(q, sets[k], makings), which, String("figures/causal/enabling-", file, ".svg"))
 
 
 def graph(
     q: Causal, levels: Int, walk: List[List[Int]], taken: List[Int],
-    set: List[Int], born: List[Bool], which: String, path: String,
+    set: List[Int], order: Order, which: String, path: String,
 ) raises:
     var keep = List[Bool](length=len(q.events), fill=False)
-    var extra = List[Bool](length=len(q.events), fill=False)
     for i in set:
-        if i:
-            keep[i] = True
-            extra[i] = not born[i]
+        keep[i] = i > 0
 
     var f = Figure(False)
     f.build(q, levels, keep, taken)
@@ -111,12 +55,9 @@ def graph(
     f.place(0, slot)
     var last = 0
     var boxes = 0
-    var extras = 0
     for item in f.items:
         last = max(last, item.time)
         boxes += Int(item.event >= 0)
-    for x in extra:
-        extras += Int(x)
 
     # room for the notes, with the trees in the middle
     var width = max(90.0 + SLOT * Float64(slot) + 40, 820.0)
@@ -138,21 +79,24 @@ def graph(
         var at = TOP + TICK * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
-    var plain = List[Bool](length=len(q.events), fill=False)
-    f.paint(s, q, plain, False, False)  # one history: no roots or lassos to mark
-    # an edge off every birth line leads to each box that cannot be made without
-    # it, unless the other arrows already say so
-    var dotted = 0
-    var at = List[Int](length=len(q.events), fill=-1)
+    f.paint(s, q, False, False)  # one history: no roots or lassos to mark
+    # a direct cause in a graph below, other than the edge walked
+    var at = Dict[Int, Int]()
     for i in range(len(f.items)):
         if f.items[i].event >= 0:
             at[f.items[i].event] = i
-    for x in range(len(q.events)):
-        for i in range(len(q.events)):
-            if extra[x] and keep[i] and not q.events[i].jump and q.events[i].walked != x and needs(q, keep, i, x):
-                if not implied(q, keep, i, x):
-                    arrow(s, f, at[x], at[i], colour(q.events[i].level), 1.3, "1.5 3")
-                    dotted += 1
+    var causes = order.direct(taken)
+    var dotted = 0
+    for p in range(len(order.events)):
+        var i = order.events[p]
+        ref e = q.events[i]
+        if e.jump:
+            continue
+        for c in causes[p]:
+            var x = order.events[c]
+            if q.events[x].level < e.level and x != e.walked:
+                arrow(s, f, at[x], at[i], colour(e.level), 1.3, "1.5 3")
+                dotted += 1
     for i in range(len(f.items)):
         ref item = f.items[i]
         if item.event < 0:
@@ -175,11 +119,11 @@ def graph(
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
     ]
     if dotted:
-        notes.append("Dotted arrow: also crossed on the way to make the box's edge, and no other arrow says so.")
+        notes.append("Dotted arrow: a direct cause in a graph below, besides the edge walked.")
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
     save(s, path, Int(width), Int(foot + 26) + 20 * len(notes))
-    print(path, ":", boxes, "boxes,", extras, "on no birth line,", dotted, "dotted arrows")
+    print(path, ":", boxes, "boxes,", dotted, "dotted arrows")
 
 
 def main() raises:
