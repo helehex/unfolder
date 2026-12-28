@@ -22,7 +22,7 @@ from unfolding.total import list_text
 struct Edge(Copyable, Movable):
     var level: Int
     var name: String
-    """The labels [x][y], x the earlier."""
+    """The labels [x][y], along the birth arrow."""
     var walked: Bool
     """Whether the walk goes along it."""
 
@@ -33,11 +33,12 @@ struct Edge(Copyable, Movable):
 
 
 def name_of(g: Step, a: Int, b: Int) -> String:
-    var x = a
-    var y = b
-    if g.time(x) > g.time(y):
-        x, y = y, x
-    return g.label(x) + g.label(y)
+    for k in range(len(g.times[a])):
+        if g.times[a][k] != g.times[b][k]:
+            if g.times[a][k] > g.times[b][k]:
+                return g.label(b) + g.label(a)
+            break
+    return g.label(a) + g.label(b)
 
 
 def find(g: Step, label: List[Int]) raises -> Int:

@@ -136,7 +136,7 @@ def graph(
         s.text(x + 36, foot + 4, String("G", k), 13, colour(k), "start")
     var notes: List[String] = [
         "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.",
-        "Grey arrows: its birth direction, x to y. A walk goes either way, so some point up.",
+        "Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.",
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
         "Thick box: on no birth line of a step, yet a walk that makes one crosses it. Dotted arrow: crossed earlier.",
     ]

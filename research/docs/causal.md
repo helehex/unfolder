@@ -272,6 +272,14 @@ walks, not the step that first made the edge, which went the other way (Max's po
 cause is earlier, and the past holds edges of the graphs below that the walk never crosses:
 [walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
 
+**Birth direction.** Compare the labels at the two ends of an edge entry by entry: the arrow
+goes from the smaller to the larger at the first entry where they differ. Equivalently, an edge
+made by a stay points from the node to its stay, and every other edge points the way the edge
+it walked does. It is not the order in time: on the always-origin history, 29 of the 79 edges
+of `G5` point from a later label to an earlier one, such as `[2,4,5,12] → [2,4,6,11]`
+(`Causal.forwards`; checked in [`test_causal.mojo`](../mojo/test_causal.mojo)). An event's
+`[x][y]` is written along it.
+
 **Minimal enablings** (the term is Winskel's). Ask how short every walk of every history can
 be cut with a given walk still possible. Removing walks never makes a walk invalid, since a
 repeat is a matter of the walk alone, so there are smallest sets of edges that will do. An
@@ -295,7 +303,8 @@ point). Causes and effects then always run forward.
 
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
-way; causes and effects run from top to bottom. A thick box is on no birth line: a walk that
+way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
+only jump: every neighbour in its graph was used, so any move would close a lasso. A thick box is on no birth line: a walk that
 makes one of the edges crosses it on the way, and cannot be cut shorter.
 [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
 [36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`

@@ -46,6 +46,8 @@ struct Figure(Movable):
     """Arrows from a node to a box, or from a box to a node, as pairs."""
     var seen: Dict[String, Bool]
     var merged: Bool
+    var stuck: Dict[String, Bool]
+    """Nodes where the walk could only jump."""
 
     def __init__(out self, merged: Bool):
         self.items = List[Item]()
@@ -54,6 +56,7 @@ struct Figure(Movable):
         self.ends = List[Int]()
         self.seen = Dict[String, Bool]()
         self.merged = merged
+        self.stuck = Dict[String, Bool]()
 
     def node(mut self, q: Causal, g: Int, v: Int) raises -> Int:
         var key = q.graphs[g].label(v) if self.merged else String("n ", g, " ", v)
@@ -72,6 +75,17 @@ struct Figure(Movable):
             self.index[key] = len(self.items)
             self.items.append(Item(i, e.graph, e.head, q.graphs[e.graph].time(e.head)))
         return self.index[key]
+
+    def stick(mut self, q: Causal, g: Int, v: Int, used: List[Int]) raises:
+        """Notes a walk on graph g that stands at v with every neighbour used:
+        any move there would close a lasso, so it can only jump."""
+        ref graph = q.graphs[g]
+        for k in range(len(graph.tail)):
+            if graph.tail[k] == v and graph.head[k] not in used:
+                return
+            if graph.head[k] == v and graph.tail[k] not in used:
+                return
+        self.stuck[String("n ", g, " ", v)] = True
 
     def link(mut self, a: Int, b: Int, birth: Bool, child: Bool) raises:
         """An arrow from a to b, once; b is laid out under a if `child`."""
@@ -101,17 +115,24 @@ struct Figure(Movable):
         G_levels. The events of `walk`, one for each of its steps in order, are
         drawn where that walker takes them: step n at time n, the node reached
         below the node left, even when it goes back along the edge. Arrows keep
-        the edge's birth direction, x to box to y, so then they point up."""
+        the edge's birth direction, x to box to y, whichever way that is."""
         var back = List[Bool](length=len(q.events), fill=False)
         var reached = List[Int](length=len(walk), fill=0)
         var graph = 0
         var at = 0
+        var used: List[Int] = [0]
         for n in range(len(walk)):
             ref e = q.events[walk[n]]
             back[walk[n]] = not e.jump and e.graph == graph and e.head == at
+            if e.jump:
+                self.stick(q, graph, at, used)
+                used = List[Int]()
             graph = e.graph
             at = e.tail if back[walk[n]] else e.head
+            used.append(at)
             reached[n] = at
+        if len(walk):
+            self.stick(q, graph, at, used)
         _ = self.node(q, 0, 0)
         for i in range(1, len(q.events)):
             if not keep[i]:
@@ -135,10 +156,9 @@ struct Figure(Movable):
             if shown:
                 var tail = self.node(q, e.graph, e.tail)
                 var head = self.node(q, e.graph, e.head)
-                self.link(tail, box, False, False)
-                self.link(box, head, False, not back[i])
-                if back[i]:
-                    self.adopt(box, tail)  # the node reached goes under
+                self.link(tail if q.forwards(i) else head, box, False, False)
+                self.link(box, head if q.forwards(i) else tail, False, False)
+                self.adopt(box, tail if back[i] else head)  # the node reached
 
         for n in range(len(walk)):
             var box = self.box(q, walk[n])
@@ -168,7 +188,7 @@ struct Figure(Movable):
         """The arrows and then the shapes; the boxes of the events marked in
         `thick` get a heavy border, and with `roots` each box of a graph past G2
         has its root under it. With `lassos`, a node nothing grows from is
-        dashed."""
+        dashed; without, a node where the walk drawn could only jump."""
         for k in range(len(self.ends) // 2):
             var a = self.ends[2 * k]
             var b = self.ends[2 * k + 1]
@@ -184,7 +204,7 @@ struct Figure(Movable):
             var color = colour(q.level[item.graph])
             ref g = q.graphs[item.graph]
             if item.event < 0:
-                s.circle(x, y, R, color, 2.0, "", lassos and item.dead)
+                s.circle(x, y, R, color, 2.0, "", item.dead if lassos else String("n ", item.graph, " ", item.node) in self.stuck)
                 s.label(x, y, g.label(item.node).replace(" ", ""), R)
                 continue
             ref e = q.events[item.event]

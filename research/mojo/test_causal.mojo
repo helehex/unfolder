@@ -143,6 +143,35 @@ def check_merge(q: Causal) raises:
     print("merged:", classes, "events with the", len(real), "chains of the walks; by label,", len(loose) - len(real), "of", len(loose), "are false")
 
 
+def check_direction() raises:
+    """`names` follows the birth arrows the graphs are built with, each edge
+    pointing as the edge it walked: on the always-origin history to G5."""
+    var q = Causal()
+    var g = 0
+    for name in ["0", "00", "000", "0000"]:
+        g = q.unfold(g, q.graphs[g].find(name))
+    var earlier = 0
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        if e.jump:
+            continue
+        ref graph = q.graphs[e.graph]
+        var born = False
+        for k in range(len(graph.tail)):
+            born = born or q.names(i)[0] == graph.label(graph.tail[k]) and q.names(i)[1] == graph.label(graph.head[k])
+        assert_true(born)
+        earlier += Int(e.graph == g and not q.forwards(i))
+        if e.walked < 0:
+            assert_true(q.forwards(i))  # a stay points to its stay
+            continue
+        # it starts over the start of the edge walked
+        ref w = q.events[e.walked]
+        var from_ = e.tail if q.forwards(i) else e.head
+        assert_equal(graph.column[from_], w.tail if q.forwards(e.walked) else w.head)
+    print("birth direction: as the graphs are built, and as the edge walked;", earlier, "edges of G5 point back in time")
+    assert_equal(earlier, 29)
+
+
 def check_merging_walks() raises:
     """A node two paths reach: either path is enough, and neither is needed."""
     var q = Causal()
@@ -228,4 +257,5 @@ def main() raises:
     check_merge(q)
     check_birth(q)
     check_merging_walks()
+    check_direction()
     check_follow()

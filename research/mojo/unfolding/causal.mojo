@@ -379,14 +379,30 @@ struct Causal(Movable):
             e = self.events[e].walked
         return e
 
+    def forwards(self, i: Int) -> Bool:
+        """Whether the birth arrow of event i's edge points from its tail to its
+        head: at the first entry where the two labels differ, the head's is the
+        larger. It points as the edge walked does, so it can point back in time."""
+        ref e = self.events[i]
+        if e.jump:
+            return True
+        ref times = self.graphs[e.graph].times
+        for k in range(len(times[e.tail])):
+            if times[e.tail][k] != times[e.head][k]:
+                return times[e.tail][k] < times[e.head][k]
+        return True
+
     def names(self, i: Int) raises -> Tuple[String, String]:
-        """The labels [x][y] of event i."""
+        """The labels [x][y] of event i, along its birth arrow."""
         ref e = self.events[i]
         var from_ = String("nothing")
         if i:
             var g = self.parent[e.graph] if e.jump else e.graph
             from_ = self.graphs[g].label(e.tail)
-        return (from_, self.graphs[e.graph].label(e.head))
+        var to = self.graphs[e.graph].label(e.head)
+        if not self.forwards(i):
+            return (to, from_)
+        return (from_, to)
 
     def ends_walk(self, i: Int) -> Bool:
         """Whether the walk is a lasso after event i, so it can only jump."""
