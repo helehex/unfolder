@@ -91,3 +91,68 @@ struct Labeller(Movable):
         s.line(ax + ux * r, ay + uy * r, mx - ux * gap, my - uy * gap, color, width, dash)
         s.edge(mx + ux * (gap - r), my + uy * (gap - r), bx, by, r, color, width, arrow, dash)
         s.text(mx, my + 4.5 * scale, label, size, color, "middle", True)
+
+    def boxed(
+        mut self,
+        mut s: Scene,
+        e: Int,
+        top: String,
+        bottom: String,
+        r: Float64,
+        color: String,
+        line: String,
+        width: Float64,
+        arrow: Float64,
+        dash: String = "",
+        size: Int = 8,
+    ) -> Tuple[Float64, Float64, Float64]:
+        """Draws the e-th edge added, in colour `line`, through a box of two lines
+        in `color`, where the box overlaps fewest others. Returns the box's centre
+        and half its width. Do not mix with `draw` in one Labeller."""
+        var ax = self.x1[e]
+        var ay = self.y1[e]
+        var bx = self.x2[e]
+        var by = self.y2[e]
+        var n = sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay))
+        var half = 0.3 * Float64(size) * Float64(max(top.count_codepoints(), bottom.count_codepoints())) + 4
+        var tall = Float64(size) + 4
+
+        var best = 0.5
+        var cost = 1.0e18
+        for step in range(29):
+            # from the middle outwards
+            var t = 0.5 + 0.025 * Float64((step + 1) // 2) * (1.0 if step % 2 else -1.0)
+            var x = ax + t * (bx - ax)
+            var y = ay + t * (by - ay)
+            var here = 10.0 * abs(t - 0.5)
+            here += 1000.0 * max(0.0, r + tall + 6 - min(t, 1.0 - t) * n)
+            for i in range(len(self.px)):
+                var over_x = 2 * half + 4 - abs(x - self.px[i])
+                var over_y = 2 * tall + 4 - abs(y - self.py[i])
+                if over_x > 0 and over_y > 0:
+                    here += over_x * over_y
+            for other in range(len(self.x1)):
+                if other != e:
+                    var near = _to_segment(x, y, self.x1[other], self.y1[other], self.x2[other], self.y2[other])
+                    here += max(0.0, tall - near)
+            if here < cost:
+                best = t
+                cost = here
+        var mx = ax + best * (bx - ax)
+        var my = ay + best * (by - ay)
+        self.px.append(mx)
+        self.py.append(my)
+
+        var ux = (bx - ax) / n
+        var uy = (by - ay) / n
+        var gap = min(half / max(abs(ux), 0.001), tall / max(abs(uy), 0.001))
+        s.line(ax + ux * r, ay + uy * r, mx - ux * gap, my - uy * gap, line, width, dash)
+        s.edge(mx + ux * (gap - r), my + uy * (gap - r), bx, by, r, line, width, arrow, dash)
+        var l = mx - half
+        var right = mx + half
+        var up = my - tall
+        var down = my + tall
+        s.path(String("M ", l, " ", up, " L ", right, " ", up, " L ", right, " ", down, " L ", l, " ", down, " L ", l, " ", up), line, width)
+        s.text(mx, my - 2, top, size, color)
+        s.text(mx, my + Float64(size), bottom, size, color)
+        return (mx, my, half)
