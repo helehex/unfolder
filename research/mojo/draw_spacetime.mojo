@@ -3,18 +3,22 @@
     mojo run -I mojo mojo/draw_spacetime.mojo       # 16 moves, about 90 s
     mojo run -I mojo mojo/draw_spacetime.mojo 14    # a few seconds
 
-Time t is the number of moves. The walk at rest is the one that only jumps,
-through [1], [1, 2], [1, 2, 3], ... Across is the number of steps x = t - jumps,
-and twice x is the distance from the walk at rest (fewest edges in the merge).
-It is proved by hand there ("Steps as space") and checked here, node by node.
-A move changes x by 0 or 1: a light cone. Written to build/figures/spacetime.svg.
+A move is a step or a jump, never back in either, so those are taken as the two
+directions of light: with s steps and k jumps, down is s + k, the moves made,
+across is s - k, and the interval from [] is tau^2 = s k. This interval is a
+proposal: the merge is not a flat lattice. A node has k the number of entries of
+its label and s the last entry less k.
+
+In the merge, 2s is the distance from [1, .., t] to a node of time t (fewest
+edges), proved by hand in the note ("Steps as space") and checked here, node by
+node. Written to build/figures/spacetime.svg.
 """
 
 from std.bit import pop_count
-from std.math import log
+from std.math import log, sqrt
 from std.sys import argv
 
-from figures.scene import Scene, INK, BLUE, ORANGE
+from figures.scene import Scene, INK, BLUE, ORANGE, GREEN
 from figures.render import save
 from unfolding.merged import Merged, merged_to
 
@@ -38,7 +42,7 @@ def distances(g: Merged, a: Int) -> List[Int]:
 
 
 def census(T: Int) raises -> List[List[Int]]:
-    """`[t][x]`: the nodes at time t, distance x from the walk at rest."""
+    """`[t][s]`: the nodes at time t that s steps lead to."""
     var g = merged_to(T)
     var out: List[List[Int]] = [[1]]
     var rest = 0  # the label [1 .. t] as a mask
@@ -64,51 +68,73 @@ def main() raises:
     var T = atol(args[1]) if len(args) > 1 else 16
     var seen = census(T)
 
-    var wide = 56.0
-    var tall = 44.0
-    var left = 80.0
-    var top = 96.0
+    var unit = 40.0  # one move down, or one of steps - jumps across
+    var top = 108.0
+    var middle = 70.0 + unit * Float64(T)  # no steps less jumps
     var s = Scene()
 
-    def px(x: Int) {imm left, imm wide} -> Float64:
-        return left + wide * Float64(x)
+    def px(across: Float64) {imm middle, imm unit} -> Float64:
+        return middle + unit * across
 
-    def py(t: Int) {imm top, imm tall} -> Float64:
-        return top + tall * Float64(t)
+    def py(t: Float64) {imm top, imm unit} -> Float64:
+        return top + unit * t
 
-    s.text(20, 28, "Spacetime of the unfolding: where a walk can be after t moves", 18, INK, "start", True)
-    s.text(20, 52, "Across: steps taken, or half the distance from the walk that only jumps. Down: moves. Circles count nodes.", 12, INK, "start")
-    var widest = 0
-    var front = 0
+    var farthest = 0
     for t in range(T + 1):
-        s.text(20, py(t) + 4, String("t = ", t), 11, INK, "start")
-        s.line(px(0), py(t), px(T), py(t), INK, 0.4, "1 5", 0.3)
-        widest = max(widest, len(seen[t]))
-    # the light cone, the walk at rest and the farthest node of each time
-    s.line(px(0), py(0), px(T), py(T), ORANGE, 1.4, "6 4")
-    s.text(px(T) - 8, py(T) + 22, "light: one a move", 12, ORANGE, "end")
-    s.line(px(0), py(0), px(0), py(T), ORANGE, 1.4)
-    s.text(px(0) - 8, py(T) + 22, "at rest", 12, ORANGE, "start")
+        farthest = max(farthest, len(seen[t]) - 1)
+    var right = px(Float64(T))
+    var end = Float64(T)
+
+    s.text(20, 28, "Spacetime of the unfolding: interval from [] is the square root of steps times jumps", 18, INK, "start", True)
+    s.text(20, 52, "Down: moves (steps + jumps). Across: steps - jumps. Circles count the nodes there.", 12, INK, "start")
+    for t in range(T + 1):
+        s.text(20, py(Float64(t)) + 4, String("t = ", t), 11, INK, "start")
+        s.line(px(-Float64(t)), py(Float64(t)), px(Float64(t)), py(Float64(t)), INK, 0.4, "1 5", 0.3)
+    # light: all jumps on one side, all steps on the other
+    s.line(px(0), py(0), px(-end), py(end), ORANGE, 1.4, "6 4")
+    s.line(px(0), py(0), px(end), py(end), ORANGE, 1.4, "6 4")
+    s.text(px(-end), py(end) + 24, "light: jumps only", 12, ORANGE, "start")
+    s.text(right, py(end) + 24, "light: steps only", 12, ORANGE, "end")
+    s.line(px(0), py(0), px(0), py(end), ORANGE, 0.8, "", 0.6)
+    s.text(px(0), py(end) + 24, "at rest", 12, ORANGE, "middle")
+    # equal intervals: t^2 = across^2 + 4 tau^2
+    var tau = 2
+    while 2 * tau < T:
+        var reach = sqrt(end * end - Float64(4 * tau * tau))
+        var parts = 64
+        var last = -reach
+        for i in range(1, parts + 1):
+            var next = -reach + 2 * reach * Float64(i) / Float64(parts)
+            s.line(
+                px(last), py(sqrt(last * last + Float64(4 * tau * tau))),
+                px(next), py(sqrt(next * next + Float64(4 * tau * tau))),
+                GREEN, 1.0, "", 0.8,
+            )
+            last = next
+        s.text(px(reach) + 4, py(end) - 4, String("τ = ", tau), 11, GREEN, "start")
+        tau += 2
+    var front = 0
     for t in range(1, T + 1):
         var last = len(seen[t]) - 1
-        s.line(px(front), py(t - 1), px(last), py(t), BLUE, 1.2)
+        s.line(px(Float64(2 * front - t + 1)), py(Float64(t - 1)), px(Float64(2 * last - t)), py(Float64(t)), BLUE, 1.2)
         front = last
     for t in range(T + 1):
         for x in range(len(seen[t])):
             var n = seen[t][x]
+            var across = Float64(2 * x - t)
             # the radius grows with the logarithm of the count
             var r = 2.5 + 1.4 * log(Float64(n))
-            s.circle(px(x), py(t), r, BLUE, 1.4)
-            s.text(px(x) + r + 2, py(t) - 4, String(n), 9, INK, "start")
+            s.circle(px(across), py(Float64(t)), r, BLUE, 1.4)
+            s.text(px(across) + r + 2, py(Float64(t)) - 4, String(n), 9, INK, "start")
 
-    var foot = py(T) + 52
+    var foot = py(end) + 56
     var notes: List[String] = [
-        "Blue line: the farthest node at each time. No node can pass the dashed line: a move is one step or one jump.",
-        String("A node's place is read off its label: x = t minus the number of entries. Distances checked to t = ", T, "."),
+        "Green: the places at one interval from []. Blue line: the node with the most steps at each time.",
+        "s = steps and k = jumps are read off a label: k entries, the last one s + k. The merged picture, to t = " + String(T) + ".",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 20 * Float64(i), notes[i], 12, INK, "start")
-    save(s, "build/figures/spacetime.svg", Int(max(px(T) + 60, 760.0)), Int(foot + 48))
+    save(s, "build/figures/spacetime.svg", Int(right + 90), Int(foot + 48))
     for t in range(T + 1):
         var total = 0
         var mean = 0

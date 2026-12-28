@@ -47,6 +47,8 @@ def escape(s: String) raises -> String:
             out += "$\\omega$"
         elif ch == "Φ":
             out += "$\\Phi$"
+        elif ch == "τ":
+            out += "$\\tau$"
         elif ch == "π":
             out += "$\\pi$"
         elif ch == "ι":
