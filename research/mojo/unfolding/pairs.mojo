@@ -1,36 +1,25 @@
 """Two walks of the total unfolding side by side: how far apart their clocks and
 their places get, over many random pairs.
 
-A walk has two clocks: the jumps it has made, which is its label's length, and
-its label's time, which lags its steps once it has stepped back.
+A walk's time is its number of moves, so two walks always agree on it. The other
+clock is the jumps made, which is the label's length.
 """
 
 from unfolding.lazy import walk
 from unfolding.merged import Merged, Search, mask
-from unfolding.total import time
 
 
-@fieldwise_init
-struct Gaps(Movable):
-    """`jumps[t][g]`: the pairs that are g jumps apart after t steps, and so on."""
-
-    var jumps: List[List[Int]]
-    var times: List[List[Int]]
-
-
-def clock_gaps(pairs: Int, steps: Int) raises -> Gaps:
-    var jumps = List[List[Int]]()
-    var times = List[List[Int]]()
+def clock_gaps(pairs: Int, steps: Int) raises -> List[List[Int]]:
+    """`result[t][g]`: the pairs that are g jumps apart after t steps."""
+    var out = List[List[Int]]()
     for _ in range(steps + 1):
-        jumps.append(List[Int](length=steps + 1, fill=0))
-        times.append(List[Int](length=steps + 1, fill=0))
+        out.append(List[Int](length=steps + 1, fill=0))
     for _ in range(pairs):
         var a = walk(steps)
         var b = walk(steps)
         for t in range(steps + 1):
-            jumps[t][abs(len(a[t]) - len(b[t]))] += 1
-            times[t][abs(time(a[t]) - time(b[t]))] += 1
-    return Gaps(jumps^, times^)
+            out[t][abs(len(a[t]) - len(b[t]))] += 1
+    return out^
 
 
 def distances(g: Merged, pairs: Int, steps: Int) raises -> List[List[Int]]:

@@ -4,7 +4,7 @@ Run from research/: mojo run -I mojo experiments/causal.mojo
 A few seconds. Tested with Mojo 1.3.0.
 """
 
-from figures.history import Step, next_step
+from unfolding.history import Step, next_step
 from unfolding.symmetry import symmetry, lift_generators
 
 

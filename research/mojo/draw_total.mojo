@@ -170,42 +170,6 @@ def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: 
     save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
-def back_in_time(path: String) raises:
-    """One walk whose last step goes back in time (`walk_steps_back` in
-    lean/Unfolding/Total.lean)."""
-    var words: List[List[Int]] = [
-        List[Int](), [1], [1, 2], [1, 2, 3], [2, 3, 4], [1, 2, 5], [1, 3, 4]
-    ]
-    var ticks: List[Int] = [0, 1, 2, 3, 4, 5, 4]
-    var across: List[Int] = [0, 1, 2, 3, 4, 5, 6]
-
-    var s = Scene()
-    s.text(20, 24, "One walk. Down is the label's time.", 16, INK, "start", True)
-    for t in range(6):
-        var y = 70.0 + 56.0 * Float64(t)
-        s.line(60, y, 560, y, INK, 0.4, "1 5", 0.35)
-        s.text(20, y + 4, String("t = ", t), 11, INK, "start")
-    var x = List[Float64]()
-    var y = List[Float64]()
-    for i in range(len(words)):
-        x.append(90.0 + 70.0 * Float64(across[i]))
-        y.append(70.0 + 56.0 * Float64(ticks[i]))
-    for i in range(len(words) - 1):
-        var back = born_back(words[i], words[i + 1])
-        var a = i + 1 if back else i
-        var b = i if back else i + 1
-        s.edge(x[a], y[a], x[b], y[b], 5, BLUE if i < 3 else INK, 1.3, 8.0)
-    for i in range(len(words)):
-        s.circle(x[i], y[i], 5, INK, 1.2)
-        s.text(x[i] + 8, y[i] + (16.0 if ticks[i] == 5 else -6.0), list_text(words[i]), 11, INK, "start")
-    s.line(20, 390, 52, 390, BLUE, 1.3)
-    s.text(60, 394, "a jump", 12, INK, "start")
-    s.line(150, 390, 182, 390, INK, 1.3)
-    s.text(190, 394, "a step along the graph G4", 12, INK, "start")
-    s.text(20, 416, "Arrows point at birth. The walk starts at [], runs left to right, and ends at time 4.", 12, INK, "start")
-    save(s, path, 580, 430)
-
-
 def main() raises:
     var levels = total_unfolding(5)
     var sizes: List[Int] = [1, 2, 7, 39, 386]
@@ -215,6 +179,5 @@ def main() raises:
             raise Error("sizes changed")
     figure(levels, 3, 120, "figures/total/length-2.svg")
     figure(levels, 4, 96, "figures/total/length-3.svg")
-    back_in_time("figures/total/walk-back.svg")
     births(levels, 4, 110, 100, "figures/total/births-g4.svg")
     births(levels, 5, 110, 140, "figures/total/births-g5.svg")

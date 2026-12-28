@@ -25,41 +25,51 @@ def against_built_graphs(walks: Int, steps: Int) raises:
         var w = Walker()
         var g = Graph(1)
         var labels: List[List[Int]] = [List[Int]()]
-        var at = 0
-        var used: List[Int] = [0]
-        for _ in range(steps):
-            # G6 is as far as building goes here
-            if len(labels[at]) == 5:
-                break
+        var path = List[Int]()  # the walk's path on g
+        var from_ = 0  # the time the walk stood at path[0]
+        var repeated = False
+        for t in range(1, steps + 1):
             var open = w.moves()
-            var here = w.v
             var real = 0
-            for y in g.adj[at]:
-                if y not in used:
-                    real += 1
+            if path and not repeated:
+                real = len(g.adj[path[len(path) - 1]]) + 1
             check(real == len(open), "as many open moves as the built graph has")
-            w.take(open, len(open) - (checked % (len(open) + 1)))
+            var i = len(open) - (checked % (len(open) + 1))
+            if i == len(open) and path and len(labels[0]) == 4:
+                break  # G6 is as far as building goes here
+            w.take(open, i)
             var label = w.label()
-            if len(label) > len(labels[at]):
-                var up = unfold(g, at)
-                var next = List[List[Int]]()
-                for x in range(len(up.depth)):
-                    var word = labels[up.vertex[x]].copy()
-                    word.append(time(labels[at]) + 1 + up.depth[x])
-                    next.append(word^)
-                g = up.graph.copy()
-                labels = next^
-                at = 0
-                used = [0]
-            else:
-                var to = -1
-                for y in g.adj[at]:
+            check(time(label) == t, "every move takes one tick, so none goes up")
+            _ = label.pop()
+            var to = -1
+            if i < len(open):
+                var at = path[len(path) - 1]
+                for y in g.adj[at] + [at]:
                     if mask(labels[y]) == mask(label):
                         to = y
-                check(to >= 0 and to not in used and w.v != here, "a step is an edge to a new node")
-                at = to
-                used.append(to)
-            check(mask(labels[at]) == mask(label), "the same label")
+                check(to >= 0, "a step is a stay or an edge")
+                repeated = to in path
+                path.append(to)
+            else:
+                if path:
+                    var at = path[len(path) - 1]
+                    var up = unfold(g, path[0])
+                    var next = List[List[Int]]()
+                    for x in range(len(up.depth)):
+                        var word = labels[up.vertex[x]].copy()
+                        word.append(from_ + up.depth[x])
+                        next.append(word^)
+                    for x in range(len(up.depth)):
+                        if up.vertex[x] == at and up.depth[x] == len(path) - 1:
+                            to = x
+                    g = up.graph.copy()
+                    labels = next^
+                else:
+                    to = 0
+                check(to >= 0 and mask(labels[to]) == mask(label), "a jump keeps its place")
+                path = [to]
+                from_ = t
+                repeated = False
             checked += 1
     print("walker: agrees with built graphs on", checked, "moves")
 
@@ -80,13 +90,64 @@ def every_walk(mut choices: List[Int], steps: Int) raises -> Int:
     return total
 
 
+def every_move(mut choices: List[Int], levels: Int, mut moves: Dict[String, Bool]) raises:
+    """The moves of every walk that begins with these, on the graphs below
+    G_levels: each as the labels of its two ends."""
+    var w = Walker()
+    for i in choices:
+        var open = w.moves()
+        w.take(open, i)
+    var here = w.label()
+    var open = w.moves()
+    for i in range(len(open) + 1):
+        if i == len(open) and len(here) == levels - 1:
+            continue
+        var next = Walker()
+        for j in choices:
+            var o = next.moves()
+            next.take(o, j)
+        var o = next.moves()
+        next.take(o, i)
+        moves[String(mask(here), " ", mask(next.label()))] = True
+        choices.append(i)
+        every_move(choices, levels, moves)
+        _ = choices.pop()
+
+
+def merged_walks() raises:
+    """The walks, merged by label, are the total unfolding and no more."""
+    var moves = Dict[String, Bool]()
+    var choices = List[Int]()
+    every_move(choices, 4, moves)
+    var total = total_unfolding(4)
+    var arrows = 0
+    for k in range(4):
+        ref level = total[k]
+        for e in range(len(level.tail)):
+            var a = mask(level.words[level.tail[e]])
+            var b = mask(level.words[level.head[e]])
+            if time(level.words[level.tail[e]]) > time(level.words[level.head[e]]):
+                a, b = b, a
+            check(String(a, " ", b) in moves, "some walk takes every edge")
+            arrows += 1
+        for e in range(len(level.from_) if k < 3 else 0):
+            var a = mask(level.words[level.from_[e]])
+            var b = mask(total[k + 1].words[level.to[e]])
+            check(String(a, " ", b) in moves, "some walk takes every jump")
+            arrows += 1
+    check(arrows == len(moves), "and no walk takes anything else")
+    print("merged walks: the", arrows, "arrows of the total unfolding to G4")
+
+
 def counts_and_uniform() raises:
     var c = Counter()
-    for n in range(1, 10):
+    # the first move is the jump onto G_1, where the counter starts
+    for n in range(1, 11):
         var choices = List[Int]()
-        check(c.count(Ball(), n) == every_walk(choices, n), "exact count of walks")
-    # also found by trying every walk, which takes minutes
-    check(c.count(Ball(), 12) == 2153294, "2153294 walks of 12 steps")
+        var every = every_walk(choices, n)
+        check(c.count(Ball(), n - 1) == every, "exact count of walks")
+    # also found by trying every walk, which takes a few seconds
+    check(c.count(Ball(), 11) == 1140881, "1140881 walks of 12 steps")
     var seen = Dict[String, Int]()
     for _ in range(11000):
         var key = String("")
@@ -96,7 +157,7 @@ def counts_and_uniform() raises:
     check(len(seen) == 11, "all 11 walks of 4 steps")
     for entry in seen.items():
         check(850 < entry.value and entry.value < 1150, "each about as often")
-    print("counts: match every walk to 9 steps and 12; uniform walks are even")
+    print("counts: match every walk to 10 steps and 12; uniform walks are even")
 
 
 def cut_in_time() raises:
@@ -146,5 +207,6 @@ def cut_in_time() raises:
 def main() raises:
     seed(2)
     against_built_graphs(60, 14)
+    merged_walks()
     counts_and_uniform()
     cut_in_time()

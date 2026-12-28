@@ -1,4 +1,4 @@
-"""Graphs of a history with their depth words, ready to draw.
+"""Graphs of a history with their depth words and birth arrows.
 
 A node's column is the vertex of the previous graph it lies over, and `unfold`
 numbers vertices by depth and then by column, so columns come in colex order.
@@ -73,6 +73,13 @@ struct Step(Copyable, Movable):
         if found < 0:
             raise Error("no node " + name)
         return found
+
+    def node(self, times: List[Int]) -> Int:
+        """The node with this list of times, or -1."""
+        for v in range(self.size()):
+            if self.times[v] == times:
+                return v
+        return -1
 
     def label(self, v: Int) -> String:
         """The node as a list of times, such as [2,3,4]."""

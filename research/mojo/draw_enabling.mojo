@@ -7,9 +7,7 @@ The walk is random up to G_n (every open move equally likely).
 
     mojo run -I mojo mojo/draw_enabling.mojo [n seed ...]
 
-By default walks 1, 27, 36 and 233 to G4, and to G5 walk 327, which needs an
-edge off every birth line, and walk 18758, which has two smallest causal graphs.
-Each is the smallest such among the first 400 and 20000 seeds.
+By default walks 1, 27, 36 and 233 to G4, and walk 327 to G5.
 """
 
 from std.random import seed
@@ -50,7 +48,8 @@ def graph(
         keep[i] = i > 0
 
     var f = Figure(False)
-    f.build(q, levels, keep, taken)
+    f.build(q, levels, keep)
+    f.mark_stuck(q, taken)
     var last = 0
     var boxes = 0
     var y = List[Float64]()
@@ -118,7 +117,6 @@ def main() raises:
     if len(args) < 3:
         for number in [1, 27, 36, 233]:
             draw(4, number)
-        for number in [327, 18758]:
-            draw(5, number)
+        draw(5, 327)
     for i in range(2, len(args)):
         draw(atol(args[1]), atol(args[i]))

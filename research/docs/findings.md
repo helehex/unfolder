@@ -54,7 +54,7 @@ flowchart LR
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
 | Total unfolding: its walks are the self-avoiding paths of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](total-unfolding.md) |
-| The merge has a path that no walk takes; a walk can step back in time, but forward walks already give every label and arrow | `no_walk`, `walk_steps_back`, `Edge.forward` | [`total-unfolding.md`](total-unfolding.md) |
+| The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](total-unfolding.md) |
 
 ## 2. Proved in Lean with `native_decide`
 
@@ -133,13 +133,13 @@ flowchart LR
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
 causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
 
-[`causal.md`](causal.md): to G4 every walk has one minimal enabling, on the birth lines of its steps (all 260 walks, against every choice of edges); from G5 an edge off them can be needed, and a single step can have up to 25 (4220 of 7816 G5 steps).
+[`causal.md`](causal.md): to G5 every walk of the total unfolding has one minimal enabling, on the birth lines of its steps (all 11 404 walks; to G4 also against every choice of edges). A single step, over all walks, can have several.
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
-[`total-unfolding.md`](total-unfolding.md), "Random walks": 2 153 294 walks of 12 steps and 235 988 102 of 14. Two walks
-with even choices are on average 8.1 edges and 1.4 jumps apart after 16 steps (20 000 pairs). Fitted, not proved: the
-mean clock gaps grow as 0.08 t + 0.09 (jumps) and 0.10 t - 0.61 (time), the mean distance as 0.46 t + 0.67, over steps
+[`total-unfolding.md`](total-unfolding.md), "Random walks": 1 140 881 walks of 12 moves and 89 253 161 of 14. Two walks
+with even choices are on average 8.0 edges and 1.3 jumps apart after 16 moves (20 000 pairs). Fitted, not proved: the
+mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65, over moves
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
 

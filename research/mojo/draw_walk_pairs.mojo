@@ -11,36 +11,17 @@ from std.random import seed
 
 from figures.plot import Plot, key
 from figures.render import save
-from figures.scene import Scene, INK, BLUE, GREEN
-from figures.walk_pair import draw_walk_pair, SHOWN
+from figures.scene import Scene, INK, BLUE
+from figures.walk_pair import draw_walk_pair
 from unfolding.lazy import walk
 from unfolding.merged import by_rule
 from unfolding.pairs import clock_gaps, distances, mean, percentile, fit, Line
-from unfolding.total import time
 
 comptime EXAMPLE = 16
 """Steps of the example pair."""
 comptime PAIRS = 20000
 comptime STEPS = 20
 """Steps of the drifts."""
-
-
-def steps_back_in_view(labels: List[List[Int]]) -> Bool:
-    """Steps back in time where the figure draws true coordinates."""
-    for t in range(1, len(labels)):
-        if len(labels[t]) < SHOWN and time(labels[t]) < time(labels[t - 1]):
-            return True
-    return False
-
-
-def example() raises -> List[List[List[Int]]]:
-    """The first random pair in which a walk steps back in time, in view."""
-    seed(1)
-    while True:
-        var a = walk(EXAMPLE)
-        var b = walk(EXAMPLE)
-        if steps_back_in_view(a) or steps_back_in_view(b):
-            return [a^, b^]
 
 
 def two_places(x: Float64) -> String:
@@ -59,27 +40,21 @@ def trend(mut s: Scene, p: Plot, line: Line, first: Int, colour: String):
 
 def draw_clocks(path: String) raises:
     seed(11)
-    var gaps = clock_gaps(PAIRS, STEPS)
-    var jumps = mean(gaps.jumps)
-    var times = mean(gaps.times)
+    var jumps = mean(clock_gaps(PAIRS, STEPS))
     var first = STEPS // 2
-    var j = fit(jumps, first)
-    var c = fit(times, first)
-    for pair in [("jumps", j.copy(), fit(jumps, first, 0.5)), ("time", c.copy(), fit(times, first, 0.5))]:
-        print(pair[0], "apart:", formula(pair[1]), "off by", pair[1].error, "| against sqrt(t), off by", pair[2].error)
+    var line = fit(jumps, first)
+    print("jumps apart:", formula(line), "off by", line.error, "| against sqrt(t), off by", fit(jumps, first, 0.5).error)
 
     var s = Scene()
     s.text(20, 26, "Clock drift between two typical walks", 18, INK, "start", True)
-    s.text(20, 46, String("Mean gap over ", PAIRS, " pairs of random walks."), 12, INK, "start")
+    s.text(20, 46, String("Mean difference in jumps made, over ", PAIRS, " pairs of random walks."), 12, INK, "start")
     var p = Plot(60, 290, 26, 100, STEPS, 2)
     p.axes(s, 1, "Gap")
     p.curve(s, jumps, BLUE, 2.6)
-    p.curve(s, times, GREEN, 2.6)
-    trend(s, p, j, first, INK)
-    trend(s, p, c, first, INK)
-    key(s, 20, 360, "jumps made (which graph G a walk is in)", BLUE, 2.6)
-    key(s, 320, 360, "label time (opens when a walk steps back)", GREEN, 2.6)
-    key(s, 20, 382, String("fits over steps ", first, " to ", STEPS, ": jumps ", formula(j), ", time ", formula(c)), INK, 1.2, "7 4")
+    trend(s, p, line, first, INK)
+    key(s, 20, 360, "jumps apart (which graph G a walk is in)", BLUE, 2.6)
+    key(s, 320, 360, String("fit: ", formula(line)), INK, 1.2, "7 4")
+    s.text(20, 386, "Time is the number of moves, so the walks' times never differ.", 12, INK, "start")
     save(s, path, 640, 400)
 
 
@@ -109,7 +84,8 @@ def draw_distance(path: String) raises:
 
 
 def main() raises:
-    var walks = example()
+    seed(1)
+    var walks: List[List[List[Int]]] = [walk(EXAMPLE), walk(EXAMPLE)]
     draw_walk_pair(walks, "figures/total/walk-pair.svg")
     draw_clocks("figures/total/walk-clocks.svg")
     draw_distance("figures/total/walk-distance.svg")

@@ -6,17 +6,25 @@ repeat goes on, one graph further, instead of ending.
 
 ## The walks
 
-A node's label is a list of **times**. A walk starts at [], at time 0, and takes one step per
-tick, for ever. It runs along its graph G without repeating a node, crossing edges either way. When it would repeat one,
-by staying or by stepping back, it jumps instead from the node u where it stands to [u, t], the
-root of U(G, u), where t is one more than the last entry of u. There, node (v, d) of U(G, u) is
-labelled [v, t + d]. For a walk that only steps away from roots, these times are its own step
-counts: each entry is the step at which that much of the label was reached. A walk that
-steps back towards a root goes to an earlier time, so for it the two differ (below).
+A node's label is a list of **times**. A walk starts at [], at time 0, and makes one move per
+tick, for ever. It runs along a graph G from a node x, as a path of G, and records itself in
+H = U(G, x): it stands at the node (end of the path, its length). So **each step goes one row
+down H, and no walk ever goes up**. It may move to a neighbour in G or stay. The first repeat
+ends the path: the walk takes that step, onto a lasso node of H, and can step no further.
+
+It can always **jump**: from the node y of H where it stands, to [y, t], the root of
+U(H, y), where t is one more than the last entry of y. Then G is H and x is y. Jumping early
+is allowed; after a repeat it is the only move. There, node (v, d) of U(H, y) is labelled
+[v, t + d]. The first move is the jump from [] onto G1. **The time of a label is the number
+of moves taken.**
 
     [] → [1] → [2] → [2, 3] → [2, 4] → …
 
-A stay is always open, so no walk has to stop, and no node is dead.
+A jump is always open, so no walk has to stop.
+
+So it is the rule of U itself, walked one graph at a time: the repeat is counted on G, the
+graph before the one the walk stands in. (An earlier version of this note counted it on H and
+let a walk step either way there, which was wrong by one level.)
 
 ## The walks merged by label
 
@@ -33,17 +41,6 @@ It has more paths than there are walks: [1, 2] → [2, 3] → [1, 4] → [1, 5] 
 path, but its first and last steps lie in no one graph, and no walk takes it (Lean,
 `merged_path` and `no_walk`). "Total unfolding" means the walks.
 
-## A walk can step back in time
-
-In G4 a walk can go to depth 2 and then up again, so its sixth step ends at time 4:
-
-![A walk whose last step goes back in time](../figures/total/walk-back.svg)
-
-This changes nothing in the merge. Walks that only ever step later already give every
-label and every arrow (`label_forward`, `Edge.forward`). Only the set of walks is larger
-than "one tick a step" would suggest. The time of a walk's label is at most its number of
-steps, with the same parity (`After.time`).
-
 ## In Lean
 
 [`Total.lean`](../lean/Unfolding/Total.lean), standard axioms only. A history is any choice
@@ -51,14 +48,14 @@ of roots, and its graphs are those of the existing core, `Rooted`.
 
 | Result | Lean |
 | --- | --- |
-| the states of the walks are exactly the self-avoiding paths from the roots of the graphs of all histories | `reach_iff` |
+| the walks are exactly the paths and lassos from the roots of the graphs of all histories | `reach_iff` |
+| every move takes one tick, so the time of a label is the number of moves | `Step.tick`, `After.time` |
 | every finite walk goes on for ever | `Reach.infinite` |
 | the labels of length k are the nodes of the graphs G(k+1) of all histories, and in one graph the label names the node | `label_iff`, `Hist.injective` |
 | the arrows of the merge are the edges of those graphs, pointed forward in time, and the jumps | `arrow_iff` |
 | every edge and every step carries a signature, and a jump reads `0…0+` | `Hist.signature`, `Step.signature`, `jump_signature` |
 | at most 2^(t−1) labels end at time t ≥ 1 | `labels_at_time` |
 | the merge has a path that no walk takes | `merged_path`, `no_walk` |
-| a walk can step back in time | `walk_steps_back` |
 
 ## Signatures
 
@@ -66,7 +63,7 @@ A label that is one entry short repeats its last entry, so [2] stands for [2, 2,
 [] for [0, 0, 0, …]. Then the signature of any step, along a graph or jumping up, is the change of each entry: zeros, then `+` or `−` ([`causal.md`](causal.md), section 4). A jump reads `0…0+`:
 it is a stay, one graph further on.
 
-**Proof** (by hand). A step along U(G, u) goes from [v, s] to [w, s + 1] with w equal or next
+**Proof** (by hand; `Step.signature` in Lean). A step along U(G, u) goes from [v, s] to [w, s + 1] with w equal or next
 to v. The time u was entered, and so t, cancels: the last entry changes by one and the others
 change as v to w does in G, which by induction is a signature. A jump changes u into [u, t]
 with t one more than u's last entry. ∎
@@ -91,47 +88,45 @@ and coloured by the `G_k` that node is in, to [`G4`](../figures/total/births-g4.
 merged figure, each edge carrying its event, and [why it could take each step](../figures/total/walk-causes.svg).
 
 A walk can be drawn at random in two ways, which give different walks. **Even choices**: at
-each step take one of the open moves (a new neighbour, or the jump), each as likely as the
-others. **Uniform walks**: make every walk of n steps as likely as every other.
+each move take one of the open ones (a neighbour, a stay or the jump), each as likely as the
+others. **Uniform walks**: make every walk of n moves as likely as every other.
 
 Neither needs the graphs built. For even choices, neighbours are looked up on demand
-([`lazy.mojo`](../mojo/unfolding/lazy.mojo)). For uniform walks they are counted exactly,
-from C(G, n) = the paths of n steps from the root, plus C(U(G, x), n − 1 − l) for each path
-of l < n steps ending at x ([`sample.mojo`](../mojo/unfolding/sample.mojo)): 2 153 294 walks
-of 12 steps and 235 988 102 of 14.
+([`lazy.mojo`](../mojo/unfolding/lazy.mojo)). For uniform walks they are counted exactly:
+with P(y, l) the paths and lassos of l steps that end at node y of U(G, x), the ways to make
+n more moves are W(G, x, n) = Σ_y P(y, n) + Σ_{l<n} Σ_y P(y, l) W(U(G, x), y, n − 1 − l)
+([`sample.mojo`](../mojo/unfolding/sample.mojo), checked against every walk to 12 moves):
+1 140 881 walks of 12 moves and 89 253 161 of 14.
 
-An example, the first seeded pair in which a walk steps back where the figure shows true
-coordinates. Walk 1 steps back twice, so after 16 steps it is at time 12.
+An example, the first seeded pair.
 
-![two walks, one stepping back in time](../figures/total/walk-pair.svg)
+![two walks of the total unfolding](../figures/total/walk-pair.svg)
 
 The figures and numbers below use even choices.
 
-**Clock drift** grows in proportion to the steps (best guess). A walk has two
-clocks: the jumps it has made and its label's time. The mean gap between two walks, fitted over
-steps 10 to 20, is about 0.08 t + 0.09 in jumps and 0.10 t − 0.61 in time.
+**Clock drift** grows in proportion to the moves (best guess). Two walks always agree on
+their time, so the only clock that can differ is the jumps made, which is the length of the
+label. The mean gap, fitted over moves 10 to 20, is about 0.07 t + 0.16.
 
 ![clock drift of two walks](../figures/total/walk-clocks.svg)
 
-- Over those steps a line fits far better than a multiple of √t plus a constant (the walk
+- Over those moves a line fits better than a multiple of √t plus a constant (the walk
   program prints both errors). √t is what independent equal steps would give; a line says
   that walks keep different jump rates.
-- It is a fit to short walks, not a proof. The jump rate itself is still falling at 28 steps
-  (0.55 a step by step 8, 0.42 by step 28), so the long-run law could be slower than a line.
-- A check on 55 000 pairs to 28 steps gave mean gaps of 2.50 jumps and 2.35 in time,
-  a little above those lines, so the slope is not yet settled (0.09 and 0.11 over steps 12 to 24).
+- It is a fit to short walks, not a proof. The jump rate itself is still falling at 28 moves
+  (0.56 a move by move 8, 0.44 by move 28), so the long-run law could be slower than a line.
+- A check on 10 000 pairs to 28 moves gave a mean gap of 2.23 jumps, a little above that
+  line (2.12), so the slope is not yet settled.
 
-**Spatial drift** is about half an edge a step. The distance is the fewest edges in the merge,
-either way along each, so it may take paths that no walk takes. Fitted over steps 10 to 20,
-the mean is about 0.46 t + 0.67. The increments are still falling slowly.
+**Spatial drift** is about half an edge a move. The distance is the fewest edges in the merge,
+either way along each, so it may take paths that no walk takes. Fitted over moves 10 to 20,
+the mean is about 0.46 t + 0.65. The increments are still falling slowly.
 
 ![distance between two walks](../figures/total/walk-distance.svg)
 
-- The distance is even, and at least both clock gaps (by hand: an edge changes the time by
+- The distance is even, and at least the gap in jumps (by hand: an edge changes the time by
   one and the length of the label by at most one).
-- A walk has stepped back in time at least once with probability 18.0% by 12 steps (every
-  walk) and about 30% by 16 (20 000 walks).
-- Raising the cut of the merge from 12 to 14 and 16 changed none of 26 000 distances at steps
+- Raising the cut of the merge from 12 to 14 and 16 changed none of 26 000 distances at moves
   0 to 12, so shortest paths do not seem to need later times (conjecture).
 
 ### A rule for the edges of the merge
@@ -144,7 +139,7 @@ time. s runs up to a bound M(a): 2 for [], 5 on length 1, 9 or 10 on length 2, a
 as far as is used here beyond.
 
 Checked at time 16: the rule has 44 298 labels and 141 976 edges against 44 290 and 141 694,
-and 71 of 340 000 distances differ. It is not exact. The spatial drift uses it.
+and 67 of 340 000 distances differ. It is not exact. The spatial drift uses it.
 
 ## Reproduce
 

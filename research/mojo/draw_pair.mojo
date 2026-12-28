@@ -4,7 +4,7 @@ the causal graph with its nodes (multiway causal graph).
 
     mojo run -I mojo mojo/draw_pair.mojo [seed seed]
 
-The default second seed is the first after 1 whose walk steps back in time.
+By default seeds 1 and 2.
 """
 
 from std.math import sqrt
@@ -165,12 +165,11 @@ def cone(q: Causal, taken: List[Int], color: String, walk: Int, path: String) ra
         "Coloured: in the past cone. Number: the first step of the walk that needs the event.",
         "Thick box: the walk crosses that edge. Thin coloured box: needed, but the walk never crosses it.",
         "Arrows are causes, and every one points down. Solid: the tip. Dashed: a jump. Dotted: the edge walked.",
-        "A step back along an edge needs the edge and what it walks, not the step that first made it.",
     ]
     var y0 = at.bottom + 60
     for i in range(len(notes)):
         s.text(20, y0 + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(max(at.width, 860.0)), Int(y0 + 90))
+    save(s, path, Int(max(at.width, 860.0)), Int(y0 + 70))
 
 
 # ------------------------------------------- the graphs, and with their events
@@ -335,7 +334,7 @@ def causal(q: Causal, walks: Walks, path: String) raises:
 
 def main() raises:
     var args = argv()
-    var seeds: List[Int] = [1, 27]
+    var seeds: List[Int] = [1, 2]
     if len(args) > 2:
         seeds = [atol(args[1]), atol(args[2])]
     var q = Causal()

@@ -5,7 +5,7 @@ Run from research/: mojo run -I mojo mojo/draw_geometry.mojo
 Columns are the vertices of G in colex order, rows are depths.
 """
 
-from figures.history import Step, history
+from unfolding.history import Step, history
 from figures.render import save
 from std.math import sqrt
 

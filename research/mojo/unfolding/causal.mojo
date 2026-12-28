@@ -12,7 +12,7 @@ needs two things:
 A jump from a node needs one of the events that made the node.
 """
 
-from figures.history import Step, next_step
+from unfolding.history import Step, next_step
 
 
 struct Event(Copyable, Movable):
@@ -86,15 +86,6 @@ def _adding(sets: List[List[Int]], e: Int) -> List[List[Int]]:
             with_e.append(e)
         out.append(with_e^)
     return out^
-
-
-def _same(a: List[Int], b: List[Int]) -> Bool:
-    if len(a) != len(b):
-        return False
-    for i in range(len(a)):
-        if a[i] != b[i]:
-            return False
-    return True
 
 
 struct Causal(Movable):
@@ -270,10 +261,9 @@ struct Causal(Movable):
 
     def enabling(self, taken: List[Int], makings: List[List[List[Int]]]) -> List[List[Int]]:
         """Every smallest set of events with which the walk that took `taken`,
-        one event a step, can be made (its minimal enablings): its own steps and
-        jumps, the start from nothing, and what makes each edge it walks along.
-        A step back walks an edge the other way, so it needs the edge, not the
-        step that first made it."""
+        one event a move, can be made (its minimal enablings): its own steps and
+        jumps, the start from nothing, and what makes each edge of G it walks
+        along, either way round."""
         var own: List[Int] = [0]
         for e in taken:
             if e not in own:
@@ -285,8 +275,8 @@ struct Causal(Movable):
 
     def smallest(self) -> List[List[List[Int]]]:
         """`smallest()[e]`: the smallest enablings over every walk that ends by
-        making e, each walk going down all the way. Such a walk may take any
-        path of a graph, also one that no single walk below made."""
+        making e, also one along a path that no single walk on the graph below
+        took."""
         var makings = self.makings()
         var out = List[List[List[Int]]](length=len(self.events), fill=List[List[Int]]())
         out[0] = [[0]]
@@ -294,59 +284,63 @@ struct Causal(Movable):
             if i == 0:
                 continue
             ref e = self.events[i]
-            var graph = self.parent[e.graph] if e.jump else e.graph
-            var there = List[List[Int]]()  # the ways to the node left
-            for m in self.made[graph][e.tail]:
-                for set in out[m]:
-                    _keep_smallest(there, set)
-            out[i] = _either_with(there, _adding(makings[i], i))
+            # after a jump: the ways to any event that made the node left.
+            # After a step: the jump the path started with, then the path.
+            for way in e.after:
+                var sets = _adding(out[way[0]], i)
+                if not e.jump:
+                    for k in range(1, len(way)):
+                        sets = _either_with(_adding(sets, way[k]), makings[way[k]])
+                    sets = _either_with(sets, makings[i])
+                for set in sets:
+                    _keep_smallest(out[i], set)
         return out^
 
     def follow(mut self, walk: List[List[Int]]) raises -> List[Int]:
-        """The events a walk takes, one for each step, given the labels it
-        passes. Unfolds the graphs of its history where they are missing, and
-        raises if it is not a walk of one history: it must start at [], follow
-        edges of one graph without repeating a node, and jump from where it
+        """The events a walk of the total unfolding takes, one for each move,
+        given the labels it passes (lazy.mojo). Unfolds the graphs of its
+        history where they are missing, and raises if it is not a walk: it
+        starts at [], jumps onto G1, and on U(G, x) goes one row down at a time
+        along a path of G, up to its first repeat, or jumps from where it
         stands."""
         if len(walk) == 0 or len(walk[0]) != 0:
             raise Error("a walk starts at []")
         var g = 0
         var at = 0
-        var used: List[Int] = [0]
+        var used = List[Int]()  # the vertices of G the walk has been over
+        var repeated = True  # [] has no step, only the jump
         var out = List[Int]()
         for i in range(1, len(walk)):
-            var jump = len(walk[i]) > len(walk[i - 1])
-            if jump:
+            var event = -1
+            if len(walk[i]) > len(walk[i - 1]):
                 var child = -1
                 for c in range(len(self.graphs)):
                     if self.parent[c] == g and self.root[c] == at:
                         child = c
                 g = child if child >= 0 else self.unfold(g, at)
-            var v = -1
-            for u in range(self.graphs[g].size()):
-                if _same(self.graphs[g].times[u], walk[i]):
-                    v = u
-            if v < 0:
-                raise Error("step " + String(i) + " leaves the walk's graph")
-            var event = -1
-            if jump:
-                if self.graphs[g].depth[v] != 0:
-                    raise Error("a jump lands on the root")
-                for e in self.made[g][v]:
+                at = self.graphs[g].node(walk[i])
+                if at < 0 or self.graphs[g].depth[at] != 0:
+                    raise Error("move " + String(i) + " jumps elsewhere")
+                for e in self.made[g][at]:
                     if self.events[e].jump:
                         event = e
-                used = List[Int]()
+                used = [self.graphs[g].column[at]]
+                repeated = False
             else:
-                if v in used:
-                    raise Error("step " + String(i) + " repeats a node")
-                var n = self.graphs[g].size()
-                var key = at * n + v if self.graphs[g].depth[at] < self.graphs[g].depth[v] else v * n + at
+                var v = self.graphs[g].node(walk[i])
+                if v < 0:
+                    raise Error("move " + String(i) + " leaves the walk's graph")
+                if repeated:
+                    raise Error("move " + String(i) + " steps on after a repeat")
+                var key = at * self.graphs[g].size() + v
                 if key not in self.edge[g]:
-                    raise Error("step " + String(i) + " is not an edge")
+                    raise Error("move " + String(i) + " is not a step down")
                 event = self.edge[g][key]
+                var vertex = self.graphs[g].column[v]
+                repeated = vertex in used
+                used.append(vertex)
+                at = v
             out.append(event)
-            used.append(v)
-            at = v
         return out^
 
     def past(self, taken: List[Int], necessary: Bool = True) -> List[Int]:

@@ -13,7 +13,7 @@ struct _Level(Movable):
     """What one walk has found out about one of its graphs."""
 
     var root: Int
-    """The node where the walk left this graph, once it has."""
+    """The node the walk ran along this graph from, once it has left it."""
     var below: List[Int]
     """Each node's node in the graph below."""
     var time: List[Int]
@@ -31,11 +31,22 @@ struct _Level(Movable):
 
 
 struct Walker(Movable):
+    """One walk of the total unfolding (docs/total-unfolding.md).
+
+    It runs along a graph G from a node x, recording itself in H = U(G, x): each
+    step goes to G's end vertex or a neighbour, one row down H. The first repeat
+    ends the path. From any node y of H, and after a repeat only so, it jumps:
+    G becomes H, x becomes y. Every move takes one tick.
+    """
+
     var levels: List[_Level]
-    var v: Int
-    """Where the walk stands, in the last graph."""
-    var used: List[Int]
-    """The nodes it has left in the last graph."""
+    """The graphs so far; the walk runs along the last."""
+    var path: List[Int]
+    """The nodes of that graph the walk has been over, the last one where it
+    stands. Empty at the start, before the walk is on any graph."""
+    var repeated: Bool
+    var time: Int
+    """The moves made."""
 
     def __init__(out self):
         """At [], the one node of G_1."""
@@ -43,8 +54,9 @@ struct Walker(Movable):
         self.levels.append(_Level())
         self.levels[0].below.append(0)
         self.levels[0].time.append(0)
-        self.v = 0
-        self.used = List[Int]()
+        self.path = List[Int]()
+        self.repeated = False
+        self.time = 0
 
     def _node(mut self, k: Int, below: Int, time: Int) raises -> Int:
         var key = below * 4096 + time
@@ -85,9 +97,11 @@ struct Walker(Movable):
         var gap = abs(self.levels[k].time[target] - self.levels[k].time[root])
         if gap > d or (d - gap) % 2 != 0:
             return False
-        # From the graph's own root, the first node, every node is reached straight
-        # down (`straight_down` in Lean).
-        if root == 0 and d == self.levels[k].time[target] - self.levels[k].time[0]:
+        # From the graph's own root every node is reached straight down
+        # (`straight_down` in Lean).
+        var above = self.levels[k - 1].root
+        var top = self.levels[k - 1].time[above] + 1
+        if self.levels[k].time[root] == top and d == self.levels[k].time[target] - top:
             return True
         if self._apart(k, root, target) > d:
             return False
@@ -125,37 +139,42 @@ struct Walker(Movable):
         return found
 
     def moves(mut self) raises -> List[Int]:
-        """The open steps along the graph. The jump is one more move."""
-        var open = List[Int]()
-        for w in self.neighbours(len(self.levels) - 1, self.v):
-            if w not in self.used:
-                open.append(w)
+        """The nodes of G a step may go to: none before the first jump, or after
+        a repeat. The jump is one more move."""
+        if not self.path or self.repeated:
+            return List[Int]()
+        var v = self.path[len(self.path) - 1]
+        var open = self.neighbours(len(self.levels) - 1, v)
+        open.append(v)  # a stay
         return open^
 
     def take(mut self, open: List[Int], i: Int) raises:
-        """Move i of `moves()`: along the graph to open[i], or past the end, the jump."""
-        var k = len(self.levels) - 1
-        if i == len(open):
-            var start = self.levels[k].time[self.v] + 1
-            self.levels[k].root = self.v
-            self.levels.append(_Level())
-            self.v = self._node(k + 1, self.v, start)
-            self.used = List[Int]()
+        """Move i of `moves()`: a step to open[i], or past the end, the jump."""
+        if i < len(open):
+            self.repeated = open[i] in self.path
+            self.path.append(open[i])
+        elif not self.path:
+            self.path = [0]
         else:
-            self.used.append(self.v)
-            self.v = open[i]
+            var k = len(self.levels) - 1
+            var v = self.path[len(self.path) - 1]
+            self.levels[k].root = self.path[0]
+            self.levels.append(_Level())
+            self.path = [self._node(k + 1, v, self.time)]
+            self.repeated = False
+        self.time += 1
 
     def step(mut self) raises:
-        """One step, every open move equally likely."""
+        """One move, every open move equally likely."""
         var open = self.moves()
         self.take(open, Int(random_ui64(0, UInt64(len(open)))))
 
     def label(self) -> List[Int]:
-        """Where the walk stands, as its list of times."""
-        return self.label_of(self.v)
-
-    def label_of(self, var v: Int) -> List[Int]:
-        """The list of times of a node of the walk's graph."""
+        """Where the walk stands, as its list of times: the node of G below it,
+        and the time."""
+        if not self.path:
+            return List[Int]()
+        var v = self.path[len(self.path) - 1]
         var out = List[Int]()
         var k = len(self.levels) - 1
         while k > 0:
@@ -163,14 +182,14 @@ struct Walker(Movable):
             v = self.levels[k].below[v]
             k -= 1
         out.reverse()
+        out.append(self.time)
         return out^
 
 
 def walk(steps: Int) raises -> List[List[Int]]:
-    """The node after each number of steps, 0 .. steps."""
+    """The node after each number of moves, 0 .. steps."""
     var w = Walker()
-    var out = List[List[Int]]()
-    out.append(w.label())
+    var out: List[List[Int]] = [w.label()]
     for _ in range(steps):
         w.step()
         out.append(w.label())

@@ -5,7 +5,7 @@ what is left, and see whether the walk can still be made.
 Every walk to G4 is checked against every choice of edges to keep. Random walks
 to G5 are checked to need each edge of each set they are given. The smallest
 enablings of one step (`smallest`) are the smallest among those of every walk to
-G5 that goes down all the way and ends with it.
+G5 that ends with it.
 
     mojo run -I mojo mojo/test_enabling.mojo
 """
@@ -13,7 +13,7 @@ G5 that goes down all the way and ends with it.
 from std.random import seed
 from std.testing import assert_equal, assert_true
 
-from figures.history import Step, next_step
+from unfolding.history import Step, next_step
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
 from unfolding.total import list_text
@@ -39,13 +39,6 @@ def name_of(g: Step, a: Int, b: Int) -> String:
                 return g.label(b) + g.label(a)
             break
     return g.label(a) + g.label(b)
-
-
-def find(g: Step, label: List[Int]) raises -> Int:
-    for v in range(g.size()):
-        if g.label(v).replace(" ", "") == list_text(label).replace(" ", ""):
-            return v
-    return -1
 
 
 def kept(g: Step, level: Int, edges: List[Edge], keep: List[Bool]) -> Step:
@@ -83,7 +76,7 @@ struct History(Movable):
                 self.roots.append(at)
                 self.graphs.append(next_step(self.graphs[len(self.graphs) - 1], at))
             var g = len(self.graphs) - 1
-            var v = find(self.graphs[g], walk[i])
+            var v = self.graphs[g].node(walk[i])
             assert_true(v >= 0)
             if not jump:
                 steps.append(name_of(self.graphs[g], at, v))
@@ -183,34 +176,43 @@ def brute(h: History) raises -> List[List[Bool]]:
 
 def walks(
     mut walk: List[List[Int]], graphs: List[Step], at: Int, seen: List[Int],
-    levels: Int, mut out: List[List[List[Int]]],
-) raises:
-    """Every walk of the rule that stays within G_levels, from `walk` on."""
-    ref g = graphs[len(graphs) - 1]
-    for e in range(len(g.tail)):
+    repeated: Bool, levels: Int, mut out: List[List[List[Int]]],
+):
+    """Every walk of the total unfolding with no graph past G_levels, from `walk`
+    on. It stands at `at` of graphs[-1] = U(G, x); `seen` are the vertices of G
+    it has been over, and after a repeat it can only jump."""
+    ref h = graphs[len(graphs) - 1]
+    for e in range(len(h.tail) if not repeated else 0):
         var v = -1
-        if g.tail[e] == at:
-            v = g.head[e]
-        elif g.head[e] == at:
-            v = g.tail[e]
-        if v < 0 or v == at or v in seen:
+        if h.tail[e] == at and h.depth[h.head[e]] > h.depth[at]:
+            v = h.head[e]
+        elif h.head[e] == at and h.depth[h.tail[e]] > h.depth[at]:
+            v = h.tail[e]
+        if v < 0:
             continue
-        walk.append(g.times[v].copy())
+        walk.append(h.times[v].copy())
         out.append(walk.copy())
         var now = seen.copy()
-        now.append(v)
-        walks(walk, graphs, v, now, levels, out)
+        now.append(h.column[v])
+        walks(walk, graphs, v, now, h.column[v] in seen, levels, out)
         _ = walk.pop()
     if len(graphs) < levels:
         var more = graphs.copy()
-        more.append(next_step(g, at))
+        more.append(next_step(h, at))
         ref top = more[len(more) - 1]
         for v in range(top.size()):
             if top.depth[v] == 0:
                 walk.append(top.times[v].copy())
                 out.append(walk.copy())
-                walks(walk, more, v, [v], levels, out)
+                walks(walk, more, v, [top.column[v]], False, levels, out)
                 _ = walk.pop()
+
+
+def every_walk(levels: Int) -> List[List[List[Int]]]:
+    var walk: List[List[Int]] = [List[Int]()]
+    var out = List[List[List[Int]]]()
+    walks(walk, [Step()], 0, [], True, levels, out)
+    return out^
 
 
 def same(a: List[Bool], b: List[Bool]) -> Bool:
@@ -220,40 +222,8 @@ def same(a: List[Bool], b: List[Bool]) -> Bool:
     return True
 
 
-def down_walks(
-    mut walk: List[List[Int]], graphs: List[Step], at: Int, levels: Int,
-    mut out: List[List[List[Int]]],
-):
-    """Every walk that only steps down or jumps, from `walk` on."""
-    ref g = graphs[len(graphs) - 1]
-    for e in range(len(g.tail)):
-        var v = -1
-        if g.tail[e] == at and g.depth[g.head[e]] > g.depth[at]:
-            v = g.head[e]
-        elif g.head[e] == at and g.depth[g.tail[e]] > g.depth[at]:
-            v = g.tail[e]
-        if v < 0:
-            continue
-        walk.append(g.times[v].copy())
-        out.append(walk.copy())
-        down_walks(walk, graphs, v, levels, out)
-        _ = walk.pop()
-    if len(graphs) < levels:
-        var more = graphs.copy()
-        more.append(next_step(g, at))
-        ref top = more[len(more) - 1]
-        for v in range(top.size()):
-            if top.depth[v] == 0:
-                walk.append(top.times[v].copy())
-                out.append(walk.copy())
-                down_walks(walk, more, v, levels, out)
-                _ = walk.pop()
-
-
 def check_smallest(levels: Int) raises:
-    var walk: List[List[Int]] = [List[Int]()]
-    var all_ = List[List[List[Int]]]()
-    down_walks(walk, [Step()], 0, levels, all_)
+    var all_ = every_walk(levels)
     var q = Causal()
     var taken = List[List[Int]]()
     for w in all_:
@@ -286,7 +256,7 @@ def check_smallest(levels: Int) raises:
                 there = there or len(a) == len(b) and within(a, b)
             assert_true(there)
         several += Int(len(least) > 1)
-    print("smallest:", len(all_), "walks going down to G", levels, "give the sets of each step;", several, "steps have more than one")
+    print("smallest:", len(all_), String("walks to G", levels), "give the sets of each step;", several, "steps have more than one")
 
 
 def within(a: List[Int], b: List[Int]) -> Bool:
@@ -294,6 +264,26 @@ def within(a: List[Int], b: List[Int]) -> Bool:
         if x not in b:
             return False
     return True
+
+
+def check_unique(levels: Int) raises:
+    """Every walk to G_levels has one smallest causal graph, on its birth lines."""
+    var q = Causal()
+    var taken = List[List[Int]]()
+    for w in every_walk(levels):
+        taken.append(q.follow(w))
+    var makings = q.makings()
+    for t in taken:
+        var sets = q.enabling(t, makings)
+        assert_equal(len(sets), 1)
+        var born: List[Int] = [0]
+        for e in t:
+            var above = e
+            while above >= 0:
+                born.append(above)
+                above = q.events[above].walked
+        assert_true(within(sets[0], born), "an edge off every birth line")
+    print("enabling: all", len(taken), String("walks to G", levels), "have one smallest causal graph, on their birth lines")
 
 
 def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
@@ -379,9 +369,7 @@ def check_local(levels: Int) raises:
 
 
 def main() raises:
-    var walk: List[List[Int]] = [List[Int]()]
-    var all_ = List[List[List[Int]]]()
-    walks(walk, [Step()], 0, [0], 4, all_)
+    var all_ = every_walk(4)
     var q = Causal()
     var most = 0
     for w in all_:
@@ -417,19 +405,6 @@ def main() raises:
                     less[i] = False
                     assert_true(not h.enough(less), "an edge it can do without")
     print("enabling:", sampled, "random walks to G5, every set enough and with nothing to spare;", several, "have more than one,", off, "leave the birth lines")
-    # a walk with two: either way round a loop of G4 makes its last edge
-    seed(18758)
-    var w = walk_within(5)
-    var h = History(w)
-    var given = library(q, w, h)
-    assert_equal(len(given), 2)
-    for keep in given:
-        assert_true(h.enough(keep))
-        for i in range(len(h.edges)):
-            if keep[i]:
-                var less = keep.copy()
-                less[i] = False
-                assert_true(not h.enough(less))
-    print("enabling: walk 18758 has two, each enough and with nothing to spare")
+    check_unique(5)
     check_smallest(5)
     check_local(5)

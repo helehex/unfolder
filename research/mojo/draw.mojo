@@ -33,7 +33,7 @@ build/history/0-00-011-0110.tex. Nothing is rendered unless asked:
 from std.sys import argv
 from std.subprocess import run
 
-from figures.history import Step, history
+from unfolding.history import Step, history
 from figures.draw_history import Style, draw_history
 from figures.layout import ORDERS
 from figures.render import save, write_source

@@ -13,7 +13,7 @@ middle.
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, Item, colour, HALF, SLOT, TOP
+from figures.birth_layout import Figure, colour, HALF, SLOT, TOP
 from figures.pinned import Pinned
 from figures.render import save
 from figures.scene import Scene, INK, BLUE, ORANGE
@@ -24,13 +24,11 @@ comptime WALK = 233
 """The seed of the walk shown: of walks 1, 27, 36 and 233, the longest past."""
 
 
-def unroll(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) raises -> List[Int]:
-    """Puts the walk that took `taken` on the total graph, one step a level, and
-    returns its items in order. A step stays the graph's own box while the walk
-    has only gone down; from its first step back, each step is a new box, caused
-    by the node it leaves and the edge it goes along. `tint`: orange for the
-    walk, blue for the rest of what it needs (its causal past: the minimal
-    enabling, one only to G4), grey for all else."""
+def pick_out(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) raises -> List[Int]:
+    """The items of the walk that took `taken`, in order. It goes down one level
+    a step, through the total graph's own boxes. `tint`: orange for the walk,
+    blue for the rest of what it needs (its causal past: the minimal enabling,
+    one only to G4), grey for all else."""
     var sets = q.enabling(taken, q.makings())
     if len(sets) != 1:
         raise Error("this walk has more than one causal past")
@@ -42,40 +40,13 @@ def unroll(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String]) r
         var from_ = f.node(q, q.parent[e.graph] if e.jump else e.graph, e.tail)
         for item in [f.box(q, i), from_, f.node(q, e.graph, e.head)]:
             tint[item] = BLUE
-    var graph = 0
-    var at = 0
     var walk: List[Int] = [f.node(q, 0, 0)]
-    tint[walk[0]] = ORANGE
-    var down = True
-    for n in range(len(taken)):
-        var i = taken[n]
+    for i in taken:
         ref e = q.events[i]
-        var left = at
-        at = e.tail if not e.jump and e.graph == graph and e.head == at else e.head
-        graph = e.graph
-        var box = f.box(q, i)
-        var node = f.node(q, graph, at)
-        down = down and q.graphs[graph].time(at) == n + 1
-        if not down:
-            var made = box
-            box = len(f.items)
-            f.items.append(Item(i, graph, e.head, n + 1))
-            node = len(f.items)
-            f.items.append(Item(-1, graph, at, n + 1))
-            tint.append(ORANGE)
-            tint.append(ORANGE)
-            var start = walk[len(walk) - 1]
-            var end = node
-            if not e.jump:
-                if q.forwards(i) != (e.tail == left):
-                    start, end = end, start
-                f.link(made, box, True, False)
-            f.link(start, box, False, False)
-            f.link(box, end, False, False)
-        tint[box] = ORANGE
-        tint[node] = ORANGE
-        walk.append(box)
-        walk.append(node)
+        walk.append(f.box(q, i))
+        walk.append(f.node(q, e.graph, e.head))
+    for item in walk:
+        tint[item] = ORANGE
     return walk^
 
 
@@ -127,7 +98,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
     var tint = List[String]()
     var walk = List[Int]()
     if len(taken):
-        walk = unroll(f, q, taken, tint)
+        walk = pick_out(f, q, taken, tint)
     var last = 0
     var boxes = 0
     for item in f.items:
@@ -187,8 +158,8 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         notes[2] = "Grey arrows: from x to the box to y, the two ends of an edge or a jump (dashed). Down is time; columns as in the total unfolding, in colex order."
         notes[3] = "A box needs every arrow into it, a circle one. Histories are merged here, so not every such choice is a real walk."
     if len(tint):
-        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends, in birth direction, so some point up."
-        notes[2] = "Cause is above effect. The walk takes one level a step: after it first steps back, its steps are shapes of their own."
+        notes[1] = "Arrow from box to box: the edge the step walked. Arrows through a box: the edge's two ends, in birth direction."
+        notes[2] = "Cause is above effect, and the walk takes one level a step. An edge's birth direction can point up."
         notes[3] = "Causal past: the edges and jumps the walk cannot be made without, other than those it takes."
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")

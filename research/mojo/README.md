@@ -6,6 +6,7 @@ Tested with Mojo 1.3.0.
 | File | What it does |
 | --- | --- |
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
+| `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
@@ -57,7 +58,6 @@ Tested with Mojo 1.3.0.
 | `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees |
 | `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side |
 | `draw_pair.mojo` | two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
-| `test_walks_scratch.mojo` | THROWAWAY, remove once the total unfolding is settled: its walks, built from nothing |
 | `draw_walk.mojo` | one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
 | `figures/birth_layout.mojo` | nodes and edges laid out as birth trees, for `draw_tree` and `draw_enabling` |
 | `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing, rows kept in a given order if asked |
@@ -140,7 +140,6 @@ texlive-fonts-recommended poppler-utils`).
 
 | File in `figures/` | Layer |
 | --- | --- |
-| `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
 | `layout.mojo` | colex, lex, span-minimizing and spring positions |
 | `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
 | `labels.mojo` | where an edge label breaks its edge |

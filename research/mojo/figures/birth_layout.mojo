@@ -85,16 +85,20 @@ struct Figure(Movable):
             self.items.append(Item(i, e.graph, e.head, q.graphs[e.graph].time(e.head)))
         return self.index[key]
 
-    def stick(mut self, q: Causal, g: Int, v: Int, used: List[Int]) raises:
-        """Notes a walk on graph g that stands at v with every neighbour used:
-        any move there would close a lasso, so it can only jump."""
-        ref graph = q.graphs[g]
-        for k in range(len(graph.tail)):
-            if graph.tail[k] == v and graph.head[k] not in used:
-                return
-            if graph.head[k] == v and graph.tail[k] not in used:
-                return
-        self.stuck[String("n ", g, " ", v)] = True
+    def mark_stuck(mut self, q: Causal, walk: List[Int]):
+        """Notes the nodes at which the walk that took `walk`, one event a move,
+        could only jump: those it stepped to with a repeat."""
+        var seen = List[Int]()  # the vertices below its path
+        for i in walk:
+            ref e = q.events[i]
+            ref g = q.graphs[e.graph]
+            var vertex = g.column[e.head]
+            if e.jump:
+                seen = [vertex]
+                continue
+            if vertex in seen:
+                self.stuck[String("n ", e.graph, " ", e.head)] = True
+            seen.append(vertex)
 
     def link(mut self, a: Int, b: Int, birth: Bool, child: Bool) raises:
         """An arrow from a to b, once; b is laid out under a if `child`."""
@@ -118,30 +122,11 @@ struct Figure(Movable):
             self.seen[under] = True
             self.items[a].children.append(b)
 
-    def build(mut self, q: Causal, levels: Int, keep: List[Bool], walk: List[Int] = List[Int]()) raises:
+    def build(mut self, q: Causal, levels: Int, keep: List[Bool]) raises:
         """The events marked in `keep`, which must hold what each of them
         crosses and an edge into the node it leaves. Nodes are drawn to
-        G_levels. The events of `walk`, one for each of its steps in order, are
-        drawn where that walker takes them: step n at time n, the node reached
-        below the node left, even when it goes back along the edge. Arrows keep
-        the edge's birth direction, x to box to y, whichever way that is."""
-        var back = List[Bool](length=len(q.events), fill=False)
-        var reached = List[Int](length=len(walk), fill=0)
-        var graph = 0
-        var at = 0
-        var used: List[Int] = [0]
-        for n in range(len(walk)):
-            ref e = q.events[walk[n]]
-            back[walk[n]] = not e.jump and e.graph == graph and e.head == at
-            if e.jump:
-                self.stick(q, graph, at, used)
-                used = List[Int]()
-            graph = e.graph
-            at = e.tail if back[walk[n]] else e.head
-            used.append(at)
-            reached[n] = at
-        if len(walk):
-            self.stick(q, graph, at, used)
+        G_levels. Arrows keep the edge's birth direction, x to box to y,
+        whichever way that is."""
         _ = self.node(q, 0, 0)
         # for each box: it, what was crossed to make it (-1 for a jump), and the
         # nodes at its ends, left and made (-1 where not drawn)
@@ -172,21 +157,11 @@ struct Figure(Movable):
                 var head = self.node(q, e.graph, e.head)
                 self.link(tail if q.forwards(i) else head, box, False, False)
                 self.link(box, head if q.forwards(i) else tail, False, False)
-                self.adopt(box, tail if back[i] else head)  # the node reached
+                self.adopt(box, head)
                 made[len(made) - 1][2] = tail
                 made[len(made) - 1][3] = head
 
-        var walked: List[Int] = [0]  # the items the walker's steps hold
-        for n in range(len(walk)):
-            var box = self.box(q, walk[n])
-            self.items[box].time = n + 1
-            walked.append(box)
-            if q.events[walk[n]].level <= levels:
-                var node = self.node(q, q.events[walk[n]].graph, reached[n])
-                self.items[node].time = n + 1
-                walked.append(node)
-        if len(walk):
-            self._sink(made, walked)
+        self._check_downward(made)
 
         # a node nothing drawn leads into goes over the edge that leaves it
         for k in range(len(self.ends) // 2):
@@ -194,34 +169,12 @@ struct Figure(Movable):
             if a and self.items[a].event < 0:
                 self.adopt(self.ends[2 * k + 1], a)
 
-    def _sink(mut self, made: List[List[Int]], walked: List[Int]) raises:
-        """A walker may reach a node long after its time, so whatever that node
-        causes moves down with it: every other box below what was crossed and
-        the node it grows from, and the node it makes below it."""
-        var moved = True
-        while moved:
-            moved = False
-            for item in made:
-                var box = item[0]
-                if box in walked:
-                    continue
-                var time = self.items[box].time
-                for cause in [item[1], item[2]]:
-                    if cause >= 0:
-                        time = max(time, self.items[cause].time + 1)
-                if time > self.items[box].time:
-                    self.items[box].time = time
-                    moved = True
-                var node = item[3]
-                if node >= 0 and node not in walked and self.items[node].time < time:
-                    self.items[node].time = time
-                    moved = True
+    def _check_downward(self, made: List[List[Int]]) raises:
+        """Every box lies below what it crossed and the node it grows from."""
         for item in made:
-            var y = self.y(item[0])
-            if item[1] >= 0 and self.y(item[1]) >= y:
-                raise Error("an edge is drawn above the edge it walked")
-            if item[0] not in walked and item[2] >= 0 and self.y(item[2]) >= y:
-                raise Error("an edge is drawn above the node it grows from")
+            for cause in [item[1], item[2]]:
+                if cause >= 0 and self.y(cause) >= self.y(item[0]):
+                    raise Error("an edge is drawn above one of its causes")
 
     def colex(self, q: Causal) -> List[Int]:
         """The place of each item in colex order: labels are compared from

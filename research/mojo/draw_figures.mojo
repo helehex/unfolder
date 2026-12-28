@@ -14,7 +14,7 @@ from figures.render import save
 from figures.layout import row_height, max_span
 from figures.labels import Labeller
 from figures.draw_history import edge_label
-from figures.history import Step, next_step, history, within, limit_ball
+from unfolding.history import Step, next_step, history, within, limit_ball
 from unfolding.graph import Graph, unfold
 from unfolding.symmetry import isomorphic
 from unfolding.limit import one_vertex, next_ball

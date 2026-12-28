@@ -16,7 +16,7 @@ steps uniformly in N[v] and stops at its first repeat. Printed here:
 from std.math import sqrt
 from std.random import seed, random_float64, random_si64
 
-from figures.history import history
+from unfolding.history import history
 from unfolding.graph import Graph, unfold
 
 

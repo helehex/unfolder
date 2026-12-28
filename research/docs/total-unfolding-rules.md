@@ -7,9 +7,10 @@ This is the same object for the other rules of [`variants.md`](variants.md),
 ## Definition
 
 As for the current rule, a rule's **total unfolding** is the infinite set of its infinite walks
-from one vertex. A walk starts at [], takes one step per tick, and runs along its graph G as
-the rule allows. **In place of the repeat that would end it**, it jumps from the node u where it
-stands to [u, t], the root of U(G, u), where t is one more than the last entry of u. There, node
+from one vertex. A walk starts at [], makes one move per tick, and runs along a graph G from a
+node x as the rule allows, recording itself in H = U(G, x), one row down at each step. **The
+repeat that would end it** ends its path, and from any node y of H, after a repeat only so, it
+jumps to [y, t], the root of U(H, y), where t is one more than the last entry of y. There, node
 (v, d) is labelled [v, t + d]. Only the rule changes from one total unfolding to the next.
 
 Drawing the walks at once, with one node for each label (a list of times), gives their
@@ -120,21 +121,10 @@ flowchart LR
 The higher-order rules ([`higher-order.md`](higher-order.md)) are also maps (G, u) → graph,
 so the definition applies. They are not computed here: that work is paused.
 
-## When the times are step counts
+## Times are move counts
 
-A walk's label entries are its own step counts as long as it only steps away from roots.
-
-- With arrows kept, loops closed or one shared memory, every step along a graph goes one
-  deeper, so this always holds.
-- With edges that go both ways, a walk can reach u by a detour. It has then taken more steps
-  than the last entry of u says, and its jump is still labelled from that entry.
-- Under the edge rules a stay is a step that goes no deeper, so it counts as a detour.
-
-```mermaid
-flowchart LR
-  u["u, last entry t(u)"] -->|"jump"| a["[u, t(u) + 1]"]
-  u -.->|"however many steps the walk took to get there"| a
-```
+Every step of a walk goes one row down the graph that records it, whatever the rule's repeat
+is, and a jump takes one tick. So under every rule the time of a label is the number of moves.
 
 ## Reproduce
 

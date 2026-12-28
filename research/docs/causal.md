@@ -39,8 +39,7 @@ A step from `x` to `y` in `G_{k+1}` needs two things:
 - A **jump** from `x` needs any one of the events that made `x`. The first event, the jump
   from nothing to the vertex of `G1`, needs nothing.
 - A lasso can take no further step, so only a jump can follow it, and nothing grows from its
-  node. A walker on the new graph standing on that node is a different walk: it can still
-  step to a neighbour one depth earlier.
+  node. (A walk of the total unfolding standing on a lasso node can likewise only jump.)
 
 The causes of the tip are ordinary causality when one walk reaches `x`. When several do,
 any one of them is enough: **or-causality**. Nothing is ever removed, so no two events
@@ -110,9 +109,6 @@ for ever. This is the property described in the [repository README](../../README
 for any history, with the lag stated.
 
 ![History 01^w: each layer at its earliest tick](../figures/causal/schedule.svg)
-
-A walk may turn back up, but that never delays anything: the bound is on how **deep** it
-can have gone.
 
 For the stationary history, `δ_k = 0`, this is `t = level − 1 + depth`, with the vertex of
 `G1` at tick 0. In every history `t(x)` is the last entry of the node's label in the
@@ -261,16 +257,13 @@ does a single old two-way edge family (born in `G2`) already give it?
 Two walks with every open move equally likely, up to `G4`, on their own graphs, unmerged:
 [the graphs](../figures/causal/pair-graphs.svg), [the causal graph](../figures/causal/pair-causal.svg)
 and [the multiway causal graph](../figures/causal/pair-multiway.svg)
-([`draw_pair.mojo`](../mojo/draw_pair.mojo)). The first is the walk of seed 1; the second the
-first later seed whose walk steps back in time. Its step back moves between two events that
-make the same node, so neither is a cause of the other (computed).
+([`draw_pair.mojo`](../mojo/draw_pair.mojo); seeds 1 and 2).
 
-**The past cone.** The causal past of a walk after `n` steps is what its `n` steps need: the
-walker's own steps so far, and each edge crossed with all that made it. It only grows. A step
-back up the page is the walker's own step along an edge, so it needs that edge and what it
-walks, not the step that first made the edge, which went the other way (Max's point). Every
-cause is earlier, and the past holds edges of the graphs below that the walk never crosses:
-[walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
+**The past cone.** The causal past of a walk after `n` moves is what its `n` moves need: its
+own steps and jumps so far, and each edge of the graph before that they cross, with all that
+made it. It only grows. Every cause is earlier, and the past holds edges of the graphs below
+that the walk never crosses: [walk 1](../figures/causal/pair-cone-1.svg),
+[walk 2](../figures/causal/pair-cone-2.svg).
 
 **Birth direction.** Compare the labels at the two ends of an edge entry by entry: the arrow
 goes from the smaller to the larger at the first entry where they differ. Equivalently, an edge
@@ -290,38 +283,32 @@ be cut with a given walk still possible. Removing walks never makes a walk inval
 repeat is a matter of the walk alone, so there are smallest sets of edges that will do. An
 enabling of a walk is:
 
-- the walker's own steps and jumps, step `n` at time `n`;
-- for each edge walked along, what makes it: a walk on the graph below, to one end and then on
-  to the other, so **every** edge that walk crosses, and in turn what makes each of those.
+- the walk's own steps and jumps, move `n` at time `n`;
+- for each edge of G it walks along, either way, what makes it: a walk on the graph below, to
+  one end and then on to the other, so **every** edge that walk crosses, and in turn what makes
+  each of those.
 
-The steps of the making walk on the edge's own graph come with it and are not needed. So **a
-step back is its own event**, from the node left to the node reached, later than the step
-before it; it needs the edge, not the step that first made it, which went the other way (Max's
-point). Causes and effects then always run forward.
+The steps of the making walk on the edge's own graph come with it and are not needed.
 
 | | How known |
 | --- | --- |
-| To `G4` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 260 walks to `G4`, against every choice of edges to keep |
-| From `G5` an edge off every birth line can be needed: a birth line keeps only the last edge each walk crossed (2 of 100 random walks to `G5`) | computed: every set given is enough, and each of its edges needed |
-| A single step, by any walker going down to it, can have several (up to 25; 4220 of the 7816 `G5` steps) | computed, every history to `G5` |
-| A whole walk to `G5` can have two: either way round a loop of `G4` makes the edge its last step walks back along (walk 18758, 37 of 20000) | computed: both enough, each edge needed |
+| To `G5` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 11 404 walks to `G5`; to `G4` also against every choice of edges to keep |
+| A single step, over all the walks that can take it, can have several | computed, every history to `G5` |
+| Beyond `G5` a walk might have several, or need an edge off every birth line | open, not checked |
 
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
 way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
-only jump: every neighbour in its graph was used, so any move would close a lasso. [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
+only jump. [seed 1](../figures/causal/enabling-1.svg), [27](../figures/causal/enabling-27.svg),
 [36](../figures/causal/enabling-36.svg), [233](../figures/causal/enabling-233.svg), and to `G5`
-[327](../figures/causal/enabling-g5-327.svg), with an edge off the birth lines, and two smallest
-causal graphs for 18758, [one](../figures/causal/enabling-g5-18758-1.svg) and
-[the other](../figures/causal/enabling-g5-18758-2.svg)
+[327](../figures/causal/enabling-g5-327.svg)
 ([`draw_enabling.mojo`](../mojo/draw_enabling.mojo); `Causal.enabling`, `past`, `smallest`;
 checked against the rule in [`test_enabling.mojo`](../mojo/test_enabling.mojo)). One step, two
-walkers, [two enablings](../figures/causal/trim.svg) ([`draw_trim.mojo`](../mojo/draw_trim.mojo)).
+walks, [two enablings](../figures/causal/trim.svg) ([`draw_trim.mojo`](../mojo/draw_trim.mojo)).
 
-**Open:** the two directions of an edge as independent causes. A walker going back along an
-edge is here allowed by the edge alone; giving each direction its own cause is another causal
-structure, worth exploring (Max). The other causal figures here still draw a step back as the
-edge first made, and need redrawing once this is settled.
+**Open:** the two directions of an edge as independent causes. A walk going back along an edge
+of G is here allowed by the edge alone; giving each direction its own cause is another causal
+structure, worth exploring (Max).
 
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the
@@ -334,8 +321,8 @@ the last entry at each end), and what is lost is which shapes share a history.
 **The total causal graph.** All nodes and edges together, merged by label:
 [to `G4`](../figures/causal/total-g4.svg), and [with one walk and its causal past picked
 out](../figures/causal/total-walk.svg) ([the same walk over the total
-unfolding](../figures/total/walk-causal.svg)). It holds 14 of the 274936 walks of 11 steps, those
-that never pass `G4` (computed). Read it as: a box (edge) needs every arrow into it,
+unfolding](../figures/total/walk-causal.svg)). It holds every walk that never passes `G4`: the longest
+has 10 moves (computed, 152 walks counting every shorter one). Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
 7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A
