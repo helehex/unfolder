@@ -58,7 +58,7 @@ Tested with Mojo 1.3.0.
 | `draw_enabling.mojo` | (into `build/`) the minimal enabling of a random walk, laid out like the birth trees |
 | `draw_trim.mojo` | (into `build/`) the smallest sets of events that are each enough for one step, side by side |
 | `draw_pair.mojo` | (into `build/`) two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
-| `draw_walk.mojo` | (into `build/`) one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
+| `draw_walk.mojo` | (into `build/`) one random walk and its causal past on the total unfolding to `G4`, each edge carrying its event; takes a seed, and a file to draw only that figure to |
 | `figures/birth_layout.mojo` | nodes and edges laid out as birth trees, for `draw_tree` and `draw_enabling` |
 | `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing, rows kept in a given order if asked |
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |

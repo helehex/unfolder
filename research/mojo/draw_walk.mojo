@@ -1,18 +1,20 @@
-"""One random walk, every open move equally likely, over the total unfolding to
-G4 merged by label. Each edge carries its event: its two ends, the one its birth
-arrow leaves over the one it points to.
+"""One random walk, every open move equally likely, and its causal past, on the
+total unfolding to G4 merged by label. Each edge is an event: its box holds its
+two ends, the one its birth arrow leaves over the one it points to. Orange: the
+walk. Blue: what it needs besides, its minimal enabling.
 
     mojo run -I mojo mojo/draw_walk.mojo [seed [figure.svg]]
 
 With a figure named, only the walk over the total unfolding is drawn, there.
 """
 
+from std.math import sqrt
 from std.random import seed
 from std.sys import argv
 
 from figures.labels import Labeller
 from figures.render import save
-from figures.scene import Scene, INK, ORANGE
+from figures.scene import Scene, INK, BLUE, ORANGE
 from figures.total_layout import born_back, layout
 from unfolding.causal import Causal
 from unfolding.lazy import walk_within
@@ -21,7 +23,10 @@ from unfolding.total import Level, total_unfolding, list_text, time
 comptime DEPTH = 4
 
 
-def figure(levels: List[Level], walk: List[String], roots: List[String], path: String) raises:
+def figure(
+    levels: List[Level], walk: List[String], roots: List[String],
+    q: Causal, taken: List[Int], path: String,
+) raises:
     var top = 100.0
     var tall = 140.0
     var place = layout(levels, len(levels), 90.0, 150.0, 190.0)
@@ -35,13 +40,24 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
         y.append(ys^)
 
     # the walk's step number on each edge it takes, both ways round
-    var taken = Dict[String, String]()
+    var steps = Dict[String, String]()
     var visited = Dict[String, Bool]()
     visited[walk[0]] = True
     for i in range(1, len(walk)):
         visited[walk[i]] = True
         for key in [walk[i - 1] + walk[i], walk[i] + walk[i - 1]]:
-            taken[key] = String(i) if key not in taken else taken[key] + "," + String(i)
+            steps[key] = String(i) if key not in steps else steps[key] + "," + String(i)
+
+    # the events the walk needs and does not take, and for each event of its
+    # past the edge it walked
+    var sets = q.enabling(taken, q.makings())
+    if len(sets) != 1:
+        raise Error("this walk has more than one causal past")
+    var past = Dict[String, Int]()
+    for i in sets[0]:
+        if i:
+            var names = q.names(i)
+            past[names[0] + names[1]] = i
 
     var lab = Labeller()
     var from_ = List[String]()  # earlier in time: the input
@@ -69,26 +85,47 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
     var s = Scene()
     var width = place.end - 40
     var foot = top + tall * Float64(deepest) + 50
-    s.text(20, 28, "One random walk over the total unfolding to G4", 17, INK, "start", True)
+    s.text(20, 28, "A random walk (orange) and its causal past (blue), on the total unfolding to G4", 17, INK, "start", True)
     for t in range(deepest + 1):
         s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
         s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
     for k in range(len(levels)):
         s.text(place.heads[k], 62, String("G", k + 1), 15, INK, "middle", True)
     var walked = 0
+    var needed = 0
+    var box = Dict[Int, Int]()  # event of the past -> its edge in the drawing
+    var mid = List[List[Float64]]()
     for e in range(len(from_)):
         var key = from_[e] + to[e]
-        var on = key in taken
-        var color = ORANGE if on else INK
+        var on = key in steps
+        var cause = not on and key in past
+        var color = ORANGE if on else BLUE if cause else INK
         var at = lab.boxed(
             s, e, from_[e].replace(" ", ""), to[e].replace(" ", ""), 5,
-            color, color, 2.4 if on else 0.8, 8.0 if on else 5.0, dashes[e],
+            color, color, 2.4 if on or cause else 0.6, 8.0 if on or cause else 5.0, dashes[e],
         )
+        mid.append([at[0], at[1], at[2]])
+        if key in past:
+            box[past[key]] = e
+        walked += Int(on)
+        needed += Int(cause)
         if on:
-            walked += 1
-            s.text(at[0] - at[2] - 3, at[1] + 4, taken[key], 13, ORANGE, "end", True)
-    if walked != len(walk) - 1:
-        raise Error("the walk retraced or left the drawing")
+            s.text(at[0] - at[2] - 3, at[1] + 4, steps[key], 13, ORANGE, "end", True)
+    if walked != len(walk) - 1 or walked + needed != len(past):
+        raise Error("an edge of the walk or its past is not in the drawing")
+    # from the edge walked to the event that walks it: cause above, effect below
+    for entry in box.items():
+        var w = q.events[entry.key].walked
+        if w < 0:
+            continue
+        ref a = mid[box[w]]
+        ref b = mid[entry.value]
+        if a[1] >= b[1]:
+            raise Error("a cause is drawn below its effect")
+        var dx = b[0] - a[0]
+        var dy = b[1] - a[1]
+        var f = 16.0 / sqrt(dx * dx + dy * dy)
+        s.edge(a[0] + dx * f, a[1] + dy * f, b[0] - dx * f, b[1] - dy * f, 0, BLUE, 1.2, 7.0, "2 3")
     for k in range(len(levels)):
         for a in range(levels[k].size()):
             var name = list_text(levels[k].words[a])
@@ -101,13 +138,14 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
         history += String(", G", i + 2, " = U(G", i + 1, ", ", roots[i], ")")
     var notes: List[String] = [
         history + ".",
-        "Orange: the walk, its steps numbered. It starts at [] and ends where its next move would jump into G5.",
+        "Orange: the walk, its moves numbered. It ends where its next move would jump into G5.",
+        "Blue: the causal past, the other edges the walk cannot be made without. Dotted: from an edge to the step that walks it.",
         "Box: the edge's two ends, the birth arrow going from the top one to the bottom one. Dashed: a jump. Down is time.",
         "Arrows point at birth, not along the walk: follow the numbers.",
     ]
     for i in range(len(notes)):
         s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
+    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 110))
 
 
 def causes(q: Causal, event: List[Int], path: String) raises:
@@ -172,6 +210,6 @@ def main() raises:
     print("roots:", " ".join(roots))
     var named = len(args) > 2
     var path = String(args[2]) if named else String("build/figures/total/walk-events.svg")
-    figure(total_unfolding(DEPTH), names, roots, path)
+    figure(total_unfolding(DEPTH), names, roots, q, event, path)
     if not named:
         causes(q, event, "build/figures/total/walk-causes.svg")
