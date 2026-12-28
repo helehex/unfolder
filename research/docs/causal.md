@@ -272,6 +272,16 @@ earlier, and the walk's order is not one of the causal arrows. The past is not t
 stepping back, walk 2 needs an event it never crosses:
 [walk 1](../figures/causal/pair-cone-1.svg), [walk 2](../figures/causal/pair-cone-2.svg).
 
+**Trimming.** Ask how much of the set of all walks can be removed so that a given step can
+still happen. Removing walks never makes a walk invalid, since a repeat is a matter of the walk
+alone, so there are smallest sets that will do (*minimal enablings* of an event structure,
+Winskel). To `G4` each event has exactly one, the necessary past. From `G5` an event can have
+several (up to 4 on every history to `G5`): what they share is the necessary past, which is
+then not enough by itself, and everything any way could use is more than is needed. Choose
+one walk, every step since `[]`, and up to `G5` there is again one: its past cone
+([two ways](../figures/causal/trim.svg), [`draw_trim.mojo`](../mojo/draw_trim.mojo);
+`Causal.smallest`; computed). The sets say which walks must exist, not how likely the step is.
+
 **Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
 stay a node. So the edges form trees, one under each node, and the node atop a tree is the
 longest prefix shared by the ends of every edge in it (checked on every history to `G4`).

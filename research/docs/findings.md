@@ -133,6 +133,8 @@ flowchart LR
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
 causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
 
+[`causal.md`](causal.md): to G4 every event has one smallest set of events that lets it happen (its past cone); on every history to G5, 2082 of 7816 events have 2 to 4 of them.
+
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
 [`total-unfolding.md`](total-unfolding.md), "Random walks": 2 153 294 walks of 12 steps and 235 988 102 of 14. Two walks

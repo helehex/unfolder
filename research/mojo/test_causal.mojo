@@ -143,6 +143,17 @@ def check_merge(q: Causal) raises:
     print("merged:", classes, "events with the", len(real), "chains of the walks; by label,", len(loose) - len(real), "of", len(loose), "are false")
 
 
+def check_trim(q: Causal) raises:
+    """To G4 one set of events is enough for each, the necessary past."""
+    var must = q.before()
+    var smallest = q.smallest()
+    for i in range(len(q.events)):
+        assert_equal(len(smallest[i]), 1)
+        for f in range(len(q.events)):
+            assert_equal(f in smallest[i][0], must[i][f])
+    print("trim: to G4 every event has one smallest past, the necessary one")
+
+
 def check_merging_walks() raises:
     """A node two paths reach: either path is enough, and neither is needed."""
     var q = Causal()
@@ -160,6 +171,16 @@ def check_merging_walks() raises:
             assert_true(may[i][f] or not must[i][f])
             only_may += Int(may[i][f] and not must[i][f])
     assert_true(several > 0 and only_may > 0)
+    var smallest = q.smallest()
+    var either = 0
+    for i in range(len(q.events)):
+        either += Int(len(smallest[i]) > 1)
+        for f in range(len(q.events)):
+            var shared = True
+            for set in smallest[i]:
+                shared = shared and f in set
+            assert_equal(shared, must[i][f])
+    assert_true(either > 0)
     check_asynchronous(q)
     check_stays(q)
     print("to G5:", len(q.events), "events,", several, "with a choice of walks,", only_may, "pairs that can but need not be ordered")
@@ -222,5 +243,6 @@ def main() raises:
     check_stays(q)
     check_merge(q)
     check_birth(q)
+    check_trim(q)
     check_merging_walks()
     check_follow()

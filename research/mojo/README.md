@@ -54,6 +54,7 @@ Tested with Mojo 1.3.0.
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
 | `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
 | `draw_tree.mojo` | nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth |
+| `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side |
 | `draw_pair.mojo` | two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
 | `draw_walk.mojo` | one random walk over the total unfolding to `G4`, each edge carrying its event; takes a seed |
 | `figures/events_layout.mojo` | where unmerged graphs and their events are placed |

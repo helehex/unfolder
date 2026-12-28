@@ -42,6 +42,41 @@ struct Event(Copyable, Movable):
         self.after = List[List[Int]]()
 
 
+def _within(a: List[Int], b: List[Int]) -> Bool:
+    if len(a) > len(b):
+        return False
+    for x in a:
+        if x not in b:
+            return False
+    return True
+
+
+def _keep_smallest(mut sets: List[List[Int]], new: List[Int]):
+    """Adds `new`, unless it holds a set already there; drops those holding it."""
+    for old in sets:
+        if _within(old, new):
+            return
+    var out = List[List[Int]]()
+    for old in sets:
+        if not _within(new, old):
+            out.append(old.copy())
+    out.append(new.copy())
+    sets = out^
+
+
+def _either_with(a: List[List[Int]], b: List[List[Int]]) -> List[List[Int]]:
+    """One set of `a` together with one of `b`, the smallest ways to."""
+    var out = List[List[Int]]()
+    for x in a:
+        for y in b:
+            var both = x.copy()
+            for f in y:
+                if f not in both:
+                    both.append(f)
+            _keep_smallest(out, both)
+    return out^
+
+
 def _same(a: List[Int], b: List[Int]) -> Bool:
     if len(a) != len(b):
         return False
@@ -196,6 +231,27 @@ struct Causal(Movable):
                     row[k] = row[k] or out[e.walked][k]
             row[i] = True
             out[i] = row^
+        return out^
+
+    def smallest(self) -> List[List[List[Int]]]:
+        """`smallest()[e]`: every set of events that lets e happen and has no
+        smaller such set inside it (e included): what is left of all the walks
+        after trimming all that can go. What the sets share is `before()[e]`."""
+        var out = List[List[List[Int]]](length=len(self.events), fill=List[List[Int]]())
+        for i in self.in_time():
+            ref e = self.events[i]
+            var found = List[List[Int]]()
+            if len(e.after) == 0:
+                found.append([i])
+            for way in e.after:
+                var sets: List[List[Int]] = [[i]]
+                for f in way:
+                    sets = _either_with(sets, out[f])
+                if e.walked >= 0:
+                    sets = _either_with(sets, out[e.walked])
+                for s in sets:
+                    _keep_smallest(found, s)
+            out[i] = found^
         return out^
 
     def follow(mut self, walk: List[List[Int]]) raises -> List[Int]:
