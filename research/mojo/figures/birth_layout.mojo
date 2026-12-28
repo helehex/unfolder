@@ -238,8 +238,9 @@ struct Figure(Movable):
         has its root under it. With `lassos`, a node nothing grows from is
         dashed; without, a node where the walk drawn could only jump. A `tint`,
         one colour for each item, replaces the colours of the graphs: an arrow
-        is grey if it leads to or from a grey box, else takes the colour of its
-        cause, and coloured arrows go on top."""
+        through a box takes the box's colour, and an arrow from what was crossed
+        is a cause, blue unless it leads to or from grey. Coloured arrows go on
+        top."""
         for top in [False, True]:
             for k in range(len(self.ends) // 2):
                 var a = self.ends[2 * k]
@@ -253,7 +254,7 @@ struct Figure(Movable):
                 var b = self.birth[2 * k + 1]
                 var color = colour(q.events[self.items[b].event].level)
                 if len(tint):
-                    color = tint[a] if tint[b] != INK else INK
+                    color = BLUE if tint[a] != INK and tint[b] != INK else INK
                 if len(tint) == 0 and not top or len(tint) and (color != INK) == top:
                     arrow(s, self, a, b, color, 1.8 if len(tint) and top else 0.8 if len(tint) else 1.3, "")
         for i in range(len(self.items)):
