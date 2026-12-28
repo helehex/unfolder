@@ -330,7 +330,7 @@ the last entry at each end), and what is lost is which shapes share a history.
 
 **The total causal graph.** All nodes and edges together, merged by label:
 [to `G4`](../figures/causal/total-g4.svg), [to `G5`](../figures/causal/total-g5.svg) (435
-nodes, 735 edges and jumps; wide, zoom in). Read it as: a box (edge) needs every arrow into it,
+nodes, 735 edges and jumps; wide, zoom in; time is stretched further down). Read it as: a box (edge) needs every arrow into it,
 the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
 this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
 7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A

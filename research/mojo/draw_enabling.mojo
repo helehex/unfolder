@@ -40,6 +40,36 @@ def needs(q: Causal, keep: List[Bool], i: Int, x: Int) -> Bool:
     return some
 
 
+def reaches(q: Causal, keep: List[Bool], x: Int, i: Int) -> Bool:
+    """Whether the arrows of the figure lead from box x to box i: an edge to
+    the boxes that crossed it, and a box to those growing from the node it
+    makes."""
+    var seen = List[Bool](length=len(q.events), fill=False)
+    var todo: List[Int] = [x]
+    while len(todo):
+        var y = todo.pop()
+        ref a = q.events[y]
+        for z in range(len(q.events)):
+            ref b = q.events[z]
+            if keep[z] and not seen[z] and (b.walked == y or a.graph == b.graph and a.head == b.tail):
+                if z == i:
+                    return True
+                seen[z] = True
+                todo.append(z)
+    return False
+
+
+def implied(q: Causal, keep: List[Bool], i: Int, x: Int) -> Bool:
+    """Whether x causes box i through arrows already there: its own, or those
+    into another edge that i cannot be made without."""
+    if reaches(q, keep, x, i):
+        return True
+    for y in range(len(q.events)):
+        if y != x and keep[y] and needs(q, keep, i, y) and reaches(q, keep, x, y):
+            return True
+    return False
+
+
 def draw(levels: Int, number: Int) raises:
     var q = Causal()
     seed(number)
@@ -110,7 +140,9 @@ def graph(
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
     var plain = List[Bool](length=len(q.events), fill=False)
     f.paint(s, q, plain, False, False)  # one history: no roots or lassos to mark
-    # an edge off every birth line leads to each box that cannot be made without it
+    # an edge off every birth line leads to each box that cannot be made without
+    # it, unless the other arrows already say so
+    var dotted = 0
     var at = List[Int](length=len(q.events), fill=-1)
     for i in range(len(f.items)):
         if f.items[i].event >= 0:
@@ -118,7 +150,9 @@ def graph(
     for x in range(len(q.events)):
         for i in range(len(q.events)):
             if extra[x] and keep[i] and not q.events[i].jump and q.events[i].walked != x and needs(q, keep, i, x):
-                arrow(s, f, at[x], at[i], colour(q.events[i].level), 1.3, "1.5 3")
+                if not implied(q, keep, i, x):
+                    arrow(s, f, at[x], at[i], colour(q.events[i].level), 1.3, "1.5 3")
+                    dotted += 1
     for i in range(len(f.items)):
         ref item = f.items[i]
         if item.event < 0:
@@ -139,12 +173,13 @@ def graph(
         "Box [x][y]: an edge, or a jump (dashed). Orange number: the step of the walk along it.",
         "Grey arrows: its birth direction, x to y, whichever way the walk goes. Dashed circle: there the walk could only jump.",
         "Colour arrow: the edge crossed, last, by the walk that made the box's edge (the birth tree).",
-        "Dotted arrow: also crossed to make the box's edge, earlier on the way: it made the node the edge grows from.",
     ]
+    if dotted:
+        notes.append("Dotted arrow: also crossed on the way to make the box's edge, and no other arrow says so.")
     for i in range(len(notes)):
         s.text(20, foot + 26 + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, path, Int(width), Int(foot + 106))
-    print(path, ":", boxes, "boxes,", extras, "reached only by dotted arrows")
+    save(s, path, Int(width), Int(foot + 26) + 20 * len(notes))
+    print(path, ":", boxes, "boxes,", extras, "on no birth line,", dotted, "dotted arrows")
 
 
 def main() raises:
