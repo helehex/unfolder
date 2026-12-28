@@ -48,6 +48,25 @@ two, which differ from `G5` on (computed, always-origin history): `f` **must** p
 if it does under every choice of walks, and **may** if it does under some. Which of the two
 should define time-like separation is open.
 
+**Causes and the light cone.** Give an event s steps and k jumps: the jumps are the number of
+its graph less one, and s + k is its time. With the proposed interval τ² = Δs · Δk
+([total unfolding](total-unfolding.md), "Steps as space"), every cause is inside the light
+cone of its effect, so related events always have τ² ≥ 0 (by hand, and checked to `G4` by
+`test_causal.mojo`):
+
+| Cause | Δs, Δk | τ² |
+| --- | --- | --- |
+| the walk at its tip, a step | 1, 0 | 0 |
+| the walk at its tip, a jump | 0, 1 | 0 |
+| the edge walked | ≥ 0, 1 | Δs |
+
+The edge walked lies one graph down, and its ends are no later than the walk that uses it, so
+Δs ≥ 0. The converse fails: in one history, two events in each other's cone need not be
+causally related. Of such pairs, 64% are related to `G4` and 40% to `G5` (computed, every
+history, in at least one way of causing). And the longest chain from the start to an event has
+length s + k, its time, not τ: the causal-set reading of proper time does not give this
+interval.
+
 The causal graph of `G1` to `G4` of the always-origin history, one box per event:
 
 ![Events of G1 to G4 of the always-origin history, coloured by graph; solid arrows are the walk's tip, dotted arrows the edge walked.](../figures/causal/events-history.svg)

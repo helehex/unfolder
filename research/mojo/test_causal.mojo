@@ -247,6 +247,24 @@ def check_follow() raises:
     print("follow: 200 walks,", taken, "steps, all walks of one history; the crossing path is rejected")
 
 
+def check_cone(q: Causal) raises:
+    """Every cause is inside the light cone of its effect: neither the steps s
+    nor the jumps k go down (docs/causal.md, section 1). A link of the walk is
+    on the cone."""
+    for i in range(1, len(q.events)):
+        ref e = q.events[i]
+        var causes = q.tips(i)
+        for f in causes:
+            var k = e.level - q.events[f].level
+            var s = e.time - q.events[f].time - k
+            assert_true((s == 1 and k == 0) or (s == 0 and k == 1))
+        if e.walked >= 0:
+            var k = e.level - q.events[e.walked].level
+            assert_equal(k, 1)
+            assert_true(e.time - q.events[e.walked].time - k >= 0)
+    print("light cone: every cause inside it,", len(q.events), "events")
+
+
 def main() raises:
     var q = Causal()
     q.every(4)
@@ -256,6 +274,7 @@ def main() raises:
     check_stays(q)
     check_merge(q)
     check_birth(q)
+    check_cone(q)
     check_merging_walks()
     check_direction()
     check_follow()

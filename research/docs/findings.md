@@ -130,6 +130,8 @@ flowchart LR
 
 [`total-unfolding.md`](total-unfolding.md), "Steps as space": in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute (also checked on all 44 289 nodes to t = 16).
 
+[`causal.md`](causal.md), section 1: no cause has more steps or more jumps than its effect, so causally related events are inside each other's light cone for the proposed interval. The converse fails (40% of cone pairs in one history to G5 are related, computed).
+
 ## 4. Checked by computer only
 
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
