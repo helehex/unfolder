@@ -29,12 +29,11 @@ def _name(label: List[Int]) -> String:
     return out + "]"
 
 
-def _colex_before(a: List[Int], b: List[Int]) -> Bool:
-    """Labels of one length, compared from their last entries."""
-    for k in range(len(a) - 1, -1, -1):
-        if a[k] != b[k]:
-            return a[k] < b[k]
-    return False
+def _read_before(a: List[Int], x: Float64, b: List[Int], y: Float64) -> Bool:
+    """Reading order within a graph: by time, then column."""
+    var s = a[len(a) - 1]
+    var t = b[len(b) - 1]
+    return s < t or s == t and x < y
 
 
 def _born_first(a: List[Int], b: List[Int]) -> Bool:
@@ -151,19 +150,30 @@ def draw(t: Total, path: String) raises:
     var x = List[Float64](length=n, fill=0.0)
     var at = 90.0
     var heads = List[Float64]()
+    # proper coordinates: a node's column is its previous vertex, the columns in
+    # that graph's reading order (by time, then column)
+    var order = List[Int]()  # the graph before, in reading order
     for level in range(1, t.levels + 1):
         var members = List[Int]()
         for i in range(n):
-            if len(t.label[i]) == level:
-                var k = len(members)
-                while k and _colex_before(t.label[i], t.label[members[k - 1]]):
-                    k -= 1
-                members.insert(k, i)
-        for k in range(len(members)):
-            x[members[k]] = at + SLOT * Float64(k)
-        var wide = SLOT * Float64(len(members) - 1)
+            if len(t.label[i]) != level:
+                continue
+            var column = 0
+            if level > 1:
+                var before = t.label[i].copy()
+                _ = before.pop()
+                var name = _name(before)
+                while _name(t.label[order[column]]) != name:
+                    column += 1
+            x[i] = at + SLOT * Float64(column)
+            var k = len(members)
+            while k and _read_before(t.label[i], x[i], t.label[members[k - 1]], x[members[k - 1]]):
+                k -= 1
+            members.insert(k, i)
+        var wide = SLOT * Float64(max(1, len(order)) - 1)
         heads.append(at + wide / 2)
         at += wide + GAP
+        order = members^
     var last = 0
     for label in t.label:
         last = max(last, label[len(label) - 1])
