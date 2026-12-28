@@ -3,9 +3,11 @@
 Run from research/: mojo run -I mojo mojo/test_causal.mojo
 """
 
+from std.random import seed
 from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
+from unfolding.lazy import walk_within
 from unfolding.total import total_unfolding, list_text
 
 
@@ -163,6 +165,24 @@ def check_merging_walks() raises:
     print("to G5:", len(q.events), "events,", several, "with a choice of walks,", only_may, "pairs that can but need not be ordered")
 
 
+def check_follow() raises:
+    """Every sampled walk of the rule is followed; a path of the merge that
+    crosses histories is not."""
+    var q = Causal()
+    var taken = 0
+    for n in range(200):
+        seed(n)
+        taken += len(q.follow(walk_within(4)))
+    var crossing: List[List[Int]] = [List[Int](), [1], [1, 2], [2, 3], [1, 4], [2, 5]]
+    var rejected = False
+    try:
+        _ = q.follow(crossing)
+    except:
+        rejected = True
+    assert_true(rejected)
+    print("follow: 200 walks,", taken, "steps, all walks of one history; the crossing path is rejected")
+
+
 def main() raises:
     var q = Causal()
     q.every(4)
@@ -172,3 +192,4 @@ def main() raises:
     check_stays(q)
     check_merge(q)
     check_merging_walks()
+    check_follow()

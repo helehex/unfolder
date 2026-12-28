@@ -42,6 +42,15 @@ struct Event(Copyable, Movable):
         self.after = List[List[Int]]()
 
 
+def _same(a: List[Int], b: List[Int]) -> Bool:
+    if len(a) != len(b):
+        return False
+    for i in range(len(a)):
+        if a[i] != b[i]:
+            return False
+    return True
+
+
 struct Causal(Movable):
     """The events of a tree of histories. Histories that begin alike share the
     graphs, and so the events, of their common beginning."""
@@ -187,6 +196,53 @@ struct Causal(Movable):
                     row[k] = row[k] or out[e.walked][k]
             row[i] = True
             out[i] = row^
+        return out^
+
+    def follow(mut self, walk: List[List[Int]]) raises -> List[Int]:
+        """The events a walk takes, one for each step, given the labels it
+        passes. Unfolds the graphs of its history where they are missing, and
+        raises if it is not a walk of one history: it must start at [], follow
+        edges of one graph without repeating a node, and jump from where it
+        stands."""
+        if len(walk) == 0 or len(walk[0]) != 0:
+            raise Error("a walk starts at []")
+        var g = 0
+        var at = 0
+        var used: List[Int] = [0]
+        var out = List[Int]()
+        for i in range(1, len(walk)):
+            var jump = len(walk[i]) > len(walk[i - 1])
+            if jump:
+                var child = -1
+                for c in range(len(self.graphs)):
+                    if self.parent[c] == g and self.root[c] == at:
+                        child = c
+                g = child if child >= 0 else self.unfold(g, at)
+            var v = -1
+            for u in range(self.graphs[g].size()):
+                if _same(self.graphs[g].times[u], walk[i]):
+                    v = u
+            if v < 0:
+                raise Error("step " + String(i) + " leaves the walk's graph")
+            var event = -1
+            if jump:
+                if self.graphs[g].depth[v] != 0:
+                    raise Error("a jump lands on the root")
+                for e in self.made[g][v]:
+                    if self.events[e].jump:
+                        event = e
+                used = List[Int]()
+            else:
+                if v in used:
+                    raise Error("step " + String(i) + " repeats a node")
+                var n = self.graphs[g].size()
+                var key = at * n + v if self.graphs[g].depth[at] < self.graphs[g].depth[v] else v * n + at
+                if key not in self.edge[g]:
+                    raise Error("step " + String(i) + " is not an edge")
+                event = self.edge[g][key]
+            out.append(event)
+            used.append(v)
+            at = v
         return out^
 
     def names(self, i: Int) raises -> Tuple[String, String]:

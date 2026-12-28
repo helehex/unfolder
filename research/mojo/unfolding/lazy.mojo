@@ -175,3 +175,17 @@ def walk(steps: Int) raises -> List[List[Int]]:
         w.step()
         out.append(w.label())
     return out^
+
+
+def walk_within(levels: Int) raises -> List[List[Int]]:
+    """The labels a walk passes, every open move equally likely, up to the jump
+    that would leave G_levels."""
+    var w = Walker()
+    var out: List[List[Int]] = [w.label()]
+    while True:
+        var open = w.moves()
+        var i = Int(random_ui64(0, UInt64(len(open))))
+        if i == len(open) and len(w.label()) == levels - 1:
+            return out^
+        w.take(open, i)
+        out.append(w.label())

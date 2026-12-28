@@ -11,6 +11,7 @@ from std.math import sqrt
 
 from figures.scene import Scene, INK, BLUE, GREEN, ORANGE, PURPLE
 from figures.render import save
+from figures.events_layout import Layout, TOP
 from figures.total_layout import layout
 from unfolding.causal import Causal
 from unfolding.total import total_unfolding, list_text
@@ -19,7 +20,6 @@ comptime SLOT = 58.0
 comptime TICK = 100.0
 comptime R = 18.0
 comptime HALF = 22.0
-comptime TOP = 110.0
 
 
 def colour(level: Int) -> String:
@@ -27,64 +27,10 @@ def colour(level: Int) -> String:
     return all[(level - 1) % len(all)]
 
 
-def root_time(q: Causal, g: Int) -> Int:
-    return q.graphs[q.parent[g]].time(q.root[g]) + 1
-
-
-def order(q: Causal, g: Int, mut out: List[Int]):
-    """Appends g, then what was unfolded from it, the latest root nearest: a jump then
-    passes above every graph between its two ends."""
-    out.append(g)
-    var kids = List[Int]()
-    for c in range(len(q.graphs)):
-        if q.parent[c] == g:
-            var at = len(kids)
-            while at > 0 and root_time(q, kids[at - 1]) < root_time(q, c):
-                at -= 1
-            kids.insert(at, c)
-    for c in kids:
-        order(q, c, out)
-
-
-struct Layout(Movable):
-    var left: List[Float64]
-    """The x of column 0 of each graph."""
-    var width: Float64
-    var bottom: Float64
-    var slot: Float64
-    """The distance between columns."""
-
-    def __init__(out self, q: Causal, slot: Float64 = SLOT):
-        self.slot = slot
-        var across = List[Int]()
-        order(q, 0, across)
-        self.left = List[Float64](length=len(q.graphs), fill=0.0)
-        var x = 90.0
-        var last = 0
-        for g in across:
-            self.left[g] = x
-            x += slot * Float64(q.graphs[g].width()) + 22
-            for v in range(q.graphs[g].size()):
-                last = max(last, q.graphs[g].time(v))
-        self.width = x
-        self.bottom = TOP + TICK * Float64(last)
-
-    def x(self, q: Causal, g: Int, v: Int) -> Float64:
-        return self.left[g] + self.slot * Float64(q.graphs[g].column[v])
-
-    def y(self, q: Causal, g: Int, v: Int) -> Float64:
-        return TOP + TICK * Float64(q.graphs[g].time(v))
-
-
 def frame(mut s: Scene, q: Causal, at: Layout, title: String):
-    s.text(20, 28, title, 17, INK, "start", True)
-    for t in range(Int((at.bottom - TOP) / TICK) + 1):
-        var y = TOP + TICK * Float64(t)
-        s.line(52, y, at.width - 20, y, INK, 0.6, "1 5", 0.3)
-        s.text(14, y + 4, "t = " + String(t), 12, INK, "start")
+    at.times(s, title)
     for g in range(len(q.graphs)):
-        var middle = at.left[g] + at.slot * Float64(q.graphs[g].width() - 1) / 2
-        s.text(middle, TOP + TICK * Float64(root_time(q, g) if g else 0) - 34, "G" + String(q.level[g]), 14, colour(q.level[g]), "middle", True)
+        at.head(s, q, g, "G" + String(q.level[g]), colour(q.level[g]))
 
 
 def key(mut s: Scene, q: Causal, at: Layout, notes: List[String]) -> Float64:
@@ -123,7 +69,7 @@ def ends(q: Causal, at: Layout, i: Int, part: Float64, mut x: Float64, mut y: Fl
 
 
 def walks(q: Causal, path: String) raises:
-    var at = Layout(q)
+    var at = Layout(q, SLOT, TICK)
     var s = Scene()
     frame(s, q, at, "Walks and their causes")
     var must = q.before()
@@ -154,7 +100,7 @@ def walks(q: Causal, path: String) raises:
         "Solid: a step of a walk, and the edge it makes. Dashed: a jump. Arrows point later in time.",
         "Dotted, dot to dot: a step needs the edge it walks, made in the graph before (colour of that graph).",
         "A step also needs the walk to its tip, which is the path above it. Causes already implied are not drawn.",
-        "Dashed circle: the walk ended there.",
+        "Dashed circle: a lasso of the graph before, so nothing grows below it.",
     ]
     var height = key(s, q, at, notes)
     save(s, path, Int(max(at.width, 820.0)), Int(height))
@@ -187,7 +133,7 @@ def join(mut s: Scene, x1: Float64, y1: Float64, x2: Float64, y2: Float64, color
 
 def causes(q: Causal, path: String) raises:
     # wide enough for two events that make one node to stand side by side
-    var at = Layout(q, 2 * SLOT - 16)
+    var at = Layout(q, 2 * SLOT - 16, TICK)
     var s = Scene()
     frame(s, q, at, "Causal graph: one box per event, at the node it makes")
     var must = q.before()

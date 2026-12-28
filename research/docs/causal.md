@@ -38,7 +38,9 @@ A step from `x` to `y` in `G_{k+1}` needs two things:
   reached `x`, so the tip is its only direct cause.
 - A **jump** from `x` needs any one of the events that made `x`. The first event, the jump
   from nothing to the vertex of `G1`, needs nothing.
-- A lasso can take no further step, so only a jump can follow it.
+- A lasso can take no further step, so only a jump can follow it, and nothing grows from its
+  node. A walker on the new graph standing on that node is a different walk: it can still
+  step to a neighbour one depth earlier.
 
 The causes of the tip are ordinary causality when one walk reaches `x`. When several do,
 any one of them is enough: **or-causality**. Nothing is ever removed, so no two events
@@ -253,3 +255,12 @@ generations grow by about 3 per step over the range computed.
 
 **Open:** is there a finite number of generations whose growth is doubly exponential? And
 does a single old two-way edge family (born in `G2`) already give it?
+
+## Two walks on the three structures
+
+Two walks with every open move equally likely, up to `G4`, on their own graphs, unmerged:
+[the graphs](../figures/causal/pair-graphs.svg), [the causal graph](../figures/causal/pair-causal.svg)
+and [the multiway causal graph](../figures/causal/pair-multiway.svg)
+([`draw_pair.mojo`](../mojo/draw_pair.mojo)). The first is the walk of seed 1; the second the
+first later seed whose walk steps back in time. Its step back moves between two events that
+make the same node, so neither is a cause of the other (computed).

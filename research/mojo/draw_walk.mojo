@@ -5,62 +5,18 @@ from over the node it made.
     mojo run -I mojo mojo/draw_walk.mojo [seed]
 """
 
-from std.random import random_ui64, seed
+from std.random import seed
 from std.sys import argv
 
-from figures.history import Step, next_step
 from figures.labels import Labeller
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE
 from figures.total_layout import born_back, layout
 from unfolding.causal import Causal
-from unfolding.lazy import Walker
+from unfolding.lazy import walk_within
 from unfolding.total import Level, total_unfolding, list_text, time
 
 comptime DEPTH = 4
-
-
-def random_walk(depth: Int) raises -> List[List[Int]]:
-    """The labels a walk passes, up to the jump that would leave G_depth."""
-    var w = Walker()
-    var out: List[List[Int]] = [w.label()]
-    while True:
-        var open = w.moves()
-        var i = Int(random_ui64(0, UInt64(len(open))))
-        if i == len(open) and len(w.label()) == depth - 1:
-            return out^
-        w.take(open, i)
-        out.append(w.label())
-
-
-def roots_of(walk: List[List[Int]]) raises -> List[String]:
-    """Checks the walk against graphs built by the rule, and returns the roots of
-    its one history: along each graph it follows edges and repeats no node, and
-    each jump unfolds that graph about the node where the walk stands."""
-    var g = Step()
-    var at = 0
-    var used: List[Int] = [0]
-    var roots = List[String]()
-    for i in range(1, len(walk)):
-        var jump = len(walk[i]) > len(walk[i - 1])
-        if jump:
-            roots.append(list_text(walk[i - 1]).replace(" ", ""))
-            g = next_step(g, at)
-        var v = -1
-        for u in range(g.size()):
-            if list_text(g.times[u]) == list_text(walk[i]):
-                v = u
-        if v < 0:
-            raise Error("not a node of the walk's graph: " + list_text(walk[i]))
-        if jump:
-            if g.depth[v] != 0:
-                raise Error("a jump that does not land on the root")
-            used = List[Int]()
-        elif v in used or v not in g.graph().adj[at]:
-            raise Error("a repeat, or not an edge: " + list_text(walk[i]))
-        used.append(v)
-        at = v
-    return roots^
 
 
 def figure(levels: List[Level], walk: List[String], roots: List[String], path: String) raises:
@@ -152,23 +108,9 @@ def figure(levels: List[Level], walk: List[String], roots: List[String], path: S
     save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
-def causes(walk: List[String], roots: List[String], path: String) raises:
+def causes(q: Causal, event: List[Int], path: String) raises:
     """The walk's steps as events, one column per G_k, with the edge each one
     walks in the graph below (unfolding/causal.mojo)."""
-    var q = Causal()
-    var g = 0
-    for root in roots:
-        g = q.unfold(g, q.graphs[g].find(root))
-    var event = List[Int]()  # the event of each step
-    for i in range(1, len(walk)):
-        for e in range(1, len(q.events)):
-            var names = q.names(e)
-            if names[0] == walk[i - 1] and names[1] == walk[i] or names[1] == walk[i - 1] and names[0] == walk[i]:
-                event.append(e)
-                break
-    if len(event) != len(walk) - 1:
-        raise Error("a step without an event")
-
     var s = Scene()
     s.text(20, 28, "Why the walk could take each step", 17, INK, "start", True)
     var x = List[Float64]()
@@ -177,7 +119,7 @@ def causes(walk: List[String], roots: List[String], path: String) raises:
         ref e = q.events[event[i]]
         x.append(130.0 + 150.0 * Float64(e.level - 2))
         y.append(100.0 + 85.0 * Float64(i))
-    for k in range(2, len(roots) + 2):
+    for k in range(2, len(q.graphs) + 1):
         s.text(130.0 + 150.0 * Float64(k - 2), 58, String("G", k), 15, INK, "middle", True)
 
     def join(mut s: Scene, a: Int, b: Int, color: String, width: Float64, dash: String) {imm x, imm y}:
@@ -215,12 +157,16 @@ def causes(walk: List[String], roots: List[String], path: String) raises:
 def main() raises:
     var args = argv()
     seed(atol(args[1]) if len(args) > 1 else 1)
-    var walk = random_walk(DEPTH)
-    var roots = roots_of(walk)
+    var walk = walk_within(DEPTH)
+    var q = Causal()
+    var event = q.follow(walk)  # raises unless it is a walk of one history
+    var roots = List[String]()
+    for g in range(1, len(q.graphs)):
+        roots.append(q.graphs[q.parent[g]].label(q.root[g]).replace(" ", ""))
     var names = List[String]()
     for word in walk:
         names.append(list_text(word))
     print(" ".join(names))
     print("roots:", " ".join(roots))
     figure(total_unfolding(DEPTH), names, roots, "figures/total/walk-events.svg")
-    causes(names, roots, "figures/total/walk-causes.svg")
+    causes(q, event, "figures/total/walk-causes.svg")
