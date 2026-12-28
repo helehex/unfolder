@@ -8,7 +8,7 @@ from std.random import seed
 
 from unfolding.graph import Graph, unfold
 from unfolding.lazy import Walker, walk
-from unfolding.merged import merged_to, mask, distance
+from unfolding.merged import merged_to, by_rule, mask, Search
 from unfolding.sample import Ball, Counter, sample_walk
 from unfolding.total import total_unfolding, list_text, time
 
@@ -123,15 +123,23 @@ def cut_in_time() raises:
 
     var small = merged_to(12)
     var large = merged_to(14)
+    var rule = by_rule(14)
+    var on_small = Search(small)
+    var on_large = Search(large)
+    var on_rule = Search(rule)
+    var off = 0
     seed(5)
     for _ in range(300):
         var a = walk(12)
         var b = walk(12)
         for t in range(13):
-            var d = distance(small, mask(a[t]), mask(b[t]))
-            check(d == distance(large, mask(a[t]), mask(b[t])), "a later cut gives no shortcut")
+            var d = on_small.distance(small, mask(a[t]), mask(b[t]))
+            check(d == on_large.distance(large, mask(a[t]), mask(b[t])), "a later cut gives no shortcut")
+            off += 1 if d != on_rule.distance(rule, mask(a[t]), mask(b[t])) else 0
             check(d >= abs(len(a[t]) - len(b[t])) and d >= abs(time(a[t]) - time(b[t])), "no shorter than the gaps")
             check(d % 2 == 0, "even")
+    check(off <= 2, "the rule's distances are very nearly right")
+    print("rule:", off, "of", 300 * 13, "distances differ")
     print("cut in time: matches the total unfolding to length 3; distances hold up")
 
 

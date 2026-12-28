@@ -96,9 +96,9 @@ coordinates. Walk 1 steps back twice, so after 16 steps it is at time 12.
 
 The figures and numbers below use even choices.
 
-**Two walks' clocks drift apart in proportion to the steps** (best guess). A walk has two
+**Clock drift** grows in proportion to the steps (best guess). A walk has two
 clocks: the jumps it has made and its label's time. The mean gap between two walks, fitted over
-steps 12 to 24, is about 0.09 t in jumps and 0.11 t − 0.64 in time.
+steps 10 to 20, is about 0.08 t + 0.09 in jumps and 0.10 t − 0.61 in time.
 
 ![clock drift of two walks](../figures/total/walk-clocks.svg)
 
@@ -108,11 +108,11 @@ steps 12 to 24, is about 0.09 t in jumps and 0.11 t − 0.64 in time.
 - It is a fit to short walks, not a proof. The jump rate itself is still falling at 28 steps
   (0.55 a step by step 8, 0.42 by step 28), so the long-run law could be slower than a line.
 - A check on 55 000 pairs to 28 steps gave mean gaps of 2.50 jumps and 2.35 in time,
-  close to the lines' continuation.
+  a little above those lines, so the slope is not yet settled (0.09 and 0.11 over steps 12 to 24).
 
-**Two walks move apart at about half an edge a step.** The distance is the fewest edges in the
-merge, either way along each, so it may take paths that no walk takes. Fitted over steps 8 to
-16, the mean is about 0.48 t + 0.55. The increments are still falling slowly.
+**Spatial drift** is about half an edge a step. The distance is the fewest edges in the merge,
+either way along each, so it may take paths that no walk takes. Fitted over steps 10 to 20,
+the mean is about 0.46 t + 0.67. The increments are still falling slowly.
 
 ![distance between two walks](../figures/total/walk-distance.svg)
 
@@ -120,16 +120,40 @@ merge, either way along each, so it may take paths that no walk takes. Fitted ov
   one and the length of the label by at most one).
 - A walk has stepped back in time at least once with probability 18.0% by 12 steps (every
   walk) and about 30% by 16 (20 000 walks).
-- Searched in the merge cut at time 16. Raising the cut from 12 to 14 and 16 changed none of
-  26 000 distances at steps 0 to 12, so shortest paths do not seem to need later times
-  (conjecture).
+- Raising the cut of the merge from 12 to 14 and 16 changed none of 26 000 distances at steps
+  0 to 12, so shortest paths do not seem to need later times (conjecture).
 
-**A speed limit, but no interval yet.** A label of k entries ends at time t ≥ k, since the
-entries increase. So in the plane of jumps and time, every node is inside the cone k ≤ t of
-the root, and only the walk that always jumps lies on it. An interval t² − k² would need more:
-a symmetry that keeps it. None is known, and the region is not one a boost would keep, since
-labels of one entry end by time 2 (only [1] and [2]). With the distance d in edges instead of
-k, d ≥ |Δt| always, so no two nodes are ever timelike.
+### A rule for the edges of the merge
+
+Unfolding every graph stops near time 16. The merge very nearly follows a rule that goes
+further ([`merged.mojo`](../mojo/unfolding/merged.mojo), `by_rule`). Write a label of length
+k + 1 as (a, s), with a of length k and s > t(a). Then (a, s) — (b, s + 1) when b is a or
+joined to a, and s − t(a) is odd: level k + 1 is level k, allowed to stay, times a line of
+time. s runs up to a bound M(a): 2 for [], 5 on length 1, 9 or 10 on length 2, and unbounded
+as far as is used here beyond.
+
+Checked at time 16: the rule has 44 298 labels and 141 976 edges against 44 290 and 141 694,
+and 71 of 340 000 distances differ. It is not exact. The spatial drift uses it.
+
+## Intervals: the total unfolding and the causal graph
+
+A proposal, not yet adopted. The [causal graph](causal.md) has the same labels. Its arrows
+join neighbours along a graph, pointing later, and go from every node to each node that lies
+over it (a jump is the one-tick case). No path in it goes back in time.
+
+![the two walks on the causal graph](../figures/total/walk-pair-causal.svg)
+
+Read a jump as moving through time and a walked step as moving through space. Then:
+
+- **Time-like** (x causes y): τ = the jumps between them, the difference of the label
+  lengths. It is the same along every chain, and Δt = τ + (walked links).
+- **Null**: τ = 0, a walk down one graph. Each graph is the light cone of its root, since
+  depth is distance.
+- **Space-like** (neither causes the other): the distance in the total unfolding, which may
+  go up and down. Two walks at the same time, on different labels, are always space-like.
+
+This is not Minkowski's interval: times add (t = τ + walked), they do not combine as
+t² = τ² + x², and τ is a property of the two events, so there is no twin effect.
 
 ## Reproduce
 
@@ -137,4 +161,4 @@ The structure is built by [`total.mojo`](../mojo/unfolding/total.mojo): `total_u
 gives the labels of length below n, the arrows between them and the jumps.
 [`test_total.mojo`](../mojo/test_total.mojo) checks it. To redraw, from `research/`:
 `mojo run -I mojo mojo/draw_total.mojo`, and `mojo run -I mojo mojo/draw_walk_pairs.mojo`
-(a minute or two) for the random walks.
+(about a minute) for the random walks.

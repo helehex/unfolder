@@ -92,34 +92,104 @@ def merged_to(T: Int) raises -> Merged:
     return out^
 
 
-def distance(g: Merged, a: Int, b: Int) -> Int:
-    """The fewest edges from a to b, by search from both ends."""
-    if a == b:
-        return 0
-    var seen_a = Dict[Int, Bool]()
-    var seen_b = Dict[Int, Bool]()
-    var edge_a: List[Int] = [a]
-    var edge_b: List[Int] = [b]
-    seen_a[a] = True
-    seen_b[b] = True
-    var far = 0
-    while len(edge_a) and len(edge_b):
-        far += 1
-        var first = len(edge_a) <= len(edge_b)
-        var front = edge_a.copy() if first else edge_b.copy()
+def by_rule(T: Int) raises -> Merged:
+    """The same cut from a rule for its edges, without unfolding the graphs: far
+    faster, and very nearly right (docs/total-unfolding.md).
+
+    A label of length k + 1 is (a, s) for a label a of length k and a time s after
+    a's, up to M(a). (a, s) is joined to (b, s + 1) when s - time(a) is odd and b
+    is a or is joined to a. M is read off a small exact cut for k < 3, and past
+    that taken as unbounded."""
+    var small = merged_to(11)  # M is at most 10 there
+    var out = Merged(T)
+    var level: List[Int] = [0]
+    var k = 0
+    while len(level):
         var next = List[Int]()
-        for x in front:
-            for y in g.near[x]:
-                if (y in seen_b) if first else (y in seen_a):
-                    return far
-                if first and y not in seen_a:
-                    seen_a[y] = True
-                    next.append(y)
-                elif not first and y not in seen_b:
-                    seen_b[y] = True
-                    next.append(y)
-        if first:
-            edge_a = next^
-        else:
-            edge_b = next^
-    return -1
+        for a in level:
+            var most = T
+            if k < 3:
+                most = 0
+                for s in range(_time(a) + 1, 12):
+                    if len(small.near[a | (1 << s)]):
+                        most = s
+                most = min(most, T)
+            for s in range(_time(a) + 1, most + 1):
+                next.append(a | (1 << s))
+            if _time(a) < most:
+                _join(out, a, a | (1 << (_time(a) + 1)))
+        var here = Dict[Int, Bool]()
+        for x in next:
+            here[x] = True
+        for x in next:
+            var s = _time(x)
+            var a = x ^ (1 << s)
+            if (s - _time(a)) % 2 == 0 or s == T:
+                continue
+            var near: List[Int] = [a]
+            for b in out.near[a]:
+                if _length(b) == k:
+                    near.append(b)
+            for b in near:
+                var y = b | (1 << (s + 1))
+                if _time(b) <= s and y in here:
+                    _join(out, x, y)
+        out.labels += len(next)
+        level = next^
+        k += 1
+    return out^
+
+
+def _length(var m: Int) -> Int:
+    var n = 0
+    while m:
+        n += m & 1
+        m >>= 1
+    return n
+
+
+def _join(mut out: Merged, a: Int, b: Int):
+    """An edge known to be new."""
+    out.near[a].append(b)
+    out.near[b].append(a)
+    out.edges += 1
+
+
+struct Search(Movable):
+    """Shortest distances, by search from both ends. Kept between calls, so that a
+    call costs only what it visits."""
+
+    var mark: List[Int]
+    var round: Int
+
+    def __init__(out self, g: Merged):
+        self.mark = List[Int](length=len(g.near), fill=0)
+        self.round = 0
+
+    def distance(mut self, g: Merged, a: Int, b: Int) -> Int:
+        if a == b:
+            return 0
+        self.round += 2
+        var edge_a: List[Int] = [a]
+        var edge_b: List[Int] = [b]
+        self.mark[a] = self.round
+        self.mark[b] = self.round + 1
+        var far = 0
+        while len(edge_a) and len(edge_b):
+            far += 1
+            var first = len(edge_a) <= len(edge_b)
+            var mine = self.round if first else self.round + 1
+            var theirs = self.round + 1 if first else self.round
+            var next = List[Int]()
+            for x in (edge_a if first else edge_b):
+                for y in g.near[x]:
+                    if self.mark[y] == theirs:
+                        return far
+                    if self.mark[y] != mine:
+                        self.mark[y] = mine
+                        next.append(y)
+            if first:
+                edge_a = next^
+            else:
+                edge_b = next^
+        return -1

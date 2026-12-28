@@ -1,4 +1,6 @@
-"""Two walks drawn over the total unfolding to label length 3."""
+"""Two walks drawn over the total unfolding to label length 3, or over its causal
+graph: the same labels, each edge pointing later, and from every node an arrow to
+each node that lies over it (docs/causal.md)."""
 
 from figures.scene import Scene, INK, BLUE, ORANGE
 from figures.render import save
@@ -14,7 +16,7 @@ def _same(a: Label, b: Label) -> Bool:
     return list_text(a) == list_text(b)
 
 
-def draw_walk_pair(walks: List[List[Label]], path: String) raises:
+def draw_walk_pair(walks: List[List[Label]], path: String, causal: Bool = False) raises:
     """`walks[i][t]` is where walk i of two is after t steps."""
     var steps = len(walks[0]) - 1
     var shared = 0
@@ -74,7 +76,8 @@ def draw_walk_pair(walks: List[List[Label]], path: String) raises:
 
     var s = Scene()
     var foot = row(latest) + 34
-    s.text(20, 26, String("Two walks of the total unfolding, ", steps, " steps each. Down is time."), 18, INK, "start", True)
+    var over = String("causal graph") if causal else String("total unfolding")
+    s.text(20, 26, String("Two walks of ", steps, " steps each on the ", over, ". Down is time."), 18, INK, "start", True)
     for t in range(latest + 1):
         s.line(52, row(t), width - 10, row(t), INK, 0.4, "1 5", 0.3)
         s.text(16, row(t) + 4, String("t = ", t), 11, INK, "start")
@@ -83,17 +86,28 @@ def draw_walk_pair(walks: List[List[Label]], path: String) raises:
         s.text(x, 62, String("length ", k), 13)
         s.text(x, 78, String("in G", k + 1), 11)
 
-    # the total unfolding, faint; a jump, which adds an entry, is dashed
+    # the background, faint; a jump, which adds an entry, is dashed
+    var head = 5.0 if causal else 0.0
     for k in range(SHOWN):
         ref level = levels[k]
         for e in range(len(level.from_) if k + 1 < SHOWN else 0):
             var a = level.from_[e]
             var b = level.to[e]
-            s.edge(place.x[k][a], row(time(level.words[a])), place.x[k + 1][b], row(time(levels[k + 1].words[b])), 4, INK, 0.8, 0.0, "6 4", 0.35)
+            s.edge(place.x[k][a], row(time(level.words[a])), place.x[k + 1][b], row(time(levels[k + 1].words[b])), 4, INK, 0.8, head, "6 4", 0.35)
         for e in range(len(level.tail)):
             var a = level.tail[e]
             var b = level.head[e]
-            s.edge(place.x[k][a], row(time(level.words[a])), place.x[k][b], row(time(level.words[b])), 4, INK, 0.8, 0.0, "", 0.35)
+            if time(level.words[a]) > time(level.words[b]):
+                swap(a, b)
+            s.edge(place.x[k][a], row(time(level.words[a])), place.x[k][b], row(time(level.words[b])), 4, INK, 0.8, head, "", 0.35)
+        # the causal graph's other arrows: a node is needed by what lies over it
+        for b in range(levels[k + 1].size() if causal and k + 1 < SHOWN else 0):
+            ref word = levels[k + 1].words[b]
+            var under = word.copy()
+            _ = under.pop()
+            if time(word) > time(under) + 1:
+                var a = level.find(under)
+                s.edge(place.x[k][a], row(time(under)), place.x[k + 1][b], row(time(word)), 4, INK, 0.6, 4.0, "1 4", 0.3)
         for a in range(level.size()):
             var named = False
             for i in range(2):
@@ -109,9 +123,11 @@ def draw_walk_pair(walks: List[List[Label]], path: String) raises:
         for t in range(steps):
             var off = (-2.5 if i == 0 else 2.5) if t + 1 < shared else 0.0
             var jump = len(walks[i][t + 1]) > len(walks[i][t])
+            var back = time(walks[i][t + 1]) < time(walks[i][t])
+            var dash = String("6 4") if jump else String("1.5 4" if causal and back else "")
             s.edge(
                 at(i, t) + off, row(time(walks[i][t])), at(i, t + 1) + off, row(time(walks[i][t + 1])),
-                6, colour[i], 2.4, 9.0, String("6 4") if jump else String(""),
+                6, colour[i], 2.4, 9.0, dash,
             )
     for i in range(2):
         for t in range(steps + 1):
@@ -137,7 +153,12 @@ def draw_walk_pair(walks: List[List[Label]], path: String) raises:
     s.line(410, foot, 446, foot, INK, 2.0, "6 4")
     s.text(454, foot + 4, "dashed: a jump", 13, INK, "start")
     s.line(590, foot, 626, foot, INK, 0.8, "", 0.45)
-    s.text(634, foot + 4, "faint: the whole total unfolding, lengths 0 to 3", 13, INK, "start")
-    s.text(20, foot + 26, "A coloured arrow points the way the walk goes, not the way the edge was born: an arrow pointing up steps back in time.", 13, INK, "start")
+    s.text(634, foot + 4, String("faint: the whole ", over, ", lengths 0 to 3"), 13, INK, "start")
+    var note = String("A coloured arrow points the way the walk goes, not the way the edge was born: an arrow pointing up steps back in time.")
+    if causal:
+        note = String("Every arrow of the causal graph points down. A dotted coloured arrow pointing up is a walk step against one: no causal walk takes it.")
+        s.line(20, foot + 62, 56, foot + 62, INK, 0.8, "1 4", 0.6)
+        s.text(64, foot + 66, "faint dotted: a node is needed by a later node over it, more than one tick on", 13, INK, "start")
+    s.text(20, foot + 26, note, 13, INK, "start")
     s.text(20, foot + 46, "Past length 3 only the walks are drawn, and columns there are not coordinates.", 13, INK, "start")
-    save(s, path, Int(max(width, 860.0)), Int(foot + 64))
+    save(s, path, Int(max(width, 860.0)), Int(foot + 82))

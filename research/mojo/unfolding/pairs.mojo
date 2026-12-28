@@ -6,7 +6,7 @@ its label's time, which lags its steps once it has stepped back.
 """
 
 from unfolding.lazy import walk
-from unfolding.merged import Merged, mask, distance
+from unfolding.merged import Merged, Search, mask
 from unfolding.total import time
 
 
@@ -39,11 +39,12 @@ def distances(g: Merged, pairs: Int, steps: Int) raises -> List[List[Int]]:
     var out = List[List[Int]]()
     for _ in range(steps + 1):
         out.append(List[Int](length=2 * steps + 1, fill=0))
+    var search = Search(g)
     for _ in range(pairs):
         var a = walk(steps)
         var b = walk(steps)
         for t in range(steps + 1):
-            var d = distance(g, mask(a[t]), mask(b[t]))
+            var d = search.distance(g, mask(a[t]), mask(b[t]))
             if d < 0:
                 raise Error("no path between two walks")
             out[t][d] += 1

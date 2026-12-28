@@ -36,10 +36,10 @@ Tested with Mojo 1.3.0.
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
 | `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
-| `unfolding/merged.mojo` | the total unfolding cut at a time, and distances in it |
+| `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
 | `figures/total_layout.mojo` | where the nodes of the total unfolding go |
-| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
+| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding or its causal graph |
 | `figures/plot.mojo` | small line plots |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
