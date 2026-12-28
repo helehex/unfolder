@@ -56,6 +56,7 @@ flowchart LR
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](total-unfolding.md) |
 | The longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order, so a + b is a metric on events ([`causal.md`](causal.md), "Spacetime") | `Interval.lean` | [`causal.md`](causal.md) |
+| What a jump costs only renames the nodes of the total unfolding, and adds the cost times the levels gained to every path | `JumpCost.lean` | [`causal.md`](causal.md) |
 
 ## 2. Proved in Lean with `native_decide`
 

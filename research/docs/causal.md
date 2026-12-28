@@ -138,6 +138,24 @@ edges of `G_{k+1}`, so **each graph is the Hasse diagram of its own causal order
 The sets of nodes of one graph that can be built, each with a parent in the set, form an
 antimatroid ([`literature.md`](literature.md), "Or-causality and antimatroids").
 
+### What a jump costs
+
+Let a step take one tick and a jump `c ≥ 0` (the rest of these notes take `c = 1`).
+
+**Invariant: c changes none of the walks, nodes, edges or causal order.** A node's label
+entry `i` is the steps taken by then plus `c·i`, so changing `c` renames the nodes one to
+one (proved: [`JumpCost.lean`](../lean/Unfolding/JumpCost.lean), `relabel_injective`; that
+the entries have this form, by induction on the walk, by hand).
+
+| Quantity | With a jump costing c |
+| --- | --- |
+| a path of moves from p to q | takes `τ₀ + c·Δk` ticks, `Δk` the levels gained (proved: `ticks_eq`) |
+| shortest path in the merge, any direction | `σ₀ + c·|Δk|` (checked to `G5`, `test_causal.mojo`) |
+| which nodes are at the same time | **changes**: `t = steps + c·level`. At `c = 0` every graph starts at `t = 0` |
+
+Restarting the clock at each jump is different: it does change which walks share a node,
+and there the σ row no longer holds between `c = 0` and `c > 0` (computed to `G5`, not in a test).
+
 ## 2. The clock
 
 **The timing.** The vertex of `G1` is built at tick 0. Every other node is built one tick

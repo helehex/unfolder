@@ -377,6 +377,59 @@ def check_interval(depth: Int) raises:
     )
 
 
+def check_jump_cost() raises:
+    """With a jump costing c ticks (docs/causal.md, "What a jump costs"), the
+    shortest path between two nodes of the merge, in any direction, is the one
+    at c = 0 plus c for each level between them. To G5."""
+    var levels = total_unfolding(5)
+    var level = List[Int]()
+    var base = List[Int]()
+    for k in range(len(levels)):
+        base.append(len(level))
+        for _ in range(levels[k].size()):
+            level.append(k)
+    var n = len(level)
+    var near = List[List[Int]](length=n, fill=List[Int]())
+    var jump = List[List[Bool]](length=n, fill=List[Bool]())
+
+    def join(a: Int, b: Int, is_jump: Bool) {mut near, mut jump}:
+        near[a].append(b)
+        jump[a].append(is_jump)
+        near[b].append(a)
+        jump[b].append(is_jump)
+
+    for k in range(len(levels)):
+        ref l = levels[k]
+        for e in range(len(l.tail)):
+            join(base[k] + l.tail[e], base[k] + l.head[e], False)
+        for e in range(len(l.from_) if k + 1 < len(levels) else 0):
+            join(base[k] + l.from_[e], base[k + 1] + l.to[e], True)
+
+    def shortest(p: Int, cost: Int) {imm near, imm jump} -> List[Int]:
+        var d = List[Int](length=len(near), fill=1000000)
+        d[p] = 0
+        var queue: List[Int] = [p]
+        var at = 0
+        while at < len(queue):
+            var a = queue[at]
+            at += 1
+            for i in range(len(near[a])):
+                var b = near[a][i]
+                var c = d[a] + (cost if jump[a][i] else 1)
+                if c < d[b]:
+                    d[b] = c
+                    queue.append(b)
+        return d^
+
+    for p in range(n):
+        var free = shortest(p, 0)
+        for cost in [1, 5]:
+            var d = shortest(p, cost)
+            for q in range(n):
+                assert_equal(d[q], free[q] + cost * abs(level[p] - level[q]))
+    print("jump cost: shortest paths between the", n, "nodes to G5 shift by cost * level gap")
+
+
 def event_name(q: Causal, e: Int) raises -> String:
     """Event e as pasts.mojo names it: the roots jumped to, and for a step the
     edge's two labels, earlier first."""
@@ -420,6 +473,7 @@ def main() raises:
     check_pasts(5)
     check_chains(4)
     check_interval(6)
+    check_jump_cost()
     check_merging_walks()
     check_direction()
     check_follow()
