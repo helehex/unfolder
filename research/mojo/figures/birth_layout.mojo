@@ -48,6 +48,11 @@ struct Figure(Movable):
     var merged: Bool
     var stuck: Dict[String, Bool]
     """Nodes where the walk could only jump."""
+    var tick: Float64
+    """The height of one tick of time."""
+    var bends: Dict[String, List[Float64]]
+    """For the arrow "a b": the x, y, x, y ... that it goes round by."""
+
     def __init__(out self, merged: Bool):
         self.items = List[Item]()
         self.index = Dict[String, Int]()
@@ -56,6 +61,8 @@ struct Figure(Movable):
         self.seen = Dict[String, Bool]()
         self.merged = merged
         self.stuck = Dict[String, Bool]()
+        self.tick = TICK
+        self.bends = Dict[String, List[Float64]]()
 
     def node(mut self, q: Causal, g: Int, v: Int) raises -> Int:
         var key = q.graphs[g].label(v) if self.merged else String("n ", g, " ", v)
@@ -248,7 +255,8 @@ struct Figure(Movable):
                 var box = b if self.items[b].event >= 0 else a
                 var color = tint[box] if len(tint) else INK
                 if (color != INK) == top:
-                    arrow(s, self, a, b, color, 1.8 if top else 0.8, "7 4" if q.events[self.items[box].event].jump else "")
+                    var faint = 0.55 if len(tint) and not top else 1.0
+                    arrow(s, self, a, b, color, 1.8 if top else 0.8, "7 4" if q.events[self.items[box].event].jump else "", faint)
             for k in range(len(self.birth) // 2):
                 var a = self.birth[2 * k]
                 var b = self.birth[2 * k + 1]
@@ -256,7 +264,8 @@ struct Figure(Movable):
                 if len(tint):
                     color = BLUE if tint[a] != INK and tint[b] != INK else INK
                 if len(tint) == 0 and not top or len(tint) and (color != INK) == top:
-                    arrow(s, self, a, b, color, 1.8 if len(tint) and top else 0.8 if len(tint) else 1.3, "")
+                    var faint = 0.55 if len(tint) and not top else 1.0
+                    arrow(s, self, a, b, color, 1.8 if len(tint) and top else 0.8 if len(tint) else 1.3, "", faint)
         for i in range(len(self.items)):
             ref item = self.items[i]
             var x = item.x
@@ -284,7 +293,7 @@ struct Figure(Movable):
     def y(self, i: Int) -> Float64:
         """A node at its time, a box halfway between the times of its ends."""
         var half = 0.5 if self.items[i].event >= 0 else 0.0
-        return TOP + TICK * (Float64(self.items[i].time) - half)
+        return TOP + self.tick * (Float64(self.items[i].time) - half)
 
 
 def colour(level: Int) -> String:
@@ -292,14 +301,31 @@ def colour(level: Int) -> String:
     return all[(level - 1) % len(all)]
 
 
-def arrow(mut s: Scene, f: Figure, a: Int, b: Int, color: String, width: Float64, dash: String):
-    var dx = f.items[b].x - f.items[a].x
-    var dy = f.y(b) - f.y(a)
-    var length = sqrt(dx * dx + dy * dy)
-    var far = max(abs(dx), abs(dy))
-    var from_ = HALF / far if f.items[a].event >= 0 else R / length
-    var to = HALF / far if f.items[b].event >= 0 else R / length
-    s.edge(f.items[a].x + dx * from_, f.y(a) + dy * from_, f.items[b].x - dx * to, f.y(b) - dy * to, 0, color, width, 6.0, dash)
+def arrow(
+    mut s: Scene, f: Figure, a: Int, b: Int, color: String, width: Float64, dash: String,
+    opacity: Float64 = 1.0,
+) raises:
+    """From the rim of item a to the rim of item b, through any bends."""
+    var bends = f.bends.get(String(a, " ", b), List[Float64]())
+    var xs: List[Float64] = [f.items[a].x]
+    var ys: List[Float64] = [f.y(a)]
+    for k in range(len(bends) // 2):
+        xs.append(bends[2 * k])
+        ys.append(bends[2 * k + 1])
+    xs.append(f.items[b].x)
+    ys.append(f.y(b))
+    var last = len(xs) - 1
+    for end in [0, last]:
+        var item = a if end == 0 else b
+        var next = 1 if end == 0 else last - 1
+        var dx = xs[next] - xs[end]
+        var dy = ys[next] - ys[end]
+        var part = HALF / max(abs(dx), abs(dy)) if f.items[item].event >= 0 else R / sqrt(dx * dx + dy * dy)
+        xs[end] += dx * part
+        ys[end] += dy * part
+    for k in range(last - 1):
+        s.line(xs[k], ys[k], xs[k + 1], ys[k + 1], color, width, dash, opacity)
+    s.edge(xs[last - 1], ys[last - 1], xs[last], ys[last], 0, color, width, 6.0, dash, opacity)
 
 
 def g_root(q: Causal, g: Int) -> String:

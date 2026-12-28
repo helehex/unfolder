@@ -4,7 +4,8 @@ node. So the edges with one birth node form the trees under that node.
 
 It is drawn twice: unmerged, and with nodes and edges of one label merged. Then
 the total causal graph to G4: all nodes and edges, merged by label; and the same
-again with one random walk and its causal past picked out.
+again with one random walk and its causal past picked out, the walk down the
+middle.
 
     mojo run -I mojo mojo/draw_tree.mojo [n, default 3]
 """
@@ -12,7 +13,8 @@ again with one random walk and its causal past picked out.
 from std.random import seed
 from std.sys import argv
 
-from figures.birth_layout import Figure, colour, HALF, SLOT, TICK, TOP
+from figures.birth_layout import Figure, colour, HALF, R, SLOT, TOP
+from figures.layered import Layout
 from figures.render import save
 from figures.scene import Scene, INK, BLUE, ORANGE
 from unfolding.causal import Causal
@@ -50,6 +52,46 @@ def tints(mut f: Figure, mut q: Causal, taken: List[Int]) raises -> List[String]
     return out^
 
 
+def straighten(mut f: Figure, q: Causal, taken: List[Int]) raises -> Float64:
+    """A layered drawing with the walk down the middle: its boxes and nodes are
+    pinned there, side by side where it turns back to a row it has been in.
+    Returns the width, with the walk halfway across."""
+    var walk: List[Int] = [f.node(q, 0, 0)]
+    var graph = 0
+    var at = 0
+    for i in taken:
+        ref e = q.events[i]
+        at = e.tail if not e.jump and e.graph == graph and e.head == at else e.head
+        graph = e.graph
+        walk.append(f.box(q, i))
+        walk.append(f.node(q, graph, at))
+    var row = List[Int]()
+    var half = List[Float64]()
+    for i in range(len(f.items)):
+        row.append(f.row(i))
+        half.append(HALF if f.items[i].event >= 0 else R)
+    var edges = f.ends.copy()
+    for i in f.birth:
+        edges.append(i)
+    var layout = Layout(row, half, edges, walk, 16.0, 6.0)
+    layout.arrange(40, 40)
+
+    var widest = 0.0
+    for x in layout.x:
+        widest = max(widest, abs(x))
+    var middle = 90.0 + widest
+    f.tick = 150.0
+    for i in range(len(f.items)):
+        f.items[i].x = middle + layout.x[i]
+    for chain in layout.chains:
+        var bends = List[Float64]()
+        for k in range(1, len(chain) - 1):
+            bends.append(middle + layout.x[chain[k]])
+            bends.append(TOP + f.tick * Float64(layout.row[chain[k]]) / 2)
+        f.bends[String(chain[0], " ", chain[len(chain) - 1])] = bends^
+    return 2 * middle
+
+
 def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = List[Int](), tint: List[String] = List[String]()) raises:
     """Nodes to G_levels and every edge q holds. Where q goes no further than
     the nodes, this is the total causal graph, and no lasso is marked."""
@@ -66,7 +108,9 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         boxes += Int(item.event >= 0)
 
     var width = 0.0
-    if total:
+    if len(tint):
+        width = straighten(f, q, taken)
+    elif total:
         f.place_tight(SLOT / 2)
     else:
         var slot = 0
@@ -83,7 +127,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         title = String("A walk (orange) and its causal past (blue), in the total causal graph to G", levels)
     s.text(20, 28, title, 17, INK, "start", True)
     for t in range(last + 1):
-        var at = TOP + TICK * Float64(t)
+        var at = TOP + f.tick * Float64(t)
         s.line(60, at, width - 20, at, INK, 0.6, "1 5", 0.3)
         s.text(20, at + 4, String("t = ", t), 12, INK, "start")
     # no walker here, so the total graph has no lasso of its own step to mark
@@ -92,7 +136,7 @@ def draw(q: Causal, levels: Int, merged: Bool, path: String, taken: List[Int] = 
         var i = f.box(q, taken[n])
         s.text(f.items[i].x + HALF + 4, f.y(i) + 5, String(n + 1), 15, ORANGE, "start", True)
 
-    var foot = TOP + TICK * Float64(last) + 50
+    var foot = TOP + f.tick * Float64(last) + 50
     var x = 20.0
     var keys: List[String] = [INK, BLUE, ORANGE]
     var called: List[String] = ["not needed", "causal past", "the walk"]
