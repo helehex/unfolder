@@ -21,6 +21,8 @@ flowchart LR
 | G6 | some | **no**, so false in general | Lean, `native_decide` |
 | G6 of 0^ω | origin | yes | computer ([`path-lengths.md`](path-lengths.md)) |
 | every 0/1 history | next root | open; yes if `Missing` holds | Lean reduction ([`gap-origin.md`](gap-origin.md)) |
+| G6 of 01^ω | next root | none found below length 320 | randomised, so not a proof |
+| G7 onwards | some | open: whether a gap survives into later graphs | [`gap-free.md`](gap-free.md), section 7 |
 
 ## 1. Proved in Lean (standard axioms only)
 
