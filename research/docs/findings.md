@@ -40,6 +40,7 @@ flowchart LR
 | Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](rule/total-unfolding.md) |
+| A list of labels can be tested for the lasso rule without building a graph: `check` says yes exactly when some walk takes them | `Check.check_iff` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order, so a + b is a metric on events ([`causal.md`](rule/causal.md), "Spacetime") | `Interval.lean` | [`causal.md`](rule/causal.md) |
 | What a jump costs only renames the nodes of the total unfolding, and adds the cost times the levels gained to every path | `JumpCost.lean` | [`causal.md`](rule/causal.md) |
 | **Growth** | | |
