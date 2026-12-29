@@ -127,6 +127,7 @@ flowchart LR
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](hardness/shortcut.md) |
 | 0/1 histories: the ball of radius R about the root of G_k has at most C(k-1+R, R) nodes; for fixed R its nodes, its first-order properties and any property kept by root-keeping embeddings are decided by a finite (star-free) automaton reading the history. So those observables compute nothing hard | uses `stutter`, `forgets_seed`, McNaughton-Papert and Dickson's lemma ([`compute.md`](hardness/compute.md)) |
 | Along 0^w, \|B_2(G_k)\| = k(k+1)/2 - 1 from k = 2: the repeats of the words 0, 01, 002, 012 | [`compute.md`](hardness/compute.md) |
+| In the unfolding lattice, (x, d) with d of the parity opposite to e(x) is a node of G_(k+1) exactly when d − 1 ∈ D(x): the stay-parity slice of one cut is the path-length relation of the graph before it | [`shortcut.md`](hardness/shortcut.md), Part 3 |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut.md`](hardness/shortcut.md) |
 | A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](hardness/complexity.md) 4 |
 | Repeated edge: in a band of levels of U(G, r), longest walks are Z − level (\|G\| even) or Z + level (\|G\| odd), one number Z, when the extra cost of the join is small beside the band (seen on G5, not proved for every k); along 0^w, c < 0.731 | theorem by hand, checked exactly on small prisms; the bound on c uses the computed G4 ([`edge-rule.md`](hardness/edge-rule.md)) |
@@ -185,6 +186,7 @@ of 141 694).
 
 | Result | Scope |
 | --- | --- |
+| Every column of G4, G5, G6 of 0^w is two gap-free runs; down a column ℓ(u, d) of G6 has a few plateaus and is not monotone; no feature of radius 2 of u in G5, nor the last 3 letters of its word, fixes the column's profile (29 profiles for 42 orbits of 59 nodes) | G4 to G6 of 0^w ([`shortcut.md`](hardness/shortcut.md), Part 3) |
 | Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |
 | Nodes along 01^w: 1, 2, 5, 13, 42, 365; edges 0, 1, 4, 13, 51, 586 | same |
 | Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
@@ -237,7 +239,7 @@ Longest path from the root in G1..G6:
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
 | **Prediction and hardness** | |
 | Repeated edge rule: a quick way to Z_k, the near end of each graph, and an extra cost of order \|G_k\| for every k ([`edge-rule.md`](hardness/edge-rule.md)) | G4 and G5 of 0^w |
-| Is there a shortcut for "is this word a node?" | yes for a fixed distance from the root (0/1 histories; the automaton exists but is not constructed); nothing either way beyond |
+| Is there a shortcut for "is this word a node?" | yes for a fixed distance from the root (0/1 histories; the automaton exists but is not constructed); nothing either way beyond. Through the lattice the only free part is ℓ, and it is not read off a neighbourhood ([`shortcut.md`](hardness/shortcut.md), Part 3) |
 | Every node within distance R of the root comes, by forgetting and by repeating columns, from a 0/1 history of length at most 2R ([`compute.md`](hardness/compute.md)) | R <= 4, words to length 11 to 13 |
 | Can a choice of roots compute? | not by a node query or a first-order or embedding-kept property within a fixed distance of the root (0/1 histories); open otherwise ([`compute.md`](hardness/compute.md)) |
 

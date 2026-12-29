@@ -13,6 +13,8 @@ Tested with Mojo 1.3.0.
 | `unfolding/lattice.mojo` | the lattice every rule's graphs are cuts of: its steps and distance ([`../docs/lattice.md`](../docs/rule/lattice.md)) |
 | `test_lattice.mojo` | cuts, distance, stopping times and stored histories of other rules |
 | `draw_lattice.mojo` | the figure of [`../docs/lattice.md`](../docs/rule/lattice.md) |
+| `../experiments/lattice_cut.mojo` | the columns of one cut over the graph before it: runs, profiles of ℓ, which features fix them ([`../docs/hardness/shortcut.md`](../docs/hardness/shortcut.md), Part 3) |
+| `draw_cut_profiles.mojo` | the figure of that part |
 | `../experiments/combos.mojo` | every combination of the stopping rules ([`../docs/rule/lattice.md`](../docs/rule/lattice.md)) |
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
 | `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
