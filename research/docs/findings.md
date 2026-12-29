@@ -31,6 +31,7 @@ flowchart LR
 | **The rule** | | |
 | Automorphisms of (G, r) lift to U(G, r); the core of local lifts | `edge_lift`, `localLift_adj` | the step from orbits of pieces is by hand |
 | Unfolding forgets its seed: after R leaf steps the ball of radius R about the root is fixed | `forgets_seed` | [`structure.md`](rule/structure.md) |
+| One more origin step anywhere in a 0/1 history gives a graph containing the old one, root to root | `stutter`, `stutter_ball` | [`compute.md`](hardness/compute.md) |
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](rule/geometry.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](rule/causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](rule/causal.md) |
@@ -124,6 +125,8 @@ flowchart LR
 | IF almost every D(u) holds every length of its parity up to the maximum (unproved), a random node's neighbourhood in G_k converges in law; its degree is 2^(j+1) - 1 with probability 2^-(j+1) | [`complexity.md`](hardness/complexity.md) 3 |
 | Repeated directed edge along 0^w: the degree of a random node tends to infinity, so there is no local limit | `arcLengths_iff` ([`complexity.md`](hardness/complexity.md) 3) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](hardness/shortcut.md) |
+| 0/1 histories: the ball of radius R about the root of G_k has at most C(k-1+R, R) nodes; for fixed R its nodes, and any property kept by root-keeping embeddings, are decided by a finite (star-free) automaton reading the history. So observables there compute nothing hard | uses `stutter`, `forgets_seed` and Dickson's lemma ([`compute.md`](hardness/compute.md)) |
+| Along 0^w, \|B_2(G_k)\| = k(k+1)/2 - 1 from k = 2: the repeats of the words 0, 01, 002, 012 | [`compute.md`](hardness/compute.md) |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut.md`](hardness/shortcut.md) |
 | A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](hardness/complexity.md) 4 |
 | Repeated edge: in a band of levels of U(G, r), longest walks are Z − level (\|G\| even) or Z + level (\|G\| odd), one number Z, when the extra cost of the join is small beside the band (seen on G5, not proved for every k); along 0^w, c < 0.731 | theorem by hand, checked exactly on small prisms; the bound on c uses the computed G4 ([`edge-rule.md`](hardness/edge-rule.md)) |
@@ -234,7 +237,9 @@ Longest path from the root in G1..G6:
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
 | **Prediction and hardness** | |
 | Repeated edge rule: a quick way to Z_k, the near end of each graph, and an extra cost of order \|G_k\| for every k ([`edge-rule.md`](hardness/edge-rule.md)) | G4 and G5 of 0^w |
-| Is there a shortcut for "is this word a node?" | nothing either way for any history |
+| Is there a shortcut for "is this word a node?" | yes within a fixed distance of the root (0/1 histories); nothing either way beyond |
+| Every node within distance R of the root repeats a node from a 0/1 history of length at most 2R ([`compute.md`](hardness/compute.md)) | R <= 4, words to length 11 or 12 |
+| Can a choice of roots compute? | not within a fixed distance of the root (0/1 histories); open beyond ([`compute.md`](hardness/compute.md)) |
 
 Also open:
 

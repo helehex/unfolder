@@ -41,7 +41,7 @@ def check() raises:
 def figures() raises:
     for name in [
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
-        "geometry", "walks", "cutoffs", "causal", "growth_constant",
+        "geometry", "walks", "shallow", "cutoffs", "causal", "growth_constant",
         "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
         "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks",
     ]:
@@ -72,7 +72,7 @@ def check_all() raises:
     for name in [
         "check_lengths", "check_gapfree", "core_pendant",
         "check_gaps", "check_symmetry", "check_gauge", "check_roots",
-        "check_shortcut", "check_geometry", "limit_shells", "walks",
+        "check_shortcut", "check_shallow", "check_geometry", "limit_shells", "walks",
         "walk_length", "observer", "check_core_obstruction", "check_lift",
         "check_dead", "check_leaf_bound",
     ]:

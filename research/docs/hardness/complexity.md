@@ -21,7 +21,7 @@ read against two controls: a tame structure and a random graph.
 | local limit: a random node's neighbourhood | does not see what is hard to predict | proved under a hypothesis, section 3 |
 | orbits over nodes | little: a binomial tree already keeps half | checked to G6 |
 | entropy of a uniform walk | blind to the size of the space | checked, section 4 |
-| computational universality: some history computes | not yet defined | open |
+| computational universality: some history computes | defined by reduction ([`compute.md`](compute.md)) | no near the root (0/1 histories); open far out |
 
 ## 2. Computational depth: what it costs to unfold
 
@@ -219,5 +219,5 @@ Two lessons (interpretation):
   perfectly regular. So that shape alone is not the source. What differs is that our
   generation step is a search (avoid yourself) whose outcome cannot be read from names.
 - The systems known to compute are local with a fixed alphabet. Ours is neither, so their
-  gadgets do not carry over. "History as program" is the question to ask first: can a choice
-  of roots make a property of G_k simulate a bounded computation?
+  gadgets do not carry over. "History as program": near the root a choice of roots cannot
+  ([`compute.md`](compute.md)); far from it, open.

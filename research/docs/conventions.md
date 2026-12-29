@@ -54,6 +54,7 @@ One table for every note. Add a row before using a new letter.
 | Symbol | Meaning |
 | --- | --- |
 | u ≃ w | w is u or a neighbour of u |
+| a = 0w, e_i(x) | the depths of the roots along a 0/1 history w; distance in G_i from the root to the image of x ([`compute.md`](hardness/compute.md)) |
 | D(u), ud | lengths of the paths from the root to u; the node (u, d) |
 | F(G), f | choice functions, f(v) ≃ v ([`notation.md`](rule/notation.md), section 5) |
 | f^d(r) | the orbit of r |
