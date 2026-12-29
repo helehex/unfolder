@@ -42,6 +42,9 @@ flowchart LR
 | [Kung et al., bipanpositionable bipanconnectedness](https://ir.lib.nycu.edu.tw/bitstream/11536/7599/1/000263945000014.pdf) | extract | path lengths d, d+2, d+4, … between two vertices | lengths go up to n-1, for every pair; ours stop at the longest path |
 | [Liu, Ma, *Cycle lengths and minimum degree of graphs*](https://arxiv.org/html/1508.07912v1) | extract | several x–y paths with lengths in steps of 2 | needs 2-connectivity and minimum degree; gives a run, not the whole range |
 | [OEIS A376148](https://oeis.org/A376148) | extract | our sequence | it is this project's own entry, so not independent prior work |
+| [Denisov, Wachtel, *Random walks in cones*](https://arxiv.org/abs/1110.1254) | not opened; used as stated by the next row | return exponent of walks in a cone | a general theorem, which [`lattice.md`](rule/lattice.md) applies |
+| [Bostan, Raschel, Salvy, *Non-D-finite excursions in the quarter plane*](https://arxiv.org/abs/1205.3300) | extract | an irrational exponent rules out a D-finite series | small steps in the quarter plane; ours is a wedge |
+| [OEIS A005043](https://oeis.org/A005043), [A102847](https://oeis.org/A102847) | extract | the edge of the no-reset count triangle; the bases of the reset counts | no graphs |
 
 ### Theorem A: a known construction
 

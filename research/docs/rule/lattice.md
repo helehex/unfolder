@@ -122,6 +122,133 @@ U(G, u) joins [v, t] and [w, t ± 1] with w = v or v — w in G).
 - Free jumps make the smallest numbers, and the depths store no cost at all. The price: every time
   t ≥ 0 then holds labels of every length, so cutting the merge at a time needs the length too.
 
+## Walks with no stopping rule
+
+2026-12-29. Max: explore the walks through the total unconstrained lattices, clock reset and no
+reset, and the merge counts, like Pascal's triangle.
+
+Drop the stopping rule from the [total unfolding](total-unfolding.md). A walk makes two moves: a
+**step**, any step or stay on G recorded one row down in H, or a **jump** to the next graph, at
+any time. A label of **level k** has k entries.
+
+| Clock | The labels of level k | A jump appends |
+| --- | --- | --- |
+| no reset (times) | every increasing list of k times (jumps cost 1), or 0 ≤ x₁ ≤ … ≤ x_k (free) | the time |
+| reset (depths) | every word in ℕᵏ, as in "The two clocks" | 0 |
+
+With no reset the nodes are already Pascal's triangle: the labels that end at time t are the
+subsets of {1, …, t−1}, C(t−1, k−1) of them at level k, 2^(t−1) in all, the bound of
+`labels_at_time`. (By hand: jump at the times listed and stay otherwise.)
+
+### Merge counts
+
+Count the walks into each label. Let A be the adjacency of level k−1 and **P = I + A**: stay or
+step. A walk enters level k by a jump and then only steps, so (by hand):
+
+| Clock | Count | Sum of |
+| --- | --- | --- |
+| reset | M(v, 0) = M(v) | the jump |
+| reset | M(v, d) = Σ M(w, d−1) | w equal or next to v |
+| free jumps | N(v, t) = [t = last(v)] N(v) + Σ N(w, t−1) | the jump made now, and w equal or next to v |
+
+So M(·, d) = P^d M, one level up, and N adds the same powers of P over the time of the jump.
+The reset count forgets when the walk jumped, the other keeps it. Jumps costing 1 only rename the
+labels, so they give the same N.
+
+![walks into each node of level 2 under the two clocks](../../figures/lattice/counts.svg)
+
+At level 2:
+
+- **Reset** has [1, 2, 5, 13, 35](https://oeis.org/A005773) along the wall (Motzkin path prefixes), and 3^d once
+  v ≥ d, where the wall cannot be reached.
+- **No reset** has t + 1 on its diagonal, and **N(0, t) is the
+  [Riordan number](https://oeis.org/A005043) R_(t+2)**: 1, 1, 3, 6, 15, 36, 91. *Proof.* Jump
+  at time j, then walk from position j down to 0 in the other t − j steps. With M(z) the Motzkin
+  series, those walks have series (zM)^j M, so the sum over j is M / (1 − z²M) = (R(z) − 1) / z²,
+  since R = 1 / (1 − z²M). ∎ The whole triangle is algebraic: its series F(x, z) satisfies
+  F (1 − z(1 + x + 1/x)) = 1 / (1 − xz) − (z/x) F(0, z).
+
+### Deep inside, the counts multiply: 1, 3, 11, 123, 15131
+
+With the clock reset, let B₁ = 1 and **B_(j+1) = B_j² + 2**. Then wherever
+x_i ≥ x_(i+1) + 2x_(i+2) + 4x_(i+3) + … (so that no walk into x can meet a wall),
+
+> **M(x₁, …, x_k) = B₁^x₁ · B₂^x₂ ⋯ B_k^x_k.**
+
+*Proof.* Induction on k. P on level m sends f(x) = ∏ B_i^x_i to λ_m f. Its terms are the stay,
+and for each prefix the sum over signs of all later entries, so with c_i = B_i + 1/B_i,
+λ_m = 1 + c_m λ_(m−1) and λ₀ = 1. If λ_(m−1) = B_m, then λ_m = 1 + (B_m + 1/B_m) B_m
+= B_m² + 2 = B_(m+1). So P^d M = B_(m+1)^d M. The condition keeps every jump point the walk can
+come from deep enough for the level before. ∎
+
+B_k is about 1.8249^(2^(k−1)) ([OEIS A102847](https://oeis.org/A102847)): doubly exponential in
+the level, from counting alone, though a ball of radius r holds at most (2r+1)^k nodes. The
+condition is sharp at (9, 4, 3): one walk short of the product.
+
+### Geometry of the walks
+
+Now count all walks alike and take level k with many moves.
+
+**Away from the walls** (by hand) a move is one of 2^(k+1) − 1 words. Entry i changes in a share
+q_i = (2^(k+1) − 2^(k+1−i)) / (2^(k+1) − 1) of them, and no two entries are correlated, since
+their signs are free of each other. So the walks spread as Brownian motion with a different rate
+in each direction: a ball in √(q_i) units, not in lattice units. The first entry is the slowest,
+q₁ → 1/2, and the deep ones move nearly every step.
+
+![where the walks of 24 moves on level 2 end](../../figures/lattice/cloud.svg)
+
+**The walls.** From the origin history the walk stays in the chamber 0 ≤ x₁ ≤ … ≤ x_k. In units
+where the rates are equal, adjacent walls meet at angle θ with cos θ = √(q₁/(q₁+q₂)) for x₁ = 0
+and x₁ = x₂, and cos θ = q_(i+1) / √((q_i+q_(i+1))(q_(i+1)+q_(i+2))) further on; other pairs
+are perpendicular. Far from the first entries these tend to the angles of a type B chamber, but
+the slow first entries bend it. At level 2 the wedge is θ = arctan √(3/2) = 50.8°, not 45°, so
+cos 2θ = −1/5.
+
+**Coming back to the origin.** The walks of n moves that return number about (2^(k+1)−1)ⁿ n^−α.
+This is the merge count of the node (origin, n) of G_(k+2) on the always-origin history.
+
+| k | Counts in | α | How known |
+| --- | --- | --- | --- |
+| 1 | G3: the Motzkin numbers | 3/2 | classical; 1.499999 computed |
+| 2 | G4 | 1 + 2π / arccos(−1/5) = 4.54551 | theorem cited below; 4.5456 computed |
+| 3 | G5 | about 9.33 | computed, n ≤ 512 |
+
+**The return counts at level 2 satisfy no linear recurrence with polynomial coefficients** (their
+series is not [D-finite](https://en.wikipedia.org/wiki/Holonomic_function)), unlike Pascal's
+and Motzkin's. *Proof,* from two cited results. For a walk in a plane wedge of angle θ with no
+drift and uncorrelated unit steps,
+[Denisov and Wachtel](https://arxiv.org/abs/1110.1254) give α = 1 + π/θ. Here π/θ =
+2π / arccos(−1/5), and arccos(−1/5)/π is irrational by
+[Niven's theorem](https://en.wikipedia.org/wiki/Niven%27s_theorem). A D-finite series of
+integers that grows at most exponentially has rational exponents, the argument of
+[Bostan, Raschel and Salvy](https://arxiv.org/abs/1205.3300). ∎ So level 1 is solved by a
+formula and level 2 already is not, at least not by one of that kind.
+
+### How often a walk jumps
+
+The two usual measures give very different shapes.
+
+| Walks | Mean level after t moves | How known |
+| --- | --- | --- |
+| even choices at each move | close to log₂ t: 6.7, 10.1, 13.2 at t = 100, 1000, 10000 | 200 seeded walks |
+| all walks of t moves alike | about 4.7, 6.0, 7.2 at t = 11, 15, 19, rising by 0.31 a move | every walk |
+
+A step has about 2^k choices at level k and the jump is one, so a walk that chooses evenly waits
+about 2^k moves for its next jump. Counting all walks alike favours jumping early, which opens
+more choices later. In all, **the walks of t moves number 2^(Θ(t²))**: 1, 2, 5, 17, 72, 375,
+2383, 18309, 168937.
+
+*Proof.* At most: each move has at most 2^(j+1) choices after j jumps, and the sum of j over the
+moves is at most t²/4, plus O(t). At least: stay twice and then jump with two stays between, m
+times, so that the entries are 2 apart and away from 0. From there any of 2^(m+1) − 1 moves can
+be made and then undone without leaving the chamber, which gives (2^(m+1) − 1)^((t−3m)/2) walks.
+With m = t/6 that is 2^(t²/24 − O(t)). ∎
+
+Code: [`counts.mojo`](../../mojo/unfolding/counts.mojo), checked by
+[`test_counts.mojo`](../../mojo/test_counts.mojo) against graphs built from the definition of U
+and against every walk; the exponents and measures are
+[`lattice_walks.mojo`](../../experiments/lattice_walks.mojo).
+
 ## The name
 
 We have found no name for L_k in print. The pieces have names:
