@@ -7,7 +7,7 @@ from std.random import seed
 from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
-from unfolding.lazy import walk_within
+from unfolding.lazy import Walker, walk_within
 from unfolding.history import every_walk
 from unfolding.pasts import Events, every_past
 from unfolding.spacetime import causal_order, TIMELIKE, SPACELIKE, BRANCHLIKE
@@ -460,7 +460,79 @@ def root_label(q: Causal, g: Int) -> List[Int]:
     return List[Int]()
 
 
+def first_of(q: Causal, made: Int, among: List[Int], mut known: Dict[Int, List[Float64]]) raises -> List[Float64]:
+    """Picking evenly among the open events, with `made` a bit for each event
+    made: the chance that each of `among` is the first of them to be made."""
+    if made in known:
+        return known[made].copy()
+    var flags = List[Bool]()
+    for i in range(len(q.events)):
+        flags.append(Bool((made >> i) & 1))
+    var open = q.enabled(flags)
+    var out = List[Float64](length=len(among), fill=0.0)
+    for i in open:
+        var share = 1.0 / Float64(len(open))
+        if i in among:
+            for k in range(len(among)):
+                if among[k] == i:
+                    out[k] += share
+        else:
+            var next = first_of(q, made | (1 << i), among, known)
+            for k in range(len(among)):
+                out[k] += share * next[k]
+    known[made] = out.copy()
+    return out^
+
+
+def check_growth() raises:
+    """One event at a time, against one walker (docs/rule/causal.md, "One event
+    at a time"), on the events of G2, both G3 and the G4 started at [1,2]."""
+    var q = Causal()
+    var g2 = q.unfold(0, 0)
+    var g3 = q.unfold(g2, q.graphs[g2].find("[1]"))
+    _ = q.unfold(g2, q.graphs[g2].find("[2]"))
+    _ = q.unfold(g3, q.graphs[g3].find("[1,2]"))
+    assert_true(len(q.events) < 63)  # one bit each
+    var at = Dict[String, Int]()
+    for i in range(len(q.events)):
+        var pair = q.names(i)
+        at[(pair[0] + pair[1]).replace(" ", "")] = i
+
+    def open_names(made: List[String]) raises {imm} -> List[String]:
+        var flags = List[Bool](length=len(q.events), fill=False)
+        flags[0] = True  # [], the vertex of G1
+        for name in made:
+            flags[at[name]] = True
+        var out = List[String]()
+        for i in q.enabled(flags):
+            var pair = q.names(i)
+            out.append((pair[0] + pair[1]).replace(" ", ""))
+        sort(out)
+        return out^
+
+    var start: List[String] = ["[][1]"]
+    assert_equal(String(", ").join(open_names(start)), "[1][1,2], [1][2]")
+    start.append("[1][1,2]")
+    assert_equal(String(", ").join(open_names(start)), "[1,2][1,2,3], [1,2][1,3], [1][2]")
+    var among: List[Int] = [at["[1,2][1,3]"], at["[1,2][1,2,3]"], at["[1,2][2,3]"]]
+    var known = Dict[Int, List[Float64]]()
+    var made = 1 | (1 << at["[][1]"]) | (1 << at["[1][1,2]"])
+    var chance = first_of(q, made, among, known)
+    assert_true(abs(chance[0] - 4.0 / 9.0) < 1e-12)
+    assert_true(abs(chance[1] - 4.0 / 9.0) < 1e-12)
+    assert_true(abs(chance[2] - 1.0 / 9.0) < 1e-12)
+
+    # a walker at [1,2] has all of G2, so it is offered all three
+    var w = Walker()
+    w.take(w.moves(), 0)
+    var moves = w.moves()
+    w.take(moves, len(moves))
+    assert_equal(len(w.moves()) + 1, 3)
+    print("one event at a time: the first move out of [1,2] is 4/9, 4/9, 1/9; a walker's is 1/3 each")
+
+
 def main() raises:
+    check_growth()
     var q = Causal()
     q.every(4)
     assert_equal(len(q.graphs), 14)

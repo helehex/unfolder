@@ -89,6 +89,7 @@ flowchart LR
 | With no stopping rule, the distance in every G_k, about any roots, is the lattice distance of the depth words | [`lattice.md`](rule/lattice.md) |
 | Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
+| Events picked one at a time, evenly among the open ones, do not have a uniform walker's odds: the first move out of `[1,2]` is 4/9, 4/9, 1/9, not 1/3 each | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](rule/causal.md) |
 | A history's labels (lists of times) are its depth words plus one vector per graph, so edges, signatures, birth nodes and orders agree; merged over histories they are the total unfolding | the merge checked to label length 3, [`notation.md`](rule/notation.md) |

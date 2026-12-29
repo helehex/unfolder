@@ -249,6 +249,11 @@ self-avoiding walks.
 
 ### 7. Causal sets and rewriting: mostly limits
 
+- **Published** ([Rideout, Sorkin](https://arxiv.org/abs/gr-qc/9904062), abstract only):
+  classical sequential growth builds a causal set one element at a time, stochastically. Ours
+  differs: events and causes are fixed by the rule and only the order varies
+  ([`causal.md`](rule/causal.md), "One event at a time").
+
 - **Published** ([Bombelli, Henson, Sorkin](https://arxiv.org/pdf/gr-qc/0605006), extract):
   "no finite valency graph can be associated to a sprinkling of Minkowski space
   consistently with Lorentz invariance."

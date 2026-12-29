@@ -94,6 +94,7 @@ Tested with Mojo 1.3.0.
 | `check_birth_lines.mojo` | the minimal enablings of a walk by closing its edges under what each needs: the birth lines are all of them to `G5`, not to `G6` |
 | `draw_detour.mojo` | the figure of the square that the birth lines do not close |
 | `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees: the one of `docs/causal.md`, others into `build/` |
+| `draw_open.mojo` | events made, open and waiting after the first two jumps (`docs/causal.md`, "One event at a time") |
 | `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side (`docs/causal.md`) |
 | `draw_pair.mojo` | (into `build/`) two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
 | `draw_walk.mojo` | one random walk and its causal past on the total unfolding to `G4` (`docs/causal.md`), each edge carrying its event; takes a seed, and a file to draw only that figure to |
