@@ -232,9 +232,19 @@ def check_unique(levels: Int) raises:
     for w in every_walk(levels):
         taken.append(q.follow(w))
     var makings = q.makings()
+    var added = 0
     for t in taken:
         var sets = q.enabling(t, makings)
         assert_equal(len(sets), 1)
+        var graphs = q.grounded(sets)
+        assert_equal(len(graphs), 1)
+        ref full = graphs[0]
+        assert_true(all_made(q, full), "a step from a node nothing makes")
+        added += Int(len(full) > len(sets[0]))
+    if levels == 5:
+        assert_equal(added, 2780)
+    for t in taken:
+        var sets = q.enabling(t, makings)
         var born: List[Int] = [0]
         for e in t:
             var above = e
@@ -243,6 +253,72 @@ def check_unique(levels: Int) raises:
                 above = q.events[above].walked
         assert_true(within(sets[0], born), "an edge off every birth line")
     print("enabling: all", len(taken), String("walks to G", levels), "have one smallest causal graph, on their birth lines")
+
+
+def all_made(q: Causal, set: List[Int]) -> Bool:
+    """Whether every node a step of the set is taken from is made by one of it."""
+    for i in set:
+        ref e = q.events[i]
+        if e.jump:
+            continue
+        var made = False
+        for f in q.made[e.graph][e.tail]:
+            made = made or f in set
+        if not made:
+            return False
+    return True
+
+
+def check_beyond() raises:
+    """From G6 the birth lines can fall short (check_birth_lines.mojo finds the
+    shortest such walks). One walk needs an edge off them; another has two
+    minimal enablings. Each set is enough, and needs every edge it holds."""
+    var short: List[List[Int]] = [
+        [], [1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [1, 2, 5, 6],
+        [1, 2, 5, 6, 7], [1, 3, 4, 5, 8],
+    ]
+    var two: List[List[Int]] = [
+        [], [1], [1, 2], [2, 3], [2, 3, 4], [2, 3, 4, 5], [1, 4, 5, 6],
+        [2, 3, 6, 7], [1, 4, 5, 8], [1, 4, 5, 8, 9], [2, 3, 6, 9, 10],
+    ]
+    var expected: List[Int] = [1, 2]
+    var walks: List[List[List[Int]]] = [short^, two^]
+    for n in range(len(walks)):
+        var q = Causal()
+        var h = History(walks[n])
+        var sets = library(q, walks[n], h)
+        assert_equal(len(sets), expected[n])
+        var taken = q.follow(walks[n])
+        for keep in sets:
+            assert_true(h.enough(keep))
+            assert_true(not on_birth_lines(q, taken, h, keep))
+            for i in range(len(h.edges)):
+                if keep[i] and not h.edges[i].walked:
+                    var less = keep.copy()
+                    less[i] = False
+                    assert_true(not h.enough(less))
+    print("beyond G5: a walk needing an edge off its birth lines, and one with two minimal enablings")
+    check_two_graphs()
+
+
+def check_two_graphs() raises:
+    """One enabling need not give one causal graph: the shortest walks with two
+    graphs have 9 moves (check_pasts.mojo), one edge set short of two."""
+    var walk: List[List[Int]] = [
+        [], [1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [1, 4, 5, 6],
+        [2, 3, 4, 7], [2, 3, 4, 7, 8], [1, 2, 5, 6, 9],
+    ]
+    var q = Causal()
+    var taken = q.follow(walk)
+    var sets = q.enabling(taken, q.makings())
+    assert_equal(len(sets), 1)
+    var graphs = q.grounded(sets)
+    assert_equal(len(graphs), 2)
+    assert_equal(min(len(graphs[0]), len(graphs[1])), 18)
+    assert_equal(max(len(graphs[0]), len(graphs[1])), 22)
+    for graph in graphs:
+        assert_true(all_made(q, graph))
+    print("beyond G5: a walk with one minimal enabling and two causal graphs")
 
 
 def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
@@ -365,5 +441,6 @@ def main() raises:
                     assert_true(not h.enough(less), "an edge it can do without")
     print("enabling:", sampled, "random walks to G5, every set enough and with nothing to spare;", several, "have more than one,", off, "leave the birth lines")
     check_unique(5)
+    check_beyond()
     check_smallest(5)
     check_local(5)
