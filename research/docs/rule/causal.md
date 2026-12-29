@@ -518,3 +518,80 @@ generations grow by about 3 per step over the range computed.
 **Open:** is there a finite number of generations whose growth is doubly exponential? And
 does a single old two-way edge family (born in `G2`) already give it?
 
+
+## 6. With no stopping rule
+
+2026-12-29. Max: explore causal structures in the full set of unconstrained walks. Events are
+those of section 1, but no walk ever has to stop ([`lattice.md`](lattice.md)). "Causal graph",
+"minimal" and "birth lines" mean what they mean under "Minimal enablings".
+
+**A step has two causes and a jump one** (by hand).
+
+| Event | Needs |
+| --- | --- |
+| step (u, d) → (v, d+1) | **any one** event into (u, d), and the step it walks, u → v a graph before (none for a stay) |
+| jump from y | any one event into y |
+
+A walk can go on from any node, however it got there, so a cause is local. With the lasso rule
+the tip needs one whole path. Or-causality now comes only from the tip.
+
+**One history holds every step** (by hand). Every step of every history, and every link between
+two steps, is in the always-origin history, since that already fills the chamber. So merging
+all walks by label invents no order among steps. With the lasso rule it does (section 1,
+"Merging histories"). A jump is a cause only in the histories that make it; the orders below
+are over all walks, merged by label.
+
+### What may cause what is what can walk to what
+
+For a label y with j entries and x with k, let ŷ be y after k − j jumps made at once:
+t+1, t+2, … appended, where t is its time.
+
+> **y may cause x exactly when j ≤ k and d(ŷ, x) ≤ t(x) − t(ŷ)**, with d the
+> [lattice distance](lattice.md): x can be walked to from ŷ.
+
+*Proof.* If: jump to ŷ, which needs only y, and walk to x. Only if: each direct cause has
+this property. It is plain for the tip and for a jump. A step walked has its two ends one graph
+down, at positions the walker leaves and enters, and after one jump either can stay in place
+until the walker's time and then step. It passes along chains because a jump commutes with a
+step: append to each node of a walk its time plus one, and it is a walk one graph up. ∎
+
+So the edges walked never add an order relation: the causal order of all walks together is the
+order in which walks visit labels. Within one level it is a light cone in the lattice, and d is
+near max |Δ_i|, so the cones are square: flat spacetime with one time and k − 1 directions of
+space. **Each jump turns the walk's time into one more direction of space.** (Checked on every
+pair of the 4096 labels to time 12, 474 496 of them related:
+[`free_order.mojo`](../../experiments/free_order.mojo), run to time 9 as committed.)
+
+### What must cause what is almost nothing
+
+What **every** way of causing a node uses is only the walk up to its first pause. A label that
+starts 1, 2, …, m needs [1], [1,2], …, [1, …, m]; it also needs [1, …, m+1] and
+[1, …, m, m+2] if its next entry is m + 2; if m = 0 it needs [1], [2], …, up to its first
+entry. Everything else can be swapped for another way. (Exact on every label to time 12, not
+proved.)
+
+### The causal graph of one walk
+
+Every causal graph of a walk holds its birth lines. Are they one?
+
+| Walk ends on | Birth lines enough? | How known |
+| --- | --- | --- |
+| G2 or G3 | always, and they are the one minimal causal graph | by hand: the lower graph is the line G2, where the shadows are connected to the root |
+| G4 | no, first at 6 moves (3 jumps, 3 steps) | every walk to 8 moves |
+| G4, G5 | from 7 moves some walks have 2 minimal causal graphs, at 8 moves up to 5 | the same |
+
+The counts of all three rows were found twice, by
+[`free_causal.mojo`](../../experiments/free_causal.mojo) and by the circuit of
+[`proofs.md`](proofs.md), "The unconstrained lattice", and agree on every walk to 8 moves
+(2026-12-29). Further out, on random walks in the lattice, the birth lines were not enough for
+36 of 100 walks of 10 moves and 66 of 99 of 14 moves (those with at most 3000 events in the
+circuit; a sample, not a rate).
+
+![a walk whose birth lines do not cause it](../../figures/lattice/free-past.svg)
+
+The missing event here is a step that makes a node stepped from, the kind a causal graph has
+and an enabling does not list. Under the lasso rule birth lines can lack such events too, but
+to G5 there is one way to add them. Without the rule the choice starts at G4, so the lasso
+rule is much of what keeps causality definite. For a single node the choice is as wide as the
+[walk counts](lattice.md): each of the M walks into it gives its own causal graph, so it has at
+least M minimal ones, exactly M up to G3 (by hand). The walk counts count the ways to be caused.

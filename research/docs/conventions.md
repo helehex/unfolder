@@ -61,6 +61,10 @@ One table for every note. Add a row before using a new letter.
 | μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
 | T_L, U_L | tree of walks and its merged graph under a stopping rule L |
 | b(x), b(xy) | birth node of a node, of an edge ([`lattice.md`](rule/lattice.md)) |
+| P | I + A: stay or step on a graph ([`lattice.md`](rule/lattice.md), walks with no stopping rule) |
+| M, N | walks into a label with no stopping rule, clock reset and not |
+| B_j | 1, 3, 11, 123, …: the bases of M deep inside |
+| q_i | share of lattice moves that change entry i |
 | L_k(H) | the unfolding lattice over a seed H, k steps on; L_k for one vertex ([`lattice.md`](rule/lattice.md)). Not L(M, H), a flat lattice of [`rooted-growth.md`](growth/rooted-growth.md) |
 
 Letters that used to have two meanings, settled 2026-12-27:

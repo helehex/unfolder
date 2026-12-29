@@ -103,6 +103,9 @@ flowchart LR
 | In the merged total unfolding, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute | also checked on all 44 289 nodes to t = 16 ([`total-unfolding.md`](rule/total-unfolding.md), "Steps as space") |
 | No cause has more steps or more jumps than its effect | the converse fails: of such pairs in one history to G5, 40% are related, computed ([`causal.md`](rule/causal.md), "Spacetime") |
 | Every graph of every history, under any rule joining (v, d) and (w, d±1) only for w = v or v — w, lies in the unfolding lattice; over a seed H it is (L_k(H) with loops) × line, and every unfolding after the seed is two-coloured | [`lattice.md`](rule/lattice.md) |
+| No stopping rule: reset merge counts deep inside are B_1^x_1 ⋯ B_k^x_k with B_(j+1) = B_j^2 + 2 (1, 3, 11, 123, …); no reset, the level 2 edge is the Riordan numbers; the walks of t moves of the total unfolding are 2^(Θ(t^2)) | [`lattice.md`](rule/lattice.md), "Walks with no stopping rule" |
+| No stopping rule: a step needs any one event into its tail and the step it walks; y may cause x exactly when x can be walked to from y after its jumps, so side causes add no order | [`causal.md`](rule/causal.md), section 6 |
+| No stopping rule: the return counts of G4 on 0^ω (walks on the whole G3) are not D-finite, having exponent 1 + 2π/arccos(−1/5) | theorems of Denisov and Wachtel, and Bostan, Raschel and Salvy, cited, not re-proved; exponent 4.5456 computed |
 | From a connected seed with an edge, the always-origin history is at least as large as the one from a vertex, so doubly exponential | monotonicity and Theorem D ([`lattice.md`](rule/lattice.md), "Other seeds") |
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
@@ -167,6 +170,10 @@ flowchart LR
 [`clocks.md`](other-rules/clocks.md): every history of unit time to G5: 108 histories, 32 shapes, union by label 2, 6, 40, 2556 nodes.
 
 [`lattice.md`](rule/lattice.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
+
+[`lattice.md`](rule/lattice.md), "Walks with no stopping rule": the return exponent of G5 is about 9.33; a walk choosing evenly has a mean level close to log_2 of its moves (200 walks to 10 000); all walks alike, about 0.31 of the moves are jumps (to 19 moves).
+
+[`causal.md`](rule/causal.md), section 6: birth lines cause every walk on G2 and G3 but not every walk on G4 (from 6 moves), with up to 5 minimal causal graphs at 8 moves; what every way of causing a node shares is only the walk up to its first pause (to time 12).
 
 [`repeat-rules.md`](other-rules/repeat-rules.md), section 7: a walk ending on its first repeated vertex, **or** birth node among its edges, gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
 
