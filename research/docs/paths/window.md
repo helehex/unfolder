@@ -76,11 +76,11 @@ So the path search for the next graph only has to run on G without its stay leav
 | live, e = 4 | 3, and 1 | 488, and 486 at 0.0.1.2.4 |
 | live, e = 6 | 2 | 488 |
 
-A dead u has only live neighbours one layer shallower, so "at most 1 + the largest" is clear
-from the rows where (u, d) is entered from a neighbour; equality says some longest path to the
-best neighbour misses (u, d). For a live u at even distance, level 486 = 487 − 1 says that
-every longest path to each neighbour of level 487 runs through (u, d), and 488 = 487 + 1 that
-some longest path to a neighbour avoids it.
+Apart from its stay leaf, the neighbours of (u, d) are the nodes (w, d±1) with w next to u, so
+a path enters it from one of them and over the middle depths its level is at most 1 + the largest
+level next to it. A dead column attains that: some longest path to its best neighbour misses
+(u, d). For a live u at even distance, level 486 = 487 − 1 says that every longest path to each
+neighbour of level 487 runs through (u, d), and 488 = 487 + 1 that some such path avoids it.
 
 **Not explained:** why 487, and why the live columns at distance 2 (and 0.0.1.2.4) are the
 ones no longest path can avoid. The levels are certified in the sense that every column has a
