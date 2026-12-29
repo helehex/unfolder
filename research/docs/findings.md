@@ -124,6 +124,7 @@ flowchart LR
 | IF almost every D(u) holds every length of its parity up to the maximum (unproved), a random node's neighbourhood in G_k converges in law; its degree is 2^(j+1) - 1 with probability 2^-(j+1) | [`complexity.md`](hardness/complexity.md) 3 |
 | Repeated directed edge along 0^w: the degree of a random node tends to infinity, so there is no local limit | `arcLengths_iff` ([`complexity.md`](hardness/complexity.md) 3) |
 | Computing U(G, r) from an arbitrary G is NP-hard | [`shortcut.md`](hardness/shortcut.md) |
+| In the unfolding lattice, (x, d) with d of the parity opposite to e(x) is a node of G_(k+1) exactly when d − 1 ∈ D(x): the stay-parity slice of one cut is the path-length relation of the graph before it | [`shortcut.md`](hardness/shortcut.md), Part 3 |
 | The copy of G in U(G, r) is induced, and path lengths only grow along it | [`shortcut.md`](hardness/shortcut.md) |
 | A walk uniform in N[v] has the law of the orbit of r under a random map: a lasso v_0..v_n has probability prod 1/\|N[v_i]\| | [`complexity.md`](hardness/complexity.md) 4 |
 | Repeated edge: in a band of levels of U(G, r), longest walks are Z − level (\|G\| even) or Z + level (\|G\| odd), one number Z, when the extra cost of the join is small beside the band (seen on G5, not proved for every k); along 0^w, c < 0.731 | theorem by hand, checked exactly on small prisms; the bound on c uses the computed G4 ([`edge-rule.md`](hardness/edge-rule.md)) |
@@ -182,6 +183,7 @@ of 141 694).
 
 | Result | Scope |
 | --- | --- |
+| Every column of G4, G5, G6 of 0^w is two gap-free runs; down a column ℓ(u, d) of G6 has a few plateaus and is not monotone; no feature of radius 2 of u in G5, nor the last 3 letters of its word, fixes the column's profile (29 profiles for 42 orbits of 59 nodes) | G4 to G6 of 0^w ([`shortcut.md`](hardness/shortcut.md), Part 3) |
 | Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |
 | Nodes along 01^w: 1, 2, 5, 13, 42, 365; edges 0, 1, 4, 13, 51, 586 | same |
 | Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
@@ -234,7 +236,7 @@ Longest path from the root in G1..G6:
 | l_(k+1) >= l_k^2 / 3 for longest paths | the values above |
 | **Prediction and hardness** | |
 | Repeated edge rule: a quick way to Z_k, the near end of each graph, and an extra cost of order \|G_k\| for every k ([`edge-rule.md`](hardness/edge-rule.md)) | G4 and G5 of 0^w |
-| Is there a shortcut for "is this word a node?" | nothing either way for any history |
+| Is there a shortcut for "is this word a node?" | nothing either way for any history; through the lattice the only free part is ℓ, and it is not read off a neighbourhood (Part 3) |
 
 Also open:
 
