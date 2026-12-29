@@ -3,10 +3,11 @@
 Run from research/: mojo run -I mojo mojo/test_causal.mojo
 """
 
-from std.random import seed
+from std.random import seed, random_ui64
 from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
+from unfolding.open import Configuration
 from unfolding.lazy import Walker, walk_within
 from unfolding.history import every_walk
 from unfolding.pasts import Events, every_past
@@ -531,7 +532,53 @@ def check_growth() raises:
     print("one event at a time: the first move out of [1,2] is 4/9, 4/9, 1/9; a walker's is 1/3 each")
 
 
+def check_configurations(levels: Int, runs: Int, steps: Int) raises:
+    """A Configuration, which builds only what is made, offers the events that
+    the built graphs say are open, on random runs that stay within G_levels."""
+    var q = Causal()
+    q.every(levels)
+    var at = Dict[String, Int]()
+    var history = List[String]()
+    for g in range(len(q.graphs)):
+        var p = q.parent[g]
+        history.append(String() if p < 0 else history[p] + label(q, p, q.root[g]).replace(" ", "") + ";")
+    var names = List[String]()
+    for i in range(len(q.events)):
+        ref e = q.events[i]
+        var from_ = "" if i == 0 else label(q, q.parent[e.graph] if e.jump else e.graph, e.tail)
+        names.append(history[e.graph] + " " + (from_ + label(q, e.graph, e.head)).replace(" ", ""))
+        at[names[i]] = i
+    assert_equal(len(at), len(q.events))
+
+    seed(1)
+    var compared = 0
+    for _ in range(runs):
+        var c = Configuration(levels)
+        var made = List[Bool](length=len(q.events), fill=False)
+        made[0] = True
+        for _ in range(steps):
+            var open = c.open()
+            var theirs = q.enabled(made)
+            assert_equal(len(open), len(theirs))
+            if not open:
+                break
+            var offered = List[Bool](length=len(q.events), fill=False)
+            for pick in open:
+                var next = c.copy()
+                var i = at[next.name(next.make(pick))]
+                assert_true(not offered[i])
+                offered[i] = True
+            for i in theirs:
+                assert_true(offered[i])
+            compared += 1
+            var e = c.make(open[Int(random_ui64(0, UInt64(len(open) - 1)))])
+            made[at[c.name(e)]] = True
+    print("configurations to G" + String(levels) + ":", compared, "open sets as the built graphs give them")
+
+
 def main() raises:
+    check_configurations(3, 100, 30)
+    check_configurations(4, 100, 60)
     check_growth()
     var q = Causal()
     q.every(4)

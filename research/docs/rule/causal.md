@@ -104,6 +104,11 @@ each comes first equally often. Hence
 ([`test_causal.mojo`](../../mojo/test_causal.mojo) computes this and the open sets; the
 figure is [`draw_open.mojo`](../../mojo/draw_open.mojo).)
 
+Longer runs are drawn into `build/` by
+[`draw_configuration.mojo`](../../mojo/draw_configuration.mojo), from
+[`open.mojo`](../../mojo/unfolding/open.mojo), which builds only what is picked and offers the
+same events as the built graphs (7200 open sets to `G4`, computed).
+
 **Against sequential growth in causal sets.** In
 [Rideout and Sorkin's](https://arxiv.org/abs/gr-qc/9904062) classical sequential growth, a
 causal set is also built one element at a time, but which causes each new element has is
