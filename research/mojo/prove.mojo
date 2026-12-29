@@ -22,7 +22,7 @@ def main() raises:
     seed(atol(args[2]) if len(args) > 2 else 1)
     var p = Proofs(Walker(), random_choices(moves))
     var past = p.one()
-    var must = p.necessary(past)
+    var must = p.must()
     var proof = p.proof(past)
 
     var number = Dict[Int, Int]()

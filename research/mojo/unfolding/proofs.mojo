@@ -12,7 +12,10 @@ one. A clause reads "this event can happen if all of these have":
 
 A causal past of the walk is a smallest set holding its moves in which every
 atom has a clause with its body inside the set. Clauses are made only for atoms
-asked about, and the graphs are looked up with the lazy walker.
+the walk's moves lead back to, and the graphs are looked up with the lazy walker.
+For all pasts the clauses become a circuit (`compile`) in which paths share
+their beginnings; the past cones give what every past holds, and the rest is
+compiled into a family of sets.
 
 With `lifts` off, a path asks only for the edges it crosses, not for its own steps
 in G_(k+1): the pasts are then the minimal enablings.
@@ -23,7 +26,7 @@ from std.random import random_ui64
 from unfolding.horn import Program
 from unfolding.lazy import Walker, _Level
 from unfolding.total import list_text
-from unfolding.zdd import Families, EMPTY, NONE
+from unfolding.zdd import Families, Tuple3, EMPTY
 
 
 def random_choices(moves: Int) raises -> List[Int]:
@@ -45,11 +48,14 @@ struct Pasts(Movable):
     var must: List[Int]
     var families: Families
     var root: Int
+    var event: Dict[Int, Int]
+    """The event each variable of the family stands for, by its low 32 bits."""
 
     def __init__(out self, var families: Families):
         self.must = List[Int]()
         self.families = families^
         self.root = EMPTY
+        self.event = Dict[Int, Int]()
 
     def count(self) raises -> Int:
         return self.families.count(self.root)
@@ -59,11 +65,57 @@ struct Pasts(Movable):
         var seen = Dict[Int, Bool]()
         var out = List[Int]()
         for n in self.families.nodes(self.root):
-            var x = self.families.var_[n] & 0xFFFFFFFF
+            var x = self.event[self.families.var_[n] & 0xFFFFFFFF]
             if x not in seen:
                 seen[x] = True
                 out.append(x)
         return out^
+
+
+@fieldwise_init
+struct _Arrival(Copyable, Movable):
+    """A last step of the paths of one state: from the state before, over the
+    edge `tail` `head` of G_k, `depth` steps from the root."""
+
+    var level: Int
+    var state: String
+    var tail: Int
+    var head: Int
+    var depth: Int
+
+
+struct Circuit(Movable):
+    """The clauses behind one walk, as a Horn program."""
+
+    var program: Program
+    var goals: List[Int]
+    """The walk's moves."""
+    var event: Dict[Int, Int]
+    """The event each counted atom of the program stands for."""
+    var number: Dict[Int, Int]
+    """The atom of each event."""
+    var states: Dict[String, Int]
+    var nodes: Dict[Tuple3, Int]
+    var before: Dict[String, List[_Arrival]]
+
+    def __init__(out self):
+        self.program = Program()
+        self.goals = List[Int]()
+        self.event = Dict[Int, Int]()
+        self.number = Dict[Int, Int]()
+        self.states = Dict[String, Int]()
+        self.nodes = Dict[Tuple3, Int]()
+        self.before = Dict[String, List[_Arrival]]()
+
+    def arrive(
+        mut self, key: String, level: Int, state: String, tail: Int, head: Int, depth: Int,
+    ) raises:
+        if key not in self.before:
+            self.before[key] = List[_Arrival]()
+        for way in self.before[key]:
+            if way.state == state:
+                return
+        self.before[key].append(_Arrival(level, state, tail, head, depth))
 
 
 struct Proofs(Movable):
@@ -79,7 +131,6 @@ struct Proofs(Movable):
     var moves: List[Int]
     """The walk's atoms: the jump onto G_1, then one for each move."""
     var _ids: Dict[String, Int]
-    var _bodies: Dict[Int, List[List[Int]]]
 
     def __init__(out self, var walker: Walker, choices: List[Int], lifts: Bool = True) raises:
         """The walk that takes `choices[i]` among `moves()` at move i + 1,
@@ -91,7 +142,6 @@ struct Proofs(Movable):
         self.head = List[Int]()
         self.moves = List[Int]()
         self._ids = Dict[String, Int]()
-        self._bodies = Dict[Int, List[List[Int]]]()
 
         # walk first, noting each move; atoms need the graph the last move is in
         var graph = List[Int]()  # the graph each move's event is in
@@ -179,12 +229,12 @@ struct Proofs(Movable):
     def _paths(
         mut self, k: Int, v: Int, target: Int, left: Int, mut path: List[Int],
         mut body: List[Int], mut out: List[List[Int]], within: Dict[Int, Bool],
-        banned: Int, mut known: Dict[Int, Bool], first: Bool,
+        first: Bool,
     ) raises:
         """Extends the path of G_k (level k - 1) at v to `target`, `left` steps
         more, adding to `body` what each step asks of level k and the one before.
-        Only atoms in `within` are used, if it is not empty; only atoms derivable
-        without `banned`, if that is one. Stops at one path if `first`."""
+        Only atoms in `within` are used, if it is not empty. Stops at one path if
+        `first`."""
         var g = k - 1
         if left == 0:
             if v == target:
@@ -208,25 +258,20 @@ struct Proofs(Movable):
             for y in ask:
                 if within and y not in within:
                     open = False
-                elif banned >= 0 and y == banned:
-                    open = False
-            if open and banned >= 0:
-                open = self._derivable(crossed, banned, known)
             if not open:
                 continue
             for y in ask:
                 if y not in body:
                     body.append(y)
             path.append(w)
-            self._paths(k, w, target, left - 1, path, body, out, within, banned, known, first)
+            self._paths(k, w, target, left - 1, path, body, out, within, first)
             _ = path.pop()
             body.shrink(mark)
             if first and out:
                 return
 
     def _ways(
-        mut self, x: Int, within: Dict[Int, Bool], banned: Int,
-        mut known: Dict[Int, Bool], first: Bool,
+        mut self, x: Int, within: Dict[Int, Bool], first: Bool,
     ) raises -> List[List[Int]]:
         """The bodies of the clauses of x, restricted as in `_paths`."""
         var out = List[List[Int]]()
@@ -245,8 +290,6 @@ struct Proofs(Movable):
         for y in ask:
             if within and y not in within:
                 return out^
-            if banned >= 0 and not self._derivable(y, banned, known):
-                return out^
 
         if self.jump(x):
             var root = self.walker.levels[k - 1].root
@@ -260,8 +303,6 @@ struct Proofs(Movable):
                 var y = self.atom(k - 1, p, root)
                 if within and y not in within:
                     continue
-                if banned >= 0 and not self._derivable(y, banned, known):
-                    continue
                 var way = ask.copy()
                 way.append(y)
                 out.append(way^)
@@ -273,31 +314,12 @@ struct Proofs(Movable):
         var d = self.walker.levels[k].time[self.tail[x]] - self._top(k)
         var start = self.walker.levels[k - 1].root
         var path: List[Int] = [start]
-        self._paths(k, start, u, d, path, ask, out, within, banned, known, first)
+        self._paths(k, start, u, d, path, ask, out, within, first)
         return out^
-
-    def ways(mut self, x: Int) raises -> List[List[Int]]:
-        """Every clause of x: the bodies, any one of which allows it."""
-        if x not in self._bodies:
-            var known = Dict[Int, Bool]()
-            self._bodies[x] = self._ways(x, Dict[Int, Bool](), -1, known, False)
-        return self._bodies[x].copy()
 
     def supported(mut self, x: Int, within: Dict[Int, Bool]) raises -> Bool:
         """Whether some clause of x has its body inside `within`."""
-        var known = Dict[Int, Bool]()
-        return Bool(self._ways(x, within, -1, known, True))
-
-    def _derivable(mut self, x: Int, banned: Int, mut known: Dict[Int, Bool]) raises -> Bool:
-        """Whether x can happen at all in a history that never does `banned`."""
-        if x == banned:
-            return False
-        # causes are earlier, so nothing as early as `banned` can have needed it
-        if self.time(x) <= self.time(banned):
-            return True
-        if x not in known:
-            known[x] = Bool(self._ways(x, Dict[Int, Bool](), banned, known, True))
-        return known[x]
+        return Bool(self._ways(x, within, True))
 
     # ---- pasts ----------------------------------------------------------------
 
@@ -336,8 +358,7 @@ struct Proofs(Movable):
                 continue
             has[x] = True
             set.append(x)
-            var known = Dict[Int, Bool]()
-            var way = self._ways(x, Dict[Int, Bool](), -1, known, True)
+            var way = self._ways(x, Dict[Int, Bool](), True)
             for y in way[0]:
                 open.append(y)
 
@@ -357,68 +378,38 @@ struct Proofs(Movable):
                 has = kept^
         return self._in_time(set)
 
-    def necessary(mut self, past: List[Int]) raises -> List[Int]:
-        """The atoms in every causal past: those of one past without which some
-        move cannot be derived at all."""
-        var out = List[Int]()
-        for x in past:
-            var must = x in self.moves
-            if not must:
-                # what this past still does without x needs no search
-                var known = self._closure(past, x)
-                for m in self.moves:
-                    if not self._derivable(m, x, known):
-                        must = True
-                        break
-            if must:
-                out.append(x)
+    def compile(mut self) raises -> Circuit:
+        """The clauses reachable back from the moves. A path is not listed whole:
+        an uncounted atom stands for "a path from the root to v over exactly the
+        vertices S", whatever its order, so paths share all they can (the states
+        of Held and Karp)."""
+        var out = Circuit()
+        for m in self.moves:
+            out.goals.append(self._emit(m, out))
         return out^
+
+    def must(mut self) raises -> List[Int]:
+        """The events in every causal past, from the past cones."""
+        var c = self.compile()
+        var out = List[Int]()
+        for a in c.program.must(c.goals):
+            out.append(c.event[a])
+        return self._in_time(out)
 
     def pasts(mut self, limit: Int = 4_000_000) raises -> Pasts:
-        """Every causal past at once, as a provenance circuit compiled into a
-        family of sets. What all pasts hold is found first; only what they
+        """Every causal past at once: the circuit, compiled into a family of
+        sets. What all pasts hold comes from the cones first; only what they
         choose between is stored. Raises past `limit` diagram nodes."""
+        var c = self.compile()
         var out = Pasts(Families(limit))
-        out.must = self.necessary(self.one())
-        var sure = Dict[Int, Bool]()
-        for x in out.must:
-            sure[x] = True
-        var made = Dict[Int, Int]()
-        # every atom in all pasts needs a clause: and over them all
-        for x in self._in_time(out.must):
-            out.root = out.families.both(out.root, self._clauses(x, sure, made, out.families))
+        var must = c.program.must(c.goals)
+        out.root = c.program.family(c.goals, must, out.families)
+        for a in must:
+            out.must.append(c.event[a])
+        for n in out.families.nodes(out.root):
+            var a = out.families.var_[n] & 0xFFFFFFFF
+            out.event[a] = c.event[a]
         return out^
-
-    def _variable(self, x: Int) -> Int:
-        """Effects nearer the top of the diagram: on walks tried, the smaller of
-        the two orders in time."""
-        return ((0xFFFFFF - self.time(x)) << 32) + x
-
-    def _clauses(
-        mut self, x: Int, sure: Dict[Int, Bool], mut made: Dict[Int, Int],
-        mut families: Families,
-    ) raises -> Int:
-        """The smallest sets of atoms, beyond those sure, that give x one of its
-        clauses, all that they need included."""
-        var bodies = List[List[Int]]()
-        for way in self.ways(x):
-            var rest = List[Int]()
-            for y in way:
-                if y not in sure:
-                    rest.append(y)
-            if not rest:
-                return EMPTY  # a clause that costs nothing absorbs the others
-            bodies.append(rest^)
-        var any = NONE
-        for body in bodies:
-            var all_ = EMPTY
-            for y in self._in_time(body):
-                if y not in made:
-                    var needs = self._clauses(y, sure, made, families)
-                    made[y] = families.both(families.single(self._variable(y)), needs)
-                all_ = families.both(all_, made[y])
-            any = families.either(any, all_)
-        return any
 
     def all(mut self, mut complete: Bool, limit: Int = 100_000) raises -> List[List[Int]]:
         """Every causal past, listed: at most `limit` of them, else `complete`
@@ -429,36 +420,121 @@ struct Proofs(Movable):
         for extra in family.families.sets(family.root, limit):
             var past = family.must.copy()
             for v in extra:
-                past.append(v & 0xFFFFFFFF)
+                past.append(family.event[v & 0xFFFFFFFF])
             out.append(self._in_time(past))
         return out^
 
-    def circuit(mut self, mut goals: List[Int]) raises -> Tuple[Program, List[Int]]:
-        """The clauses reachable back from the moves, as a program, with the
-        atom each of its atoms stands for. `goals` gets the moves' numbers in it."""
-        var program = Program()
-        var atoms = List[Int]()
-        var number = Dict[Int, Int]()
-        for m in self.moves:
-            self._add(m, program, atoms, number)
-            goals.append(number[m])
-        return (program^, atoms^)
+    # ---- the circuit, with paths shared ---------------------------------------
 
-    def _add(
-        mut self, x: Int, mut program: Program, mut atoms: List[Int],
-        mut number: Dict[Int, Int],
-    ) raises:
-        if x in number:
-            return
+    def _emit(mut self, x: Int, mut c: Circuit) raises -> Int:
+        """The circuit's atom for event x."""
+        if x in c.number:
+            return c.number[x]
+        var k = self.level[x]
         var clauses = List[List[Int]]()
-        for way in self.ways(x):
-            var body = List[Int]()
-            for y in way:
-                self._add(y, program, atoms, number)
-                body.append(number[y])
-            clauses.append(body^)
-        number[x] = program.add(clauses^)
-        atoms.append(x)
+        if k == 0:
+            clauses.append(List[Int]())
+        elif self.jump(x):
+            var before = self._emit(self.atom(k - 1, -1, 0), c)
+            var root = self.walker.levels[k - 1].root
+            if self.walker.levels[k - 1].time[root] == self._top(k - 1):
+                clauses.append([before])
+            else:
+                var near = self.walker.neighbours(k - 1, root)
+                for p in near:
+                    if self.walker.levels[k - 1].time[p] + 1 != self.walker.levels[k - 1].time[root]:
+                        continue
+                    var y = self._emit(self.atom(k - 1, p, root), c)
+                    clauses.append([before, y])
+        else:
+            var ask: List[Int] = [self._emit(self.atom(k, -1, 0), c)]
+            var walked = self._walked(x)
+            if walked >= 0:
+                ask.append(self._emit(walked, c))
+            ask.append(self._reached(k, self.tail[x], c))
+            clauses.append(ask^)
+        var number = c.program.add(clauses^, True, (0xFFFFFF - self.time(x)) << 6)
+        c.number[x] = number
+        c.event[number] = x
+        return number
+
+    def _reached(mut self, k: Int, a: Int, mut c: Circuit) raises -> Int:
+        """The uncounted atom for "a path of G_k has led to node a of G_(k+1)",
+        made once for all the edges that leave a."""
+        var node = Tuple3(k, a, 0)
+        if node in c.nodes:
+            return c.nodes[node]
+        var u = self.walker.levels[k].below[a]
+        var d = self.walker.levels[k].time[a] - self._top(k)
+        var path: List[Int] = [self.walker.levels[k - 1].root]
+        var seen = Dict[String, Bool]()
+        var ends = List[String]()
+        _ = self._states(k, u, d, path, seen, ends, c)
+        var clauses = List[List[Int]]()
+        for key in ends:
+            clauses.append([self._state(key, c)])
+        var number = c.program.add(clauses^, False)
+        c.nodes[node] = number
+        return number
+
+    def _states(
+        mut self, k: Int, target: Int, left: Int, mut path: List[Int],
+        mut seen: Dict[String, Bool], mut ends: List[String], mut c: Circuit,
+    ) raises -> String:
+        """Follows the paths of G_k on from `path` to `target`, `left` steps
+        more, noting for each state on the way what can come before it. Returns
+        the state's key, or "" if `target` cannot be reached from it. `ends`
+        gets the states at the target."""
+        var v = path[len(path) - 1]
+        var sorted_ = path.copy()
+        sort(sorted_)
+        var key = String(k, " ", v, ":")
+        for w in sorted_:
+            key += String(w, ",")
+        if key in seen:
+            return key if seen[key] else String()
+        var live = left == 0 and v == target
+        if live:
+            ends.append(key)
+        if left > 0 and v != target and self.walker._apart(k - 1, v, target) <= left:
+            var near = self.walker.neighbours(k - 1, v)
+            for w in near:
+                if w in path:
+                    continue
+                path.append(w)
+                var next = self._states(k, target, left - 1, path, seen, ends, c)
+                _ = path.pop()
+                if next:
+                    live = True
+                    c.arrive(next, k, key, v, w, len(path) - 1)
+        seen[key] = live
+        return key if live else String()
+
+    def _state(mut self, key: String, mut c: Circuit) raises -> Int:
+        """The circuit's atom for a path state."""
+        if key in c.states:
+            return c.states[key]
+        var clauses = List[List[Int]]()
+        var rank = 0
+        if key not in c.before:
+            clauses.append(List[Int]())  # the root, before any step
+        else:
+            var ways = c.before[key].copy()
+            for way in ways:
+                var k = way.level
+                var body: List[Int] = [
+                    self._state(way.state, c),
+                    self._emit(self._edge(k - 1, way.tail, way.head), c),
+                ]
+                if self.lifts:
+                    var at = self._top(k) + way.depth
+                    var a = self.walker._node(k, way.tail, at)
+                    var b = self.walker._node(k, way.head, at + 1)
+                    body.append(self._emit(self.atom(k, a, b), c))
+                clauses.append(body^)
+        var number = c.program.add(clauses^, False, rank)
+        c.states[key] = number
+        return number
 
     def proof(mut self, past: List[Int]) raises -> List[List[Int]]:
         """For each atom of a causal past, in its order, one clause inside it."""
@@ -467,8 +543,7 @@ struct Proofs(Movable):
             has[x] = True
         var out = List[List[Int]]()
         for x in past:
-            var known = Dict[Int, Bool]()
-            var way = self._ways(x, has, -1, known, True)
+            var way = self._ways(x, has, True)
             if not way:
                 raise Error(self.name(x) + " is not supported")
             out.append(way[0].copy())

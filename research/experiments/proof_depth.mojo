@@ -30,8 +30,6 @@ def main() raises:
     var p = Proofs(Walker(), choices)
     var past = p.one()
     print("one", ms(), "graphs", len(p.walker.levels), "events", len(past), flush=True)
-    var must = p.necessary(past)
-    print("necessary", ms(), "in every past", len(must), flush=True)
     var pasts = p.pasts()
     print(
         "all", ms(), "pasts", pasts.count(), "nodes", len(pasts.families.nodes(pasts.root)),

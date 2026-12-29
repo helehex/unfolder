@@ -8,7 +8,7 @@ to build the next one. Those rules form a logic program, and a causal past of a 
 | --- | --- |
 | An event is in every causal past exactly when some move cannot be derived without it | Lean: `avoidable_iff` in [`Horn.lean`](../../lean/Unfolding/Horn.lean) |
 | The pasts found this way are those of the library that builds every graph | checked, every walk to `G5`, and the counts of walks with two to `G6` |
-| The must events are what one pass over the past cones gives | Lean: `needs_iff`; agrees with derivation on every walk timed |
+| The must events are what one pass over the past cones gives | Lean: `needs_iff`; the pasts built on it are those found by derivation, every walk to `G6` of at most 10 moves |
 | All pasts of a walk can be counted without listing them | method below; checked against brute force on random families, and each of 595 listed pasts is minimal |
 | How deep random walks can be traced | measured, table below |
 
@@ -36,7 +36,7 @@ with `all` counts its pasts.
 | Question | How it is answered | Cost |
 | --- | --- | --- |
 | one past | a first proof of each event, then leave out whatever can be left out | one path search per event, then a pass of checks per event |
-| which events are in **every** past (must) | derive the moves without each event of one past | one derivation per event |
+| which events are in **every** past (must) | one pass over the past cones of the circuit | the circuit, then one pass |
 | **all** pasts, so which are in some (may) | compile the circuit below | polynomial in the diagram, which can be large |
 | minimal enablings | any of these with `lifts` off | the same |
 
@@ -54,51 +54,51 @@ the other.
 The clauses reachable backwards from the moves form an and/or graph: the walk's
 **provenance circuit** ([Deutch, Milo, Roy, Tannen](https://www.math.tau.ac.il/~milo/projects/bpq/papers/icdt14b.pdf)).
 Its value in the free distributive lattice (families of sets, `or` = union, `and` = pairwise
-unions, both keeping only the smallest) is exactly the family of causal pasts. Because the
-program has no cycles, one bottom-up pass computes it.
+unions, both keeping only the smallest) is exactly the family of causal pasts: each listed set
+is a past, and every past is listed. Because the program has no cycles, one bottom-up pass
+computes it.
 
-The family is kept as a [zero-suppressed decision diagram](https://en.wikipedia.org/wiki/Zero-suppressed_decision_diagram)
-([`zdd.mojo`](../../mojo/unfolding/zdd.mojo)): shared parts are stored once, and the pasts are
-counted without being listed. Two things keep it small:
+**Paths are not listed whole.** A clause per path repeats the beginnings paths share. Two more
+kinds of free atom avoid that: "a path has led to node `a`", once for all the edges leaving
+`a`, and "a path from the root to `v` over exactly the vertices `S`", whatever its order. These
+are the states of [Held and Karp](https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm):
+each is reached from a smaller one over one edge of the graph before and one step.
 
-1. **Must events first.** They are in every past, so they are constants, not variables. Only
-   what the pasts choose between is stored. When one past holds only must events, it is the
-   only one and the diagram is empty.
-2. **Absorption.** An event with a clause made of must events costs nothing more, and its
-   other clauses are never looked at.
-
-The first is what makes it work: with only the cheaply forced events as constants (those
-with a single clause), a 20-move walk ran past 4 000 000 nodes. With the must events it takes
-4368. Its 595 pasts were listed one at a time in about 9 s before, and are counted in under
-half a second.
-
-## Past cones
-
-Max: can we do better by looking at the past cone of everything along the walk? Yes, for the
-must events, on most walks. Give every event the set of events that all its proofs hold:
+**Past cones** (Max). Give every atom the set of events that all its proofs hold:
 
 ```
 must(a) = {a} ∪  ⋂ over clauses c of a  ( ⋃ over b in c  must(b) )
 must(walk) = ⋃ over its moves  must(move)
 ```
 
-One pass, causes first, with no search. It is exact, not a bound (Lean: `needs_iff`), because
-there are no cycles and a union of pasts is a past. These are the forced nodes of the and/or
-graph. [`horn.mojo`](../../mojo/unfolding/horn.mojo) does it on the circuit, and also compiles
-the family of pasts for any such program.
+with `{a}` left out for a free atom. One pass, causes first, with no search. It is exact, not a
+bound (Lean: `needs_iff`), because there are no cycles and a union of pasts is a past. These
+are the forced nodes of the and/or graph.
 
-The price is that the cones need **every** clause in the walk's past, where one derivation per
-event stops at the first. 30 walks each, 10 s limit
-([`cones.mojo`](../../experiments/cones.mojo), 2026-12-29), on the walks both ways finished:
+The family is then kept as a [zero-suppressed decision diagram](https://en.wikipedia.org/wiki/Zero-suppressed_decision_diagram)
+([`zdd.mojo`](../../mojo/unfolding/zdd.mojo), [`horn.mojo`](../../mojo/unfolding/horn.mojo)):
+shared parts are stored once, and the pasts are counted without being listed. Two things keep
+it small:
 
-| Moves | Finished by derivation / cones | Median speed-up of cones | Total time, derivation / cones |
+1. **Must events first.** They are in every past, so they are constants, not variables. Only
+   what the pasts choose between is stored. When one past holds only must events, it is the
+   only one and the diagram is empty.
+2. **Absorption.** An atom with a clause that costs nothing has its other clauses skipped.
+
+The first is what makes it work: with only the events of single clauses as constants, a
+20-move walk ran past 4 000 000 nodes.
+
+**Against listing paths whole and finding the must events by derivation** (one derivation of
+the moves without each event of one past, the method before this one), 30 walks at each length,
+on those both finished within 10 s. Both gave the same sets on every walk to `G6` of at most 10
+moves and on 56 walks of 20 and 30 moves (2026-12-29):
+
+| Moves | Median speed-up | Range | Total time, before / now |
 | --- | --- | --- | --- |
-| 20 | 30 / 30 | 2.2 | 0.16 s / 0.22 s |
-| 30 | 28 / 27 | 3.1 | 2.4 s / 11.7 s |
-| 40 | 22 / 21 | 4.4 | 9.0 s / 1.8 s |
-| 60 | 15 / 15 | 4.4 | 6.9 s / 0.7 s |
-
-So cones usually win and sometimes lose badly; `pasts` still uses derivation.
+| 20 | 1.0 | 0.5 to 5 | 0.51 s / 0.46 s |
+| 30 | 1.8 | 0.2 to 7 | 4.1 s / 3.0 s |
+| 40 | 2.2 | 1 to 13 | 3.8 s / 1.2 s |
+| 60 | 4.8 | 0.9 to 84 | 15 s / 4.6 s |
 
 ## The unconstrained lattice
 
@@ -115,7 +115,8 @@ a reached      <-  ONE edge into a        (a root: the jump into its graph)
 **No search is needed at all**, and the circuit is polynomial in the part of the graphs below
 the walk ([`free.mojo`](../../mojo/unfolding/free.mojo), for any labels, including walks that
 repeat). But that part is large: every predecessor counts, not one path. The walks of the
-table above, read as lattice walks, 10 s each:
+table above, read as lattice walks, 10 s each
+([`lattice_pasts.mojo`](../../experiments/lattice_pasts.mojo)):
 
 | Moves | Circuit built | Must events | All pasts | Median events in the circuit | Largest |
 | --- | --- | --- | --- | --- | --- |
@@ -135,16 +136,16 @@ It can have more pasts (45 against 1 for one 30-move walk) or fewer (1 against 7
 ([`proof_depth.mojo`](../../experiments/proof_depth.mojo), one machine, 2026-12-29). The
 middle columns count walks that reached each stage.
 
-| Moves | Median graphs | Median events in one past | Walked | One past | Must events | All pasts | with more than one | most pasts |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20 | 10 | 28 | 30 | 30 | 30 | 30 | 5 | 618 |
-| 30 | 14 | 50 | 30 | 30 | 28 | 26 | 9 | 85 744 |
-| 40 | 17 | 76 | 30 | 30 | 22 | 19 | 8 | 36 208 |
-| 60 | 25 | 125 | 23 | 21 | 15 | 13 | 8 | 119 408 |
+| Moves | Median graphs | Median events in one past | Walked | One past | All pasts | with more than one | most pasts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | 10 | 28 | 30 | 30 | 30 | 5 | 618 |
+| 30 | 14 | 50 | 30 | 30 | 26 | 9 | 85 744 |
+| 40 | 17 | 76 | 30 | 30 | 20 | 9 | 36 208 |
+| 60 | 25 | 125 | 23 | 21 | 14 | 9 | 119 408 |
 
-The medians are over the walks that reached that stage. Three things now stop a walk, all of
-them one search: a path of an exact length without repeats. The walker does it to find where
-it can go, and the must events and the circuit's clauses do it again.
+The medians are over the walks that reached that stage. What stops a walk is one search: paths
+of an exact length without repeats. The walker does it to find where it can go, and the circuit
+does it again to find every way an event could have happened.
 
 ## Ideas to try
 
@@ -152,9 +153,10 @@ None of these is built or tested here.
 
 | Idea | What it could speed up | Source |
 | --- | --- | --- |
-| A diagram of all paths of one length (Knuth's Simpath, frontier-based search) in place of listing them | the clauses of an event; the walker's negative searches | [Sugaya and others](https://proceedings.mlr.press/v73/teruji-sugaya17a.html) |
+| Merge path states that have the same futures, forgetting vertices that can no longer matter (frontier-based search, Knuth's Simpath) | the circuit, whose states remember every vertex passed; the walker's negative searches | [Sugaya and others](https://proceedings.mlr.press/v73/teruji-sugaya17a.html) |
+| One sweep of the paths of a graph for all its nodes at once | the circuit, which searches from the root again for each node an edge leaves | |
 | [Color coding](https://www.tau.ac.il/~nogaa/PDFS/colpr.pdf) (Alon, Yuster, Zwick): find a path of length d in time exponential in d, not in the graph | finding paths, at random or derandomised. It cannot show cheaply that none exists | the paper |
-| Past cones as sparse sets or dominator trees, in place of one bit per atom | the cones, whose memory grows as atoms squared | [AND/OR graph slides](https://ai.dmi.unibas.ch/_files/teaching/hs20/po/slides/po-c03.pdf) |
+| Past cones as sparse sets or dominator trees, in place of one bit per event | the cones, whose memory grows as atoms times events | [AND/OR graph slides](https://ai.dmi.unibas.ch/_files/teaching/hs20/po/slides/po-c03.pdf) |
 | In the lattice, build a node's clauses only until one is absorbed, or start from a shortest path read off the labels | the lattice circuit, most of which no smallest past uses | |
 | [Linear-time Horn satisfiability](https://en.wikipedia.org/wiki/Horn-satisfiability) (Dowling, Gallier): a counter per clause | the passes that check what a set can still do | |
 | Keep one circuit as the walk grows, adding only the new move's clauses | pasts after every move, which fits the asynchronous property: the next level starts before this one ends | |

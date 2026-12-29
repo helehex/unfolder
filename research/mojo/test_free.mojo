@@ -83,7 +83,7 @@ def pasts(moves: Int) raises:
         for extra in families.sets(root, 20):
             var past = must.copy()
             for v in extra:
-                past.append(len(program.clauses) - v)
+                past.append(v & 0xFFFFFFFF)
             var can = List[Bool]()
             for a in range(len(program.clauses)):
                 var any = False

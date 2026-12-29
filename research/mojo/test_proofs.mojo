@@ -94,7 +94,7 @@ def against_library() raises:
         assert_true(complete)
         assert_equal(len(sets), 1)
         var past = p.one()
-        for set in [sets[0].copy(), past.copy(), p.necessary(past)]:
+        for set in [sets[0].copy(), past.copy(), p.must()]:
             var got = List[String]()
             for x in set:
                 got.append(mine(p, x))
@@ -133,7 +133,7 @@ def two_pasts(lifts: Bool, moves: Int, expected: Int) raises:
             found = found or same
         assert_true(found)
         var must = List[String]()
-        for x in p.necessary(past):
+        for x in p.must():
             must.append(mine(p, x))
         assert_equal(sorted_names(must^), sorted_names(shared^))
     for n in range(moves):
