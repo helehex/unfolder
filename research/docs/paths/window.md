@@ -41,24 +41,54 @@ component at the end of the best core path.
 Write the nodes of G6 as (u, d), u a node of G5 and d the last letter, which is also the
 distance from the origin. In the column of u:
 
-- ℓ(u, d) takes **one value for even d and one for odd d** over the whole middle of the
-  column, and the two values differ by exactly 1 (checked: all 58 columns that have both
-  parities; the origin column is the odd one out).
-- 1066 of the 1189 nodes equal their column's value for their parity. The other 123 are within
-  1 step of the bottom of the column (d = min D(u)) or within 3 steps of its top
-  (d = ℓ5(u)+1), except 12 nodes that are within 5 of the bottom of their column.
-- So ℓ(u, d) = L(u) or L(u) − 1, the largest number of the parity of d that is at most the column
-  level L(u), apart from ramps at the two ends.
+- ℓ(u, d) takes one value for even d and one for odd d over the middle of the column, and the
+  two differ by exactly 1. The second half of that is proved, below.
+- Of the nodes with d ∈ D(u), only 53 are off their column's value, all within 4 of the bottom of
+  D(u) or 2 of its top ([`check_levels.mojo`](../../mojo/check_levels.mojo)).
 
 The ramp at the top is the one that makes the maximum: the column of the end of a longest path
 of G5 (ℓ5 = 24, e = 8) climbs by 1 per step over the last four depths, to 493 at d = 25 = ℓ5 + 1.
 
-The column levels L(u) are 487 to 490 on the core and show **no simple dependence**
-on the distance e5(u), the parity, ℓ5(u), or whether u is in the G5 core: for ℓ5(u) = 24 the
-levels are 488, 489, 491 and 493, for ℓ5(u) = 21, 488 to 490.
+## Column levels
+
+2026-12-29. The **level** of the column u is the usual value of ℓ(u, d) over d ∈ D(u).
+
+![G5 with the level of each column of G6](../../figures/core/levels.svg)
+
+**Half of every column is free (proved).** For two-coloured G, root r, d ∈ D_G(v) and a next
+root other than (v, d+1),
+
+ℓ(v, d+1) = ℓ(v, d) + 1, and D_U(v, d+1) = D_U(v, d) + 1.
+
+Proof. (v, d+1), made by staying, is a leaf of U(G, r) whose one neighbour is (v, d)
+(Lean, `stay_leaf` in [`Cover.lean`](../../lean/Unfolding/Cover.lean)). So a path to it is a path to
+(v, d) and one step, and no path to (v, d) passes through it. ∎
+
+So the path search for the next graph only has to run on G without its stay leaves.
+
+**The rest, in G6 (checked, [`check_levels.mojo`](../../mojo/check_levels.mojo)).**
+
+| Column u of G5 | How many | Level |
+| --- | --- | --- |
+| dead (only lassos end at u), not next to the origin | 33 | 1 + the largest level of a neighbour |
+| live, at odd distance e from the origin | by e | 487 |
+| live, e = 2 | 5 | 486 |
+| live, e = 4 | 3, and 1 | 488, and 486 at 0.0.1.2.4 |
+| live, e = 6 | 2 | 488 |
+
+A dead u has only live neighbours one layer shallower, so "at most 1 + the largest" is clear
+from the rows where (u, d) is entered from a neighbour; equality says some longest path to the
+best neighbour misses (u, d). For a live u at even distance, level 486 = 487 − 1 says that
+every longest path to each neighbour of level 487 runs through (u, d), and 488 = 487 + 1 that
+some longest path to a neighbour avoids it.
+
+**Not explained:** why 487, and why the live columns at distance 2 (and 0.0.1.2.4) are the
+ones no longest path can avoid. The levels are certified in the sense that every column has a
+node whose lower and upper bounds both equal its level; no shorter argument is known. G6 of
+0^ω is the only graph where this can be read: the columns of G5 over G4 are not flat.
 
 So the offset ℓ_max − ℓ(v) is **(top-of-window pendant bonus) + (core spread) + (parity)**:
-7 = 3 + 4 in G6, 4 = 1 + 3 in G5, and the core spread is the part without a rule.
+7 = 3 + 4 in G6, 4 = 1 + 3 in G5.
 
 ## Why a proof is not here
 
@@ -226,6 +256,6 @@ the core (a bit under half of all nodes) at 85% of its nodes.
 
 - **Proved:** R1 and the range bound.
 - **Checked, G5 and G6 only:** the core and pendants, R2, the window, the three ratios.
-- **Open:** a proof of W; why L(u) is what it is; whether (P) and (G) persist; a recursion for
+- **Open:** a proof of W; why the live columns have the levels they have; whether (P) and (G) persist; a recursion for
   ℓ_max. If W holds the rule is explosive **and** predictable at this scale: one number per
   column. If it fails at some k, that k is where a shortcut would first be impossible.
