@@ -45,6 +45,7 @@ def figures() raises:
         "geometry", "walks", "shallow", "cutoffs", "causal", "growth_constant",
         "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
         "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks", "detour", "proofs", "unit_time", "counts", "free",
+        "levels", "histories",
     ]:
         mojo("draw_" + name)
 
@@ -85,7 +86,7 @@ def check_all() raises:
         "check_shortcut", "check_shallow", "check_geometry", "limit_shells", "walks",
         "walk_length", "observer", "check_core_obstruction", "check_lift",
         "check_dead", "check_leaf_bound", "check_birth_lines",
-        "check_pasts", "check_walk_graphs",
+        "check_pasts", "check_walk_graphs", "check_levels",
     ]:
         mojo(name, limit=LIMIT)
     # Lean reserves far more memory than it uses, so it gets a time limit only.

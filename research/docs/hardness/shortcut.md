@@ -367,11 +367,10 @@ is 1, 3 and 21 in G3, G4, G5, so ℓ is not Lipschitz in any bounded function of
 | a shortcut by reading D(u) from coordinates | **not found**; the nesting of section 1 would have to collapse |
 | a proof that there is none | **out of reach** for a fixed history, as in section 1 of Part 1 |
 
-Where this points: the open data is the **thresholds** (where a column's plateau changes). In
-the columns above the early ones sit at d = 4, 6, 8 and the late ones at 20 to 22. A rule that
-gave them from ℓ_5 of the neighbours would be a recursion for ℓ_6 in terms of ℓ_5, which is what
-a shortcut would be. Not found: with e, ℓ and the degrees of the neighbours it does not close
-(section 3). Next: the same table for G7 (9 lengths of G6 are still open, so only partly), or a
+Where this points: the changes of level sit near the two ends of a column, so the open data is
+the **level** of each column, not where it changes. Half of it is now proved and most of the rest
+has a pattern in G6 ([`window.md`](../paths/window.md), "Column levels"). No rule gives the level
+of the live columns or the value 487. Next: the same table for G7 (9 lengths of G6 are still open, so only partly), or a
 proof for the cut of a tree-like graph, where the table is explicit.
 
 Code: [`../../experiments/lattice_cut.mojo`](../../experiments/lattice_cut.mojo), figure

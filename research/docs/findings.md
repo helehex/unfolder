@@ -58,6 +58,7 @@ flowchart LR
 | The origin of an unfolding is never split | `origin_unsplit` | [`gaps.md`](paths/gaps.md) |
 | `Missing` implies gap-free from the next root in every 0/1 history | `gapFree_of_missing` | |
 | A path has at most (nodes outside I) + (neighbours of I) + 1 nodes; on a two-coloured graph, I independent lifts to an independent set of U(G, r), and every path length gives U(G, r) a leaf | `IsPath.length_le_independent`, `lift_independent`, `stay_leaf` | [`window.md`](paths/window.md) |
+| Two-coloured G, d ∈ D(v), next root elsewhere: the longest path to the stay child (v, d+1) is one more than to (v, d) (by hand from `stay_leaf`) | `stay_leaf` | [`window.md`](paths/window.md) |
 | **Walks and higher-order rules** | | |
 | The edges of U(G, r) are the orbit steps of r under all choice functions, up to the first repeat | `unfold_adj_iff_orbit` | [`walks.md`](walks/walks.md) |
 | Any graph whose nodes have times one apart along edges: the values t(root) + length of paths to v are every other number from t(v) to the largest, over all roots | `every_other_time_of_roots` | [`join.md`](walks/join.md) |
@@ -215,6 +216,8 @@ of 141 694).
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
 | (G, r) is recoverable from U(G, r) | the 276 connected rooted two-colourable graphs up to 7 vertices, rechecked; all 481 connected rooted graphs up to 6 ([`repeat-rules.md`](other-rules/repeat-rules.md)) |
 | The largest matching of the core of G6 (584 nodes) has 249 edges, so a path in the core has at most 499 nodes (known: 491); G5: 25 against 24. The nodes outside its cover are the core nodes of 34 whole columns of G5. Lifting an independent set of G_k bounds the longest path of G_(k+1) by 9, 31, 531 edges against 7, 24, 493 (lemma by hand, two steps in Lean) | G5 and G6 of 0^w ([`window.md`](paths/window.md), section "What bounds the core") |
+| Column levels of G6 over G5: a dead column not next to the origin is 1 + the largest neighbour level (33); live columns are 487 at odd distance, 486 at distance 2, 488 at 4 and 6, with one exception (0.0.1.2.4) | G6 of 0^w ([`window.md`](paths/window.md), "Column levels") |
+| Over the 177 histories with at most 450 nodes in G6, the levels of the live columns differ by at most 5, and a path on 0.378 to 0.429 of the nodes exists | paths found by search (lower bounds) ([`window.md`](paths/window.md), "Other histories") |
 | G6 of 0^w from its origin: D(v) has no gaps at any node; exact at 1180 of 1189 nodes; longest path 493 ([`path-lengths.md`](paths/path-lengths.md)) | paths saved; upper bounds by integer certificates |
 | G7 of 0^ω has 566,182 to 566,198 nodes, 1,288,582 to 1,288,624 edges, depth 494 | from D on G6: saved paths and integer certificates, 9 lengths open ([`path-lengths.md`](paths/path-lengths.md)) |
 | No gaps from the origin of G6 of 01^w below length 320 | randomised; unfilled means not found, not absent |
