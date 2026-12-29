@@ -7,7 +7,8 @@ The walk is random up to G_n (every open move equally likely).
 
     mojo run -I mojo mojo/draw_enabling.mojo [n seed ...]
 
-By default walks 1, 27, 36 and 233 to G4, and walk 327 to G5.
+By default the walk of docs/causal.md (233, to G4), and into build/ walks 1,
+27 and 36 to G4 and walk 327 to G5.
 """
 
 from std.random import seed
@@ -21,7 +22,7 @@ from unfolding.causal import Causal
 from unfolding.lazy import walk_within
 
 
-def draw(levels: Int, number: Int) raises:
+def draw(levels: Int, number: Int, note: String = "") raises:
     var q = Causal()
     seed(number)
     var walk = walk_within(levels)
@@ -36,7 +37,8 @@ def draw(levels: Int, number: Int) raises:
         if len(sets) > 1:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
-        graph(q, levels, taken, sets[k], which, String("build/figures/causal/enabling-", file, ".svg"))
+        var path = String("build/figures/causal/enabling-", file, ".svg")
+        graph(q, levels, taken, sets[k], which, note if note else path)
 
 
 def graph(
@@ -76,9 +78,9 @@ def graph(
         f.items[i].x = layout.x[i] - (low + high) / 2 + width / 2 + 20
 
     var s = Scene()
-    var title = String("A random walk of ", len(taken), " steps and its causal past, to G", levels)
+    var title = String("The causal graph of a random walk of ", len(taken), " moves, to G", levels)
     s.text(20, 24, title, 17, INK, "start", True)
-    s.text(20, 44, String("needs these edges and jumps: ", boxes), 14, INK, "start")
+    s.text(20, 44, String("the ", boxes, " edges and jumps it cannot be made without"), 14, INK, "start")
     s.text(20, 62, "Causes and effects flow from top to bottom. " + which, 14, INK, "start", True)
     for t in range(last + 1):
         var at = TOP + TICK * Float64(t)
@@ -115,7 +117,8 @@ def graph(
 def main() raises:
     var args = argv()
     if len(args) < 3:
-        for number in [1, 27, 36, 233]:
+        draw(4, 233, "figures/causal/walk-causal.svg")
+        for number in [1, 27, 36]:
             draw(4, number)
         draw(5, 327)
     for i in range(2, len(args)):

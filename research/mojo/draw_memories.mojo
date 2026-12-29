@@ -359,7 +359,7 @@ def birth() raises:
     var reach = length_sets_under(g, 0, rule)
 
     var s = Scene()
-    s.text(20, 22, "A walk ends on its first repeated birth node: a longest walk on G3", 16, INK, "start", True)
+    s.text(20, 22, "A walk ends on its first repeated birth node among its edges: a longest walk on G3", 16, INK, "start", True)
 
     def px(a: Int) {imm step} -> Float64:
         return 90.0 + 110.0 * f(step.vertex[a])

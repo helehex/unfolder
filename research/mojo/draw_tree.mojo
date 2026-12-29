@@ -178,4 +178,4 @@ def main() raises:
     total.every(4)
     draw(total, 4, True, "build/figures/causal/total-g4.svg")
     seed(WALK)
-    draw(total, 4, True, "build/figures/causal/total-walk.svg", total.follow(walk_within(4)))
+    draw(total, 4, True, "figures/causal/walk-in-total.svg", total.follow(walk_within(4)))

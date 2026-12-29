@@ -278,7 +278,7 @@ def main() raises:
     for name in ["0", "00", "000"]:
         g = one.unfold(g, one.graphs[g].find(name))
     walks(one, "build/figures/causal/walks-history.svg")
-    causes(one, "figures/causal/events-history.svg")
+    causes(one, "build/figures/causal/events-history.svg")
     var all = Causal()
     all.every(4)
     walks(all, "build/figures/causal/walks-all.svg")

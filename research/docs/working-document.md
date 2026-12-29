@@ -209,7 +209,9 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 \text{cause}(v,d) \;=\; v \;\wedge \bigvee_{u\,\in\, N[v]\cap S_{d-1}} (u,d-1) \qquad (d\ge 1)
 ```
 
-![Events of G1 to G4 of the always-0 history: each box is an edge or a jump, solid arrows come from the walk's tip, dotted arrows from the edge walked.](../figures/causal/events-history.svg)
+![The causal graph of one random walk: the edges and jumps it cannot be made without](../figures/causal/walk-causal.svg)
+
+[The note on causal order](causal.md), "The causal graph of a walk", explains this figure.
 
 A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level − 1 + depth, the last entry of a node’s label, puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
 

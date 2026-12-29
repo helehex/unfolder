@@ -19,10 +19,19 @@ def is_step(a: List[Int], b: List[Int]) -> Bool:
     return moved
 
 
-def distance(a: List[Int], b: List[Int]) -> Int:
+def is_step_over(seed: List[List[Int]], v: Int, a: List[Int], w: Int, b: List[Int]) -> Bool:
+    """(v, a) and (w, b) are neighbours in the lattice over `seed`. To move in
+    the seed is to move in front of the first entry, so every entry changes."""
+    if v == w:
+        return is_step(a, b)
+    return w in seed[v] and is_step(a, b) and a[0] != b[0]
+
+
+def distance(a: List[Int], b: List[Int], start: Int = 0) -> Int:
     """The fewest lattice steps from a to b. Entry i moves in n_i of the steps,
-    so n_i >= |b_i - a_i| with the same parity, and n never decreases with i."""
-    var n = 0
+    so n_i >= |b_i - a_i| with the same parity, and n never decreases with i.
+    From a seed graph, `start` is the distance in it between their vertices."""
+    var n = start
     for i in range(len(a)):
         var change = abs(b[i] - a[i])
         n = max(n, change)

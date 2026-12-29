@@ -1,4 +1,5 @@
-"""The figure of docs/lattice.md: the lattice under G3, and what each rule keeps.
+"""The figures of docs/lattice.md: what each rule keeps of the lattice, where each
+clock puts its merge, and the lattice over a seed graph.
 
 Run from research/:
 
@@ -42,7 +43,7 @@ def figure(path: String) raises:
     cuts.append(cut(Runs(1)))
     cuts.append(cut(EdgeBirth()))
     cuts.append(cut(Trail()))
-    var titles: List[String] = ["ends on a repeated node", "ends on a repeated birth node", "ends on a repeated edge"]
+    var titles: List[String] = ["ends on a repeated node", "repeated birth node among its edges", "ends on a repeated edge"]
     var colours: List[String] = [BLUE, ORANGE, GREEN]
     var wide = 0
     var deep = 0
@@ -162,6 +163,66 @@ def placements(path: String) raises:
     save(s, path, Int(max(60.0 + each * 3.0, 640.0)), Int(foot + 36))
 
 
+def seeds(path: String) raises:
+    """One step from three seeds: a column for each seed vertex, a row for each
+    depth, so the lattice is the seed, with a loop at each vertex, times a line."""
+    var names: List[String] = ["one vertex", "an edge", "a triangle"]
+    var colours: List[String] = [BLUE, ORANGE, GREEN]
+    var graphs: List[Adj] = [[List[Int]()], [[1], [0]], [[1, 2], [0, 2], [0, 1]]]
+    var letters: List[String] = ["a", "b", "c"]
+    var dx = 56.0
+    var dy = 56.0
+    var deep = 3
+    var s = Scene()
+    s.text(20, 26, "One step from a seed, walking from a", 16, INK, "start", True)
+    var x0 = 60.0
+    for i in range(len(graphs)):
+        ref seed = graphs[i]
+        var n = len(seed)
+
+        def px(v: Int) {imm x0, imm dx} -> Float64:
+            return x0 + dx * Float64(v)
+
+        def py(d: Int) {imm dy} -> Float64:
+            return 100.0 + dy * Float64(d)
+
+        s.text(x0 - 6, 54, names[i], 13, colours[i], "start", True)
+        for v in range(n):
+            s.text(px(v), 78, letters[v], 11, INK, "middle")
+            for d in range(deep + 1):
+                if d < deep:
+                    for w in range(n):
+                        if w == v or w in seed[v]:
+                            s.line(px(v), py(d), px(w), py(d + 1), INK, 0.5, "2 3", 0.4)
+                s.circle(px(v), py(d), 1.6, INK, 0.8)
+        var rule = Runs(1)
+        var g = seed.copy()
+        var step = advance(g, rule, 0)
+        for a in range(len(g)):
+            for b in g[a]:
+                # arrows point at birth: to the greater depth
+                if step.depth[a] < step.depth[b]:
+                    s.edge(
+                        px(step.vertex[a]), py(step.depth[a]),
+                        px(step.vertex[b]), py(step.depth[b]),
+                        4, colours[i], 1.8, 5.0,
+                    )
+        for a in range(len(g)):
+            s.circle(px(step.vertex[a]), py(step.depth[a]), 4, colours[i], 1.6)
+        x0 += dx * Float64(n - 1) + 130.0
+    for d in range(deep + 1):
+        s.text(20, 104.0 + dy * Float64(d), String(d), 11, INK, "start")
+    var foot = 100.0 + dy * Float64(deep) + 34
+    var notes: List[String] = [
+        "Across: the seed vertex. Down: the depth. Dotted: the lattice over the seed.",
+        "Coloured: G2, the steps the walks on the seed allow.",
+    ]
+    for i in range(len(notes)):
+        s.text(20, foot + 18 * Float64(i), notes[i], 12, INK, "start")
+    save(s, path, Int(max(x0, 480.0)), Int(foot + 36))
+
+
 def main() raises:
+    seeds("figures/lattice/seeds.svg")
     figure("figures/lattice/cuts.svg")
     placements("figures/lattice/clocks.svg")

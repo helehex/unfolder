@@ -5,7 +5,8 @@ walk. Blue: what it needs besides, its minimal enabling.
 
     mojo run -I mojo mojo/draw_walk.mojo [seed [figure.svg]]
 
-With a figure named, only the walk over the total unfolding is drawn, there.
+With a figure named, the walk over the total unfolding is drawn there, and
+nothing else. By default it is the walk of docs/causal.md.
 """
 
 from std.math import sqrt
@@ -21,6 +22,7 @@ from unfolding.lazy import walk_within
 from unfolding.total import Level, total_unfolding, list_text, time
 
 comptime DEPTH = 4
+comptime WALK = 233
 
 
 def figure(
@@ -196,7 +198,7 @@ def causes(q: Causal, event: List[Int], path: String) raises:
 
 def main() raises:
     var args = argv()
-    seed(atol(args[1]) if len(args) > 1 else 1)
+    seed(atol(args[1]) if len(args) > 1 else WALK)
     var walk = walk_within(DEPTH)
     var q = Causal()
     var event = q.follow(walk)  # raises unless it is a walk of one history
@@ -209,7 +211,7 @@ def main() raises:
     print(" ".join(names))
     print("roots:", " ".join(roots))
     var named = len(args) > 2
-    var path = String(args[2]) if named else String("build/figures/total/walk-events.svg")
+    var path = String(args[2]) if named else String("figures/causal/walk-on-total.svg")
     figure(total_unfolding(DEPTH), names, roots, q, event, path)
     if not named:
         causes(q, event, "build/figures/total/walk-causes.svg")

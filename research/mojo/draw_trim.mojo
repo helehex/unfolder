@@ -118,6 +118,6 @@ def main() raises:
     ]
     for i in range(len(notes)):
         s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
-    save(s, "build/figures/causal/trim.svg", Int(width), Int(foot + 80))
+    save(s, "figures/causal/trim.svg", Int(width), Int(foot + 80))
     for set in smallest[step]:
         print(len(set), "events")

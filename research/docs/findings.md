@@ -133,7 +133,7 @@ flowchart LR
 
 [`total-unfolding.md`](total-unfolding.md), "Steps as space": in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute (also checked on all 44 289 nodes to t = 16).
 
-[`causal.md`](causal.md), section 1: no cause has more steps or more jumps than its effect. The converse fails (of such pairs in one history to G5, 40% are related, computed), so labels do not decide whether two events are related.
+[`causal.md`](causal.md), "Spacetime": no cause has more steps or more jumps than its effect. The converse fails (of such pairs in one history to G5, 40% are related, computed), so labels do not decide whether two events are related.
 
 [`lattice.md`](lattice.md): every graph of every history, under any walk-by-walk repeat rule, is a subgraph of the lattice on words of depths with steps 0…0 ±1…±1.
 
