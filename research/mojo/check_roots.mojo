@@ -1,4 +1,4 @@
-"""Checks for docs/shortcut-histories.md.
+"""Checks for docs/hardness/shortcut.md.
 
 1. For every graph on at most 6 vertices that is connected and two-coloured, and every
    root, the nodes (v, dist(r, v)) of U(G, r) induce a copy of G (the copy is induced).

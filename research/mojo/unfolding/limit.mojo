@@ -2,7 +2,7 @@
 
 The next root is always the stay leaf l at the origin, so the ball of radius R
 of the next graph is made from paths of length < R in the ball of radius R - 1
-of this one (working-document.md, section 9). Unlike `graph.unfold`, only those
+of this one (docs/growth/limit.md, section 0). Unlike `graph.unfold`, only those
 paths are enumerated, so balls go much further than whole graphs.
 
 Depths are kept as bits of a UInt64, so radius < 63.

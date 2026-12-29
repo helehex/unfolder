@@ -3,7 +3,7 @@
 Step k+2 may start once step k+1 has built its root (at depth d0), and runs one
 substep behind it. At its substep s+1 it follows the arrows of a node it reached
 in s steps, so all of them must have been built by substep d0+s+1.
-See ../docs/variants.md. Run with `mojo run experiments/loop_async.mojo` from
+See ../docs/other-rules/variants.md. Run with `mojo run experiments/loop_async.mojo` from
 `research/`.
 """
 

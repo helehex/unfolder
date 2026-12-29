@@ -1,4 +1,4 @@
-"""Unfoldings with other clocks along 0^w (docs/clocks.md).
+"""Unfoldings with other clocks along 0^w (docs/other-rules/clocks.md).
 
     mojo run -I mojo mojo/draw_clocks.mojo
 

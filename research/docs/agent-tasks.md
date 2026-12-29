@@ -6,7 +6,7 @@ way says otherwise.
 
 | # | Task | Should need |
 | --- | --- | --- |
-| 1 | Is every G_k gap-free? | `findings.md`, `gap-free.md` (16 KB). False from G6; open from the origin |
+| 1 | Is every G_k gap-free? | `findings.md`, `gaps.md` (16 KB). False from G6; open from the origin |
 | 2 | How many nodes has G7 of 0^ω? | `path-lengths.md` (5 KB). 566,182 to 566,198 |
 | 3 | Send a picture of the history 0 00 011 0110 | `mojo/README.md`, head of `mojo/draw.mojo` (8 KB) |
 | 4 | Prove a new lemma about U in Lean | `lean/README.md`, `lean/Unfolding/README.md`, `Basic.lean` |

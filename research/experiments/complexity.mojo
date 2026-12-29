@@ -1,5 +1,5 @@
 """Cheap measures of complexity, on the current rule and two controls
-(../docs/complexity.md).
+(../docs/hardness/complexity.md).
 
   ours      U(G, r) along 0^w and 01^w
   tree      arrows kept: every node gains a leaf (binomial trees, Theorem A)

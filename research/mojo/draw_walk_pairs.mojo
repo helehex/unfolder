@@ -1,4 +1,4 @@
-"""Random walks of the total unfolding (docs/total-unfolding.md, "Random walks"):
+"""Random walks of the total unfolding (docs/rule/total-unfolding.md, "Random walks"):
 an example pair, and how fast two walks' clocks and places drift apart.
 
     mojo run -I mojo mojo/draw_walk_pairs.mojo

@@ -1,4 +1,4 @@
-"""Random walks of the total unfolding (docs/total-unfolding.md): the walker that
+"""Random walks of the total unfolding (docs/rule/total-unfolding.md): the walker that
 builds no graph, the exact counts and uniform walks, and the merge cut in time.
 
 Run: mojo run -I mojo mojo/test_sample.mojo
@@ -207,7 +207,7 @@ def cut_in_time() raises:
 
 def steps_are_space(T: Int) raises:
     """A node of time t whose label has t - x entries is 2x edges from
-    [1, .., t] in the merge (docs/total-unfolding.md, "Steps as space")."""
+    [1, .., t] in the merge (docs/rule/total-unfolding.md, "Steps as space")."""
     var g = merged_to(T)
     var search = Search(g)
     var rest = 0

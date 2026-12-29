@@ -1,4 +1,4 @@
-"""Checks for ../docs/structure.md. Run with
+"""Checks for ../docs/rule/structure.md. Run with
 `mojo run -I mojo experiments/structure.mojo` from `research/`. Mojo 1.3.0.
 
 1. Which maps does U carry along? All root-preserving maps between connected

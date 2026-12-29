@@ -4,7 +4,7 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 
 | Path | Contents |
 | --- | --- |
-| `docs/` | notes; start with [findings](docs/findings.md) and the [plan](docs/plan.md) |
+| `docs/` | notes in theme folders (`rule`, `growth`, `paths`, `hardness`, `walks`, `other-rules`); start with [findings](docs/findings.md) and the [plan](docs/plan.md) |
 | `mojo/` | Mojo library, checks and figure programs ([README](mojo/README.md)) |
 | `lean/` | Lean proofs ([README](lean/README.md)) |
 | `tasks.mojo` | the project's commands: `mojo run tasks.mojo check` |
@@ -13,9 +13,9 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 | `witnesses/` | saved paths that prove lengths exist |
 | `store/` | computed path-length sets ([format](docs/storage.md)) |
 | `figures/` | generated diagrams; do not edit by hand |
-| `archive/` | old TikZ sources, unmaintained |
+| `archive/` | old TikZ sources and the first results table, unmaintained |
 
-**Reference structure:** the [total unfolding](docs/total-unfolding.md) of a single vertex.
+**Reference structure:** the [total unfolding](docs/rule/total-unfolding.md) of a single vertex.
 
 ## The framework in five lines
 1. A node of G_k is a word of depths. pi deletes the last letter.
@@ -36,5 +36,5 @@ The notes are indexed by task in [`../CLAUDE.md`](../CLAUDE.md). This page maps 
 - The symmetry results also have a [write-up with diagrams](https://claude.ai/artifact/AZ8frNSWkbqAitFN9mWkJt).
 - The code is Mojo and Lean. The upper bounds of G6 are checked from saved certificates; the
   solver that found them is not kept.
-- `../RESULTS.md` agrees with the sizes here (its depth column counts levels, so it is one
-  more than the deepest depth; its history labels are its own).
+- `archive/original/` keeps the first `RESULTS.md` and `TODO.md`; their depth column and history labels
+  are their own.

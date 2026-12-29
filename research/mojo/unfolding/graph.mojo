@@ -137,7 +137,7 @@ def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
 
 
 def unfold_without_stays(g: Graph, r: Int) -> Unfolding:
-    """U'(G, r), the rule without stays (docs/no-stay.md): edges ud - w(d+1)
+    """U'(G, r), the rule without stays (docs/other-rules/no-stay.md): edges ud - w(d+1)
     for d in D(u) and w a neighbour of u. Numbered like `unfold`."""
     var n = g.size()
     var lengths = path_lengths(g, r)

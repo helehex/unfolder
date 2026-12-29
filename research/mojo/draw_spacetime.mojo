@@ -1,5 +1,5 @@
 """A spacetime diagram of the unfolder: the causal order of its events around
-one of them (docs/causal.md, "Spacetime").
+one of them (docs/rule/causal.md, "Spacetime").
 
     mojo run -I mojo mojo/draw_spacetime.mojo          # every event to t = 6
     mojo run -I mojo mojo/draw_spacetime.mojo 7 2      # to t = 7, seed 2

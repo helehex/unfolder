@@ -1,4 +1,4 @@
-"""Figures and checks for docs/ingredients.md.
+"""Figures and checks for docs/growth/ingredients.md.
 
 Run from research/:
 

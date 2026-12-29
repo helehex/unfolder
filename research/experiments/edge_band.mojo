@@ -1,6 +1,6 @@
 """Longest walks under the repeated edge rule, away from the two ends of a graph.
 
-See docs/edge-rule.md. From research/, about two minutes:
+See docs/hardness/edge-rule.md. From research/, about two minutes:
 
     mojo run -I mojo -I experiments experiments/edge_band.mojo
 

@@ -1,7 +1,7 @@
 import Unfolding.Basic
 
 /-!
-The lattice L(M, H), its paths, and Lemmas 0 to 2 of `docs/rooted-growth.md`.
+The lattice L(M, H), its paths, and Lemmas 0 to 2 of `docs/growth/rooted-growth.md`.
 -/
 
 namespace Unfolding

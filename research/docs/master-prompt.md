@@ -8,7 +8,7 @@ Seek truth over confirmation. Question every assumption and convention, includin
 
 ## The object
 
-The **total unfolding** of a single vertex is the infinite set of infinite walks that the standard lasso rule allows. It is our main reference ([total-unfolding](total-unfolding.md)).
+The **total unfolding** of a single vertex is the infinite set of infinite walks that the standard lasso rule allows. It is our main reference ([total-unfolding](rule/total-unfolding.md)).
 
 - A walk starts at `[]`, at time 0, and makes one move per tick. On a graph G, along edges in either direction or staying, it records itself in U(G, x), one row down at each step.
 - Its first repeat on G ends the path. From where it stands, earlier if it likes, it jumps into the next graph. So no walk ever has to stop, and none goes back up.
@@ -19,38 +19,14 @@ The **total unfolding** of a single vertex is the infinite set of infinite walks
 
 "No repeats" and "exactly one repeat" are different families of rules. Always name what counts as the repeat: a vertex, an edge or a directed edge.
 
-## What we know
+## What we know, and what to ask
 
-[findings](findings.md) lists every result by how it is known. Check it before building on one.
-
-- **Stays start the growth.** They are needed only to leave the single vertex.
-- **Three ingredients sustain it:** walks remember their path, walks that meet merge, and edges can be walked both ways. Each is needed given the others.
-- **Growth is doubly exponential** in every history, with |G₍ₖ₊₁₎| = |Gₖ|^(2−o(1)). The growth constant depends on the roots chosen.
-- **Causal time is calmer.** At most 2^(t−1) nodes are built at tick t, in every history. The graphs are huge because they are deep.
-- **Chance barely sees it.** Random walks are short, while paths of nearly the size of the graph exist.
-- **The past is kept.** Each graph sits inside the next as a retract.
-- **Explosive is not the same as unpredictable.** Ending on a repeated directed edge also grows doubly exponentially, yet along the always-origin history there is a quick check for whether a word names a node.
-
-## The sharpest open question
-
-**Does the standard rule have a shortcut, or provably none?** For arbitrary graphs, one unfolding step has none unless P = NP. For graphs grown from a single vertex, nothing is known either way. For a single history, showing that there is none would need a reduction, so a negative answer is more likely to be relative: hard when the roots are part of the input, or hard for one step on a class of graphs ([shortcut](shortcut.md)). The difficulty seems to sit in the longest walks.
-
-This is the best question we have now, not a boundary. If a better one appears, follow it. "Complexity" is the [general term](https://en.wikipedia.org/wiki/Complexity) and needs no single definition. Keep looking for complex behaviour, and when a claim is about a specific property (computational complexity, universality, information), name it and define it ([complexity](complexity.md)).
-
-## Directions to explore
-
-These are openings, not a checklist, and none is off limits. Follow the ones that connect, drop the ones that don't, and add better ones. Each names the notes to start from.
-
-1. **Causal structure.** What do edge signatures and birth rules mean? What does the asynchronous property allow? What depends on the clock, and what doesn't? ([causal](causal.md))
-2. **Lassos as functions.** Every lasso comes from applying one single-valued function until it first repeats. What does this view prove that the walk view can't? ([notation](notation.md), [walks](walks.md))
-3. **Chance, pairs and motion.** What are the distributions of walks that choose uniformly? How do two walks meet, separate and constrain each other? Can anything persist or move, and what would motion mean? ([walks](walks.md))
-4. **Geometry.** Projection, reflection, rejection, distance, curvature, and what a typical place looks like up close. ([geometry](geometry.md))
-5. **Algebra and symmetry.** Find algebraic and categorical descriptions, and more symmetries. Treat each asymmetry as a clue. ([structure](structure.md), [geometry](geometry.md))
-6. **Histories.** What is a choice of root worth? Which history grows fastest? Can the past be read off the present? Can a choice of roots compute? ([growth-constant](growth-constant.md), [memories](memories.md))
-7. **Path lengths and limits.** Are lengths gap-free from the origin? What is the exact size of G₇? Is the formula for the 01^ω limit graph exact? ([gap-origin](gap-origin.md), [path-lengths](path-lengths.md), [limit](limit.md))
-8. **What counts as the repeat.** Compare rules through their total unfoldings. Does ending on a repeated edge have a shortcut? What is the smallest change that turns tame growth explosive, or a predictable rule unpredictable? ([total-unfolding-rules](total-unfolding-rules.md), [memories](memories.md), [ingredients](ingredients.md), [cuts](cuts.md))
-9. **Higher-order rules.** Let walks go back through macro steps, let macro steps merge so that walks pass between them, join different histories where their labels agree, never repeat at all, or constrain the whole history in space or time. The total unfolding already holds every history in one object, so use it as the common reference for these. ([higher-order](higher-order.md))
-10. **Connections.** Search published work in mathematics, computer science and physics. Say precisely what matches, what is only an analogy, and what seems new. ([literature](literature.md))
+Not repeated here, so that it cannot go stale: every result by how it is known is in
+[findings](findings.md); the argument so far, the ranked open questions and the directions to
+explore are in the [plan](plan.md). The sharpest open question is whether the standard rule has a
+shortcut, or provably none. It is not a boundary: if a better one appears, follow it.
+"Complexity" is the [general term](https://en.wikipedia.org/wiki/Complexity); name and define each
+specific property claimed ([complexity](hardness/complexity.md)).
 
 ## How to work
 

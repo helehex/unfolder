@@ -1,7 +1,7 @@
 import Unfolding.Criterion
 
 /-!
-The tame cases of `docs/ingredients.md`: no meeting, and no memory.
+The tame cases of `docs/growth/ingredients.md`: no meeting, and no memory.
 
 Without merging every history consists of trees with (3^k + 1)/2 vertices.
 Without any memory, and in fact with every memory, a ball of radius R in G_{k+1}

@@ -1,4 +1,4 @@
-"""Unfolding under any repeat rule, by plain search (docs/memories.md).
+"""Unfolding under any repeat rule, by plain search (docs/other-rules/repeat-rules.md).
 
 A rule says when a walk stops (a stopping rule), and U(G, r) is the merge of the
 walks that have not stopped, each with one more step, by (end vertex, length).

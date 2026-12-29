@@ -3,17 +3,21 @@
 Run from research/: `mojo run mojo/check_docs.mojo`.
 
 Every relative link in the Markdown files must point at something that exists,
-every note in docs/ must be linked from CLAUDE.md, every program in mojo/
+every note in docs/ (in any theme folder) must be linked from CLAUDE.md, every program in mojo/
 must be named in mojo/README.md, and every file of the Lean core in its README.
 """
 
 from std.os import listdir
-from std.os.path import exists
+from std.os.path import exists, isdir
 
 
 def read(path: String) raises -> String:
     with open(path, "r") as f:
         return f.read()
+
+
+def docs_roots() -> List[String]:
+    return ["docs", "mojo", "lean", "Unfolding", "archive"]
 
 
 def markdown_files(folder: String, mut found: List[String]) raises:
@@ -22,7 +26,7 @@ def markdown_files(folder: String, mut found: List[String]) raises:
         var path = folder + "/" + n
         if n.endswith(".md"):
             found.append(path)
-        elif n == "docs" or n == "mojo" or n == "lean" or n == "Unfolding" or n == "archive":
+        elif isdir(path) and (folder.startswith("./docs") or n in docs_roots()):
             markdown_files(path, found)
 
 
@@ -57,13 +61,23 @@ def unlisted(folder: String, suffix: String, index: String) raises -> Int:
     return bad
 
 
+def unlisted_notes(folder: String, index: String) raises -> Int:
+    """Every note under `folder`, at any depth, is named in `index`."""
+    var bad = unlisted(folder, ".md", index)
+    for name in listdir(folder):
+        var path = folder + "/" + String(name)
+        if isdir(path):
+            bad += unlisted_notes(path, index)
+    return bad
+
+
 def main() raises:
     var files: List[String] = ["../CLAUDE.md", "../README.md"]
     markdown_files(".", files)
     var bad = 0
     for path in files:
         bad += broken_links(path)
-    bad += unlisted("docs", ".md", "../CLAUDE.md")
+    bad += unlisted_notes("docs", "../CLAUDE.md")
     bad += unlisted("mojo", ".mojo", "mojo/README.md")
     bad += unlisted("lean/Unfolding", ".lean", "lean/Unfolding/README.md")
     if bad > 0:

@@ -1,4 +1,4 @@
-"""Unfolding under other repeat rules (docs/memories.md).
+"""Unfolding under other repeat rules (docs/other-rules/repeat-rules.md).
 
 Independent of the Mojo library except for the isomorphism test. From research/:
 
@@ -48,7 +48,7 @@ def history(memory: Int) raises:
 
 
 def birth_history() raises:
-    """The same under `EdgeBirth`, checking the two bounds of docs/memories.md."""
+    """The same under `EdgeBirth`, checking the two bounds of docs/other-rules/repeat-rules.md."""
     print("birth node (no two edges born at one node)")
     var g: Adj = [List[Int]()]
     var rule = EdgeBirth()
@@ -118,7 +118,7 @@ def closed_form(g: Adj, r: Int) -> Adj:
 
 def two_ahead(g: Adj) -> Tuple[Int, Int, Int, Int]:
     """Nodes and edges of the next graph and of the one after it, counted from
-    this one by the sums of docs/memories.md. For graphs of the always-origin history."""
+    this one by the sums of docs/other-rules/repeat-rules.md. For graphs of the always-origin history."""
     var n = len(g)
     var total = 2 * edges(g) + n
     var dist = distances(g, 0)

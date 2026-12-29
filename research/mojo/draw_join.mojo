@@ -1,8 +1,8 @@
-"""Draws the figure of docs/join.md: the roots along one path fill a gap.
+"""Draws the figure of docs/walks/join.md: the roots along one path fill a gap.
 
     mojo run -I mojo mojo/draw_join.mojo
 
-The path is the seven-step way from b to t in G6 of 0^w (docs/gap-free.md).
+The path is the seven-step way from b to t in G6 of 0^w (docs/paths/gaps.md).
 """
 
 from figures.scene import Scene, INK, BLUE, ORANGE

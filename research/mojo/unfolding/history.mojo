@@ -15,7 +15,7 @@ struct Step(Copyable, Movable):
     and Lean use these."""
     var times: List[List[Int]]
     """The same nodes as lists of times, as in the total unfolding
-    (docs/notation.md): the root is [] and each entry is a clock tick."""
+    (docs/rule/notation.md): the root is [] and each entry is a clock tick."""
     var names: List[String]
     """The depth words as text, to pick nodes by."""
     var column: List[Int]

@@ -1,5 +1,15 @@
 # Conventions
 
+## Where a statement goes
+
+| Kind | Home | Label |
+| --- | --- | --- |
+| result | [`findings.md`](findings.md), and the topic note with its proof | Lean, `native_decide`, by hand, computer (with scope), conjectured |
+| reported once, program not in the repo | the topic note, under "Observations not yet checked" | not a result until re-run |
+| guess, ranking, direction | [`plan.md`](plan.md) | **[guess]** |
+| definition proposed, not accepted | the topic note | says who proposed it |
+| published work | [`literature.md`](literature.md), with the link and how far it was read | match, analogy or new |
+
 ## Terms
 | Term | Meaning |
 | --- | --- |
@@ -13,29 +23,29 @@
 | stay, echo | dead via a loop of length 1 / longer loops only |
 | merge | node with two or more neighbours one depth earlier |
 | copy, replay | the two reappearances of the old graph |
-| signature | the change of each entry along a step: zeros, then `+` or `−` ([`total-unfolding.md`](total-unfolding.md)) |
-| label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
-| total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
+| signature | the change of each entry along a step: zeros, then `+` or `−` ([`total-unfolding.md`](rule/total-unfolding.md)) |
+| label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](rule/notation.md)) |
+| total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](rule/total-unfolding.md)) |
 | history, or origin history | the root chosen at each step, any choice. 0^ω, which always takes the origin, is the always-origin history; anchored if each root is the old root plus one letter |
-| event, causal graph | an event is an edge made by a step, or a jump; the causal graph has the events as nodes and an arrow from each cause. Not the graphs with a direction added ([`causal.md`](causal.md)) |
+| event, causal graph | an event is an edge made by a step, or a jump; the causal graph has the events as nodes and an arrow from each cause. Not the graphs with a direction added ([`causal.md`](rule/causal.md)) |
 | minimal enabling | a smallest set of events with which a step, or a walk, can still happen: the walks of all histories cut as short as they can be. The term is Winskel's, for event structures. To `G4` there is one, the past cone |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
-- The standard node labels are those of the [total unfolding](total-unfolding.md): lists of
+- The standard node labels are those of the [total unfolding](rule/total-unfolding.md): lists of
   times, with the root []. Proofs, Lean and the store use depth words.
 - U(G, r); G_1 = one vertex; G_{k+1} = U(G_k, r_k). U is the current rule; where it must
   be named, U_ur (undirected, rooted).
 - Definition (agreed): join ud to w(d+1) whenever a path of length d reaches u, and w is u
-  or a neighbour of u. See [`notation.md`](notation.md).
+  or a neighbour of u. See [`notation.md`](rule/notation.md).
 - Edges of the current rule are undirected. Arrows in drawings are birth arrows (the first
   letter that differs increases) unless a figure needs them for something else and says so.
 - N[v]: closed neighbourhood. G°: G with a loop at each vertex.
 - pi(v, d) = v (projecting along depth); iota(v) = (v, dist(r, v)).
 - D(v): set of path lengths from the current root to v; l = max D(v);
   e = dist(r, v); M = 1 + max l over all neighbours.
-- Histories as words: 0^w (stationary), 01^w, (01)^w.
-- delta(v, d) means delay, except delta_r in [`working-document.md`](working-document.md) section 11, the indicator of the root.
+- Histories as words: 0^w (always-origin), 01^w, (01)^w.
+- delta(v, d) means delay, except delta_r in [`basics.md`](rule/basics.md) section 8, the indicator of the root.
 
 ### Shared symbols
 
@@ -45,12 +55,12 @@ One table for every note. Add a row before using a new letter.
 | --- | --- |
 | u ≃ w | w is u or a neighbour of u |
 | D(u), ud | lengths of the paths from the root to u; the node (u, d) |
-| F(G), f | choice functions, f(v) ≃ v ([`notation.md`](notation.md), section 7) |
+| F(G), f | choice functions, f(v) ≃ v ([`notation.md`](rule/notation.md), section 5) |
 | f^d(r) | the orbit of r |
 | μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
 | T_L, U_L | tree of walks and its merged graph under a stopping rule L |
-| b(x), b(xy) | birth node of a node, of an edge ([`stopping-rules.md`](stopping-rules.md)) |
-| L_k(H) | the unfolding lattice over a seed H, k steps on; L_k for one vertex ([`lattice.md`](lattice.md)). Not L(M, H), a flat lattice of [`rooted-growth.md`](rooted-growth.md) |
+| b(x), b(xy) | birth node of a node, of an edge ([`lattice.md`](rule/lattice.md)) |
+| L_k(H) | the unfolding lattice over a seed H, k steps on; L_k for one vertex ([`lattice.md`](rule/lattice.md)). Not L(M, H), a flat lattice of [`rooted-growth.md`](growth/rooted-growth.md) |
 
 Letters that used to have two meanings, settled 2026-12-27:
 
@@ -59,8 +69,8 @@ Letters that used to have two meanings, settled 2026-12-27:
 | δ(v, d), δ_k | delay; depth of the k-th root | δ for a degree |
 | deg v | the degree of v | δ(v) |
 | τ | time of the first repeat | τ for a clock or a depth map |
-| t(x) | the earliest tick of node x ([`causal.md`](causal.md)) | τ(x) |
-| depth | the map (v, d) → d ([`geometry.md`](geometry.md)) | τ(v, d) |
+| t(x) | the earliest tick of node x ([`causal.md`](rule/causal.md)) | τ(x) |
+| depth | the map (v, d) → d ([`geometry.md`](rule/geometry.md)) | τ(v, d) |
 | ℓ(x) | the detour distance max D(x) | |
 
 Kronecker's δ_r (1 at the root) keeps its usual name.

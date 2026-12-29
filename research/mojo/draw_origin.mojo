@@ -1,4 +1,4 @@
-"""The figures of docs/gap-origin.md.
+"""The figures of docs/paths/gaps.md.
 
 Run from research/: mojo run -I mojo mojo/draw_origin.mojo
 

@@ -1,4 +1,4 @@
-"""The degree of a random node, level by level (../docs/complexity.md, section 3).
+"""The degree of a random node, level by level (../docs/hardness/complexity.md, section 3).
 
 The degree of the node (w, e) of U(G, r) is read from the length sets D on G,
 without building U(G, r):

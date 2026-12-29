@@ -1,4 +1,4 @@
-"""The observer that moves by its own walk, for docs/walks.md.
+"""The observer that moves by its own walk, for docs/walks/walks.md.
 
 Run from research/: mojo run -I mojo mojo/observer.mojo
 

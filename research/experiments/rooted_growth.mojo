@@ -1,4 +1,4 @@
-"""The starting case of the rooted growth theorem (../docs/rooted-growth.md).
+"""The starting case of the rooted growth theorem (../docs/growth/rooted-growth.md).
 
 The lattice L(M, H) has the nodes (i, y), 0 <= i <= M, 0 <= y <= H, i + y even,
 and edges between (i, y) and (i +- 1, y +- 1). A "fat path" for (M, H) is a path

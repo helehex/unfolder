@@ -1,4 +1,4 @@
-"""Without stays, from a single edge (../docs/no-stay.md).
+"""Without stays, from a single edge (../docs/other-rules/no-stay.md).
 
 A walk must move at every step. This checks that every history from one edge
 still reaches the small lattice L(8, 4), which the root-independent chain

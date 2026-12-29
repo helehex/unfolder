@@ -14,18 +14,18 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Rate.lean` | each step almost squares the size |
 | `Criterion.lean`, `Tame.lean` | what growth uses; the tame cases |
 | `NoStay.lean` | unfolding without stays |
-| `Cover.lean` | independent sets bound paths, and lift through one unfolding ([`window.md`](../../docs/window.md)) |
+| `Cover.lean` | independent sets bound paths, and lift through one unfolding ([`window.md`](../../docs/paths/window.md)) |
 | `Memories.lean` | the two repeated edge rules; splicing into trails |
 | `Trails.lean` | repeated directed edge: D(u) is every length from d to A − d (`arcLengths_iff`) |
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
-| `Join.lean` | every root at once: no time of a path's end is skipped ([`../../docs/join.md`](../../docs/join.md)) |
-| `Total.lean` | the total unfolding: the walks, their labels and their merge ([`../../docs/total-unfolding.md`](../../docs/total-unfolding.md)) |
-| `Interval.lean` | the interval between two events: the longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order ([`../../docs/causal.md`](../../docs/causal.md), "Spacetime") |
-| `JumpCost.lean` | what a jump costs only renames the nodes, and adds the same to every path between two of them ([`../../docs/causal.md`](../../docs/causal.md), "What a jump costs") |
-| `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/causal.md)) |
+| `Join.lean` | every root at once: no time of a path's end is skipped ([`../../docs/join.md`](../../docs/walks/join.md)) |
+| `Total.lean` | the total unfolding: the walks, their labels and their merge ([`../../docs/total-unfolding.md`](../../docs/rule/total-unfolding.md)) |
+| `Interval.lean` | the interval between two events: the longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order ([`../../docs/causal.md`](../../docs/rule/causal.md), "Spacetime") |
+| `JumpCost.lean` | what a jump costs only renames the nodes, and adds the same to every path between two of them ([`../../docs/causal.md`](../../docs/rule/causal.md), "What a jump costs") |
+| `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/rule/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
 | `Flat.lean` | the copy is a retract; flat copies of G form a lattice, two of them with a bridge at the root |
-| `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks.md)) |
+| `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks/walks.md)) |
 | `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |
 
 Shared pieces that are not where one would look:
@@ -59,15 +59,15 @@ reached, so Theorem A needs this.
 `Gap.lean` disproves the gap-free conjecture (`not_gap_free`, `domino_unfolds_to_a_gap`,
 `letter_rule_fails`). It and `Origin.lean`'s `bowtie_unfolds_to_a_gap` use `native_decide`.
 `Origin.lean` reduces gap-freeness from the origin to one statement (`gapFree_of_missing`,
-[`../../docs/gap-origin.md`](../../docs/gap-origin.md)). See
-[`../../docs/gap-free.md`](../../docs/gap-free.md).
+[`../../docs/paths/gaps.md`](../../docs/paths/gaps.md)). See
+[`../../docs/paths/gaps.md`](../../docs/paths/gaps.md).
 
 `Balls.lean` has `forgets_seed`: after R steps that move the root to the stay leaf, the ball of
 radius R about the root does not depend on the starting graph
-([`../../docs/structure.md`](../../docs/structure.md)).
+([`../../docs/structure.md`](../../docs/rule/structure.md)).
 
 `Detour.lean` has `detour`: each free neighbour along a path of X adds 2 to the length of a
-path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/limit.md).
+path of U(X). It is the key step of [`../../docs/limit.md`](../../docs/growth/limit.md).
 
 `UTurn.lean` has `uturn`: two paths of X that are never at the same vertex at the same index
 give a path of U(X) that goes down one and back up the other (section 6.1 of the same note).
@@ -75,7 +75,7 @@ give a path of U(X) that goes down one and back up the other (section 6.1 of the
 ## What explosive growth uses, and the tame cases
 
 `Criterion.lean` and `Tame.lean`, written up in
-[`../../docs/ingredients.md`](../../docs/ingredients.md).
+[`../../docs/ingredients.md`](../../docs/growth/ingredients.md).
 
 | Lean | statement |
 | --- | --- |
@@ -104,7 +104,7 @@ to the right.
 
 ## Without stays
 
-`NoStay.lean`, written up in [`../../docs/no-stay.md`](../../docs/no-stay.md).
+`NoStay.lean`, written up in [`../../docs/no-stay.md`](../../docs/other-rules/no-stay.md).
 
 | Lean | statement |
 | --- | --- |
@@ -183,7 +183,7 @@ deeper tree.
 
 ### Compared with the hand proof
 
-[`rooted-growth.md`](../../docs/rooted-growth.md) gets its starting case from a computer
+[`rooted-growth.md`](../../docs/growth/rooted-growth.md) gets its starting case from a computer
 search, which gives the much earlier G_9 and the constants 64 and 32. The argument above
 starts at G_519 and is checked from end to end. Lemma 2 also differs a little: the teeth
 use the full height H instead of half of it, so that both sides of the new lattice can be

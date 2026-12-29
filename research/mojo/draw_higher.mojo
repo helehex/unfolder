@@ -1,4 +1,4 @@
-"""The figure of docs/higher-order.md.
+"""The figure of docs/walks/higher-order.md.
 
 Run from research/:
 

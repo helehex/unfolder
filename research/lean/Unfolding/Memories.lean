@@ -1,7 +1,7 @@
 import Unfolding.Criterion
 
 /-!
-The repeated edge rule, in either reading (`docs/memories.md`).
+The repeated edge rule, in either reading (`docs/other-rules/repeat-rules.md`).
 
 Both admit every self-avoiding path, so Theorem E covers their histories. For
 directed edges a trail can absorb any unused loop or two-way edge at a vertex

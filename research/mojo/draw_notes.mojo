@@ -35,7 +35,7 @@ def box(mut s: Scene, x: Float64, y: Float64, w: Float64, h: Float64, color: Str
     s.path("M" + num(x) + " " + num(y) + "h" + num(w) + "v" + num(h) + "h" + num(-w) + "z", color, 1.4)
 
 
-# The limit graph of 01^w (docs/limit.md).
+# The limit graph of 01^w (docs/growth/limit.md).
 
 
 def limit_to(radius: Int) -> Ball:
@@ -255,7 +255,7 @@ def detour() raises:
     save(s, "figures/limit/detour.svg", 600, Int(y(5)) + 88)
 
 
-# Gaps (docs/gap-free.md): an edge whose shortest way round is not three steps.
+# Gaps (docs/paths/gaps.md): an edge whose shortest way round is not three steps.
 
 
 def simple_paths(g: Graph, v: Int, to: Int, length: Int, mut used: List[Bool]) -> Int:
@@ -446,7 +446,7 @@ def g6_gap() raises:
     save(s, "figures/gap/g6-gap.svg", 920, 520)
 
 
-# Theorem D (docs/rooted-growth.md): schematics on lattices.
+# Theorem D (docs/growth/rooted-growth.md): schematics on lattices.
 
 
 def grid(mut s: Scene, x0: Float64, y0: Float64, dx: Float64, dy: Float64, wide: Int, tall: Int, r: Float64):
@@ -553,7 +553,7 @@ def squaring() raises:
     save(s, "figures/growth/squaring.svg", 810, Int(y(284)) + 84)
 
 
-# The variants of the rule (docs/variants.md).
+# The variants of the rule (docs/other-rules/variants.md).
 
 
 def before(a: List[Int], b: List[Int]) -> Bool:

@@ -1,4 +1,4 @@
-"""The figures of docs/geometry.md.
+"""The figures of docs/rule/geometry.md.
 
 Run from research/: mojo run -I mojo mojo/draw_geometry.mojo
 

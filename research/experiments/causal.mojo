@@ -1,4 +1,4 @@
-"""Causal structure, birth order and edge signatures (../docs/causal.md).
+"""Causal structure, birth order and edge signatures (../docs/rule/causal.md).
 
 Run from research/: mojo run -I mojo experiments/causal.mojo
 A few seconds. Tested with Mojo 1.3.0.

@@ -1,6 +1,6 @@
-"""The total unfolding (docs/total-unfolding.md) and the labels of histories.
+"""The total unfolding (docs/rule/total-unfolding.md) and the labels of histories.
 
-A history's labels are its depth words shifted by one vector (docs/notation.md):
+A history's labels are its depth words shifted by one vector (docs/rule/notation.md):
 a node over v at depth d is labelled [label of v, start + d], the start being one
 tick after the root. Merged over every history they are the total unfolding.
 

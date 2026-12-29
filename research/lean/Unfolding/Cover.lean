@@ -1,7 +1,7 @@
 import Unfolding.NoStay
 
 /-!
-Independent sets bound paths, and lift from G to U(G, r) (`docs/window.md`,
+Independent sets bound paths, and lift from G to U(G, r) (`docs/paths/window.md`,
 "What bounds the core").
 -/
 

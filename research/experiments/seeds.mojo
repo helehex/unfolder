@@ -1,4 +1,4 @@
-"""Unfolding from a seed graph instead of one vertex (docs/lattice.md): sizes,
+"""Unfolding from a seed graph instead of one vertex (docs/rule/lattice.md): sizes,
 and that every edge and distance is that of the lattice over the seed.
 
 Run from research/: mojo run -I mojo experiments/seeds.mojo

@@ -1,4 +1,4 @@
-"""Figure of docs/window.md: the independent set I of the core of G6 of 0^w and its
+"""Figure of docs/paths/window.md: the independent set I of the core of G6 of 0^w and its
 neighbours N(I), counted by depth d (the last letter of the word).
 
 Run from research/: mojo run -I mojo mojo/draw_core.mojo

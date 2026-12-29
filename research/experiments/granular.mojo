@@ -1,4 +1,4 @@
-"""The higher-order rule on granular walks (docs/higher-order.md, section 3).
+"""The higher-order rule on granular walks (docs/walks/higher-order.md, section 3).
 
     mojo run -I mojo -I experiments experiments/granular.mojo
 

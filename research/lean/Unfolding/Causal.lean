@@ -1,7 +1,7 @@
 import Unfolding.Rooted
 
 /-!
-Causal time and birth order (`docs/causal.md`), for every rooted history.
+Causal time and birth order (`docs/rule/causal.md`), for every rooted history.
 
 `Traced G` carries what a history knows about its graph besides the edges: each
 node's depth, its causal time, and the birth arrows with their height.

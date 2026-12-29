@@ -1,4 +1,4 @@
-"""Figures of docs/shortcut.md.
+"""Figures of docs/hardness/shortcut.md.
 
 Run from research/: mojo run -I mojo mojo/draw_shortcut.mojo
 """

@@ -94,7 +94,7 @@ def merged_to(T: Int) raises -> Merged:
 
 def by_rule(T: Int) raises -> Merged:
     """The same cut from a rule for its edges, without unfolding the graphs: far
-    faster, and very nearly right (docs/total-unfolding.md).
+    faster, and very nearly right (docs/rule/total-unfolding.md).
 
     A label of length k + 1 is (a, s) for a label a of length k and a time s after
     a's, up to M(a). (a, s) is joined to (b, s + 1) when s - time(a) is odd and b

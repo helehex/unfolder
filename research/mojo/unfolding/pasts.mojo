@@ -1,4 +1,4 @@
-"""The past of a walk read off its labels, with no graph built (docs/causal.md,
+"""The past of a walk read off its labels, with no graph built (docs/rule/causal.md,
 "Interval").
 
 The past is the walk's own steps and jumps, and for each step the edge it walked

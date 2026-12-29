@@ -35,7 +35,7 @@ def neighbour(ball: Ball, v: Int, depth: Int, degree: Int) raises -> Int:
 
 
 def blind_alley(ball: Ball, gateway: Int) raises:
-    """Section 6 of docs/limit.md: the gateway and its copies at depths 4 and 6
+    """Section 6 of docs/growth/limit.md: the gateway and its copies at depths 4 and 6
     cut off 27 vertices, among them the one named b there.
     """
     var w4 = neighbour(ball, gateway, 4, 10)

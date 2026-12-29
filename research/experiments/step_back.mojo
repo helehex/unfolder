@@ -1,4 +1,4 @@
-"""Every way of stepping back (docs/higher-order.md, section 2). From research/:
+"""Every way of stepping back (docs/walks/higher-order.md, section 2). From research/:
 
     mojo run -I mojo -I experiments experiments/step_back.mojo
 
@@ -152,7 +152,7 @@ def main() raises:
                 )
 
     # depth is the time and the step costs 1: the walk never comes back down,
-    # so D is that of G alone, vertex by vertex (docs/higher-order.md)
+    # so D is that of G alone, vertex by vertex (docs/walks/higher-order.md)
     var g: Adj = [List[Int]()]
     for k in range(1, 6):
         for copy_only in [True, False]:

@@ -1,4 +1,4 @@
-"""The causal graph of a set of histories (docs/causal.md, section 1).
+"""The causal graph of a set of histories (docs/rule/causal.md, section 1).
 
 An event is an edge of a graph, made by a step of a walk on the graph before,
 or a jump: the empty walk that starts a new graph. A step (u, d) to (v, d + 1)

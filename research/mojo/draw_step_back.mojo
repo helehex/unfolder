@@ -1,4 +1,4 @@
-"""Example walks that step between levels (docs/higher-order.md, section 2).
+"""Example walks that step between levels (docs/walks/higher-order.md, section 2).
 
 Run from research/:
 

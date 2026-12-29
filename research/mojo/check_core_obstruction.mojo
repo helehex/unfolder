@@ -4,7 +4,7 @@ If I is independent, a path has at most |N(I)| + 1 nodes of I: after each node o
 last, the path steps to a neighbour, and these steps are distinct. So a path through a graph on
 m nodes has at most m - |I| + |N(I)| + 1 nodes. The best I is found by `hall_set`
 (unfolding/hall.mojo). The program finds it in the 2-connected core of G5 and G6
-(docs/window.md), checks that it is independent, counts N(I) directly, prints the bound against
+(docs/paths/window.md), checks that it is independent, counts N(I) directly, prints the bound against
 the longest path known in the core (G5: 23 edges, G6: 490), and the class sizes of the
 two-colouring.
 

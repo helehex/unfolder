@@ -1,4 +1,4 @@
-"""Structure of the longest-path table of G6 of 0^w (docs/window.md).
+"""Structure of the longest-path table of G6 of 0^w (docs/paths/window.md).
 
     mojo run -I mojo mojo/core_pendant.mojo      (from research/)
 

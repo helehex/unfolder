@@ -1,7 +1,7 @@
 import Unfolding.Causal
 
 /-!
-The **total unfolding** of a single vertex (`docs/total-unfolding.md`).
+The **total unfolding** of a single vertex (`docs/rule/total-unfolding.md`).
 
 A walk starts at `[]` in G₁ and takes one move at a time, for ever. It runs along a graph G
 from a node x, as a path of G, and records itself in H = U(G, x): it stands at the node

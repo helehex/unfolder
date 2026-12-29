@@ -1,4 +1,4 @@
-"""The computed inputs of docs/growth-constant.md: the bounds on the growth
+"""The computed inputs of docs/growth/growth-constant.md: the bounds on the growth
 constant c = lim log2 |G_k| / 2^k of a history.
 
     mojo run -I mojo mojo/growth_constants.mojo            # from research/

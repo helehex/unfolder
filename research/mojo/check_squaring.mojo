@@ -1,4 +1,4 @@
-"""Checks the lattice squaring of docs/growth-constant.md.
+"""Checks the lattice squaring of docs/growth/growth-constant.md.
 
 Given L(M, H), an entry node z and a target node v on the path q, the proof
 writes down a path from z to v whose length can be tuned. This program builds

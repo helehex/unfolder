@@ -1,5 +1,5 @@
 """The events of the unfolder in causal order, and the interval between two of
-them (docs/causal.md, "Spacetime").
+them (docs/rule/causal.md, "Spacetime").
 
 An event is a move together with its past (pasts.mojo), and comes before another
 when its past is inside the other's. Two events are

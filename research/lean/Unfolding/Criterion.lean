@@ -2,7 +2,7 @@ import Unfolding.Start
 import Unfolding.Growth
 
 /-!
-What explosive growth really uses (`docs/ingredients.md`).
+What explosive growth really uses (`docs/growth/ingredients.md`).
 
 Theorem D never looks at how a walk stops. It only needs each step to contain
 U(G, r). So it holds for every rule that lets self-avoiding paths through,
@@ -208,7 +208,7 @@ def visits (m : Nat) (pos : 1 ≤ m) : Memory where
   earlier _ _ _ _ a x h := a x (h.cons _)
 
 /-- The same, but a stay can only end a walk: the other reading of "a second
-visit" (`docs/variants.md`). -/
+visit" (`docs/other-rules/variants.md`). -/
 def visitsMoving (m : Nat) (pos : 1 ≤ m) : Memory where
   allows G l := (visits m pos).allows G l ∧ ∀ x, ¬ [x, x] <:+: l
   paths G l p := ⟨(visits m pos).paths G l p, fun x h => by

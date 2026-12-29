@@ -1,4 +1,4 @@
-"""The checks behind docs/geometry.md.
+"""The checks behind docs/rule/geometry.md.
 
 Run from research/: mojo run -I mojo mojo/check_geometry.mojo
 

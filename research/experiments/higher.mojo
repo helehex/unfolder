@@ -1,4 +1,4 @@
-"""Higher-order rules (docs/higher-order.md). From research/:
+"""Higher-order rules (docs/walks/higher-order.md). From research/:
 
     mojo run experiments/higher.mojo
 
@@ -297,7 +297,7 @@ struct Timed(Copyable, Movable):
 
 
 def clocked() raises:
-    """c_1 = 0 and c_{k+1} = c_k + (depth of the root) + 1 (docs/causal.md).
+    """c_1 = 0 and c_{k+1} = c_k + (depth of the root) + 1 (docs/rule/causal.md).
     `all`: every letter of a name is shifted. `last`: only the newest depth."""
     print("union with depths shifted to clock ticks")
     var level: List[Timed] = [Timed(point(), ["0"], 0)]

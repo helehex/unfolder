@@ -323,7 +323,7 @@ def draw() raises:
     s.text(top[2], 722, "infinite, but a lattice", 13)
 
     s.text(20, 756, "Depth runs down. Columns are the previous graph's vertices (colex). Orange: two walks merged into one node.", 12, INK, "start")
-    s.text(20, 773, "Arrows are birth arrows, except where arrows are kept: there they are the edges. See docs/ingredients.md.", 12, INK, "start")
+    s.text(20, 773, "Arrows are birth arrows, except where arrows are kept: there they are the edges. See docs/growth/ingredients.md.", 12, INK, "start")
     s.dead_key(20, 794, "dashed: dead, no path ends there (with all walks allowed, none is)", 12)
     save(s, "figures/plan/ingredients.svg", 700, 808)
 
