@@ -135,6 +135,8 @@ flowchart LR
 
 [`causal.md`](causal.md), section 1: no cause has more steps or more jumps than its effect. The converse fails (of such pairs in one history to G5, 40% are related, computed), so labels do not decide whether two events are related.
 
+[`lattice.md`](lattice.md): every graph of every history, under any walk-by-walk repeat rule, is a subgraph of the lattice on words of depths with steps 0…0 ±1…±1.
+
 ## 4. Checked by computer only
 
 [`memories.md`](memories.md), section 7: a walk ending on its first repeated vertex **or** birth node gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.

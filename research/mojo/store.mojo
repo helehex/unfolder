@@ -9,6 +9,7 @@ That prints the size of every graph of the history, reading D from
 from D, not built, so it may be far larger than anything that fits in memory.
 
     --store DIR      where the records are (default store)
+    --rule NAME      ur (default, no vertex twice), trail, birth or both
     --budget N       path extensions per search (default 50 million)
     --most-nodes N   never build a graph larger than this (default 200000)
 """
@@ -16,21 +17,37 @@ from D, not built, so it may be far larger than anything that fits in memory.
 from std.sys import argv
 
 from unfolding.graph import Graph
+from unfolding.repeats import Rule, Runs, Trail, Birth, Both
 from unfolding.store import (
     DEFAULT_BUDGET,
     MOST_NODES,
     find_word,
     history_graph,
+    history_graph_under,
     lengths_for,
     next_size,
     parse_word,
 )
 
 
+def sizes[R: Rule](store: String, roots: List[String], rule: R, most: Int) raises:
+    """The size of every graph of a history under a rule other than the standard."""
+    var so_far = List[String]()
+    for k in range(len(roots)):
+        so_far.append(roots[k])
+        var here = rule.copy()
+        var h = history_graph_under(store, so_far, here, most)
+        var edges = 0
+        for row in h.graph.adj:
+            edges += len(row)
+        print("G", k + 2, ": ", h.graph.size(), " nodes, ", edges // 2, " edges", sep="")
+
+
 def main() raises:
     var args = argv()
     var roots = List[String]()
     var store = String("store")
+    var rule = String("ur")
     var budget = DEFAULT_BUDGET
     var most = MOST_NODES
     var i = 1
@@ -43,7 +60,9 @@ def main() raises:
                 raise Error(a + " needs a value")
             var v = String(args[i + 1])
             i += 1
-            if a == "--store":
+            if a == "--rule":
+                rule = v
+            elif a == "--store":
                 store = v
             elif a == "--budget":
                 budget = Int(v)
@@ -56,6 +75,14 @@ def main() raises:
         raise Error("name the root of each step, for example: 0 00 011 0110")
 
     print("G1: 1 nodes, 0 edges")
+    if rule == "trail":
+        return sizes(store, roots, Trail(), most)
+    if rule == "birth":
+        return sizes(store, roots, Birth(), most)
+    if rule == "both":
+        return sizes(store, roots, Both(Runs(1), Birth()), most)
+    if rule != "ur":
+        raise Error("unknown rule " + rule)
     var so_far = List[String]()
     for k in range(len(roots)):
         var h = history_graph(store, so_far, budget, most)

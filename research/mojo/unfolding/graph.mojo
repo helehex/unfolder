@@ -85,21 +85,25 @@ def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
     store. No path is searched.
     """
     var n = g.size()
+    # the lengths run below `span`: n for paths, more for rules whose walks revisit
+    var span = 0
+    for row in lengths:
+        span = max(span, len(row))
 
     # present[d * n + v]: (v, d) is a node.
-    var present = List[Bool](length=(n + 1) * n, fill=False)
+    var present = List[Bool](length=(span + 1) * n, fill=False)
     present[r] = True
     for u in range(n):
-        for d in range(n):
-            if lengths[u][d]:
+        for d in range(span):
+            if d < len(lengths[u]) and lengths[u][d]:
                 present[(d + 1) * n + u] = True
                 for w in g.adj[u]:
                     present[(d + 1) * n + w] = True
 
-    var index = List[Int](length=(n + 1) * n, fill=-1)
+    var index = List[Int](length=(span + 1) * n, fill=-1)
     var vertex = List[Int]()
     var depth = List[Int]()
-    for d in range(n + 1):
+    for d in range(span + 1):
         for v in range(n):
             if present[d * n + v]:
                 index[d * n + v] = len(vertex)
@@ -108,8 +112,8 @@ def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
 
     var h = Graph(len(vertex))
     for u in range(n):
-        for d in range(n):
-            if lengths[u][d]:
+        for d in range(span):
+            if d < len(lengths[u]) and lengths[u][d]:
                 var a = index[d * n + u]
                 h.add_edge(a, index[(d + 1) * n + u])
                 for w in g.adj[u]:
@@ -126,7 +130,7 @@ def unfold_from(g: Graph, r: Int, lengths: List[List[Bool]]) -> Unfolding:
 
     var alive = List[Bool](length=len(vertex), fill=False)
     for i in range(len(vertex)):
-        if depth[i] < n:
+        if depth[i] < len(lengths[vertex[i]]):
             alive[i] = lengths[vertex[i]][depth[i]]
 
     return Unfolding(h^, vertex^, depth^, copy^, alive^)

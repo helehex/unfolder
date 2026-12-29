@@ -18,6 +18,10 @@ trait Rule(Copyable, Movable, Deinitable):
         """Appends what adding w to `walk` uses, as numbers of 0 or more."""
         ...
 
+    def name(self) -> String:
+        """What stored results of this rule are filed under."""
+        ...
+
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         """The rule on H = U(G, r), given the vertex of G under each node of H."""
         ...
@@ -38,6 +42,9 @@ struct Runs(Rule):
             code = code * len(g) + walk[i]
         out.append(code * len(g) + w)
 
+    def name(self) -> String:
+        return "ur" if self.length == 1 else String("runs", self.length)
+
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         return self.copy()
 
@@ -50,6 +57,9 @@ struct Trail(Rule):
         if walk:
             var u = walk[len(walk) - 1]
             out.append(min(u, w) * len(g) + max(u, w))
+
+    def name(self) -> String:
+        return "trail"
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         return self.copy()
@@ -83,6 +93,9 @@ struct Birth(Rule):
     def uses(self, g: Adj, walk: List[Int], w: Int, mut out: List[Int]):
         if walk:
             out.append(self.of(g, walk[len(walk) - 1], w))
+
+    def name(self) -> String:
+        return "birth"
 
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         var classes = Adj()
@@ -121,8 +134,28 @@ struct Both[A: Rule, B: Rule](Rule):
         for i in range(at, len(out)):
             out[i] = 2 * out[i] + (1 if i >= middle else 0)
 
+    def name(self) -> String:
+        return self.first.name() + "+" + self.second.name()
+
     def over(self, g: Adj, h: Adj, vertex: List[Int]) -> Self:
         return Self(self.first.over(g, h, vertex), self.second.over(g, h, vertex))
+
+
+def stopping_time[R: Rule](g: Adj, walk: List[Int], rule: R) raises -> Int:
+    """The first step of `walk` that uses something a second time, or len(walk)
+    when none does. `walk` lists vertices; step i arrives at walk[i]."""
+    var used = Dict[Int, Bool]()
+    var spent = List[Int]()
+    var so_far = List[Int]()
+    for i in range(len(walk)):
+        var mark = len(spent)
+        rule.uses(g, so_far, walk[i], spent)
+        for j in range(mark, len(spent)):
+            if spent[j] in used:
+                return i
+            used[spent[j]] = True
+        so_far.append(walk[i])
+    return len(walk)
 
 
 struct Search[R: Rule](Movable):
