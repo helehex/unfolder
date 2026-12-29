@@ -305,9 +305,6 @@ struct Causal(Movable):
 
     def _uncaused(self, set: List[Int]) -> Int:
         """An event of the set that cannot happen with the set alone, or -1."""
-        var has = List[Bool](length=len(self.events), fill=False)
-        for i in set:
-            has[i] = True
         for i in set:
             ref e = self.events[i]
             # only the jump from nothing has no way before it
@@ -315,9 +312,9 @@ struct Causal(Movable):
             for way in e.after:
                 var held = True
                 for f in way:
-                    held = held and has[f]
+                    held = held and f in set
                 caused = caused or held
-            if not caused or (e.walked >= 0 and not has[e.walked]):
+            if not caused or (e.walked >= 0 and e.walked not in set):
                 return i
         return -1
 
