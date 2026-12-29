@@ -123,6 +123,10 @@ at most. So the longest walks lose a fixed amount per layer, **[proved]** by han
 for the lemmas, **[checked]** for the numbers in G5 and G6 ([`window.md`](paths/window.md)). One
 consequence for growth: c ≤ 0.1455 instead of 0.1494 ([`growth-constant.md`](growth/growth-constant.md)).
 It is no shortcut: it bounds the longest walk and does not find it.
+Through the lattice ([`shortcut.md`](hardness/shortcut.md), Part 3): the stay-parity slice of each
+cut is the path-length relation of the graph before it, so membership at one level is path-length
+membership at the one below, and the only free part is ℓ. A column's plateaus are not fixed by
+any radius-2 feature of its node **[checked]**, G5 → G6. No shortcut, and no obstruction proof.
 
 This is the best question we have, not a boundary. It is one complex behaviour among
 many; others, each with its own definition, are in [`complexity.md`](hardness/complexity.md).
