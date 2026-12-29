@@ -343,8 +343,34 @@ node once.
 Always-origin history, checked by computer; G6 is where the search stopped. The longest walks on
 G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
 
+## 8. Once per pattern (noted, not explored)
+
+Max's idea, 2026-12-29: **"the same walk can never contain the same pattern twice"**, a
+"pattern matching trimming of the unconstrained lattice". Start with [0]. [0][0] is allowed,
+"since the identity function hasn't been used yet", and its next graph has nodes [0,1] and
+[0,2]. There [0,1][0,1] is the identity again, so it is not allowed; [0,1][0,2][0,1] is, since
+an involution is unused. The merge of the allowed walks is the new graph.
+
+Our reading, not confirmed: the pattern of a lasso is its word up to renaming, the
+[p-match class](https://doi.org/10.1007/978-1-4939-2864-4_282) of pattern matching. A
+lasso's pattern is then just (tail length, loop length). Each walk keeps the patterns it has
+spent, takes one lasso with an unspent pattern on each graph and jumps.
+
+Max is considering both answers to whether abb, as in [0,1][0,2][0,2], is allowed:
+
+| Reading | abb after aa | G3 from a = [0,1] | What a walk spends (by hand) |
+| --- | --- | --- | --- |
+| whole pattern | allowed, a new pattern | a, ab, aba, abb: 4 nodes, 3 edges | each (tail, loop) once |
+| patterns inside too | barred, bb is aa again | a, ab, aba: a path of 3 nodes | each loop length once |
+
+In both, G2 is one edge. The last entry of the table holds because every lasso with loop
+length l ends in the pure cycle of length l. A first run of the whole-pattern reading gave
+G4 with 8 nodes and 8 edges, and four different G5 of 25 to 27 nodes; the script was not kept,
+so treat these numbers as unchecked.
+
 ## Open
 
+- Once per pattern (section 8): settle the reading, then recompute. Does it grow explosively?
 - Both rules: prove the formulas, and bound the other histories.
 - The edge-birth rule (section 7): a lower bound on the growth. Is it doubly exponential with base φ? Are the
   longest walks 2^k - 1 for longer? Which other histories behave like this?

@@ -149,7 +149,8 @@ many; others, each with its own definition, are in [`complexity.md`](hardness/co
 | 10 | **Does anything move?** | a persisting, travelling structure and a definition of motion, or an obstruction | [`walks.md`](walks/walks.md) 5 |
 
 Also noted, not ranked: the two directions of an edge as independent causes of a walker's step
-([`causal.md`](rule/causal.md)).
+([`causal.md`](rule/causal.md)); and a walk that never uses the same pattern twice
+([`repeat-rules.md`](other-rules/repeat-rules.md) 8).
 
 ## Openings by direction
 
