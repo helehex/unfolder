@@ -12,8 +12,8 @@ the walk. D(v) holds the lengths n of walks that end at v with τ > n, and U(G, 
 (u, d) — (w, d+1) for every d in D(u) and every w that is u or a neighbour, so the repeating step
 itself is included.
 
-A node of U(G, r) is x = (v, d). Write b(x) = v (its birth node, in the graph before) and
-δ(x) = d (its depth).
+A node of U(G, r) is x = (v, d), with depth(x) = d. Write b(x) = v for its birth node, a node of
+the graph before, and b(xy) for the birth node of the edge x — y.
 
 | Rule | Step i uses |
 | --- | --- |
@@ -21,10 +21,10 @@ A node of U(G, r) is x = (v, d). Write b(x) = v (its birth node, in the graph be
 | edge | {xᵢ₋₁, xᵢ}, where a stay is a loop |
 | run of m nodes (`Runs(m)`; m = 2 is the directed edge) | (xᵢ₋ₘ₊₁, …, xᵢ) |
 | node-birth | b(xᵢ) |
-| edge-birth | β(xᵢ₋₁xᵢ): the longest common label prefix, or x itself for a stay at x |
+| edge-birth | b(xᵢ₋₁xᵢ): the longest common label prefix, or x itself for a stay at x |
 | edge-before | {b(xᵢ₋₁), b(xᵢ)}, or for a stay at x, that stay itself |
 | column | b(xᵢ), only when it differs from b(xᵢ₋₁) |
-| depth | δ(xᵢ) |
+| depth | depth(xᵢ) |
 
 The node rules count from i = 0 and the edge rules from i = 1. `Both` stops at min(τ₁, τ₂) and
 `Either` at max(τ₁, τ₂).

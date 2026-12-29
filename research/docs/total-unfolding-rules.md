@@ -43,7 +43,7 @@ c = lim log₂|G_k| / 2^k, along the history rooted at the origin. c > 0 means d
 | Rule | \|G_k\| | How known |
 | --- | --- | --- |
 | arrows kept | 2^(k−1) | proved, Lean (`theorem_A_size`) |
-| current | 0.121 ≤ c ≤ 0.150 | computed lattices and bounds, then by hand ([`growth-constant.md`](growth-constant.md)). Doubly exponential in every history: Lean (`theorem_D`) |
+| current | 0.121 ≤ c ≤ 0.146 | computed lattices and bounds, then by hand ([`growth-constant.md`](growth-constant.md)). Doubly exponential in every history: Lean (`theorem_D`) |
 | no stays | 0.081 ≤ c ≤ 0.093 | the same. Every history: Lean (`theorem_G`) |
 | loops closed | F(2k−1), every history | by hand ([`variants.md`](variants.md)) |
 | repeated edge | c exists, 0.121 ≤ c < 0.731 | exists: by hand. Lower bound: it contains the current rule. Upper bound: by hand from the computed G4 ([`edge-rule.md`](edge-rule.md)), where c ≈ 0.72 is estimated |
@@ -79,10 +79,10 @@ walk of another, its merge contains the other's, label for label.
 ## Edges by birth node
 
 [`memories.md`](memories.md), section 7: edges born at one node count as one edge. Two rules, one
-where a walk ends on its first repeated birth node, one where it ends on its first repeated vertex
-or birth node.
+where a walk ends on its first repeated birth node among its edges (edge-birth), one where it ends
+on its first repeated vertex or such a birth node.
 
-![the total unfolding to G4 when edges are repeated by birth node](../figures/total/birth-g4.svg)
+![the total unfolding to G4 when a walk ends on a repeated birth node among its edges](../figures/total/birth-g4.svg)
 
 | Rule | Nodes of the merge to G1, G2, …, G5 | With the clock reset |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ flowchart LR
 | rootless (walks start everywhere) | there is no root, so a jump has no place to land and the clock has no start. Landing on (x, 0) would be a choice, and even with arrows kept it is not the rooted rule: a walk can go on past a stay that other walks keep alive |
 
 The higher-order rules ([`higher-order.md`](higher-order.md)) are also maps (G, u) → graph,
-so the definition applies. They are not computed here: that work is paused.
+so the definition applies. They are not computed here.
 
 ## Times are move counts
 

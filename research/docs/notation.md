@@ -1,6 +1,6 @@
 # Notation: unfolding in one line
 
-**The definition of U was agreed with Max on 2026-12-26. The function form of section 7 stands beside it (2026-12-26). The rest is a proposal (section 6).**
+**The definition of U was agreed with Max on 2026-12-26, and the function form of section 7 stands beside it. Sections 2 and 5 record what was proposed with them.**
 
 **Definition.** Let **D(u)** be the set of lengths of the self-avoiding paths from the
 root to u. Then the edges of the next graph are
@@ -260,24 +260,7 @@ unfolding is the union over every start. They are now section 7.
 detour distance (our ℓ). Note that detour literature writes D(u, v) for our ℓ; here D is the
 set. We found no standard name for the set; "length set" is what this proposal calls it.
 
-## 4. Fit with stored results and code
-
-**Key:** the rule (directed or not, starts, stays, stopping rule) and the list of roots. Roots
-that an automorphism exchanges give isomorphic graphs (lift theorem), so take the earliest
-in colex order.
-
-**Content:** the relation D for each step, one bit set per vertex. Everything else (words,
-edges, both size formulas) follows from the line. A bit set for G6 is at most
-1189 × 1189 bits, about 180 KB, and it determines G7. *Computing* it is the hard part. A
-true bit can carry its path as a certificate; a false bit is only "not found" unless the
-search was exhaustive.
-
-```mermaid
-flowchart LR
-  g1["G_k"] -->|"search for paths<br/>(expensive)"| D["D on G_k<br/>(stored)"]
-  D -->|"one line<br/>(linear)"| g2["G_{k+1}"]
-  D -->|"size formulas"| n["counts"]
-```
+## 4. The same names in the code
 
 | Here | Lean (`Unfolding/`) | Mojo (`unfolding/graph.mojo`) |
 | --- | --- | --- |
@@ -288,7 +271,7 @@ flowchart LR
 | root r; rootless | `at_ r`; `everywhere` | argument `r`; not offered |
 | node `xd` | pair (x, d) | `vertex[i]`, `depth[i]`, numbered in colex order |
 
-Neither library needs a change.
+What is stored, and how: [`storage.md`](storage.md).
 
 ## 5. Old to new
 

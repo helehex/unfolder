@@ -343,7 +343,7 @@ G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
 ## Open
 
 - Both rules: prove the formulas, and bound the other histories.
-- Birth node rule: a lower bound on the growth. Is it doubly exponential with base φ? Are the
+- The edge-birth rule (section 7): a lower bound on the growth. Is it doubly exponential with base φ? Are the
   longest walks 2^k - 1 for longer? Which other histories behave like this?
 - Is U injective on rooted graphs?
 - The constant for edge trails, and whether their own histories have a shortcut

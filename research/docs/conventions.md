@@ -35,7 +35,7 @@
 - D(v): set of path lengths from the current root to v; l = max D(v);
   e = dist(r, v); M = 1 + max l over all neighbours.
 - Histories as words: 0^w (stationary), 01^w, (01)^w.
-- delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
+- delta(v, d) means delay, except delta_r in [`working-document.md`](working-document.md) section 11, the indicator of the root.
 
 ### Shared symbols
 
@@ -49,6 +49,8 @@ One table for every note. Add a row before using a new letter.
 | f^d(r) | the orbit of r |
 | μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
 | T_L, U_L | tree of walks and its merged graph under a stopping rule L |
+| b(x), b(xy) | birth node of a node, of an edge ([`stopping-rules.md`](stopping-rules.md)) |
+| L_k(H) | the unfolding lattice over a seed H, k steps on; L_k for one vertex ([`lattice.md`](lattice.md)). Not L(M, H), a flat lattice of [`rooted-growth.md`](rooted-growth.md) |
 
 Letters that used to have two meanings, settled 2026-12-27:
 

@@ -1,7 +1,6 @@
 # Categorical form, functional form and grammar
 
-2026-12-26. Which of these earns a place? Notation as in [`notation.md`](notation.md), still a
-proposal.
+2026-12-26. Which of these earns a place? Notation as in [`notation.md`](notation.md).
 
 ## Recommendation
 

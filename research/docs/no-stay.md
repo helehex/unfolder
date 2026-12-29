@@ -91,7 +91,7 @@ Both rules satisfy log₂log₂|G_k| = k + O(1). For the upper bound G'_k ⊆ G_
 
 So the difference is one of constants. The limit of log₂|G_k| / 2^k exists for both rules,
 since a step at most squares the size. Along the always-origin history it is between 0.081 and
-0.093 without stays and between 0.121 and 0.150 with them, so **the two differ**, and
+0.093 without stays and between 0.121 and 0.146 with them, so **the two differ**, and
 |G_(k−1)| < |G′_k| < |G_k| for all large k ([`growth-constant.md`](growth-constant.md)).
 
 ## 4. Gaps come earlier

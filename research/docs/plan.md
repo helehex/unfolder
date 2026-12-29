@@ -93,6 +93,15 @@ growth constant is below 0.731 **[proved, computed G4]** ([`edge-rule.md`](edge-
 
 ![Rules placed by growth and by how they can be checked](../figures/plan/axes.svg)
 
+### Every rule in one lattice
+
+A rule that only stops walks or removes steps cannot leave the
+[unfolding lattice](lattice.md): every graph is a cut of it, over any seed **[proved]**. So rules
+differ only in which edges they keep, and [stopping rules](stopping-rules.md) combine freely:
+127 combinations of seven give 14 histories **[checked]**.
+
+![One lattice, a different cut for each rule](../figures/lattice/cuts.svg)
+
 ### 6. The sharpest open question
 
 **Does the current rule have a shortcut, or can we show it has none?** To build the next

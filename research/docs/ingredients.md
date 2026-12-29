@@ -123,15 +123,13 @@ one level down, so from any root each vertex has one length and at most two node
 every G_k is a binomial tree, since what lies below a node of a binomial tree is a binomial
 tree, and a step adds a leaf under each of its vertices.
 
-### A correction
+### Balls
 
-Section 0.1 of the plan said that without memory a ball of radius R in G_k has at most
-(R+1)^(k−1) nodes, whatever the roots. That holds along the always-origin history but not in
-general. Take r = (10, 20) in G3, far from its sides: the ball of radius 5 about the origin
-of U(G3, r) has 256 nodes, more than 6³ = 216
-([`../mojo/draw_ingredients.mojo`](../mojo/draw_ingredients.mojo)). The right bound is
-**(2R+1)^(k−1)** (`Remembered.balls`): over each vertex of a ball in G lie at most 2R+1
-depths.
+**Under every memory a ball of radius R in G_k has at most (2R+1)^(k−1) nodes**
+(`Remembered.balls`): over each vertex of a ball in G lie at most 2R+1 depths. Along the
+always-origin history without memory the sharper (R+1)^(k−1) holds, but not about every root:
+for r = (10, 20) in G3 the ball of radius 5 about the origin of U(G3, r) has 256 nodes, more than
+6³ = 216 ([`../mojo/draw_ingredients.mojo`](../mojo/draw_ingredients.mojo)).
 
 That bound holds **under every memory, the current rule included**. So G_k always looks
 (k−1)-dimensional up close. It is large only because it is wide:

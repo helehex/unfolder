@@ -1,6 +1,6 @@
 # Findings, by how each is known
 
-One list, checked through on 2026-12-26. A result sits under the weakest
+One list, checked through on 2026-12-29. A result sits under the weakest
 link of its proof. Details and proofs are in the linked notes.
 
 ```mermaid
@@ -124,24 +124,22 @@ flowchart LR
 | Repeated directed edge along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`memories.md`](memories.md)) |
 | Total unfolding with arrows kept: the labels are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; their merges nest as the rules do | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
 | The merged total unfolding of the current rule is doubly exponential in the label length k: \|G_(k+1)\| <= T_k <= 2^(2^k+k-1) | [`total-unfolding-rules.md`](total-unfolding-rules.md) |
-| A walk using each birth node once: at most 2B_k + 1 steps on G_k (B_k birth nodes on its edges), so log2\|G_k\| / 2^k → 0 along the always-origin history | [`memories.md`](memories.md) |
+| A walk using each birth node once among its edges: at most 2B_k + 1 steps on G_k (B_k birth nodes on its edges), so log2\|G_k\| / 2^k → 0 along the always-origin history | [`memories.md`](memories.md) |
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`memories.md`](memories.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`memories.md`](memories.md)) |
 | Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
 | The join of all roots of a graph, and of all histories at one label length, has its arrows from v at every other time from t(v) + 1 to a largest one: no gaps; finding that largest is NP-hard on arbitrary graphs | [`join.md`](join.md) |
 | Φ (every root, merged by time) iterated from one vertex contains every history and is doubly exponential, \|W_(k+1)\| ≤ 3 \|W_k\|², so c_W = lim log₂\|W_k\| / 2^k exists, with 0.1219 ≤ c_W < 0.340 (the range uses computed lattices and sizes) | [`join.md`](join.md) |
-
-[`total-unfolding.md`](total-unfolding.md), "Steps as space": in the merge, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute (also checked on all 44 289 nodes to t = 16).
-
-[`causal.md`](causal.md), "Spacetime": no cause has more steps or more jumps than its effect. The converse fails (of such pairs in one history to G5, 40% are related, computed), so labels do not decide whether two events are related.
-
-[`lattice.md`](lattice.md): every graph of every history, under any walk-by-walk repeat rule, is a subgraph of the lattice on words of depths with steps 0…0 ±1…±1.
+| In the merged total unfolding, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute | also checked on all 44 289 nodes to t = 16 ([`total-unfolding.md`](total-unfolding.md), "Steps as space") |
+| No cause has more steps or more jumps than its effect | the converse fails: of such pairs in one history to G5, 40% are related, computed ([`causal.md`](causal.md), "Spacetime") |
+| Every graph of every history, under any rule joining (v, d) and (w, d±1) only for w = v or v — w, lies in the unfolding lattice; over a seed H it is (L_k(H) with loops) × line, and every unfolding after the seed is two-coloured | [`lattice.md`](lattice.md) |
+| From a connected seed with an edge, the always-origin history is at least as large as the one from a vertex, so doubly exponential | monotonicity and Theorem D ([`lattice.md`](lattice.md), "Other seeds") |
 
 ## 4. Checked by computer only
 
 [`stopping-rules.md`](stopping-rules.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
 
-[`memories.md`](memories.md), section 7: a walk ending on its first repeated vertex **or** birth node gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
+[`memories.md`](memories.md), section 7: a walk ending on its first repeated vertex, **or** birth node among its edges, gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
 
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
 causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
@@ -156,7 +154,7 @@ mean gap in jumps grows as 0.07 t + 0.16 and the mean distance as 0.46 t + 0.65,
 10 to 20. At time 16 the merge very nearly follows an edge rule, level k with stays times a line of time (282 extra edges
 of 141 694).
 
-[`causal.md`](causal.md), "Spacetime": two events are timelike, spacelike or branchlike; of the pairs to t = 6,
+[`causal.md`](causal.md), "Spacetime": under the proposed definitions (not accepted by Max) two events are timelike, spacelike or branchlike; of the pairs to t = 6,
 1038, 1825 and 8918. With the timelike interval the longest causal chain,
 69 of 1175 related pairs to `G4` are closer than their difference in time. The events up to t = 4 to 9 number
 19, 51, 154, 513, 1902, 8000.
@@ -198,6 +196,8 @@ Longest path from the root in G1..G6:
 - The joined histories ([`join.md`](join.md)): the times over every node of the merge have no
   holes up to label length 5; walking the merge gives 7, 43, 816 nodes against 7, 39, 386;
   W_k has 1, 2, 7, 43, 1051 nodes
+
+- Seeds: sizes from an edge, paths, a triangle, a square and K4 ([`lattice.md`](lattice.md), "Other seeds").
 
 ## 5. Conjectured or open
 
