@@ -204,6 +204,16 @@ extract).
 commute. Also, each edge is the last step of a real walk, but a chain of edges need not be
 one walk.
 
+**Picking open events one at a time** ([`causal.md`](rule/causal.md), "One event at a time").
+The names: **configuration** and **enabled** events
+([event structures](https://en.wikipedia.org/wiki/Event_structure), Winskel; the article read
+as an extract). The process: with an exponential clock on each open event it is a growth
+process of the [Eden model](https://en.wikipedia.org/wiki/Eden_growth_model) and
+[first-passage percolation](https://arxiv.org/abs/1511.03262) kind (Auffinger, Damron,
+Hanson, survey; abstract read). [Damron, Hanson, Lam](https://arxiv.org/abs/1709.09613)
+(extract) state that the Eden model is percolation with exponential times. **Analogy, not a
+match:** our events also wait on the edge walked, which percolation has no counterpart of.
+
 ### 4. Sequences that nearly square
 
 - **Published** ([Aho, Sloane, *Some doubly exponential sequences*](https://www.mathstat.dal.ca/FQ/Scanned/11-4/aho-a.pdf),
@@ -249,6 +259,10 @@ self-avoiding walks.
 
 ### 7. Causal sets and rewriting: mostly limits
 
+- **Published** ([Rideout, Sorkin](https://arxiv.org/abs/gr-qc/9904062), abstract only):
+  classical sequential growth builds a causal set one element at a time, stochastically. Ours
+  differs: events and causes are fixed by the rule and only the order varies
+  ([`causal.md`](rule/causal.md), "One event at a time").
 - **Published** ([Bombelli, Henson, Sorkin](https://arxiv.org/pdf/gr-qc/0605006), extract):
   "no finite valency graph can be associated to a sprinkling of Minkowski space
   consistently with Lorentz invariance."

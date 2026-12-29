@@ -9,6 +9,7 @@ root `r_k` in `G_k`.
 | Result | How known |
 | --- | --- |
 | An event is caused by the walk to its tip and, unless it is a stay, the edge walked; every cause is earlier, and `G_{k+1}` may lag `G_k` by at most `δ_k` layers (section 1) | by hand; checked to `G4`, always-origin to `G5` |
+| Events picked one at a time, evenly among the open ones, do not have a uniform walker's odds: the first move out of `[1,2]` is 4/9, 4/9, 1/9, not 1/3 each ("One event at a time") | by hand; computed |
 | Merging events by label invents causal chains; merging by bisimulation invents and loses none | computed, every history to `G4` |
 | The earliest time a node can be built is `depth + Σ (δ_j + 1)`, for every history | proof below; the inequality in Lean (`Traced.later`); times checked |
 | At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | Lean (`labels_at_time`, over all histories merged) |
@@ -67,6 +68,78 @@ below counts in these terms. Within one graph the steps `(u, d−1) → (v, d)` 
 edges of `G_{k+1}`, so **each graph is the Hasse diagram of its own causal order of nodes**.
 The sets of nodes of one graph that can be built, each with a parent in the set, form an
 antimatroid ([`literature.md`](../literature.md), "Or-causality and antimatroids").
+
+## One event at a time
+
+Max (2026-12-29): make choices across the whole rule, with no single walker. Start with `[]`
+alone. An event is **open** once its causes exist (above). Pick one; that may open others.
+
+The only open event at first is the jump `[][1]`. Then `[1][2]` and the jump `[1][1,2]` are
+open. Take the jump:
+
+![Events made, open and waiting after the first two jumps](../../figures/causal/open.svg)
+
+`[1,2][2,3]` is not open: it walks the edge `[1] — [2]`, which only `[1][2]` makes. A walker
+standing at `[1,2]` is offered all three, `[1,3]`, `[2,3]` and `[1,2,3]`, because it walks
+`G2` as already built. Here `G2` is only as built as the events picked so far have made it.
+
+**Histories are kept apart** (Max, 2026-12-29: the tree is the source of truth). The same
+`[x][y]` in two histories is two events. The only merge is the unfolder's own, within one
+graph, of walks with the same end and length, which is where the first cycles come from. A
+drawing by label is only a view.
+
+In the terms of [event structures](https://en.wikipedia.org/wiki/Event_structure) (Winskel)
+the events made are a **configuration** and the open events are those it **enables**. Nothing conflicts and nothing closes: an open event
+stays open until picked. So any order that leaves no open event waiting for ever makes every
+event, which is the order independence of section 2. Each event has finitely many causes,
+all earlier, so induction on its time gives this.
+
+**The odds differ from a walker's.** A walker at `[1,2]` picks each of its three moves with
+probability 1/3. Pick events evenly among the open ones instead, from the state drawn, and
+ask which of the three comes first. Three events are open, `[1][2]`, `[1,2][1,3]` and
+`[1,2][1,2,3]`, so each is picked next with probability 1/3. If it is `[1][2]`, all three
+moves out of `[1,2]` are then open, none ever closes, and they are alike to the choice, so
+each comes first equally often. Hence
+
+| First out of `[1,2]` | `[1,3]` | `[1,2,3]` | `[2,3]` |
+| --- | --- | --- | --- |
+| events picked one at a time | 1/3 + 1/9 = **4/9** | **4/9** | **1/9** |
+| one walker | 1/3 | 1/3 | 1/3 |
+
+([`test_causal.mojo`](../../mojo/test_causal.mojo) computes this and the open sets; the
+figure is [`draw_open.mojo`](../../mojo/draw_open.mojo).)
+
+Longer runs are drawn into `build/` by
+[`draw_configuration.mojo`](../../mojo/draw_configuration.mojo), from
+[`open.mojo`](../../mojo/unfolding/open.mojo), which builds only what is picked and offers the
+same events as the built graphs (7200 open sets to `G4`, computed).
+
+**Against sequential growth in causal sets.** In
+[Rideout and Sorkin's](https://arxiv.org/abs/gr-qc/9904062) classical sequential growth, a
+causal set is also built one element at a time, but which causes each new element has is
+drawn at random, so the causal set itself is random. Here the rule fixes the events and their
+causes, and only the order of adding them varies.
+
+**The same process with clocks.** Give each event an independent exponential clock of rate 1,
+started when it opens, and make it when the clock rings. No open event closes, and the
+exponential forgets how long it has run, so the next to ring is evenly random among the open
+ones: picking evenly is this process with the waiting times left out (by hand; standard). Event
+`e` is then made at
+
+```
+T(e) = X_e + max( T(edge walked), min over ways of  max of T(f), f in the way )
+```
+
+with `X_e` its clock. If every event had one cause, `T` would add up clocks down a tree: the
+[Eden model](https://en.wikipedia.org/wiki/Eden_growth_model), which is
+[first-passage percolation](https://arxiv.org/abs/1511.03262) with exponential times
+([the equivalence](https://arxiv.org/abs/1709.09613)). Here a step also **waits for both**
+its walk and the edge it walks, a `max` where percolation only has sums and `min`, so this is
+a generalisation, not that model.
+
+Not checked: whether picking evenly leaves no event waiting for ever, with probability 1.
+Every `T(e)` is finite, so it would follow if only finitely many events were made in any
+finite time.
 
 ## The causal graph of a walk
 

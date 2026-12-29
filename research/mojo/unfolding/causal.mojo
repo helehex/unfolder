@@ -489,6 +489,24 @@ struct Causal(Movable):
                 return out^
             count = len(ids)
 
+    def enabled(self, made: List[Bool]) -> List[Int]:
+        """The events open once those marked in `made` have happened: not made,
+        with the edge walked made, and every step and jump of one way there."""
+        var out = List[Int]()
+        for i in range(len(self.events)):
+            ref e = self.events[i]
+            if made[i] or (e.walked >= 0 and not made[e.walked]):
+                continue
+            var reached = i == 0
+            for way in e.after:
+                var all = True
+                for f in way:
+                    all = all and made[f]
+                reached = reached or all
+            if reached:
+                out.append(i)
+        return out^
+
     def tips(self, i: Int) -> List[Int]:
         """The events that can be the last thing before event i on its walk."""
         var out = List[Int]()
