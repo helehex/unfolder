@@ -16,6 +16,9 @@ Tested with Mojo 1.3.0.
 | `unfolding/counts.mojo` | walk counts with no walk stopped: the operator P on a region of the lattice, both clocks ([`../docs/rule/lattice.md`](../docs/rule/lattice.md)) |
 | `test_counts.mojo` | those counts against built graphs and every walk |
 | `draw_counts.mojo` | the count triangles and the cloud of walks |
+| `draw_free.mojo` | a walk whose birth lines do not cause it |
+| `../experiments/free_causal.mojo` | minimal pasts of every walk with no stopping rule ([`../docs/rule/lattice.md`](../docs/rule/lattice.md)) |
+| `../experiments/free_order.mojo` | the may and must causal orders of all walks together |
 | `../experiments/lattice_walks.mojo` | return exponents, all walks of the total unfolding, jumps a walk makes ([`../docs/rule/lattice.md`](../docs/rule/lattice.md)) |
 | `../experiments/lattice_cut.mojo` | the columns of one cut over the graph before it: runs, profiles of ℓ, which features fix them ([`../docs/hardness/shortcut.md`](../docs/hardness/shortcut.md), Part 3) |
 | `draw_cut_profiles.mojo` | the figure of that part |
