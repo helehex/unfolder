@@ -21,6 +21,8 @@ flowchart LR
 | G6 | some | **no**, so false in general | Lean, `native_decide` |
 | G6 of 0^ω | origin | yes | computer ([`path-lengths.md`](path-lengths.md)) |
 | every 0/1 history | next root | open; yes if `Missing` holds | Lean reduction ([`gap-origin.md`](gap-origin.md)) |
+| G6 of 01^ω | next root | none found below length 320 | randomised, so not a proof |
+| G7 onwards | some | open: whether a gap survives into later graphs | [`gap-free.md`](gap-free.md), section 7 |
 
 ## 1. Proved in Lean (standard axioms only)
 
@@ -134,8 +136,11 @@ flowchart LR
 | No cause has more steps or more jumps than its effect | the converse fails: of such pairs in one history to G5, 40% are related, computed ([`causal.md`](causal.md), "Spacetime") |
 | Every graph of every history, under any rule joining (v, d) and (w, d±1) only for w = v or v — w, lies in the unfolding lattice; over a seed H it is (L_k(H) with loops) × line, and every unfolding after the seed is two-coloured | [`lattice.md`](lattice.md) |
 | From a connected seed with an edge, the always-origin history is at least as large as the one from a vertex, so doubly exponential | monotonicity and Theorem D ([`lattice.md`](lattice.md), "Other seeds") |
+| Other clocks: a fixed number m of readings gives \|G_k\| <= m^(k-1); i mod 2 gives the binomial trees; unit time reads the Farey sequence; the root gains one edge each time if the first step always reads the same | [`clocks.md`](clocks.md) |
 
 ## 4. Checked by computer only
+
+[`clocks.md`](clocks.md): sizes along 0^ω under nine clocks, to G5 and in places G7.
 
 [`stopping-rules.md`](stopping-rules.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
 

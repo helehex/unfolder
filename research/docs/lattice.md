@@ -24,6 +24,7 @@ That covers every stopping rule, and also the rules that allow fewer steps:
 | arrows kept (walks follow [birth arrows](variants.md) only) | in L_k |
 | [no stays](no-stay.md), from one edge | in L_(k+1), on the edges with **every** entry changing |
 | [loops closed](variants.md#the-loop-closing-variant) | **outside**: its return arrows join depths more than 1 apart |
+| [other clocks](clocks.md): merge by (vertex, reading) | **outside** in general: they merge other pairs, so a node need not have one word of depths |
 
 Walks that step between two graphs ([`higher-order.md`](higher-order.md)) have nodes with words of
 different lengths, so they are not in any one L_k.

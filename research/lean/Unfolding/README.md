@@ -28,6 +28,17 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks.md)) |
 | `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |
 
+Shared pieces that are not where one would look:
+
+| Name | What it is | File |
+| --- | --- | --- |
+| `at_`, `grow` | one step rooted at r | `Rooted.lean` |
+| `Walk`, `Walk.hasPath` | walks, and the path inside one | `Rooted.lean` |
+| `origin` | the node (r, 0) | `Origin.lean` |
+| `IsDist`, `path_step` | distance from a root; extending a path | `Flat.lean` |
+| `path_rise` | a path cannot climb a slowly growing function faster than its length | `NoStay.lean` |
+| `TwoColoured` | two-colouring | `Start.lean` |
+
 ```mermaid
 flowchart TD
   U["Basic: Graph, unfold, forget, everywhere"]

@@ -13,7 +13,7 @@ way says otherwise.
 | 5 | Pick the next thing to work on | `plan.md`, "Open questions" |
 | 6 | Add a Mojo program or a note, and pass the checks | `CLAUDE.md`, `mojo/README.md` |
 
-After a change to the layout, or once a week when much has landed, walk the tasks again.
+After a change to the layout, and every day when something has landed, walk the tasks again.
 Add a task when a real thread failed to find something.
 
 ## Results
@@ -22,3 +22,4 @@ Add a task when a real thread failed to find something.
 | --- | --- | --- | --- |
 | 2026-12-26 | by hand, by an agent that already knew the repo (weak evidence) | task 2 met an old G7 bound in `storage.md` and `no-stay.md`; task 4 met a Lean target list that stopped at Theorem C, and no map of the Lean files; `plan.md` listed the result store as not built | all four; `check_docs.mojo` now also requires the Lean file map |
 | 2026-12-26 | six fresh agents, one task each, about 340k tokens in all, at most 80 s each | all six succeeded (14 to 31 KB read). Friction: gap-free answer spread over four sections; thin G7 row; "G5 only" after G6 was done; no TeX packages in the toolchain lines; Lean files and two-colouring mislabelled; no pointer to the history function; a done task listed as in progress | all of these. Left: the plan has no single ranked list of next tasks (a research choice) |
+| 2026-12-28 | weekly run: tasks 1, 4, 5, 6 with fresh agents, about 270k tokens, after 41 merged PRs | all four succeeded. Reading has grown (task 1: 45 KB, was 30; `findings.md` 22 KB). Friction: two rows missing from the gap-free table; `shortcut.md` stated as fact what `shortcut-histories.md` calls unproved; shared Lean lemmas hard to find | all three. Left: `Missing` is not in the plan's ranked table (a research choice) |

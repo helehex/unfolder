@@ -44,6 +44,7 @@ Tested with Mojo 1.3.0.
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
+| `unfolding/timed.mojo` | unfoldings with other clocks: merge by (vertex, what the clock reads) |
 | `figures/total_layout.mojo` | where the nodes of the total unfolding go |
 | `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
 | `figures/plot.mojo` | small line plots |
@@ -99,10 +100,12 @@ Tested with Mojo 1.3.0.
 | `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
+| `draw_clocks.mojo` | the rules with other clocks compared ([`../docs/clocks.md`](../docs/clocks.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_sample.mojo` | those walks against built graphs, the counts against every walk, the cut merge |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
+| `test_timed.mojo` | other clocks: every rule to G5 against a plain second version, and the proved facts |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
