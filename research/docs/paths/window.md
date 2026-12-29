@@ -90,6 +90,29 @@ node whose lower and upper bounds both equal its level; no shorter argument is k
 So the offset ℓ_max − ℓ(v) is **(top-of-window pendant bonus) + (core spread) + (parity)**:
 7 = 3 + 4 in G6, 4 = 1 + 3 in G5.
 
+## Other histories
+
+2026-12-29. The same columns over every sixth graph with at most 450 nodes: 177 histories
+(G5, r5) with G5 taken up to isomorphism and r5 up to symmetry, next root the copy of r5.
+[`level_pattern.mojo`](../../experiments/level_pattern.mojo) finds paths by search, so every
+length here is a **lower bound** and no upper bound was computed. Each graph was searched
+twice for 45 s and the longer path kept at every node. A second search raises some lengths by a
+few, so the exceptions below may be fewer in truth. A column whose level is under half the longest
+path lies behind a cut near the root and is left out.
+
+![Longest path against size, and the spread of the levels](../../figures/core/histories.svg)
+
+| Statement on G6 of 0^ω | In the other 177 histories |
+| --- | --- |
+| all column levels are close together | holds: live columns differ by at most 5 (167 of 177 by at most 3), all columns by at most 6 |
+| the longest path is about 0.41 of the nodes | found lengths are 0.378 to 0.429 of the nodes |
+| live columns have one level at each parity of the distance, with few exceptions | 2340 of 2819 live columns take their parity's usual level (83%) |
+| a dead column is 1 + its largest neighbour level | fails in 607 of 4130 columns |
+
+So the flat window is not special to the always-origin history, and the exact rules of
+"Column levels" are only partly general. The search has no certificate that a longer path does
+not exist, so a failure of a rule here is not a proof that it fails.
+
 ## Why a proof is not here
 
 The window says the core behaves like a Hamiltonian-connected graph with a small deficiency:

@@ -32,6 +32,8 @@ Tested with Mojo 1.3.0.
 | `unfolding/levels.mojo` | the saved table of G6 and the level of each of its columns |
 | `check_levels.mojo` | stay leaves add one; the column levels of G6 by dead and live column ([`../docs/window.md`](../docs/paths/window.md)) |
 | `draw_levels.mojo` | the figure of those levels on G5 |
+| `../experiments/level_pattern.mojo` | searches the sixth graphs of many histories and compares their column levels ([`../docs/window.md`](../docs/paths/window.md)) |
+| `draw_histories.mojo` | the figure of that comparison |
 | `check_core_obstruction.mojo` | a largest independent set in the core of G5, G6 bounds the longest path; it is whole columns of G5 ([`../docs/window.md`](../docs/paths/window.md)) |
 | `unfolding/hall.mojo` | independent sets with few neighbours (Hall violator of the double cover), and a direct check of a set |
 | `check_lift.mojo` | lifting an independent set of G_k to G_(k+1), and the bound on the longest path ([`../docs/window.md`](../docs/paths/window.md)) |
@@ -181,7 +183,7 @@ from the scene; the TikZ is still written.
 
 `mojo run tasks.mojo figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
-`draw_walks.mojo`, `draw_shallow.mojo`, `draw_levels.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
+`draw_walks.mojo`, `draw_shallow.mojo`, `draw_levels.mojo`, `draw_histories.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
 
 Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
 name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.
