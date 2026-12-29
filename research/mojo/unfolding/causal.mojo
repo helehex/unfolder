@@ -273,6 +273,44 @@ struct Causal(Movable):
             sets = _either_with(sets, makings[e])
         return sets^
 
+    def grounded(self, set: List[Int]) raises -> List[Int]:
+        """An enabling with the events that make each node a step of it is taken
+        from: the causal graph, where every node but [] has its cause. The edges
+        a step's walk takes come with the graph once the lower edges are there,
+        so an enabling leaves them out; they need no edge it does not hold."""
+        var out = set.copy()
+        var has = List[Bool](length=len(self.events), fill=False)
+        for i in out:
+            has[i] = True
+        var at = 0
+        while at < len(out):
+            var i = out[at]
+            at += 1
+            ref e = self.events[i]
+            if e.jump:
+                continue
+            var made = False
+            for f in self.made[e.graph][e.tail]:
+                made = made or has[f]
+            if made:
+                continue
+            var found = False
+            for way in e.after:
+                var held = True
+                for f in way:
+                    var w = self.events[f].walked
+                    held = held and (w < 0 or has[w])
+                if held:
+                    for f in way:
+                        if not has[f]:
+                            has[f] = True
+                            out.append(f)
+                    found = True
+                    break
+            if not found:
+                raise Error("an event of the set has no walk inside it")
+        return out^
+
     def smallest(self) -> List[List[List[Int]]]:
         """`smallest()[e]`: the smallest enablings over every walk that ends by
         making e, also one along a path that no single walk on the graph before

@@ -232,9 +232,17 @@ def check_unique(levels: Int) raises:
     for w in every_walk(levels):
         taken.append(q.follow(w))
     var makings = q.makings()
+    var added = 0
     for t in taken:
         var sets = q.enabling(t, makings)
         assert_equal(len(sets), 1)
+        var full = q.grounded(sets[0])
+        assert_true(all_made(q, full), "a step from a node nothing makes")
+        added += Int(len(full) > len(sets[0]))
+    if levels == 5:
+        assert_equal(added, 2780)
+    for t in taken:
+        var sets = q.enabling(t, makings)
         var born: List[Int] = [0]
         for e in t:
             var above = e
@@ -243,6 +251,20 @@ def check_unique(levels: Int) raises:
                 above = q.events[above].walked
         assert_true(within(sets[0], born), "an edge off every birth line")
     print("enabling: all", len(taken), String("walks to G", levels), "have one smallest causal graph, on their birth lines")
+
+
+def all_made(q: Causal, set: List[Int]) -> Bool:
+    """Whether every node a step of the set is taken from is made by one of it."""
+    for i in set:
+        ref e = q.events[i]
+        if e.jump:
+            continue
+        var made = False
+        for f in q.made[e.graph][e.tail]:
+            made = made or f in set
+        if not made:
+            return False
+    return True
 
 
 def check_beyond() raises:

@@ -125,7 +125,14 @@ enabling of a walk is:
   one end and then on to the other, so **every** edge that walk crosses, and in turn what makes
   each of those.
 
-The steps of the making walk on the edge's own graph come with it and are not needed.
+The steps of the making walk on the edge's own graph come with the lower edges, so an
+enabling does not list them. They are causes all the same: a node is made before a step is
+taken from it (Max: cause above effect, always). The causal graph of a walk is therefore an
+enabling **and, for each node a step is taken from, the event that makes it**
+(`Causal.grounded`). This adds no edge of a lower graph, so what is said of enablings below
+holds as it stands, but the causal graph may hold events off the birth lines. To `G5`, 2780
+of the 11 404 walks need such an event (computed, `test_enabling.mojo`); the walks of the
+figures here need none.
 
 **The shadows of a walk.** Dropping the last entry of both ends of an edge of `G_{k+1}` gives
 the edge of `G_k` it walks, or a single node for a stay. Call all these edges, down to the
@@ -163,7 +170,8 @@ exists. ∎ (In Lean: `hasPath_of_unique`.)
 The shadows of its moves are three sides of the square. But the edge of `G5` it walks last
 was born at depth 1 over `c`, so it needs a path of length 1 to `c`: the fourth side.
 Three sides give only the long way round (Lean: `square_edge`, `threeSides_no_path` in
-[`Past.lean`](../../lean/Unfolding/Past.lean)).
+[`Past.lean`](../../lean/Unfolding/Past.lean)). In the causal graph the fourth side is what
+the event that makes the node over `c` walks.
 
 ![A square of G4: the walk's shadows are three sides, and its past needs the fourth](../../figures/causal/detour.svg)
 
