@@ -354,3 +354,5 @@ Noted early on and not part of the check above.
 - By name: event structures and or-causality, lassos in model checking, rho-shaped orbits
   (Floyd, Pollard), Scott's D-infinity, Adamek's initial chain, local (Benjamini-Schramm
   type) convergence of rooted graphs.
+- Parameterized pattern matching (Baker), the sameness used in [once per pattern](other-rules/repeat-rules.md)
+  (section 8). Only a search result was seen: https://doi.org/10.1007/978-1-4939-2864-4_282
