@@ -216,7 +216,7 @@ maximum length, which no later step makes shorter, only longer.
 **What would count as progress.** A family of histories whose G_k contains, for every
 instance K of size m, a region whose Hamiltonian-type question equals K's, with k and
 the roots polynomial in m. Nothing in the data points to this, and nothing rules it out.
-This is the plan's question "Can a choice of roots compute?", still unattempted beyond this analysis.
+This is the plan's question "Can a choice of roots compute?"; for 0/1 histories read near the root the answer is no ([`compute.md`](compute.md)).
 
 ### 2. Route 2: longest path on explicit unfoldings
 

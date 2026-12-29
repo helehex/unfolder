@@ -88,6 +88,9 @@ Tested with Mojo 1.3.0.
 | `export_png.mojo` | the transparent PNG of a figure (`mojo run -I mojo mojo/export_png.mojo figure.svg out.png`) |
 | `check_roots.mojo` | checks for [`../docs/hardness/shortcut.md`](../docs/hardness/shortcut.md) |
 | `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/hardness/shortcut.md) |
+| `unfolding/ball.mojo` | the ball about the root of a 0/1 history, as depth words, for histories far past what can be built |
+| `check_shallow.mojo` | checks for [`../docs/hardness/compute.md`](../docs/hardness/compute.md): repeating a letter only adds, seeds |
+| `draw_shallow.mojo` | the figure of that note |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
 | `draw_memories.mojo` | figures of [`../docs/other-rules/repeat-rules.md`](../docs/other-rules/repeat-rules.md) |
@@ -170,7 +173,7 @@ from the scene; the TikZ is still written.
 
 `mojo run tasks.mojo figures` redraws the figures of the notes: `draw_figures.mojo`, `draw_picture.mojo`, `draw_plan.mojo`,
 `draw_notes.mojo`, `draw_shortcut.mojo`, `draw_origin.mojo`, `draw_geometry.mojo`, `draw_cutoffs.mojo`,
-`draw_walks.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
+`draw_walks.mojo`, `draw_shallow.mojo`, `draw_growth_constant.mojo`, `draw_ingredients.mojo` and `draw_causal.mojo`.
 
 Named nodes are all one size (`scene.NODE`) and their text shrinks with the length of the
 name. Past 80 nodes or 6 letters, nodes are dots named by column heading and depth.
