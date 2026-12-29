@@ -38,7 +38,7 @@ Read only what the task needs.
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
 | the repeated edge rule: longest walks, whether it has a shortcut | [edge-rule](research/docs/edge-rule.md) |
 | the other three variants | [variants](research/docs/variants.md) |
-| every lasso taking the same time (rational times, Farey sequence) | [unit-time](research/docs/unit-time.md) |
+| other clocks: every lasso taking the same time, merging by i mod m, ... | [clocks](research/docs/clocks.md) |
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/complexity.md) |
