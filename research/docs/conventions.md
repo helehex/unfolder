@@ -5,7 +5,7 @@
 | Kind | Home | Label |
 | --- | --- | --- |
 | result | [`findings.md`](findings.md), and the topic note with its proof | Lean, `native_decide`, by hand, computer (with scope), conjectured |
-| reported once, program not kept | the topic note, under "Observations not yet checked" | not a result until re-run |
+| reported once, program not in the repo | the topic note, under "Observations not yet checked" | not a result until re-run |
 | guess, ranking, direction | [`plan.md`](plan.md) | **[guess]** |
 | definition proposed, not accepted | the topic note | says who proposed it |
 | published work | [`literature.md`](literature.md), with the link and how far it was read | match, analogy or new |

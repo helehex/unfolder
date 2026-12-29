@@ -313,7 +313,7 @@ the pairs in one history with neither s nor k lower, 64% are related to `G4` and
 ### Observations not yet checked
 
 Reported on 2026-12-28 while exploring the walks of the total unfolding. The programs were not
-kept and nothing here has been re-run, so none of it is a result yet. Scopes are as reported.
+added to the repository and nothing here has been re-run, so none of it is a result yet. Scopes are as reported.
 The first two use the pasts definition above.
 
 | Observation | Reported scope |
