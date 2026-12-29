@@ -11,7 +11,7 @@ of vertices. A row marked "cut off" holds lower bounds only.
 from unfolding.graph import Graph
 from unfolding.symmetry import isomorphic
 from unfolding.repeats import (
-    Adj, Runs, Trail, Birth, Search, unfold, advance, Step, distances, edges, top_degree, TRAIL, BUDGET
+    Adj, Runs, Trail, EdgeBirth, Search, unfold, advance, Step, distances, edges, top_degree, TRAIL, BUDGET
 )
 
 
@@ -48,10 +48,10 @@ def history(memory: Int) raises:
 
 
 def birth_history() raises:
-    """The same under `Birth`, checking the two bounds of docs/memories.md."""
+    """The same under `EdgeBirth`, checking the two bounds of docs/memories.md."""
     print("birth node (no two edges born at one node)")
     var g: Adj = [List[Int]()]
-    var rule = Birth()
+    var rule = EdgeBirth()
     for k in range(2, 12):
         var below = len(g)
         var classes = rule.count()

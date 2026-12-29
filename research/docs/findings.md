@@ -139,6 +139,8 @@ flowchart LR
 
 ## 4. Checked by computer only
 
+[`stopping-rules.md`](stopping-rules.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
+
 [`memories.md`](memories.md), section 7: a walk ending on its first repeated vertex **or** birth node gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
 
 [`causal.md`](causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false

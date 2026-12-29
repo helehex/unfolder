@@ -105,7 +105,7 @@ def _walk[R: Rule](
                 seen += String(" ", y)
         if seen not in done:
             done[seen] = True
-            _walk(levels, k + 1, up.graph, next, rule.over(g, up.graph, up.vertex), keep, done)
+            _walk(levels, k + 1, up.graph, next, rule.over(g, up.graph, up.vertex, up.depth), keep, done)
 
 
 def time(word: List[Int]) -> Int:

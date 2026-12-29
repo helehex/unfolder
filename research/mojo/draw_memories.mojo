@@ -7,7 +7,7 @@ Run from research/:
 
 from figures.scene import Scene, INK, ORANGE, BLUE, GREEN
 from figures.render import save
-from unfolding.repeats import unfold, distances, Adj, TRAIL, length_sets, has, Birth, Search, advance, length_sets_under
+from unfolding.repeats import unfold, distances, Adj, TRAIL, length_sets, has, EdgeBirth, Search, advance, length_sets_under
 
 
 def f(x: Int) -> Float64:
@@ -348,9 +348,9 @@ def walks() raises:
 
 
 def birth() raises:
-    """G3 under `Birth`, coloured by birth node, with one of its longest walks."""
+    """G3 under `EdgeBirth`, coloured by birth node, with one of its longest walks."""
     var g: Adj = [List[Int]()]
-    var rule = Birth()
+    var rule = EdgeBirth()
     _ = advance(g, rule, 0)
     var step = advance(g, rule, 0)  # g is now G3, `step` the unfolding onto it
     var search = Search(len(g), rule.copy())
@@ -359,7 +359,7 @@ def birth() raises:
     var reach = length_sets_under(g, 0, rule)
 
     var s = Scene()
-    s.text(20, 22, "Each birth node once: a longest walk on G3", 16, INK, "start", True)
+    s.text(20, 22, "A walk ends on its first repeated birth node: a longest walk on G3", 16, INK, "start", True)
 
     def px(a: Int) {imm step} -> Float64:
         return 90.0 + 110.0 * f(step.vertex[a])

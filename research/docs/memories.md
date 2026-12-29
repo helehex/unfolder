@@ -13,8 +13,8 @@ the vertex rule together, the always-origin history grows only as 2^k.**
 | A walk stops when | Sizes of G1, G2, … | log₂\|G_k\| / 2^k | How known |
 | --- | --- | --- | --- |
 | any walk has already gone on from its vertex | 1, 2, 5, 12, 29, 70, 169 (Pell) | → 0 | by hand |
-| it repeats a vertex or a birth node (section 7) | 1, 2, 5, 11, 23, 47, …, 3·2^(k−2) − 1 | → 0 | checked to G13 |
-| it uses a birth node twice (section 7) | 1, 3, 12, 73, 776, then at least 9600 | → 0 | by hand |
+| it repeats a vertex, or a birth node among its edges (section 7) | 1, 2, 5, 11, 23, 47, …, 3·2^(k−2) − 1 | → 0 | checked to G13 |
+| it repeats a birth node among its edges (section 7) | 1, 3, 12, 73, 776, then at least 9600 | → 0 | by hand |
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](path-lengths.md) |
 | it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c < 0.731 | [`edge-rule.md`](edge-rule.md) |
 | it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
@@ -288,13 +288,14 @@ Above, |H_(k+1)| ≤ |H_k| (|H_k| + 2) as for any memory of this kind. ∎
 Walking between levels already lengthens the longest path: on the third graph it is 6 (copy)
 or 12 (projection), against 2 on G3.
 
-## 7. One use of each birth node
+## 7. Edges counted by birth node
 
 Max, 2026-12-28: what if edges with the same birth node are considered the same?
 
 The **birth node** of an edge is the node whose stay made it: a stay at u is born at u, and every
 other edge of U(G, r) is born where the edge of G under it was. A walk ends before the first step
-whose birth node it has used. This replaces the vertex rule, so a walk may come back to a vertex
+whose birth node it has used. (This counts edges. Counting nodes by birth node is another rule:
+[`stopping-rules.md`](stopping-rules.md).) This replaces the vertex rule, so a walk may come back to a vertex
 along edges born elsewhere. With birth nodes as colours, the walks are **rainbow walks**.
 
 ![A longest walk on G3 alternates stays and new birth nodes](../figures/memories/birth.svg)

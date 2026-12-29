@@ -6,13 +6,14 @@ Tested with Mojo 1.3.0.
 | File | What it does |
 | --- | --- |
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
-| `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the repeat rule: vertex runs, trails, birth nodes |
+| `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the stopping rule: repeats of nodes, edges, birth nodes, columns or depths, and `Both` or `Either` of two |
 | `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
 | `unfolding/lattice.mojo` | the lattice every rule's graphs are cuts of: its steps and distance ([`../docs/lattice.md`](../docs/lattice.md)) |
 | `test_lattice.mojo` | cuts, distance, stopping times and stored histories of other rules |
 | `draw_lattice.mojo` | the figure of [`../docs/lattice.md`](../docs/lattice.md) |
+| `../experiments/combos.mojo` | every combination of the stopping rules ([`../docs/stopping-rules.md`](../docs/stopping-rules.md)) |
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
 | `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
 | `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |

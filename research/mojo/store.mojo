@@ -9,7 +9,7 @@ That prints the size of every graph of the history, reading D from
 from D, not built, so it may be far larger than anything that fits in memory.
 
     --store DIR      where the records are (default store)
-    --rule NAME      ur (default, no vertex twice), trail, birth or both
+    --rule NAME      ur (default, ends on a repeated vertex), trail, edge-birth or both
     --budget N       path extensions per search (default 50 million)
     --most-nodes N   never build a graph larger than this (default 200000)
 """
@@ -17,7 +17,7 @@ from D, not built, so it may be far larger than anything that fits in memory.
 from std.sys import argv
 
 from unfolding.graph import Graph
-from unfolding.repeats import Rule, Runs, Trail, Birth, Both
+from unfolding.repeats import Rule, Runs, Trail, EdgeBirth, Both
 from unfolding.store import (
     DEFAULT_BUDGET,
     MOST_NODES,
@@ -77,10 +77,10 @@ def main() raises:
     print("G1: 1 nodes, 0 edges")
     if rule == "trail":
         return sizes(store, roots, Trail(), most)
-    if rule == "birth":
-        return sizes(store, roots, Birth(), most)
+    if rule == "edge-birth":
+        return sizes(store, roots, EdgeBirth(), most)
     if rule == "both":
-        return sizes(store, roots, Both(Runs(1), Birth()), most)
+        return sizes(store, roots, Both(Runs(1), EdgeBirth()), most)
     if rule != "ur":
         raise Error("unknown rule " + rule)
     var so_far = List[String]()

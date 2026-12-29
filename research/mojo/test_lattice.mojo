@@ -8,8 +8,9 @@ from std.subprocess import run
 from std.testing import assert_equal, assert_true
 
 from unfolding.lattice import is_step, distance
-from unfolding.repeats import Adj, Rule, Runs, Trail, Birth, Both, advance, stopping_time
+from unfolding.repeats import Adj, Rule, Runs, Trail, EdgeBirth, Both, advance, stopping_time
 from unfolding.store import history_graph_under
+from unfolding.total import total_under
 
 
 def cuts[R: Rule](var rule: R, graphs: Int) raises:
@@ -80,10 +81,25 @@ def stored[R: Rule](store: String, rule: R, steps: Int) raises:
             assert_true(read.graph.has_edge(a, b), rule.name() + " reads back differently")
 
 
+def clocks() raises:
+    """Both total unfoldings lie in the lattice, and with free jumps the standard
+    clock's labels never decrease along a label."""
+    for keep in [True, False]:
+        var levels = total_under(4, Runs(1), keep)
+        for level in levels:
+            for e in range(len(level.tail)):
+                assert_true(is_step(level.words[level.tail[e]], level.words[level.head[e]]))
+            for word in level.words:
+                if keep:
+                    for i in range(1, len(word)):
+                        # entry i counts i + 1 jumps: free jumps take them off
+                        assert_true(word[i] - (i + 1) >= word[i - 1] - i)
+
+
 def stops() raises:
     """On one graph, the rules differ only in when they stop a walk."""
     var g: Adj = [List[Int]()]
-    var birth = Birth()
+    var birth = EdgeBirth()
     for _ in range(3):
         _ = advance(g, birth, 0)
     var walks: List[List[Int]] = [[0]]
@@ -108,17 +124,18 @@ def stops() raises:
 
 
 def main() raises:
+    clocks()
     stops()
     cuts(Runs(1), 6)
     cuts(Trail(), 4)
-    cuts(Birth(), 4)
-    cuts(Both(Runs(1), Birth()), 7)
+    cuts(EdgeBirth(), 4)
+    cuts(Both(Runs(1), EdgeBirth()), 7)
     cuts(Runs(3), 4)
     distances()
     var store = String(run("mktemp -d").strip())
     stored(store, Runs(1), 4)
     stored(store, Trail(), 3)  # G5 is past the search's budget
-    stored(store, Birth(), 4)
-    stored(store, Both(Runs(1), Birth()), 7)
+    stored(store, EdgeBirth(), 4)
+    stored(store, Both(Runs(1), EdgeBirth()), 7)
     _ = run("rm -r '" + store + "'")
     print("lattice checks pass")

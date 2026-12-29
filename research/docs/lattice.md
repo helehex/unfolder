@@ -49,6 +49,27 @@ Not of this form: "loops closed", which adds edges, and "one memory for all walk
 walk stops depends on the other walks. The standard clock is not a coordinate either: a label's
 times depend on which nodes the history jumped from.
 
+## The two clocks
+
+Both merges are cuts of the same lattice, with a label for a point (by hand: in either, an edge of
+U(G, u) joins [v, t] and [w, t ± 1] with w = v or v — w in G).
+
+![the merges under three clocks as cuts of one lattice](../figures/lattice/clocks.svg)
+
+| Clock | A label's entries | Where the merge lies |
+| --- | --- | --- |
+| reset at each jump | the depths | ℕᵏ |
+| jumps cost 0 | steps taken along graphs so far | 0 ≤ x₁ ≤ … ≤ x_k |
+| jumps cost 1 (standard) | the same, plus 1, 2, …, k | the same, shifted by (1, …, k) |
+
+- **The cost is a shift of the lattice**, so it changes no step and no merge.
+- **Reset is not a shift.** It moves each graph by the time its own jump was made, so it lays all
+  the graphs over one another and merges more.
+- With jumps free, no time falls along a label, since a time changes by at most one a step. With no
+  stopping rule the merge is then the whole region, which the always-origin history already fills.
+- Free jumps make the smallest numbers, and the depths store no cost at all. The price: every time
+  t ≥ 0 then holds labels of every length, so cutting the merge at a time needs the length too.
+
 ## The name
 
 We have found no name for L_k in print. The pieces have names:

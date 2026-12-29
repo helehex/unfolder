@@ -235,7 +235,7 @@ def find_word(words: List[List[Int]], word: List[Int]) raises -> Int:
 
 def paths_only(rule: String) -> Bool:
     """The rule's walks are self-avoiding paths, so the checks on those apply."""
-    return rule.startswith(RULE)
+    return "|" not in rule and (rule == RULE or rule.startswith(RULE + "+"))
 
 
 def record_path(store: String, roots: List[String], rule: String = RULE) raises -> String:
@@ -535,7 +535,7 @@ def history_graph_under[R: Rule](
             var word = h.words[u.vertex[i]].copy()
             word.append(u.depth[i])
             words.append(word^)
-        rule = rule.over(h.graph.adj, u.graph.adj, u.vertex)
+        rule = rule.over(h.graph.adj, u.graph.adj, u.vertex, u.depth)
         h.words = words^
         h.graph = u.graph.copy()
     return h^
