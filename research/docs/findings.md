@@ -85,6 +85,7 @@ flowchart LR
 | Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |
+| Every cause reads before its effect exactly when a jump from u starts the next graph at t(u) + 1 or later (at roots with a deeper neighbour); so keeping the clock at jump cost 1 is the least such handover, and a reset lets an edge be walked before it is made | [`causal.md`](rule/causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](rule/causal.md) |
 | A history's labels (lists of times) are its depth words plus one vector per graph, so edges, signatures, birth nodes and orders agree; merged over histories they are the total unfolding | the merge checked to label length 3, [`notation.md`](rule/notation.md) |
 | Every signature pattern occurs at every birth level, in every history; \|edges of G_(k+1)\| >= 2 \|edges of G_k\| + \|G_k\| | [`causal.md`](rule/causal.md) |

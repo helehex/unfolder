@@ -48,6 +48,7 @@ Tested with Mojo 1.3.0.
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
 | `unfolding/timed.mojo` | unfoldings with other clocks: merge by (vertex, what the clock reads) |
 | `unfolding/timed_total.mojo` | every history of a clock rule, and their union by label |
+| `unfolding/handover.mojo` | what a jump hands to the new graph's clock: reset, kept, depth, whole past; labels of every history and how often a cause reads late |
 | `figures/total_layout.mojo` | where the nodes of the total unfolding go |
 | `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
 | `figures/plot.mojo` | small line plots |
@@ -116,6 +117,8 @@ Tested with Mojo 1.3.0.
 | `test_sample.mojo` | those walks against built graphs, the counts against every walk, the cut merge |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
 | `test_timed.mojo` | other clocks: every rule to G5 against a plain second version, and the proved facts |
+| `test_handover.mojo` | the table of handovers in `docs/rule/causal.md`, every history to `G5` |
+| `draw_handover.mojo` | figure of one edge and the step walking it, clock kept and reset |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/rule/geometry.md): retract, weights, flat copies, spectra, reflection, distances |

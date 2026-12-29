@@ -304,6 +304,56 @@ the entries have this form, by induction on the walk, by hand).
 Restarting the clock at each jump is different: it does change which walks share a node,
 and there the σ row no longer holds between `c = 0` and `c > 0` (computed to `G5`, not in a test).
 
+### What a graph remembers of its jump
+
+2026-12-29. Max: since the structure is what matters, keep the jump cost at 1; "a more
+interesting question is whether the clock resets at each jump, or more generally, how the
+clock changes depending on a walk's past".
+
+A walk jumps from the node `u`, at reading `t(u)`, and `U(G, u)` starts at some reading `s`,
+the **handover**: the node `(v, d)` reads `s + d` and is labelled (label of `v`, `s + d`). The
+label of `v` already records its own past, so `s` is the only thing the new graph records
+about **where it was jumped from**. It changes no walk, only which nodes of different
+histories are the same.
+
+**Theorem.** Every edge reads strictly before every step that walks it if and only if
+`s ≥ t(u) + 1`, at every jump whose root has a neighbour one layer deeper.
+
+*Proof.* An edge is made by the step to its deeper end, so it reads `s_G + ` the larger depth
+of its ends, `s_G` being the start of `G`; and `t(u) = s_G + depth(u)`. **Enough:** the step
+`(a, d) → (b, d+1)` of `U(G, u)` reads `s + d + 1`. It ends a path of length `d + 1` from `u`,
+and an edge changes depth by 1, so `a` and `b` are no deeper than `depth(u) + d + 1`. The edge
+reads at most `t(u) + d + 1`. **Needed:** let `b` be a neighbour of `u` one layer deeper. The
+first step `u → b` of the new graph reads `s + 1`, and the edge it walks reads `t(u) + 1`. ∎
+
+So the handover that keeps the clock, `s = t(u) + 1`, is the **least** one under which causes
+come first. It is the Lamport clock (1 + latest cause) of the jump: by the theorem of this
+section every node is then built at its reading. So whichever causal past a walk is given, its
+longest chain is the walk's own number of moves: the walk is a chain that long, and none is
+longer since every cause reads earlier. A larger `s` is allowed, and is waiting.
+With cost 0 (`s = t(u)`) an edge can be walked in the tick that makes it, and with a reset
+(`s = 0`) it can be walked before it is made:
+
+![The same edge and step with the clock kept and with it reset](../../figures/causal/handover.svg)
+
+The labels of every history, merged, to `G5` (computed,
+[`test_handover.mojo`](../../mojo/test_handover.mojo)); the last two columns count, of 5264
+steps along an edge in all these histories, those whose edge does not read earlier:
+
+| Handover `s` | Labels in `G2 … G5` | Edge reads with its step | after it |
+| --- | --- | --- | --- |
+| 0: reset, nothing remembered | 2, 6, 30, 278 | 846 | 592 |
+| `t(u)`: kept, jump cost 0 | 2, 7, 39, 386 | 319 | 0 |
+| `t(u) + 1`: kept, jump cost 1 (standard) | 2, 7, 39, 386 | 0 | 0 |
+| `depth(u) + 1`: only the depth in the last graph | 2, 7, 39, 398 | 607 | 450 |
+| the whole label of `u`: histories stay apart | 2, 10, 126, 5948 | 846 | 592 |
+
+- **Remembering the past is not the same as keeping time.** Holding on to the whole label of
+  `u` keeps every history apart and still breaks causality, because the reading itself
+  starts over.
+- **Depth and time are different memories.** Neither `depth(u)` nor `t(u)` is a function of
+  the other in a label, and remembering the depth splits slightly more at `G5` (398 against 386).
+
 ## Spacetime
 
 Max: two walks at the same label and the same time are at the **same point of spacetime**; their

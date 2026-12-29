@@ -115,6 +115,8 @@ U(G, u) joins [v, t] and [w, t ± 1] with w = v or v — w in G).
 | jumps cost 1 (standard) | the same, plus 1, 2, …, k | the same, shifted by (1, …, k) |
 
 - **The cost is a shift of the lattice**, so it changes no step and no merge.
+- **Reset is not causal.** It lets an edge be walked before it is made; cost 1 is the least
+  with every cause strictly earlier ([`causal.md`](causal.md), "What a graph remembers of its jump").
 - **Reset is not a shift.** It moves each graph by the time its own jump was made, so it lays all
   the graphs over one another and merges more.
 - With jumps free, no time falls along a label, since a time changes by at most one a step. With no
