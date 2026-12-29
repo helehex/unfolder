@@ -1,6 +1,6 @@
 """Upper-bound certificates for longest paths, and their checker.
 
-It needs no solver: the saved certificates are in lengths/ (docs/path-lengths.md
+It needs no solver: the saved certificates are in lengths/ (docs/paths/path-lengths.md
 says how they were found).
 A certificate lists valid linear inequalities with integer multipliers. Each
 inequality is rebuilt here from its description, so only the multipliers and the

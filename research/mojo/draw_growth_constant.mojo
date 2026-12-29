@@ -1,4 +1,4 @@
-"""The figures of docs/growth-constant.md. The paths are the ones
+"""The figures of docs/growth/growth-constant.md. The paths are the ones
 check_squaring.mojo checks.
 
 Run from research/: mojo run -I mojo mojo/draw_growth_constant.mojo

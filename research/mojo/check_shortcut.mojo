@@ -1,4 +1,4 @@
-"""Checks for docs/shortcut.md (task A: is there a shortcut?).
+"""Checks for docs/hardness/shortcut.md (task A: is there a shortcut?).
 
 1. The reduction of Theorem 1, on every graph with at most 6 vertices:
    (t', n+1) is a node of U(G + pendant t', r) exactly when G has a Hamiltonian

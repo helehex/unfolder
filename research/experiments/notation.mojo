@@ -1,4 +1,4 @@
-"""Checks the definition in ../docs/notation.md.
+"""Checks the definition in ../docs/rule/notation.md.
 
 A graph is a reflexive digraph: every vertex has an arrow to itself, so a stay
 is an ordinary arrow. D(u) holds the lengths of the self-avoiding paths that

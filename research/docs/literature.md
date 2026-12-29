@@ -208,7 +208,7 @@ one walk.
   x_(n+1) = x_n² + g_n with x_n ≥ 1 and |g_n| < x_n/4, and the errors shrink, then x_n is
   the nearest integer to k^(2^n) for large n.
 - **What it gives.** The method: take logarithms and telescope. That is how
-  [`growth-constant.md`](growth-constant.md) gets c = lim log₂|G_k| / 2^k, and 2^c is
+  [`growth-constant.md`](growth/growth-constant.md) gets c = lim log₂|G_k| / 2^k, and 2^c is
   their k.
 - **Where it stops.** Our error is nowhere near small: 59² = 3481 against |G_6| = 1189.
   So there is c, but no integer formula to expect.
@@ -294,7 +294,7 @@ for the *set* of lengths.
   found that produces runs of lengths in steps of 2. It needs degrees that our graphs have
   only on parts.
 - **Nothing found** that bounds the longest path of the rooted unfolding. The growth
-  theorem was since proved directly ([`rooted-growth.md`](rooted-growth.md)).
+  theorem was since proved directly ([`rooted-growth.md`](growth/rooted-growth.md)).
 
 ## Searched without a hit
 

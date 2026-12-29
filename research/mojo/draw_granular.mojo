@@ -1,4 +1,4 @@
-"""The first two graphs of the higher-order rule (docs/higher-order.md, section 3).
+"""The first two graphs of the higher-order rule (docs/walks/higher-order.md, section 3).
 
     mojo run -I mojo -I experiments mojo/draw_granular.mojo
 """

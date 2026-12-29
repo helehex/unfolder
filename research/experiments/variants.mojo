@@ -1,6 +1,6 @@
 """Sizes of the histories under variants of the unfolding rule.
 
-Each variant changes one choice in U(G, r); see ../docs/variants.md.
+Each variant changes one choice in U(G, r); see ../docs/other-rules/variants.md.
 The next root is always the origin. Self-contained; run with
 `mojo run experiments/variants.mojo` from `research/`. Tested with Mojo 1.3.0.
 """

@@ -1,4 +1,4 @@
-"""The law of the first repeat time tau on large graphs, for docs/walks.md.
+"""The law of the first repeat time tau on large graphs, for docs/walks/walks.md.
 
 Run from research/: mojo run -I mojo mojo/walk_length.mojo
 

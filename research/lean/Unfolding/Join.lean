@@ -1,7 +1,7 @@
 import Unfolding.Basic
 
 /-!
-Joining every root of one graph (`docs/join.md`).
+Joining every root of one graph (`docs/walks/join.md`).
 
 `h` is a height that changes by one along every arrow: the time of a node in a graph of a
 history. A walk from the root `r` ends its `d`-th step at time `h r + d + 1`. Over all roots,

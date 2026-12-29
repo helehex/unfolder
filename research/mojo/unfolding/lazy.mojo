@@ -2,7 +2,7 @@
 
 The graphs of one walk form a stack: graph k + 1 is U(graph k, roots[k]). A node
 of graph k + 1 is a node of graph k and a time, and two nodes are joined when
-graph k has a path of the right length (docs/total-unfolding.md). Both are looked
+graph k has a path of the right length (docs/rule/total-unfolding.md). Both are looked
 up on demand and remembered, so a walk only pays for what it passes.
 """
 
@@ -31,7 +31,7 @@ struct _Level(Copyable, Movable):
 
 
 struct Walker(Copyable, Movable):
-    """One walk of the total unfolding (docs/total-unfolding.md).
+    """One walk of the total unfolding (docs/rule/total-unfolding.md).
 
     It runs along a graph G from a node x, recording itself in H = U(G, x): each
     step goes to G's end vertex or a neighbour, one row down H. The first repeat

@@ -635,7 +635,7 @@ def limit_doubling() raises:
     save(s, "figures/limit/doubling.svg", 720, Int(y) + 18)
 
 
-# Section 6.1 of docs/limit.md: down one path, up its copy two steps ahead.
+# Section 6.1 of docs/growth/limit.md: down one path, up its copy two steps ahead.
 
 
 def uturn() raises:
@@ -744,7 +744,7 @@ def letter_rule() raises:
 
 
 def one_line() raises:
-    """G3 with its path lengths D, and G4, for docs/notation.md."""
+    """G3 with its path lengths D, and G4, for docs/rule/notation.md."""
     var h = history(strings("0", "00"))
     h.append(next_step(h[2], h[2].find("000")))
     var s = Scene()
@@ -790,7 +790,7 @@ def stay_loop(mut s: Scene, x: Float64, y: Float64):
 
 def orbits() raises:
     """The four functions on G2, their orbits from the root, and the union, G3;
-    then two orbits that meet on a square. For docs/notation.md."""
+    then two orbits that meet on a square. For docs/rule/notation.md."""
     var s = Scene()
     s.text(20, 24, "1. The four functions f on G2", 14, INK, "start")
     s.text(20, 134, "2. The orbit of the root a, to its first repeat", 14, INK, "start")

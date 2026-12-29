@@ -1,7 +1,7 @@
 import Unfolding.Lattice
 
 /-!
-**Theorem D** (`docs/rooted-growth.md`): every rooted history, with arrows
+**Theorem D** (`docs/growth/rooted-growth.md`): every rooted history, with arrows
 forgotten, grows doubly exponentially, given that its graphs contain one
 starting lattice.
 -/

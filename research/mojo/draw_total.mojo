@@ -1,4 +1,4 @@
-"""The union of walks that jump up, in time (docs/total-unfolding.md).
+"""The union of walks that jump up, in time (docs/rule/total-unfolding.md).
 
     mojo run -I mojo mojo/draw_total.mojo
 

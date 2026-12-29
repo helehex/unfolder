@@ -1,4 +1,4 @@
-"""The figures of docs/walks.md, each checked before it is drawn.
+"""The figures of docs/walks/walks.md, each checked before it is drawn.
 
 Run from research/: mojo run -I mojo mojo/draw_walks.mojo
 

@@ -1,4 +1,4 @@
-"""Unfoldings that differ in what a walk's clock reads (docs/clocks.md).
+"""Unfoldings that differ in what a walk's clock reads (docs/other-rules/clocks.md).
 
 A lasso of L steps from r is at vertex v_i after i of them. Each rule merges the
 positions (v_i, clock(i, L)) and keeps each step as an edge. STEPS is U itself.

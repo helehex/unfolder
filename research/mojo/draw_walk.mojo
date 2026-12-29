@@ -6,7 +6,7 @@ walk. Blue: what it needs besides, its minimal enabling.
     mojo run -I mojo mojo/draw_walk.mojo [seed [figure.svg]]
 
 With a figure named, the walk over the total unfolding is drawn there, and
-nothing else. By default it is the walk of docs/causal.md.
+nothing else. By default it is the walk of docs/rule/causal.md.
 """
 
 from std.math import sqrt

@@ -1,4 +1,4 @@
-"""Unfolding without stays, from one edge (../docs/no-stay.md).
+"""Unfolding without stays, from one edge (../docs/other-rules/no-stay.md).
 
 U'(G, r) has the edges ud - w(d+1) for d in D(u) and w a neighbour of u.
 This checks, from the one edge:

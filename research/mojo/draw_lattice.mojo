@@ -1,4 +1,4 @@
-"""The figures of docs/lattice.md: what each rule keeps of the lattice, where each
+"""The figures of docs/rule/lattice.md: what each rule keeps of the lattice, where each
 clock puts its merge, and the lattice over a seed graph.
 
 Run from research/:

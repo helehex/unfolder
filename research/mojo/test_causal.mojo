@@ -252,7 +252,7 @@ def check_follow() raises:
 
 def check_cone(q: Causal) raises:
     """Every cause is inside the light cone of its effect: neither the steps s
-    nor the jumps k go down (docs/causal.md, section 1). A link of the walk is
+    nor the jumps k go down (docs/rule/causal.md, section 1). A link of the walk is
     on the cone."""
     for i in range(1, len(q.events)):
         ref e = q.events[i]
@@ -378,7 +378,7 @@ def check_interval(depth: Int) raises:
 
 
 def check_jump_cost() raises:
-    """With a jump costing c ticks (docs/causal.md, "What a jump costs"), the
+    """With a jump costing c ticks (docs/rule/causal.md, "What a jump costs"), the
     shortest path between two nodes of the merge, in any direction, is the one
     at c = 0 plus c for each level between them. To G5."""
     var levels = total_unfolding(5)

@@ -1,4 +1,4 @@
-"""Figures of docs/plan.md and docs/complexity.md: the rules placed by growth and
+"""Figures of docs/plan.md and docs/hardness/complexity.md: the rules placed by growth and
 by how they can be checked, what a random walk sees of the next graph
 (numbers from ../experiments/complexity.mojo), and what a typical place of a
 history graph looks like (../experiments/local_limit.mojo).

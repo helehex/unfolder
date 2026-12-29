@@ -1,4 +1,4 @@
-"""The merged total unfolding of each rule (docs/total-unfolding-rules.md).
+"""The merged total unfolding of each rule (docs/other-rules/total-unfolding-rules.md).
 
 One rule is one function (G, u) -> U(G, u). A rule's total unfolding is its set
 of infinite walks. What is built here is their merge by label, as the union of

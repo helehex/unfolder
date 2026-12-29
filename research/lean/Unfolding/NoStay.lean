@@ -1,7 +1,7 @@
 import Unfolding.Criterion
 
 /-!
-Unfolding without stays (`docs/no-stay.md`): a walk must move at every step.
+Unfolding without stays (`docs/other-rules/no-stay.md`): a walk must move at every step.
 
 `unfoldS` has the edges (u, d) → (w, d+1) with d a path length of u and w a
 neighbour of u. `NoStay k G` says that `G` is G'_{k+1}: k unfoldings, about any

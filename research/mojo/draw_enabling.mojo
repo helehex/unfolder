@@ -7,7 +7,7 @@ The walk is random up to G_n (every open move equally likely).
 
     mojo run -I mojo mojo/draw_enabling.mojo [n seed ...]
 
-By default the walk of docs/causal.md (233, to G4), and into build/ walks 1,
+By default the walk of docs/rule/causal.md (233, to G4), and into build/ walks 1,
 27 and 36 to G4 and walk 327 to G5.
 """
 

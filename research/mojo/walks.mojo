@@ -1,4 +1,4 @@
-"""Uniform random choices on G_k, for docs/walks.md.
+"""Uniform random choices on G_k, for docs/walks/walks.md.
 
 Run from research/: mojo run -I mojo mojo/walks.mojo
 

@@ -1,4 +1,4 @@
-"""The higher-order rule walk by walk (docs/higher-order.md, section 5).
+"""The higher-order rule walk by walk (docs/walks/higher-order.md, section 5).
 
     mojo run -I mojo -I experiments mojo/draw_granular_walks.mojo
 

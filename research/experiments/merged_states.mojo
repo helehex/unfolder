@@ -4,7 +4,7 @@
 
 A state is (end of the path, unvisited vertices still reachable); walks in the
 same state have the same continuations, so their lengths are merged
-(docs/structure.md). Of two twins only the lower unvisited one is tried. The
+(docs/rule/structure.md). Of two twins only the lower unvisited one is tried. The
 part H_m is induced on the first m vertices of G6, in order of depth, and the
 search runs on the largest block of H_m: the rest of D follows from blocks
 (mojo/unfolding/lengths.mojo). CAP stops a run after that many states

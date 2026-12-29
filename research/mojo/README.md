@@ -10,29 +10,29 @@ Tested with Mojo 1.3.0.
 | `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
-| `unfolding/lattice.mojo` | the lattice every rule's graphs are cuts of: its steps and distance ([`../docs/lattice.md`](../docs/lattice.md)) |
+| `unfolding/lattice.mojo` | the lattice every rule's graphs are cuts of: its steps and distance ([`../docs/lattice.md`](../docs/rule/lattice.md)) |
 | `test_lattice.mojo` | cuts, distance, stopping times and stored histories of other rules |
-| `draw_lattice.mojo` | the figure of [`../docs/lattice.md`](../docs/lattice.md) |
-| `../experiments/combos.mojo` | every combination of the stopping rules ([`../docs/stopping-rules.md`](../docs/stopping-rules.md)) |
+| `draw_lattice.mojo` | the figure of [`../docs/lattice.md`](../docs/rule/lattice.md) |
+| `../experiments/combos.mojo` | every combination of the stopping rules ([`../docs/rule/lattice.md`](../docs/rule/lattice.md)) |
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
 | `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
 | `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |
 | `unfolding/lengths.mojo` | exact D(v) by blocks and twins, far faster than plain enumeration |
 | `unfolding/witness.mojo` | search for long paths in graphs too large to enumerate |
-| `search_g6.mojo` | every length of G6 of 0^w from saved paths ([`../docs/path-lengths.md`](../docs/path-lengths.md)) |
+| `search_g6.mojo` | every length of G6 of 0^w from saved paths ([`../docs/path-lengths.md`](../docs/paths/path-lengths.md)) |
 | `save_g6.mojo` | puts the G6 bounds into the store and sizes G7 |
 | `check_lengths.mojo` | the same on every history to G5 and 5,000 random graphs |
 | `check_claims.mojo` | a second, plain implementation of U: sizes, longest paths, letter rule to G5, and it agrees with the library |
 | `check_gapfree.mojo` | every path of every history to G5: no gaps |
 | `check_paths.mojo` | saved witness paths are self-avoiding paths of the unfolding |
 | `table.mojo` | assembles the G6 table of bounds from the saved paths and certificates |
-| `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/window.md)) |
-| `check_core_obstruction.mojo` | a largest independent set in the core of G5, G6 bounds the longest path; it is whole columns of G5 ([`../docs/window.md`](../docs/window.md)) |
+| `core_pendant.mojo` | the structure of that table ([`../docs/window.md`](../docs/paths/window.md)) |
+| `check_core_obstruction.mojo` | a largest independent set in the core of G5, G6 bounds the longest path; it is whole columns of G5 ([`../docs/window.md`](../docs/paths/window.md)) |
 | `unfolding/hall.mojo` | independent sets with few neighbours (Hall violator of the double cover), and a direct check of a set |
-| `check_lift.mojo` | lifting an independent set of G_k to G_(k+1), and the bound on the longest path ([`../docs/window.md`](../docs/window.md)) |
+| `check_lift.mojo` | lifting an independent set of G_k to G_(k+1), and the bound on the longest path ([`../docs/window.md`](../docs/paths/window.md)) |
 | `draw_core.mojo` | the figure of the independent set by depth, in the same note |
-| `check_dead.mojo` | the bound on the longest path from the dead nodes, and the best any independent set gives ([`../docs/window.md`](../docs/window.md)) |
-| `check_leaf_bound.mojo` | the leaves of G7 bound its longest path, and c ([`../docs/growth-constant.md`](../docs/growth-constant.md)) |
+| `check_dead.mojo` | the bound on the longest path from the dead nodes, and the best any independent set gives ([`../docs/window.md`](../docs/paths/window.md)) |
+| `check_leaf_bound.mojo` | the leaves of G7 bound its longest path, and c ([`../docs/growth-constant.md`](../docs/growth/growth-constant.md)) |
 | `unfolding/certificate.mojo` | the exact checker of upper-bound certificates |
 | `unfolding/histories.mojo` | G_k of 0^w with depth words; all graphs of a level |
 | `test_lengths.mojo` | the exact solver agrees with plain enumeration |
@@ -54,8 +54,8 @@ Tested with Mojo 1.3.0.
 | `draw_notes.mojo` | figures of the limit, gap, growth and variant notes |
 | `draw_shortcut.mojo` | figures of `docs/shortcut.md` |
 | `draw_picture.mojo` | checks and draws the four-ingredients figure of the plan |
-| `draw_plan.mojo` | figures of [`../docs/plan.md`](../docs/plan.md) and [`../docs/complexity.md`](../docs/complexity.md) |
-| `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth-constant.md) |
+| `draw_plan.mojo` | figures of [`../docs/plan.md`](../docs/plan.md) and [`../docs/complexity.md`](../docs/hardness/complexity.md) |
+| `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth/growth-constant.md) |
 | `growth_constants.mojo` | bounds on the growth constant of histories, with and without stays |
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
 | `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
@@ -73,42 +73,42 @@ Tested with Mojo 1.3.0.
 | `draw_events.mojo` | the causal graph, and the same over the walks, coloured by G_k |
 | `test_causal.mojo` | checks of `unfolding/causal.mojo`: the total unfolding's arrows, the asynchronous property, stays |
 | `test_enabling.mojo` | minimal enablings against the rule itself: unfold what is kept and see whether the walk can still be made |
-| `draw_origin.mojo` | figures of `docs/gap-origin.md` |
+| `draw_origin.mojo` | figures of `docs/paths/gaps.md` |
 | `draw_cutoffs.mojo` | the cut-off figure of `docs/literature.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
 | `test_figures.mojo` | checks of the graph, layout and TikZ layers |
-| `walks.mojo` | numbers and checks of [`../docs/walks.md`](../docs/walks.md): random choice functions |
+| `walks.mojo` | numbers and checks of [`../docs/walks.md`](../docs/walks/walks.md): random choice functions |
 | `walk_length.mojo` | the law of the walk length on balls of G_k, far past G6 |
 | `observer.mojo` | histories whose next root is the end of a random walk |
 | `draw_walks.mojo` | figures of that note |
-| `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/limit.md) |
+| `limit_shells.mojo` | shells of that limit to depth 16, and checks of [`../docs/limit.md`](../docs/growth/limit.md) |
 | `check_figures.mojo` | no figure in `../figures/` has an opaque background |
 | `export_png.mojo` | the transparent PNG of a figure (`mojo run -I mojo mojo/export_png.mojo figure.svg out.png`) |
-| `check_roots.mojo` | checks for [`../docs/shortcut-histories.md`](../docs/shortcut-histories.md) |
-| `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/shortcut.md) |
+| `check_roots.mojo` | checks for [`../docs/hardness/shortcut.md`](../docs/hardness/shortcut.md) |
+| `check_shortcut.mojo` | checks for [`../docs/shortcut.md`](../docs/hardness/shortcut.md) |
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
-| `draw_memories.mojo` | figures of [`../docs/memories.md`](../docs/memories.md) |
-| `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/edge-rule.md) |
-| `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/higher-order.md) |
+| `draw_memories.mojo` | figures of [`../docs/other-rules/repeat-rules.md`](../docs/other-rules/repeat-rules.md) |
+| `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/hardness/edge-rule.md) |
+| `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/walks/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
-| `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
+| `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/walks/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
-| `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 with names and to G5 without ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 with names and to G5 without ([`../docs/total-unfolding.md`](../docs/rule/total-unfolding.md)) |
 | `draw_cone.mojo` | every walk through one node of the total unfolding, red before it and green after (writes to `build/`) |
-| `draw_spacetime.mojo` | the spacetime diagram of [`../docs/causal.md`](../docs/causal.md): the causal order of the events up to a number of moves, about one of them |
-| `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
-| `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
-| `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
-| `draw_clocks.mojo` | the rules with other clocks compared ([`../docs/clocks.md`](../docs/clocks.md)) |
+| `draw_spacetime.mojo` | the spacetime diagram of [`../docs/causal.md`](../docs/rule/causal.md): the causal order of the events up to a number of moves, about one of them |
+| `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/rule/total-unfolding.md)) |
+| `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/other-rules/total-unfolding-rules.md)) |
+| `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/other-rules/total-unfolding-rules.md)) |
+| `draw_clocks.mojo` | the rules with other clocks compared ([`../docs/clocks.md`](../docs/other-rules/clocks.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
-| `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
+| `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/other-rules/no-stay.md) |
 | `test_sample.mojo` | those walks against built graphs, the counts against every walk, the cut merge |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
 | `test_timed.mojo` | other clocks: every rule to G5 against a plain second version, and the proved facts |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
-| `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
+| `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/rule/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
 | `draw_geometry.mojo` | figures of `docs/geometry.md` |
 | `check_gauge.mojo` | do twin swaps and local lifts give all of Aut U (the slowest: a minute or two) |
 

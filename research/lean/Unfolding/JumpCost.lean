@@ -1,5 +1,5 @@
 /-!
-**What a jump costs does not matter** (`docs/causal.md`, "What a jump costs").
+**What a jump costs does not matter** (`docs/rule/causal.md`, "What a jump costs").
 
 Let a step take one tick and a jump `c`. A node's label lists a time for each of its
 jumps, and a jump adds `c` where a step adds one, so entry `i` is the steps taken by

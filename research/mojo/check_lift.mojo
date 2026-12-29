@@ -1,4 +1,4 @@
-"""Lifting an independent set of G to U(G, r) (docs/window.md, "Lifting").
+"""Lifting an independent set of G to U(G, r) (docs/paths/window.md, "Lifting").
 
 For S independent in a two-coloured G, I_S = the live nodes (u, d), u in S, d in D(u), is
 independent in U, and each has a leaf (u, d + 1), the stay. Without these leaves, a path of U

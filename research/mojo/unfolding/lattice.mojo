@@ -1,4 +1,4 @@
-"""The lattice every graph of every rule sits in (docs/lattice.md).
+"""The lattice every graph of every rule sits in (docs/rule/lattice.md).
 
 A node of G_(k+1) is its word of k depths, a point of N^k. Two nodes are joined
 only if their difference is 0 on a prefix and +1 or -1 on all the rest, so a

@@ -1,4 +1,4 @@
-"""The total unfolding of a single vertex (docs/total-unfolding.md): every walk
+"""The total unfolding of a single vertex (docs/rule/total-unfolding.md): every walk
 that jumps one graph further instead of repeating, merged by label. Its labels
 are the standard node labels.
 

@@ -2,7 +2,7 @@ import Unfolding.Memories
 
 /-!
 **Repeated directed edge: every length from d to A - d, and no other**
-(`docs/memories.md`, section 3).
+(`docs/other-rules/repeat-rules.md`, section 3).
 
 G is finite and connected with two-way edges, r is the root, d is the distance
 from r to u, and A counts the directed edges, stays included. `arcLengths_iff`

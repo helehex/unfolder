@@ -1,4 +1,4 @@
-"""The paths of the cut lemma (../docs/cuts.md), built and checked.
+"""The paths of the cut lemma (../docs/growth/cuts.md), built and checked.
 
 A box has the points x with 0 <= x[j] <= side[j] and all x[j] of one parity; an
 edge changes every coordinate by one. From z, a long path is folded through m-1

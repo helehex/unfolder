@@ -1,10 +1,10 @@
 """The stay leaves of G7 of 0^w bound its longest path, and so the growth constant.
 
-Every length d in D(u) gives G_(k+1) the leaf (u, d + 1) (docs/window.md, Lifting). A path
+Every length d in D(u) gives G_(k+1) the leaf (u, d + 1) (docs/paths/window.md, Lifting). A path
 uses at most two leaves, so it has at most |G_(k+1)| - leaves + 2 nodes. The stored table
 gives D(u) on G6, so a lower bound on the leaves of G7; |G7| <= 566198 comes from its
-certificates (docs/path-lengths.md). Then |G8| <= |G7| (l + 1) + 1 with l the longest path of
-G7 in edges, and c <= log2(|G8| + 1) / 2^8 (docs/growth-constant.md).
+certificates (docs/paths/path-lengths.md). Then |G8| <= |G7| (l + 1) + 1 with l the longest path of
+G7 in edges, and c <= log2(|G8| + 1) / 2^8 (docs/growth/growth-constant.md).
 
 Run from research/: mojo run -I mojo mojo/check_leaf_bound.mojo
 """

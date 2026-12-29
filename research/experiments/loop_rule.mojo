@@ -1,7 +1,7 @@
 """The "Unfolder-Loop" rule: arrows kept, and each loop closed back to the node it repeats.
 
 A fresh reimplementation of the rule described in `legacy/mojo/nova/rules.mojo`;
-see ../docs/variants.md. Runs every choice of roots up to G6 and prints the
+see ../docs/other-rules/variants.md. Runs every choice of roots up to G6 and prints the
 distinct (nodes, arrows) sizes, which should be (F(2k-1), F(2k) - 1).
 Run with `mojo run experiments/loop_rule.mojo` from `research/`.
 """

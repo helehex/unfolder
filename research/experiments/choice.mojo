@@ -1,5 +1,5 @@
 """Checks that U(G, r) is the union of the orbits of the functions f with f(v)
-equal or next to v, each taken up to its first repeat (../docs/notation.md).
+equal or next to v, each taken up to its first repeat (../docs/rule/notation.md).
 
 The proof is in lean/Unfolding/Choice.lean (with stays). This enumerates every f
 on every connected graph with up to 5 vertices, every root, and on G1..G4 of the

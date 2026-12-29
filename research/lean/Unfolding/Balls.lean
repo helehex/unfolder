@@ -1,7 +1,7 @@
 import Unfolding.Basic
 
 /-!
-**Unfolding forgets its seed** (`docs/structure.md`).
+**Unfolding forgets its seed** (`docs/rule/structure.md`).
 
 A rooted graph is a `Graph` with one start, the root. `step false` unfolds about
 the root, forgets the arrows and takes the origin (r, 0) as the next root;

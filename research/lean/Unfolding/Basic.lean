@@ -3,7 +3,7 @@ The unfolding U of a directed graph with a set of starting vertices.
 Lean core only, no Mathlib.
 
 One operator, `Graph.unfold`, and two switches cover the four variants of
-`docs/variants.md`: `Graph.forget` drops the direction of the arrows and
+`docs/other-rules/variants.md`: `Graph.forget` drops the direction of the arrows and
 `Graph.everywhere` lets walks start at every vertex.
 -/
 

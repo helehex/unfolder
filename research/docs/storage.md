@@ -3,7 +3,7 @@
 2026-12-26. Code: [`../mojo/unfolding/store.mojo`](../mojo/unfolding/store.mojo). Records: `../store/`.
 
 **Store D, and nothing else.** The rule `ud — w(d+1), d ∈ D(u), u ≃ w`
-([`notation.md`](notation.md)) gives every node, word, edge and size from the sets D(u).
+([`notation.md`](rule/notation.md)) gives every node, word, edge and size from the sets D(u).
 Finding D is the expensive part (longest paths); using it is linear.
 
 ```mermaid
@@ -22,7 +22,7 @@ The record of the roots r₁, …, r_k is D on G⟨r₁, …, r_(k−1)⟩ from 
 `store/ur/r₁/…/r_k.d`. A word is written with dots (`0.1.1`), since a letter can exceed 9.
 Histories with a common prefix share files. `ur` is the standard rule. Every other rule of `repeats.mojo` is stored the same way in a folder of
 its own (`edge-birth`, `trail`, `ur+edge-birth`), with `--rule` on `store.mojo`, since all their graphs are
-cuts of one lattice ([`lattice.md`](lattice.md)). Under rules where a walk may stay and go on, a
+cuts of one lattice ([`lattice.md`](rule/lattice.md)). Under rules where a walk may stay and go on, a
 set can hold both parities, and only a finished search is stored.
 
 ```mermaid
@@ -51,7 +51,7 @@ end
 `3-9` means 3, 5, 7, 9. Every history graph is two-coloured, so all lengths at a vertex have
 one parity. A **gap-free** set is one run, which is just (e, ℓ); a set with gaps takes more
 runs. So the file is as short as the three-numbers form where that holds, and does not
-assume the gap-free conjecture ([`gap-free.md`](gap-free.md)).
+assume the gap-free conjecture ([`gaps.md`](paths/gaps.md)).
 
 ## Bounds
 
@@ -79,7 +79,7 @@ flowchart LR
 Up to G6 a search takes milliseconds, so the store gains little there. It matters for D on
 G6, which the plain search here does not finish: 300 million path extensions (4 s) give only
 8,245 ≤ |G7| ≤ 1,385,261 for 0^ω. The path-length engine saved better sets for that step into the store
-([`path-lengths.md`](path-lengths.md)): G7 has 566,182 to 566,198 nodes.
+([`path-lengths.md`](paths/path-lengths.md)): G7 has 566,182 to 566,198 nodes.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 import Unfolding.Basic
 
 /-!
-The growth results of `docs/variants.md`.
+The growth results of `docs/other-rules/variants.md`.
 
 A history is `G₁ = point`, `G_{k+1} = next G_k`. Lean counts from 0, so
 `history next n` is `G_{n+1}`.

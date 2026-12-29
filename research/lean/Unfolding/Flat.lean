@@ -1,7 +1,7 @@
 import Unfolding.Start
 
 /-!
-The ways G lies flat in U(G, r) (`docs/geometry.md`).
+The ways G lies flat in U(G, r) (`docs/rule/geometry.md`).
 
 A *section* gives each vertex v of G a depth h v, so that (v, h v) is a node of
 U(G, r) and every edge of G stays an edge. Here: the distance is a section,

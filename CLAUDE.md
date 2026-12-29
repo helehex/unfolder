@@ -9,12 +9,12 @@ equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
 The causal graph has events (steps and jumps) as its nodes, not the nodes of the graphs:
-[causal](research/docs/causal.md), section 1 and "The causal graph of a walk".
+[causal](research/docs/rule/causal.md), section 1 and "The causal graph of a walk".
 
 **Start here** when orchestrating or opening a thread: the [master prompt](research/docs/master-prompt.md)
 (mission, standards of evidence, working cycle) and the [plan](research/docs/plan.md).
 
-**Reference structure:** the [total unfolding](research/docs/total-unfolding.md) of a single
+**Reference structure:** the [total unfolding](research/docs/rule/total-unfolding.md) of a single
 vertex, every infinite walk that jumps one graph further instead of repeating. It is a subject of
 its own, about the rule itself; higher-order rules only use it as a point of comparison.
 
@@ -25,44 +25,51 @@ push the author's corrections and follow-ups to it, and leave it open while they
 giving feedback; merge once the piece has settled. Do not open a new one for each revision.
 Read only what the task needs.
 
+Notes are in `research/docs/`: the pages that cut across everything at the top, then one folder per theme.
+
 | Task | Read |
 | --- | --- |
-| **Start and vocabulary** | |
+| **Across themes** (`docs/`) | |
 | the mission, how to work, standards | [master-prompt](research/docs/master-prompt.md) |
-| what is known, and how | [findings](research/docs/findings.md): results by strength of proof, then open questions |
-| choosing what to do next | [plan](research/docs/plan.md): the argument so far, open questions ranked |
-| terms, notation, diagram style | [conventions](research/docs/conventions.md), [notation](research/docs/notation.md) |
-| **The rule and its structure** | |
-| the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
-| total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
-| causal order, the asynchronous property, edge signatures, birth order | [causal](research/docs/causal.md) |
-| the lattice under every rule, rules as stopping times | [lattice](research/docs/lattice.md) |
-| stopping rules and every combination of them | [stopping-rules](research/docs/stopping-rules.md) |
-| projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/geometry.md) |
-| limits of histories | [limit](research/docs/limit.md), [structure](research/docs/structure.md) (also categories, grammars) |
-| **Growth and path lengths** | |
-| growth of the graphs | [rooted-growth](research/docs/rooted-growth.md) (Theorem D), [growth-constant](research/docs/growth-constant.md) (how it depends on the history), [ingredients](research/docs/ingredients.md), [cuts](research/docs/cuts.md) |
-| longest paths, the size of G7 | [path-lengths](research/docs/path-lengths.md) |
-| gaps in path lengths | [gap-free](research/docs/gap-free.md) (false), [gap-origin](research/docs/gap-origin.md) (open) |
-| **Prediction and hardness** | |
-| computational hardness | [shortcut](research/docs/shortcut.md), [shortcut-histories](research/docs/shortcut-histories.md), [window](research/docs/window.md) |
-| the repeated edge rule: longest walks, whether it has a shortcut | [edge-rule](research/docs/edge-rule.md) |
-| complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/complexity.md) |
-| **Walks and higher-order rules** | |
-| random walks, pairs of walks, motion | [walks](research/docs/walks.md) |
-| walks on the joined histories, every root at once | [join](research/docs/join.md) |
-| higher-order rules: union of histories, walks between levels, no repeat vs one repeat | [higher-order](research/docs/higher-order.md) |
-| **Other rules** | |
-| the other three variants | [variants](research/docs/variants.md) |
-| other clocks: every lasso taking the same time, merging by i mod m, ... | [clocks](research/docs/clocks.md) |
-| unfolding without stays | [no-stay](research/docs/no-stay.md) |
-| other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
-| **Code, proofs and background** | |
-| related work | [literature](research/docs/literature.md) |
-| computing, or reusing results | [mojo](research/mojo/README.md); read [storage](research/docs/storage.md) before recomputing a history |
-| Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
-| the long write-up | [working-document](research/docs/working-document.md) |
+| what is known, and how (verified) | [findings](research/docs/findings.md): by strength of proof and theme, then open questions |
+| choosing what to do next (guesses, ranking) | [plan](research/docs/plan.md): the argument so far, open questions ranked |
+| terms, symbols, diagram style, where a statement goes | [conventions](research/docs/conventions.md) |
+| related work, with sources | [literature](research/docs/literature.md) |
+| stored results: read before recomputing a history | [storage](research/docs/storage.md) |
 | testing how well agents find context | [agent-tasks](research/docs/agent-tasks.md) |
+| **The rule and its structure** (`docs/rule/`) | |
+| the rule, projection, node kinds, copies, depth words | [basics](research/docs/rule/basics.md) |
+| definitions and notation | [notation](research/docs/rule/notation.md) |
+| the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/rule/total-unfolding.md) |
+| causal order, the asynchronous property, edge signatures, birth order, spacetime | [causal](research/docs/rule/causal.md) |
+| the lattice under every rule; stopping rules and their combinations | [lattice](research/docs/rule/lattice.md) |
+| projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/rule/geometry.md) |
+| categories, functions, grammars | [structure](research/docs/rule/structure.md) |
+| **Growth** (`docs/growth/`) | |
+| doubly exponential growth | [rooted-growth](research/docs/growth/rooted-growth.md) (Theorem D), [ingredients](research/docs/growth/ingredients.md) (what it needs), [cuts](research/docs/growth/cuts.md) (cut walks) |
+| the constant, and how it depends on the history | [growth-constant](research/docs/growth/growth-constant.md) |
+| the limit graph of 01^ω | [limit](research/docs/growth/limit.md) |
+| **Path lengths** (`docs/paths/`) | |
+| longest paths, the size of G7 | [path-lengths](research/docs/paths/path-lengths.md) |
+| gaps in path lengths: false in general, open from the origin | [gaps](research/docs/paths/gaps.md) |
+| why long paths are flat: core and pendants | [window](research/docs/paths/window.md) |
+| **Prediction and hardness** (`docs/hardness/`) | |
+| is there a shortcut? | [shortcut](research/docs/hardness/shortcut.md) |
+| the repeated edge rule: longest walks, whether it has a shortcut | [edge-rule](research/docs/hardness/edge-rule.md) |
+| complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/hardness/complexity.md) |
+| **Walks** (`docs/walks/`) | |
+| random walks, pairs of walks, motion | [walks](research/docs/walks/walks.md) |
+| walks on the joined histories, every root at once | [join](research/docs/walks/join.md) |
+| higher-order rules | [higher-order](research/docs/walks/higher-order.md) |
+| **Other rules** (`docs/other-rules/`) | |
+| the other three variants | [variants](research/docs/other-rules/variants.md) |
+| unfolding without stays | [no-stay](research/docs/other-rules/no-stay.md) |
+| what counts as the repeat: trails, shared memory, joined graphs | [repeat-rules](research/docs/other-rules/repeat-rules.md) |
+| other clocks: equal-time lassos, merging by i mod m | [clocks](research/docs/other-rules/clocks.md) |
+| total unfoldings of the other rules | [total-unfolding-rules](research/docs/other-rules/total-unfolding-rules.md) |
+| **Code and proofs** | |
+| Mojo programs | [mojo](research/mojo/README.md) |
+| Lean proofs | [lean](research/lean/README.md), [the core](research/lean/Unfolding/README.md) |
 
 Code and folder map: [research/README.md](research/README.md).
 
@@ -107,7 +114,8 @@ texlive-pictures texlive-fonts-recommended poppler-utils`.
   or ranked question in `plan.md`, published work in `literature.md`, detail in its topic note.
   Elsewhere, link to it.
 - A new result goes in `findings.md`, under the weakest link of its proof.
-- A new note goes in `research/docs/` and in the table above; a new Mojo program goes in
+- A new note goes in its theme folder under `research/docs/` and in the table above; extend an
+  existing note before starting one; a new Mojo program goes in
   `research/mojo/README.md`. `check_docs.mojo` fails otherwise.
 - Correct or remove a statement a result has overtaken. Do not add a second note on it.
 - `research/archive/` and `legacy/` are old material, skipped by the search tool

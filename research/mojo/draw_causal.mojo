@@ -1,4 +1,4 @@
-"""The figures of docs/causal.md.
+"""The figures of docs/rule/causal.md.
 
 Run from research/: mojo run -I mojo mojo/draw_causal.mojo
 """

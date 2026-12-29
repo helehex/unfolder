@@ -2,7 +2,7 @@ import Unfolding.Start
 import Unfolding.Growth
 
 /-!
-**Each step almost squares the size**, in every history (`docs/rooted-growth.md`).
+**Each step almost squares the size**, in every history (`docs/growth/rooted-growth.md`).
 
 Theorem D gives 2^(2^(k-517)) ≤ |G_k|, and one unfolding gives at most
 |G| (|G| + 1) nodes. So log₂ (|G_k| + 1) / 2^k never increases and stays above a

@@ -1,5 +1,5 @@
 """Every combination of seven stopping rules along the always-origin history
-(docs/stopping-rules.md).
+(docs/rule/lattice.md).
 
 From research/:
 

@@ -1,4 +1,4 @@
-"""Checks of docs/lattice.md: every rule's graphs are cuts of one lattice, its
+"""Checks of docs/rule/lattice.md: every rule's graphs are cuts of one lattice, its
 distance, and stored histories under other rules.
 
 Run from research/: mojo run -I mojo mojo/test_lattice.mojo

@@ -1,5 +1,5 @@
 """Total unfoldings of the one-repeat rules, and the two clocks
-(docs/total-unfolding-rules.md).
+(docs/other-rules/total-unfolding-rules.md).
 
 Run from research/:
 

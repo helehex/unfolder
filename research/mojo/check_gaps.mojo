@@ -80,7 +80,7 @@ def _count(g: Graph, v: Int, t: Int, d: Int, mut used: List[Bool], mut found: Li
 
 def check_neighbour() raises:
     """The paths u -> t of length at most 9, with u = 0.1.2.3.4.25 and
-    t = 0.1.2.2.4.24 in G6 of 0^w (docs/gap-free.md, section 6)."""
+    t = 0.1.2.2.4.24 in G6 of 0^w (docs/paths/gaps.md, first half, section 6)."""
     var words = List[String]()
     var built = stationary(6, words)
     var ids = Dict[String, Int]()

@@ -1,4 +1,4 @@
-"""Figures of docs/memories.md.
+"""Figures of docs/other-rules/repeat-rules.md.
 
 Run from research/:
 
@@ -407,7 +407,7 @@ def birth() raises:
 
 
 def check_cycles() raises:
-    """The formulas of docs/memories.md, section 3.5, on C_3 .. C_7."""
+    """The formulas of docs/other-rules/repeat-rules.md, section 3.5, on C_3 .. C_7."""
     for n in range(3, 8):
         var g = Adj()
         for u in range(n):

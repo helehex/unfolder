@@ -5,7 +5,7 @@ Every path and lasso is the orbit of the root under one choice function.
 
 A *choice function* `f` sends each vertex `v` to a member of `N⁺[v]`. With one start
 `r`, the edges of U(G) are exactly the steps `f^d r → f^(d+1) r` taken before the orbit
-of `r` first repeats, over all `f`. Written up in `docs/walks.md`.
+of `r` first repeats, over all `f`. Written up in `docs/walks/walks.md`.
 -/
 
 namespace Unfolding

@@ -1,5 +1,5 @@
 /-!
-The **interval** between two events (`docs/causal.md`, "Spacetime").
+The **interval** between two events (`docs/rule/causal.md`, "Spacetime").
 
 The past of an event is a set of events, and causes come first, so a longest chain can be
 taken in any part of it. Between the pasts `P` and `Q`, the directed distance `a` is the

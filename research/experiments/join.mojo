@@ -1,4 +1,4 @@
-"""The merge of the total unfolding, column by column (docs/join.md).
+"""The merge of the total unfolding, column by column (docs/walks/join.md).
 
 M_k is the set of labels of length k. Checks, for k <= 5:
 - the arrows over a pair (v, w) of labels below are every other time from
@@ -144,7 +144,7 @@ def timed(level: Level) -> Timed:
 
 def hole() raises:
     """A square with times 2, 1, 0, 1 and a vertex with time 3 on the first
-    (docs/join.md, section 4): over the first vertex, time 8 is skipped."""
+    (docs/walks/join.md, section 4): over the first vertex, time 8 is skipped."""
     var times: List[Int] = [2, 1, 1, 0, 3]
     var g = Graph(5)
     g.add_edge(0, 1)

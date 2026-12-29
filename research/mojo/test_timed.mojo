@@ -1,4 +1,4 @@
-"""Unfoldings with other clocks (docs/clocks.md), against a plain second version
+"""Unfoldings with other clocks (docs/other-rules/clocks.md), against a plain second version
 that lists every walk until its first repeat."""
 
 from unfolding.graph import Graph, unfold

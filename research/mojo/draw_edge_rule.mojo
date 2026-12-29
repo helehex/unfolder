@@ -1,4 +1,4 @@
-"""The figure of docs/edge-rule.md.
+"""The figure of docs/hardness/edge-rule.md.
 
 Run from research/:
 

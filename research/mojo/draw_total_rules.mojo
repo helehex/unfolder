@@ -1,11 +1,11 @@
-"""The merged total unfoldings of six rules, side by side (docs/total-unfolding-rules.md).
+"""The merged total unfoldings of six rules, side by side (docs/other-rules/total-unfolding-rules.md).
 
     mojo run -I mojo -I experiments mojo/draw_total_rules.mojo
 
 Down is time, the same in every panel. A node's column is the node of the
 previous level that it is named after, so a jump goes straight down. Above each
 panel: what a walk may do, and the size of the k-th graph G_k of the rule's
-history rooted at the origin (docs/total-unfolding-rules.md has the sources).
+history rooted at the origin (docs/other-rules/total-unfolding-rules.md has the sources).
 """
 
 from std.math import sqrt

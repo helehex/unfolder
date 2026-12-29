@@ -1,4 +1,4 @@
-"""The figures of docs/no-stay.md, each checked before it is drawn.
+"""The figures of docs/other-rules/no-stay.md, each checked before it is drawn.
 
 Run from research/: mojo run -I mojo mojo/draw_no_stay.mojo
 
