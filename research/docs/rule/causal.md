@@ -88,8 +88,8 @@ standing at `[1,2]` is offered all three, `[1,3]`, `[2,3]` and `[1,2,3]`, becaus
 graph, of walks with the same end and length, which is where the first cycles come from. A
 drawing by label is only a view.
 
-In the terms of event structures (Winskel) the events made are a **configuration** and the
-open events are those it **enables**. Nothing conflicts and nothing closes: an open event
+In the terms of [event structures](https://en.wikipedia.org/wiki/Event_structure) (Winskel)
+the events made are a **configuration** and the open events are those it **enables**. Nothing conflicts and nothing closes: an open event
 stays open until picked. So any order that leaves no open event waiting for ever makes every
 event, which is the order independence of section 2. Each event has finitely many causes,
 all earlier, so induction on its time gives this.
@@ -120,8 +120,26 @@ causal set is also built one element at a time, but which causes each new elemen
 drawn at random, so the causal set itself is random. Here the rule fixes the events and their
 causes, and only the order of adding them varies.
 
+**The same process with clocks.** Give each event an independent exponential clock of rate 1,
+started when it opens, and make it when the clock rings. No open event closes, and the
+exponential forgets how long it has run, so the next to ring is evenly random among the open
+ones: picking evenly is this process with the waiting times left out (by hand; standard). Event
+`e` is then made at
+
+```
+T(e) = X_e + max( T(edge walked), min over ways of  max of T(f), f in the way )
+```
+
+with `X_e` its clock. If every event had one cause, `T` would add up clocks down a tree: the
+[Eden model](https://en.wikipedia.org/wiki/Eden_growth_model), which is
+[first-passage percolation](https://arxiv.org/abs/1511.03262) with exponential times
+([the equivalence](https://arxiv.org/abs/1709.09613)). Here a step also **waits for both**
+its walk and the edge it walks, a `max` where percolation only has sums and `min`, so this is
+a generalisation, not that model.
+
 Not checked: whether picking evenly leaves no event waiting for ever, with probability 1.
-The open events grow in number, so any one is picked ever more rarely.
+Every `T(e)` is finite, so it would follow if only finitely many events were made in any
+finite time.
 
 ## The causal graph of a walk
 
