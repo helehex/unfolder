@@ -127,18 +127,60 @@ enabling of a walk is:
 
 The steps of the making walk on the edge's own graph come with it and are not needed.
 
-| | How known |
+**The shadows of a walk.** Dropping the last entry of both ends of an edge of `G_{k+1}` gives
+the edge of `G_k` it walks, or a single node for a stay. Call all these edges, down to the
+stays, and the walk's own steps and jumps, its **birth lines**. Is that the causal past?
+
+| Statement | How known |
 | --- | --- |
-| To `G5` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 11 404 walks to `G5`; to `G4` also against every choice of edges to keep |
-| A single step, over all the walks that can take it, can have several | computed, every history to `G5` |
-| Beyond `G5` a walk might have several, or need an edge off every birth line | open, not checked |
+| Every enabling of every walk holds the birth lines | proof below; the local step in Lean (`unfold_needs`) |
+| So where the birth lines are enough, they are the one minimal enabling | follows |
+| For a walk that never passes `G5` they are enough | proof below |
+| For walks to `G6` they need not be: the shortest such walks have 8 moves, and need an edge of `G4` off every birth line | every walk to `G6` of at most 10 moves, computed |
+| A walk can have **two** minimal enablings: the shortest such walks have 10 moves | the same |
+
+Program: [`check_birth_lines.mojo`](../../mojo/check_birth_lines.mojo); one walk of each kind is
+also checked by unfolding only what is kept
+([`test_enabling.mojo`](../../mojo/test_enabling.mojo)).
+
+*Proof that the birth lines are needed.* The edge `(u, d) — (v, d+1)` of `G_{k+1}` is made only
+by a path of length `d` to `u` in `G_k`, followed by the step to `v`. So if `u ≠ v` every
+enabling holds `uv`, the edge's shadow, and then by induction its shadow. ∎
+
+*Proof that they are enough to `G5`.* What the shadow does not give is the path of length `d`
+to `u`. The walk's own steps have it: the walk itself went along one. Every other edge of
+the birth lines is in some `G_k` with `k ≤ 4` when the walk stops by `G5`, and needs its path
+in `G_{k−1}`, at most `G3`. Let `B_k` be the birth lines in `G_k`: the walk's steps there
+and the shadows of `B_{k+1}`. Then `B_k` is connected and contains the root of `G_k`, by
+induction from the last graph down: the walk's steps in `G_k` are a path from the root to
+the node it jumps from, which is the root of `G_{k+1}`, so `B_{k+1}` contains it at depth 0
+and its shadow joins on there. `G1`, `G2` and `G3` are trees, so a connected part that holds
+the root and `u` holds the only path between them. That path has length `d`, since the edge
+exists. ∎ (In Lean: `hasPath_of_unique`.)
+
+**Why it fails.** `G4` has a square `r — a — b — c`, with `r` its root. A walk goes
+`r → a → b` on it, jumps into `G5` there, and steps down to the node over `c` at depth 1.
+The shadows of its moves are three sides of the square. But the edge of `G5` it walks last
+was born at depth 1 over `c`, so it needs a path of length 1 to `c`: the fourth side.
+Three sides give only the long way round (Lean: `square_edge`, `threeSides_no_path` in
+[`Past.lean`](../../lean/Unfolding/Past.lean)).
+
+![A square of G4: the walk's shadows are three sides, and its past needs the fourth](../../figures/causal/detour.svg)
+
+The walk is `[] [1] [1,2] [1,2,3] [1,2,3,4] [2,3,4,5] [1,2,5,6] [1,2,5,6,7] [1,3,4,5,8]`.
+**The shadows show how a walk reached a node, not how far off the node is.** The second is a
+fact about other walks, and where several paths of the right length exist, any one will do:
+hence several minimal pasts (or-causality, one level down). The birth lines are the part of
+the past that every way of causing the walk shares; whether they are all of the shared part
+is not checked.
 
 The minimal enabling is not the causal graph of section 1, whose events are the edges as first
 made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
 way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
 only jump. [`draw_enabling.mojo`](../../mojo/draw_enabling.mojo) draws it for any random walk
 (`Causal.enabling`, `past`, `smallest`; checked against the rule in
-[`test_enabling.mojo`](../../mojo/test_enabling.mojo)).
+[`test_enabling.mojo`](../../mojo/test_enabling.mojo), every walk to `G4` against every choice
+of edges to keep).
 
 A single step can have two smallest sets, because it may be reached in two ways:
 
@@ -288,7 +330,7 @@ proper time as the longest chain in [causal sets](https://en.wikipedia.org/wiki/
   `test_causal.mojo`).
 - τ obeys the reverse triangle inequality, as a longest chain must. For q before p,
   a(p, q) is at least the difference in t, so at least τ(q, p).
-- **Not a flat spacetime.** A past is thin: each move brings at most one event from each
+- **Not a flat spacetime.** Birth lines are thin: each move brings at most one event from each
   graph, so it holds at most 1 + t(k + 1) events for k jumps. The events up to t are
   many: 19, 51, 154, 513, 1902, 8000 for t = 4 to 9 (computed), growing faster than any
   power so far, where flat spacetime of any dimension grows as a power.
@@ -299,11 +341,12 @@ The diagram ([`draw_spacetime.mojo`](../../mojo/draw_spacetime.mojo)) is the cau
 itself: down is t, and across has no meaning. The order and both intervals are in
 [`spacetime.mojo`](../../mojo/unfolding/spacetime.mojo).
 
-**Pasts from labels.** A past can be read off the walk's labels with no graph built
+**Pasts from labels.** The birth lines can be read off the walk's labels with no graph built
 ([`pasts.mojo`](../../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge
 between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
-are exactly the smallest enablings, one for each walk (computed, `test_causal.mojo`); beyond
-it, conjectured.
+are the minimal enablings; from `G6` some walks need more (section 1, "Minimal enablings").
+The events, counts and intervals of this section are those of birth lines. A walk needs 8
+moves to differ, so to `t = 7` they are pasts in full.
 
 **Labels do not decide the order.** Give an event s steps and k jumps (its graph's number
 less one; s + k = t). No cause has more of either than its effect, but the converse fails: of
@@ -327,7 +370,7 @@ The first two use the pasts definition above.
 | "Leave out i" is the stay at time i, walked again at each jump since (a birth line of t − i + 1 events). Sibling options are spacelike, σ = a + b | σ checked, t ≤ 6 |
 | The past of a walk at rest is a chain of t + 1 events; a moving walk's past is two-dimensional, up to 22 events at t = 9 | computed |
 | Of live options, 28% need nothing new; dead ones almost always need nothing new. "Live = 2(a − 2)" holds only for the first step from rest | 20,000 random walks |
-| Histories are not causally invariant. Given the labels, an interval is cheap with no graphs built (beyond `G5` this needs pasts read off labels, which is open) | |
+| Histories are not causally invariant. Given the labels, an interval of birth lines is cheap with no graphs built | |
 | Without the stopping rule, one history's event seen from another: influence b→a peaks, then falls as a jumps more (it needs steps too) | random pairs, T = 8 |
 
 **A second proposal, also open.** Following Max's "same label and time, same point": take t the

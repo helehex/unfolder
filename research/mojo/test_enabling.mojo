@@ -245,6 +245,37 @@ def check_unique(levels: Int) raises:
     print("enabling: all", len(taken), String("walks to G", levels), "have one smallest causal graph, on their birth lines")
 
 
+def check_beyond() raises:
+    """From G6 the birth lines can fall short (check_birth_lines.mojo finds the
+    shortest such walks). One walk needs an edge off them; another has two
+    minimal enablings. Each set is enough, and needs every edge it holds."""
+    var short: List[List[Int]] = [
+        [], [1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [1, 2, 5, 6],
+        [1, 2, 5, 6, 7], [1, 3, 4, 5, 8],
+    ]
+    var two: List[List[Int]] = [
+        [], [1], [1, 2], [2, 3], [2, 3, 4], [2, 3, 4, 5], [1, 4, 5, 6],
+        [2, 3, 6, 7], [1, 4, 5, 8], [1, 4, 5, 8, 9], [2, 3, 6, 9, 10],
+    ]
+    var expected: List[Int] = [1, 2]
+    var walks: List[List[List[Int]]] = [short^, two^]
+    for n in range(len(walks)):
+        var q = Causal()
+        var h = History(walks[n])
+        var sets = library(q, walks[n], h)
+        assert_equal(len(sets), expected[n])
+        var taken = q.follow(walks[n])
+        for keep in sets:
+            assert_true(h.enough(keep))
+            assert_true(not on_birth_lines(q, taken, h, keep))
+            for i in range(len(h.edges)):
+                if keep[i] and not h.edges[i].walked:
+                    var less = keep.copy()
+                    less[i] = False
+                    assert_true(not h.enough(less))
+    print("beyond G5: a walk needing an edge off its birth lines, and one with two minimal enablings")
+
+
 def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
     """The smallest sets of edges of the graphs before with all a box needs, reading the causal
     graph locally: the edge it walked, and the node it grows from."""
@@ -365,5 +396,6 @@ def main() raises:
                     assert_true(not h.enough(less), "an edge it can do without")
     print("enabling:", sampled, "random walks to G5, every set enough and with nothing to spare;", several, "have more than one,", off, "leave the birth lines")
     check_unique(5)
+    check_beyond()
     check_smallest(5)
     check_local(5)
