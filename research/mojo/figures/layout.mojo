@@ -6,7 +6,7 @@ spring layout has no columns. Both return positions starting at (0, 0).
 
 from std.math import sqrt, cos, sin
 
-from figures.history import Step
+from unfolding.history import Step
 
 comptime ORDERS = "colex, lex, span, spring"
 

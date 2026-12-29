@@ -10,7 +10,7 @@ from std.math import sqrt
 
 from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
-from figures.history import Step, history, next_step
+from unfolding.history import Step, history, next_step
 from figures.layout import Positions, columns, row_height, max_span
 from walks import law_of
 from walk_length import tails

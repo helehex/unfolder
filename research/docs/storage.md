@@ -20,7 +20,10 @@ The two sums are Σ_u |D(u)|·|N[u]| edges and 1 + Σ_x |⋃_{u ∈ N[x]} D(u)| 
 
 The record of the roots r₁, …, r_k is D on G⟨r₁, …, r_(k−1)⟩ from r_k, in
 `store/ur/r₁/…/r_k.d`. A word is written with dots (`0.1.1`), since a letter can exceed 9.
-Histories with a common prefix share files. `ur` is the rule; another rule gets another folder.
+Histories with a common prefix share files. `ur` is the standard rule. Every other rule of `repeats.mojo` is stored the same way in a folder of
+its own (`edge-birth`, `trail`, `ur+edge-birth`), with `--rule` on `store.mojo`, since all their graphs are
+cuts of one lattice ([`lattice.md`](lattice.md)). Under rules where a walk may stay and go on, a
+set can hold both parities, and only a finished search is stored.
 
 ```mermaid
 flowchart TD

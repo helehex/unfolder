@@ -10,7 +10,7 @@ computed is computed, and checked on the way; the schematics are laid out by han
 
 from figures.scene import Scene, NODE, num, INK, ORANGE, BLUE, PURPLE, GREEN
 from figures.render import save
-from figures.history import Step, history, limit_ball
+from unfolding.history import Step, history, limit_ball
 from unfolding.graph import Graph, unfold, path_lengths
 from unfolding.limit import one_vertex, next_ball, path_lengths_to, node_depths, Ball
 

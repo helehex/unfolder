@@ -5,7 +5,7 @@
 
 from figures.scene import Scene, INK, BLUE
 from figures.render import save
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 from granular import higher, Union
 
 
@@ -89,6 +89,6 @@ def main() raises:
     for a in range(len(three.adj)):
         deep = max(deep, three.step[a])
     var foot = 300 + 56 * Float64(deep) + 34
-    s.text(20, foot, "blue: a name from the level below, reached by stepping down", 12, BLUE, "start")
+    s.text(20, foot, "blue: a name from the level before, reached by stepping down", 12, BLUE, "start")
     s.text(20, foot + 18, "( )n: n steps of a walk across levels.   ·d: depth in an ordinary unfolding.", 12, INK, "start")
     save(s, "figures/higher/granular.svg", Int(80 + 46 * widest.next), Int(foot + 30))

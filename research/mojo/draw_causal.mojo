@@ -5,7 +5,7 @@ Run from research/: mojo run -I mojo mojo/draw_causal.mojo
 
 from figures.scene import Scene, INK, ORANGE, BLUE, PURPLE
 from figures.render import save
-from figures.history import Step, history, next_step
+from unfolding.history import Step, history, next_step
 
 
 def f(x: Int) -> Float64:

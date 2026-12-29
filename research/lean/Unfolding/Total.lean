@@ -3,9 +3,11 @@ import Unfolding.Causal
 /-!
 The **total unfolding** of a single vertex (`docs/total-unfolding.md`).
 
-A walk starts at `[]` in G₁ and takes one step at a time, for ever. It runs along its graph
-without repeating a node. Instead of repeating it jumps from the node `u` where it stands to
-the root of U(G, u). A node is named by its label, a list of times.
+A walk starts at `[]` in G₁ and takes one move at a time, for ever. It runs along a graph G
+from a node x, as a path of G, and records itself in H = U(G, x): it stands at the node
+(end of the path, its length), so each step goes one row down H. It may repeat once. From
+where it stands, and after a repeat only so, it jumps: G becomes H, x the node it stands on.
+A node is named by its label, a list of times.
 
 A *history* is any choice of roots (`Hist`), and its graphs are those of `Rooted.lean`, so
 each step is `Graph.unfold` about one root with the arrows forgotten.
@@ -57,146 +59,166 @@ theorem Rooted.hist {k G} : Rooted k G → ∃ S, Hist k S ∧ S.G = G
 
 /-! ## The walks -/
 
-/-- Where a walk is: its graph, its node, and the nodes it has left behind in this graph. -/
-structure State where
-  S : Stage
-  v : S.G.V
-  past : List S.G.V
+/-- Where a walk is: nowhere yet, at `[]`, or on the graph `S.G` from `x`, at the node `y`
+of U(S.G, x). `past` are the nodes of its path before the one under `y`, the last first. -/
+inductive State
+  | start
+  | on (S : Stage) (x : S.G.V) (y : (S.G.grow x).V) (past : List S.G.V)
 
-def State.lab (s : State) : List Nat := s.S.label s.v
+def State.lab : State → List Nat
+  | .start => []
+  | .on S x y _ => (S.grow x).label y
 
-def State.start : State := ⟨.point, (), []⟩
-
-/-- One step: along the graph to a new node, or the jump. -/
+/-- One move: the jump onto G₁, a step one row down, or a jump. -/
 inductive Step : State → State → Prop
-  | walk {S : Stage} {v w past} :
-      S.G.adj v w → w ∉ v :: past → Step ⟨S, v, past⟩ ⟨S, w, v :: past⟩
-  | jump {S : Stage} {v past} : Step ⟨S, v, past⟩ ⟨S.grow v, S.top v, []⟩
+  | first : Step .start (.on .point () (Stage.point.top ()) [])
+  | walk {S : Stage} {x : S.G.V} {y y' : (S.G.grow x).V} {past} :
+      (y.val.1 :: past).Nodup → S.G.Next y.val.1 y'.val.1 → y'.val.2 = y.val.2 + 1 →
+      Step (.on S x y past) (.on S x y' (y.val.1 :: past))
+  | jump {S : Stage} {x : S.G.V} {y : (S.G.grow x).V} {past} :
+      Step (.on S x y past) (.on (S.grow x) y ((S.grow x).top y) [])
 
 /-- Some walk is in state `s`. -/
 inductive Reach : State → Prop
   | start : Reach .start
   | step {s s'} : Reach s → Step s s' → Reach s'
 
-/-- The same for walks that only step one tick later. -/
-inductive Forward : State → Prop
-  | start : Forward .start
-  | step {s s'} : Forward s → Step s s' → time s'.lab = time s.lab + 1 → Forward s'
-
-theorem Forward.reach {s} : Forward s → Reach s
-  | .start => .start
-  | .step h a _ => .step h.reach a
-
-/-- No walk has to stop: the jump is always open. -/
-theorem Step.exists (s : State) : ∃ s', Step s s' := ⟨_, .jump (S := s.S) (v := s.v) (past := s.past)⟩
+/-- No walk has to stop: a jump is always open. -/
+theorem Step.exists : ∀ s : State, ∃ s', Step s s'
+  | .start => ⟨_, .first⟩
+  | .on .. => ⟨_, .jump⟩
 
 /-- A jump adds one entry, one more than the time of the node left. -/
 theorem jump_lab (S : Stage) (v : S.G.V) :
     (S.grow v).label (S.top v) = S.label v ++ [time (S.label v) + 1] := rfl
 
-/-- Every walk runs along a graph of some history, on a path without repeats from its root. -/
-theorem Reach.path {s} (h : Reach s) :
-    (∃ k, Hist k s.S) ∧ (s.S.G.at_ s.S.root).IsPath (s.v :: s.past) := by
-  induction h with
-  | start => exact ⟨⟨0, .point⟩, .start rfl⟩
-  | step _ a ih =>
-    obtain ⟨⟨k, hk⟩, p⟩ := ih
-    cases a with
-    | walk a new => exact ⟨⟨k, hk⟩, .step p a new⟩
-    | jump => exact ⟨⟨_, .grow hk _⟩, .start (G := Graph.at_ _ _) rfl⟩
+/-- **Every move takes one tick**, so no walk goes back up. -/
+theorem Step.tick {s s'} (a : Step s s') : time s'.lab = time s.lab + 1 := by
+  cases a with
+  | first => rfl
+  | walk _ _ d =>
+    simp only [State.lab, Stage.grow, time_snoc, d]
+    omega
+  | jump => exact (congrArg time (jump_lab _ _)).trans (time_snoc _ _)
 
-/-- From the root of U(G, r), straight down: a walk that reaches the node `x` having passed
-only shallower nodes. -/
-theorem straight_down {S : Stage} {r : S.G.V} (htop : Forward ⟨S.grow r, S.top r, []⟩)
-    (x : (S.G.grow r).V) :
-    ∃ past : List (S.G.grow r).V,
-      Forward ⟨S.grow r, x, past⟩ ∧ ∀ y ∈ past, y.val.2 < x.val.2 := by
-  have down : ∀ d (x : (S.G.grow r).V), x.val.2 = d →
-      ∃ past : List (S.G.grow r).V,
-        Forward ⟨S.grow r, x, past⟩ ∧ ∀ y ∈ past, y.val.2 < d := by
-    intro d
-    induction d with
-    | zero =>
-      intro ⟨⟨v, e⟩, hv⟩ (he : e = 0)
-      subst he
-      have hv' := hv
-      rcases hv' with ⟨_, (s : v = r)⟩ | ⟨_, _, c, _⟩
-      · have : (⟨(v, 0), hv⟩ : (S.G.grow r).V) = S.top r := Subtype.ext (Prod.ext s rfl)
-        rw [this]; exact ⟨[], htop, by simp⟩
-      · omega
-    | succ d ih =>
-      intro ⟨⟨v, e⟩, hv⟩ (he : e = d + 1)
-      subst he
-      have hv' := hv
-      rcases hv' with ⟨c, _⟩ | ⟨u, m, c, p, n⟩
-      · omega
-      · obtain rfl : m = d := by omega
-        let parent : (S.G.grow r).V := ⟨(u, m), p.node⟩
-        obtain ⟨past, hp, below⟩ := ih parent rfl
-        refine ⟨parent :: past, hp.step (.walk (S := S.grow r) (Or.inl ⟨rfl, p, n⟩) ?_) ?_, ?_⟩
-        · intro mem
-          rcases List.mem_cons.mp mem with q | q
-          · have : m + 1 = m := congrArg (fun z => z.val.2) q
-            omega
-          · have : m + 1 < m := below _ q
-            omega
-        · show time (_ ++ [time (S.label r) + 1 + (m + 1)])
-            = time (_ ++ [time (S.label r) + 1 + m]) + 1
-          simp only [time_snoc]; omega
-        · intro y mem
-          rcases List.mem_cons.mp mem with rfl | q
-          · exact Nat.lt_succ_self m
-          · exact Nat.lt_succ_of_lt (below y q)
-  exact down x.val.2 x rfl
+/-! ### Which states the walks are in -/
 
-/-- **Every node of every graph of every history is visited**, even by walks that only step
-one tick later: go straight down from the root. -/
-theorem Hist.forward {k S} (h : Hist k S) : ∀ v, ∃ past, Forward ⟨S, v, past⟩ := by
-  induction h with
-  | point => intro _; exact ⟨[], .start⟩
-  | @grow k S _ r ih =>
-    obtain ⟨past, hr⟩ := ih r
-    have htop : Forward ⟨S.grow r, S.top r, []⟩ := hr.step .jump (time_snoc _ _)
-    exact fun x => (straight_down htop x).elim fun past f => ⟨past, f.1⟩
+/-- A walk on G from x: a path of G from x, then at most one repeat. -/
+def Walked {G : Graph} (x : G.V) (y : (G.grow x).V) (past : List G.V) : Prop :=
+  (past = [] ∧ y.val = (x, 0)) ∨
+  ∃ u l, past = u :: l ∧ (G.at_ x).IsPath (u :: l) ∧ y.val.2 = l.length + 1 ∧ G.Next u y.val.1
 
-/-- A walk can stand at the root of any graph of a history. -/
-theorem Hist.reach_root {k S} : Hist k S → Reach ⟨S, S.root, []⟩
-  | .point => .start
-  | .grow h r => by
-    obtain ⟨_, f⟩ := h.forward r
-    exact f.reach.step .jump
+/-- Up to its first repeat, a walk is a path of G of the length of its row. -/
+theorem Walked.path {G : Graph} {x y past} (h : Walked (G := G) x y past)
+    (nd : (y.val.1 :: past).Nodup) :
+    (G.at_ x).IsPath (y.val.1 :: past) ∧ past.length = y.val.2 := by
+  rcases h with ⟨rfl, e⟩ | ⟨u, l, rfl, p, len, n⟩
+  · rw [e]; exact ⟨.start rfl, rfl⟩
+  · have new : y.val.1 ∉ u :: l := (List.nodup_cons.mp nd).1
+    have adj : G.adj u y.val.1 := n.resolve_left fun c => new (c ▸ List.mem_cons_self)
+    exact ⟨.step p adj new, len.symm⟩
 
-/-- **The walks are exactly the self-avoiding paths from the roots of the graphs of all
-histories.** So each history's graph U(G, r) is what the walks with those jumps run on. -/
-theorem reach_iff (s : State) :
-    Reach s ↔ (∃ k, Hist k s.S) ∧ (s.S.G.at_ s.S.root).IsPath (s.v :: s.past) := by
-  refine ⟨Reach.path, fun ⟨⟨k, hk⟩, p⟩ => ?_⟩
-  obtain ⟨S, v, past⟩ := s
-  suffices h : ∀ l, (S.G.at_ S.root).IsPath l → ∀ v past, l = v :: past → Reach ⟨S, v, past⟩ from
-    h _ p v past rfl
-  intro l p
+/-- A path of G ends at a node of U(G, x). -/
+theorem node_of_path {G : Graph} {x u : G.V} {l} (p : (G.at_ x).IsPath (u :: l)) :
+    (G.at_ x).Node u l.length := by
+  cases p with
+  | start s => exact Or.inl ⟨rfl, s⟩
+  | step q adj _ => exact Or.inr ⟨_, _, rfl, ⟨_, q, rfl⟩, Or.inr adj⟩
+
+/-- **From the root, straight down a path**: a walk that has jumped to the root of U(G, x)
+can take any path of G from x. -/
+theorem straight_down {S : Stage} {x : S.G.V} (root : Reach (.on S x (S.top x) [])) {l}
+    (p : (S.G.at_ x).IsPath l) :
+    ∀ u l' (y : (S.G.grow x).V), l = u :: l' → y.val = (u, l'.length) → Reach (.on S x y l') := by
   induction p with
-  | start s =>
-    intro v past e
+  | @start v s =>
+    intro u l' y e ey
     cases e
     cases s
-    exact hk.reach_root
-  | step _ a new ih =>
-    intro v past e
+    have : y = S.top _ := Subtype.ext ey
+    rw [this]; exact root
+  | @step v w l p adj new ih =>
+    intro u l' y e ey
     cases e
-    exact (ih _ _ rfl).step (.walk a new)
+    let parent : (S.G.grow x).V := ⟨(v, l.length), node_of_path p⟩
+    refine (ih v l parent rfl rfl).step (.walk p.nodup ?_ ?_)
+    · rw [ey]; exact Or.inr adj
+    · rw [ey]; rfl
+
+/-- So a walk can stand on every node of U(G, x). -/
+theorem reach_node {S : Stage} {x : S.G.V} (root : Reach (.on S x (S.top x) []))
+    (y : (S.G.grow x).V) : ∃ past, Reach (.on S x y past) := by
+  rcases y.property with ⟨d, (s : y.val.1 = x)⟩ | ⟨u, m, d, ⟨l, p, len⟩, n⟩
+  · have : y = S.top x := Subtype.ext (Prod.ext s d)
+    exact ⟨[], this ▸ root⟩
+  · let parent : (S.G.grow x).V := ⟨(u, l.length), node_of_path p⟩
+    have h := straight_down root p u l parent rfl rfl
+    exact ⟨_, h.step (.walk p.nodup n (by rw [d, ← len]))⟩
+
+/-- **A walk can stand on any node of any graph of a history and jump from there.** -/
+theorem Hist.jump_at {k S} (h : Hist k S) :
+    ∀ v, ∃ s, Reach s ∧ s.lab = S.label v ∧ Step s (.on S v (S.top v) []) := by
+  induction h with
+  | point => intro _; exact ⟨_, .start, rfl, .first⟩
+  | @grow k S _ r ih =>
+    intro v
+    obtain ⟨s, hs, _, a⟩ := ih r
+    obtain ⟨past, hv⟩ := reach_node (hs.step a) v
+    exact ⟨_, hv, rfl, .jump⟩
+
+theorem Hist.reach_root {k S} (h : Hist k S) (r : S.G.V) : Reach (.on S r (S.top r) []) :=
+  let ⟨_, hs, _, a⟩ := h.jump_at r
+  hs.step a
+
+/-- A walk on the move runs along a graph of some history, and is a walk of it. -/
+theorem Reach.walked {S x y past} (h : Reach (.on S x y past)) :
+    (∃ k, Hist k S) ∧ Walked x y past := by
+  suffices all : ∀ s, Reach s → ∀ S x y past, s = .on S x y past →
+      (∃ k, Hist k S) ∧ Walked x y past from all _ h _ _ _ _ rfl
+  intro s h
+  induction h with
+  | start => intro _ _ _ _ e; cases e
+  | step _ a ih =>
+    intro S x y past e
+    cases a with
+    | first => cases e; exact ⟨⟨0, .point⟩, Or.inl ⟨rfl, rfl⟩⟩
+    | walk nd n d =>
+      cases e
+      obtain ⟨hk, w⟩ := ih _ _ _ _ rfl
+      obtain ⟨p, len⟩ := w.path nd
+      exact ⟨hk, Or.inr ⟨_, _, rfl, p, by omega, n⟩⟩
+    | jump =>
+      cases e
+      obtain ⟨⟨k, hk⟩, _⟩ := ih _ _ _ _ rfl
+      exact ⟨⟨_, .grow hk _⟩, Or.inl ⟨rfl, rfl⟩⟩
+
+/-- **The walks are exactly the paths and lassos from the roots of the graphs of all
+histories.** So each history's graph U(G, x) records the walks on G from x. -/
+theorem reach_iff (S : Stage) (x : S.G.V) (y : (S.G.grow x).V) (past : List S.G.V) :
+    Reach (.on S x y past) ↔ (∃ k, Hist k S) ∧ Walked x y past := by
+  refine ⟨Reach.walked, fun ⟨⟨k, hk⟩, w⟩ => ?_⟩
+  rcases w with ⟨rfl, e⟩ | ⟨u, l, rfl, p, len, n⟩
+  · have : y = S.top x := Subtype.ext e
+    exact this ▸ hk.reach_root x
+  · let parent : (S.G.grow x).V := ⟨(u, l.length), node_of_path p⟩
+    have h := straight_down (hk.reach_root x) p u l parent rfl rfl
+    exact h.step (.walk p.nodup n len)
 
 /-- Every state of a walk lies on an infinite walk. -/
 theorem Reach.infinite {s} (h : Reach s) :
     ∃ (w : Nat → State) (n : Nat), w 0 = .start ∧ (∀ i, Step (w i) (w (i + 1))) ∧ w n = s := by
+  let next : State → State
+    | .start => .on .point () (Stage.point.top ()) []
+    | .on S x y _ => .on (S.grow x) y ((S.grow x).top y) []
+  have go : ∀ s, Step s (next s)
+    | .start => .first
+    | .on .. => .jump
   induction h with
   | start =>
-    let next (s : State) : State := ⟨s.S.grow s.v, s.S.top s.v, []⟩
     let w : Nat → State := fun n => Nat.rec .start (fun _ s => next s) n
-    exact ⟨w, 0, rfl, fun _ => .jump, rfl⟩
+    exact ⟨w, 0, rfl, fun _ => go _, rfl⟩
   | @step s s' _ a ih =>
     obtain ⟨w, n, w0, steps, wn⟩ := ih
-    let next (s : State) : State := ⟨s.S.grow s.v, s.S.top s.v, []⟩
     let tail : Nat → State := fun j => Nat.rec s' (fun _ s => next s) j
     let w' : Nat → State := fun i => if i ≤ n then w i else tail (i - (n + 1))
     have first : w' (n + 1) = s' := by
@@ -217,7 +239,7 @@ theorem Reach.infinite {s} (h : Reach s) :
       have h₂ : ¬ i + 1 ≤ n := by omega
       have e : i + 1 - (n + 1) = (i - (n + 1)) + 1 := by omega
       simp only [w', if_neg h₁, if_neg h₂, e]
-      exact .jump
+      exact go _
 
 /-! ## Labels -/
 
@@ -315,15 +337,6 @@ theorem jump_signature {k S} (h : Hist k S) (v : S.G.V) :
   · rw [entry_snoc, if_pos (by omega)]
   · rw [entry_snoc, if_neg (by omega), entry_of_length_le (by omega)]
 
-/-- Every step of every walk carries a signature. -/
-theorem Step.signature {s s'} (h : Reach s) (a : Step s s') : Signature s.lab s'.lab := by
-  obtain ⟨⟨k, hk⟩, _⟩ := h.path
-  cases a with
-  | walk a _ => exact hk.signature _ _ a
-  | jump =>
-    have h := jump_signature hk
-    exact ⟨k, (h _).1, fun i hi => Or.inl ((h _).2 i hi)⟩
-
 /-- The two ends of an edge are one tick apart. -/
 theorem Hist.tick {k S} (h : Hist k S) {x y} (a : S.G.adj x y) :
     Tick (time (S.label x)) (time (S.label y)) := by
@@ -332,9 +345,35 @@ theorem Hist.tick {k S} (h : Hist k S) {x y} (a : S.G.adj x y) :
   rwa [entry_of_length_le (by rw [h.length]; omega),
     entry_of_length_le (by rw [h.length]; omega)] at this
 
+/-- A node of U(G, r) reached by one step from the end of a path. -/
+theorem down {G : Graph} {r : G.V} (x y : (G.grow r).V) (e : y.val.2 = x.val.2 + 1)
+    (p : (G.at_ r).HasPath x.val.1 x.val.2) (n : (G.at_ r).Next x.val.1 y.val.1) :
+    (G.grow r).adj x y := Or.inl ⟨e, p, n⟩
+
+/-- A step of a walk is an edge of the graph U(G, x) that records it. -/
+theorem Reach.edge {S x y y' past} (h : Reach (.on S x y past)) (nd : (y.val.1 :: past).Nodup)
+    (n : S.G.Next y.val.1 y'.val.1) (d : y'.val.2 = y.val.2 + 1) : (S.G.grow x).adj y y' := by
+  obtain ⟨p, len⟩ := h.walked.2.path nd
+  exact down _ _ d ⟨_, p, len⟩ n
+
+/-- Every move of every walk carries a signature. -/
+theorem Step.signature {s s'} (h : Reach s) (a : Step s s') : Signature s.lab s'.lab := by
+  have jump : ∀ {k S} (_ : Hist k S) (v : S.G.V),
+      Signature (S.label v) ((S.grow v).label (S.top v)) := fun {k _} hk v =>
+    have j := jump_signature hk v
+    ⟨k, j.1, fun i hi => Or.inl (j.2 i hi)⟩
+  cases a with
+  | first => exact jump .point ()
+  | walk nd n d =>
+    obtain ⟨k, hk⟩ := h.walked.1
+    exact (Hist.grow hk _).signature _ _ (h.edge nd n d)
+  | jump =>
+    obtain ⟨k, hk⟩ := h.walked.1
+    exact jump (.grow hk _) _
+
 /-! ## Ticks and times -/
 
-/-- Some walk is in state `s` after `n` steps. -/
+/-- Some walk is in state `s` after `n` moves. -/
 inductive After : Nat → State → Prop
   | start : After 0 .start
   | step {n s s'} : After n s → Step s s' → After (n + 1) s'
@@ -343,46 +382,33 @@ theorem After.reach {n s} : After n s → Reach s
   | .start => .start
   | .step h a => .step h.reach a
 
-/-- **The time of a label is at most the number of steps taken, with the same parity.** -/
-theorem After.time {n s} (h : After n s) : time s.lab ≤ n ∧ (n - time s.lab) % 2 = 0 := by
+/-- **The time of a label is the number of moves taken.** -/
+theorem After.time {n s} (h : After n s) : time s.lab = n := by
   induction h with
-  | start => simp [State.lab, State.start, Stage.point]
-  | @step n s s' h a ih =>
-    obtain ⟨⟨k, hk⟩, _⟩ := h.reach.path
-    cases a with
-    | walk a _ =>
-      have := hk.tick a
-      simp only [State.lab, Tick] at ih this ⊢
-      omega
-    | jump =>
-      simp only [State.lab, Stage.grow, time_snoc, Stage.top] at ih ⊢
-      omega
-
-/-- A walk that only steps later has taken as many steps as its time says. -/
-theorem Forward.after {s} (h : Forward s) : After (Total.time s.lab) s := by
-  induction h with
-  | start => exact .start
-  | step _ a e ih => rw [e]; exact .step ih a
+  | start => rfl
+  | step _ a ih => rw [a.tick, ih]
 
 /-! ## The walks merged by label -/
 
 /-- `l` is a node of the merge: some walk of the total unfolding is at label `l`. -/
 def Label (l : List Nat) : Prop := ∃ s, Reach s ∧ s.lab = l
 
-/-- `a → b` is an arrow of the merge: some walk steps from `a` to `b`, one tick
-later. -/
+/-- `a → b` is an arrow of the merge: some walk moves from `a` to `b`. -/
 def Arrow (a b : List Nat) : Prop :=
-  ∃ s s', Reach s ∧ Step s s' ∧ s.lab = a ∧ s'.lab = b ∧ time b = time a + 1
+  ∃ s s', Reach s ∧ Step s s' ∧ s.lab = a ∧ s'.lab = b
 
 /-- **The labels of length k are the nodes of the graphs G_{k+1} of all histories.** -/
 theorem label_iff (l : List Nat) : Label l ↔ ∃ k S, Hist k S ∧ ∃ v, S.label v = l := by
   constructor
   · rintro ⟨s, h, e⟩
-    obtain ⟨⟨k, hk⟩, _⟩ := h.path
-    exact ⟨k, s.S, hk, s.v, e⟩
+    cases s with
+    | start => exact ⟨0, _, .point, (), e⟩
+    | on S x y past =>
+      obtain ⟨k, hk⟩ := h.walked.1
+      exact ⟨_, _, .grow hk x, y, e⟩
   · rintro ⟨k, S, h, v, e⟩
-    obtain ⟨past, f⟩ := h.forward v
-    exact ⟨_, f.reach, e⟩
+    obtain ⟨s, hs, l, _⟩ := h.jump_at v
+    exact ⟨s, hs, l.trans e⟩
 
 /-- The edges of all the graphs of all histories, pointed forward in time, and the jumps. -/
 def Edge (a b : List Nat) : Prop :=
@@ -390,58 +416,37 @@ def Edge (a b : List Nat) : Prop :=
     time b = time a + 1) ∨
   (∃ k S, Hist k S ∧ ∃ v, S.label v = a ∧ b = a ++ [time a + 1])
 
-/-- Every such edge is walked by a walk that has only stepped forward in time. -/
-theorem Edge.forward {a b} (h : Edge a b) :
-    ∃ s s', Forward s ∧ Step s s' ∧ s.lab = a ∧ s'.lab = b ∧ time b = time a + 1 := by
-  rcases h with ⟨k, S, h, x, y, adj, ea, eb, t⟩ | ⟨k, S, h, v, ea, eb⟩
-  · -- walk to `x` straight down, then take the edge
-    cases h with
-    | point => exact adj.elim
-    | @grow k S h r =>
-      -- the edge points from the shallower node `x` to the deeper node `y`
-      have d : y.val.2 = x.val.2 + 1 ∧ (S.G.at_ r).HasPath x.val.1 x.val.2 ∧
-          (S.G.at_ r).Next x.val.1 y.val.1 := by
-        rcases adj with q | ⟨q, _, _⟩
-        · exact q
-        · rw [← ea, ← eb] at t
-          simp only [Stage.grow, time_snoc] at t
-          omega
-      have htop : Forward ⟨S.grow r, S.top r, []⟩ := by
-        obtain ⟨_, f⟩ := h.forward r
-        exact f.step .jump (time_snoc _ _)
-      obtain ⟨past, rx, below⟩ := straight_down htop x
-      have new : y ∉ x :: past := by
-        intro mem
-        rcases List.mem_cons.mp mem with w | w
-        · have := congrArg (fun z => z.val.2) w
-          omega
-        · have := below _ w
-          omega
-      exact ⟨_, _, rx, .walk (S := S.grow r) (Or.inl d) new, ea, eb, t⟩
-  · obtain ⟨past, f⟩ := h.forward v
-    refine ⟨_, _, f, .jump, ea, ?_, by rw [eb, time_snoc]⟩
-    rw [eb, ← ea]; rfl
-
 /-- **The arrows are those edges**, and nothing else. -/
 theorem arrow_iff (a b : List Nat) : Arrow a b ↔ Edge a b := by
   constructor
-  · rintro ⟨s, s', h, st, ea, eb, t⟩
-    obtain ⟨⟨k, hk⟩, _⟩ := h.path
+  · rintro ⟨s, s', h, st, rfl, rfl⟩
+    have t := st.tick
     cases st with
-    | walk adj _ => exact Or.inl ⟨k, _, hk, _, _, adj, ea, eb, t⟩
+    | first => exact Or.inr ⟨0, _, .point, (), rfl, rfl⟩
+    | walk nd n d =>
+      obtain ⟨k, hk⟩ := h.walked.1
+      exact Or.inl ⟨_, _, .grow hk _, _, _, h.edge nd n d, rfl, rfl, t⟩
     | jump =>
-      refine Or.inr ⟨k, _, hk, _, ea, ?_⟩
-      rw [← eb, ← ea]; rfl
-  · intro h
-    obtain ⟨s, s', f, rest⟩ := h.forward
-    exact ⟨s, s', f.reach, rest⟩
-
-/-- **Walks that only step forward in time already give every label** and (`Edge.forward`,
-`arrow_iff`) every arrow. -/
-theorem label_forward (l : List Nat) (h : Label l) : ∃ s, Forward s ∧ s.lab = l := by
-  obtain ⟨k, S, hk, v, e⟩ := (label_iff l).mp h
-  obtain ⟨past, f⟩ := hk.forward v
-  exact ⟨_, f, e⟩
+      obtain ⟨k, hk⟩ := h.walked.1
+      exact Or.inr ⟨_, _, .grow hk _, _, rfl, jump_lab _ _⟩
+  · rintro (⟨k, S, h, x, y, adj, ea, eb, t⟩ | ⟨k, S, h, v, ea, eb⟩)
+    · cases h with
+      | point => exact adj.elim
+      | @grow k S h r =>
+        -- the edge points from the shallower node `x` to the deeper node `y`
+        have d : y.val.2 = x.val.2 + 1 ∧ (S.G.at_ r).HasPath x.val.1 x.val.2 ∧
+            (S.G.at_ r).Next x.val.1 y.val.1 := by
+          rcases adj with q | ⟨q, _, _⟩
+          · exact q
+          · rw [← ea, ← eb] at t
+            simp only [Stage.grow, time_snoc] at t
+            omega
+        obtain ⟨d, ⟨l, p, len⟩, n⟩ := d
+        have hx := straight_down (h.reach_root r) p x.val.1 l x rfl (Prod.ext rfl len.symm)
+        exact ⟨_, _, hx, .walk (y' := y) p.nodup n d, ea, eb⟩
+    · obtain ⟨s, hs, l, st⟩ := h.jump_at v
+      refine ⟨s, _, hs, st, l.trans ea, ?_⟩
+      rw [eb, ← ea]; rfl
 
 /-! ## How many labels end at time t -/
 
@@ -520,7 +525,7 @@ theorem labels_at_time {t} (ht : 1 ≤ t) (L : List (List Nat)) (distinct : L.No
       omega
   simpa [length_subsets] using distinct.length_le_of_subset sub
 
-/-! ## The merge has paths that no walk takes, and walks step back in time -/
+/-! ## The merge has paths that no walk takes -/
 
 /-- G₂. -/
 def two : Stage := Stage.point.grow ()
@@ -537,10 +542,6 @@ def b : two.G.V := ⟨((), 1), Or.inr ⟨(), 0, rfl, .zero (G := Graph.at_ _ _) 
 def node {G : Graph} {r : G.V} (u w : G.V) (m : Nat) (p : (G.at_ r).HasPath u m)
     (n : (G.at_ r).Next u w) : (G.grow r).V :=
   ⟨(w, m + 1), Or.inr ⟨u, m, rfl, p, n⟩⟩
-
-theorem down {G : Graph} {r : G.V} (x y : (G.grow r).V) (e : y.val.2 = x.val.2 + 1)
-    (p : (G.at_ r).HasPath x.val.1 x.val.2) (n : (G.at_ r).Next x.val.1 y.val.1) :
-    (G.grow r).adj x y := Or.inl ⟨e, p, n⟩
 
 theorem ab : two.G.adj a b :=
   down (G := Graph.point) (r := ()) a b rfl (.zero (G := Graph.at_ _ _) rfl) (Or.inl rfl)
@@ -634,86 +635,39 @@ theorem merged_path :
     exact down _ _ rfl path (Or.inl rfl)
   exact ⟨h₁, h₂, h₃⟩
 
-/-- A step that does not lengthen the label is a step along the same graph. -/
+/-- A move that does not lengthen the label is a step on the same graph. -/
 theorem Step.stays {s s' : State} (a : Step s s') (len : s'.lab.length = s.lab.length) :
-    ∃ S v w past, ∃ _ : S.G.adj v w, s = ⟨S, v, past⟩ ∧ s' = ⟨S, w, v :: past⟩ := by
+    ∃ S x y y' past, s = .on S x y past ∧ s' = .on S x y' (y.val.1 :: past) := by
   cases a with
-  | walk a _ => exact ⟨_, _, _, _, a, rfl, rfl⟩
-  | jump => simp [State.lab, jump_lab] at len
+  | first => simp [State.lab, Stage.point, Stage.grow] at len
+  | walk => exact ⟨_, _, _, _, _, rfl, rfl⟩
+  | @jump S x y past =>
+    have e := congrArg List.length (jump_lab (S.grow x) y)
+    rw [List.length_append] at e
+    exact absurd (e.symm.trans len) (Nat.succ_ne_self _)
 
 /-- but no walk takes it. -/
 theorem no_walk {s₀ s₁ s₂ s₃ : State} (r : Reach s₀) (e₁ : Step s₀ s₁) (e₂ : Step s₁ s₂)
     (e₃ : Step s₂ s₃) (l₀ : s₀.lab = [1, 2]) (l₁ : s₁.lab = [2, 3]) (l₂ : s₂.lab = [1, 4])
     (l₃ : s₃.lab = [1, 5]) : False := by
-  obtain ⟨S, v₀, v₁, p, _, rfl, rfl⟩ := e₁.stays (by rw [l₀, l₁]; rfl)
-  obtain ⟨_, _, v₂, _, _, h, rfl⟩ := e₂.stays (by rw [l₁, l₂]; rfl)
+  obtain ⟨S, x, y₀, y₁, p, rfl, rfl⟩ := e₁.stays (by rw [l₀, l₁]; rfl)
+  obtain ⟨_, _, _, y₂, _, h, rfl⟩ := e₂.stays (by rw [l₁, l₂]; rfl)
   cases h
-  obtain ⟨_, _, v₃, _, _, h, rfl⟩ := e₃.stays (by rw [l₂, l₃]; rfl)
+  obtain ⟨_, _, _, y₃, _, h, rfl⟩ := e₃.stays (by rw [l₂, l₃]; rfl)
   cases h
-  obtain ⟨⟨k, hk⟩, _⟩ := r.path
-  have len : (S.label v₀).length = k := hk.length v₀
-  rw [show S.label v₀ = [1, 2] from l₀] at len
+  obtain ⟨k, hk⟩ := r.walked.1
+  have hk' := Hist.grow hk x
+  have len : ((S.grow x).label y₀).length = k + 1 := hk'.length y₀
+  rw [show (S.grow x).label y₀ = [1, 2] from l₀] at len
   cases len
-  exact no_graph hk v₀ v₃ l₀ l₃
-
-/-- G₃ about the root of G₂. -/
-def three : Stage := two.grow a
-
-/-- **A walk can step back in time.** In G₄ a path goes to depth 2 and then up again:
-`[1,2,3] → [2,3,4] → [1,2,5] → [1,3,4]`. -/
-theorem walk_steps_back : ∃ s s', Reach s ∧ Step s s' ∧
-    s.lab = [1, 2, 5] ∧ s'.lab = [1, 3, 4] := by
-  have pa : (two.G.at_ a).HasPath a 0 := .zero (G := Graph.at_ _ _) rfl
-  -- the nodes of G₃ used here
-  let r : three.G.V := two.top a
-  let a₁ : three.G.V := node a a 0 pa (Or.inl rfl)
-  let b₁ : three.G.V := node a b 0 pa (Or.inr ab)
-  have ra : three.G.adj r a₁ := down (r := a) (two.top a) a₁ rfl pa (Or.inl rfl)
-  have rb : three.G.adj r b₁ := down (r := a) (two.top a) b₁ rfl pa (Or.inr ab)
-  have sym : ∀ {x y}, three.G.adj x y → three.G.adj y x := fun h =>
-    (Hist.grow two_hist a).rooted.symm _ _ h
-  have p0 : (three.G.at_ r).HasPath r 0 := .zero (G := Graph.at_ _ _) rfl
-  have len1 : ∀ {x}, three.G.adj r x → x ≠ r → (three.G.at_ r).HasPath x 1 := fun h ne =>
-    ⟨[r], .step (.start (G := Graph.at_ _ _) rfl) h (fun c => ne (List.mem_singleton.mp c)), rfl⟩
-  have na : a₁ ≠ r := fun c => by
-    have : (1 : Nat) = 0 := congrArg (fun z => z.val.2) c
-    omega
-  have nb : b₁ ≠ r := fun c => by
-    have : (1 : Nat) = 0 := congrArg (fun z => z.val.2) c
-    omega
-  -- the nodes of G₄
-  let x₀ : (three.grow r).G.V := three.top r
-  let x₁ : (three.grow r).G.V := node r b₁ 0 p0 (Or.inr rb)
-  let x₂ : (three.grow r).G.V := node b₁ r 1 (len1 rb nb) (Or.inr (sym rb))
-  let x₃ : (three.grow r).G.V := node r a₁ 0 p0 (Or.inr ra)
-  have e₁ : (three.grow r).G.adj x₀ x₁ := down (G := three.G) (r := r) _ _ rfl p0 (Or.inr rb)
-  have e₂ : (three.grow r).G.adj x₁ x₂ :=
-    down (G := three.G) (r := r) _ _ rfl (len1 rb nb) (Or.inr (sym rb))
-  have e₃ : (three.grow r).G.adj x₂ x₃ :=
-    Or.inr ⟨rfl, len1 ra na, Or.inr (sym ra)⟩
-  have h4 : Hist 3 (three.grow r) := .grow (.grow two_hist a) r
-  have ne : ∀ {x y : (three.grow r).G.V}, x.val.2 ≠ y.val.2 → x ≠ y := fun h c =>
-    h (congrArg (fun z => z.val.2) c)
-  have s₀ : Reach ⟨three.grow r, x₀, []⟩ := h4.reach_root
-  have s₁ : Reach ⟨three.grow r, x₁, [x₀]⟩ := s₀.step (.walk e₁ (fun c =>
-    ne (x := x₁) (y := x₀) (show (1 : Nat) ≠ 0 by omega) (List.mem_singleton.mp c)))
-  have s₂ : Reach ⟨three.grow r, x₂, [x₁, x₀]⟩ := s₁.step (.walk e₂ (by
-    simp only [List.mem_cons, List.not_mem_nil, or_false, not_or]
-    exact ⟨ne (show (2 : Nat) ≠ 1 by omega), ne (show (2 : Nat) ≠ 0 by omega)⟩))
-  refine ⟨_, _, s₂, .walk (S := three.grow r) (w := x₃) e₃ ?_, rfl, rfl⟩
-  simp only [List.mem_cons, List.not_mem_nil, or_false, not_or]
-  refine ⟨ne (show (1 : Nat) ≠ 2 by omega), fun c => ?_, ne (show (1 : Nat) ≠ 0 by omega)⟩
-  have h : a₁ = b₁ := congrArg (fun z => z.val.1) c
-  have : a = b := congrArg (fun z => z.val.1) h
-  have : (0 : Nat) = 1 := congrArg (fun z => z.val.2) this
-  omega
+  exact no_graph hk' y₀ y₃ l₀ l₃
 
 end Total
 end Unfolding
 
 #print axioms Unfolding.Total.reach_iff
 #print axioms Unfolding.Total.arrow_iff
-#print axioms Unfolding.Total.Edge.forward
+#print axioms Unfolding.Total.label_iff
+#print axioms Unfolding.Total.Step.tick
 #print axioms Unfolding.Total.labels_at_time
 #print axioms Unfolding.Total.no_walk
-#print axioms Unfolding.Total.walk_steps_back

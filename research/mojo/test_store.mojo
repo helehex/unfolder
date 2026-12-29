@@ -6,7 +6,7 @@ Run from research/: mojo run -I mojo mojo/test_store.mojo
 from std.subprocess import run
 from std.testing import assert_equal, assert_true, assert_false
 
-from figures.history import history
+from unfolding.history import history
 from unfolding.graph import Graph, unfold
 from unfolding.store import (
     Lengths,

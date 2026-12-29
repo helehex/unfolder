@@ -7,7 +7,7 @@ Run from research/:
 
 from figures.scene import Scene, INK
 from figures.render import save
-from memories import Search, unfold, Adj
+from unfolding.repeats import unfold, Adj, length_sets, has
 
 
 def f(x: Int) -> Float64:
@@ -27,12 +27,11 @@ def main() raises:
             if panel < 2 and r != panel:
                 continue
             var u = unfold(g, r, 1)
-            var search = Search(2, 1)
-            search.visit(g, r)
+            var reach = length_sets(g, r, 1)
             for i in range(len(u.graph)):
                 var a = u.vertex[i]
                 var d = u.depth[i]
-                var alive = d < len(search.seen[a]) and search.seen[a][d]
+                var alive = has(reach, a, d)
                 all_nodes[2 * d + a] |= 3 if alive else 1
                 for j in u.graph[i]:
                     # edges are indexed by 2 depth + column at both ends

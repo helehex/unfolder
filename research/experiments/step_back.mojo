@@ -8,7 +8,7 @@ stands on v in G. Each variant is a rule of its own: V(G) has the edges
 ud - w(d+1) for d in D(u) and w = u or a neighbour of u.
 """
 
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 
 
 comptime BUDGET = 20_000_000

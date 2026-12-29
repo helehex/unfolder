@@ -3,7 +3,7 @@
 Run: mojo run -I mojo mojo/test_figures.mojo
 """
 
-from figures.history import history
+from unfolding.history import history
 from figures.layout import lex_order, span_order, span, spring, max_span, row_height, columns, grazes
 from figures.scene import segments, label_size, NODE
 from figures.tikz import escape

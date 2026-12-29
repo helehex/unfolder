@@ -10,8 +10,8 @@ Seek truth over confirmation. Question every assumption and convention, includin
 
 The **total unfolding** of a single vertex is the infinite set of infinite walks that the standard lasso rule allows. It is our main reference ([total-unfolding](total-unfolding.md)).
 
-- A walk starts at `[]`, at time 0, and takes one step per tick, along an edge in either direction.
-- When it would repeat a vertex, by staying or by stepping back, it jumps into the next graph instead. So no walk ever has to stop.
+- A walk starts at `[]`, at time 0, and makes one move per tick. On a graph G, along edges in either direction or staying, it records itself in U(G, x), one row down at each step.
+- Its first repeat on G ends the path. From where it stands, earlier if it likes, it jumps into the next graph. So no walk ever has to stop, and none goes back up.
 - A label is a list of times, such as `[1, 2]`. A jump adds an entry, one more than the last.
 - In a single graph, the same rule reads: a walk ends at its first repeat, and walks with the same end and length merge. Choosing a root for each step is an **origin history** (or just history), with graphs G₁, G₂, …. The always-origin history, written 0^ω, takes the origin as the root every time.
 - The walks and their merge by label are different objects, because the merge has paths that no walk takes. Say which one is meant.

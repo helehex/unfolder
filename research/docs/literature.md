@@ -227,7 +227,7 @@ Stays never occur in a path, so our tree of paths is Godsil's path tree T_r(G).
 
 ### 6. Walks with finite memory
 
-Max's higher-order rules have a classical ladder. A memory-τ walk forbids
+The repeat rules have a classical ladder. A memory-τ walk forbids
 ω(i) = ω(j) for 0 < |i − j| ≤ τ ([Liu](https://arxiv.org/pdf/0911.5163), extract).
 τ = 2 gives non-backtracking walks, so the universal cover; unbounded τ gives
 self-avoiding walks.

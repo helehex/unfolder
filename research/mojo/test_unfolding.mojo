@@ -6,6 +6,7 @@ Run from research/: mojo run -I mojo mojo/test_unfolding.mojo
 from std.testing import assert_equal
 
 from unfolding.graph import Graph, Unfolding, unfold
+from unfolding.repeats import Adj, Runs, EdgeBirth, Both, advance, unfold_under, edges as adj_edges
 from unfolding.symmetry import (
     isomorphic,
     lift_generators,
@@ -106,7 +107,44 @@ def distinct_graphs(steps: Int) raises:
         level = next_level^
 
 
+def birth_rule() raises:
+    """The `EdgeBirth` rule along the always-origin history, and `Runs(1)` against
+    the path search."""
+    var nodes: List[Int] = [1, 3, 12, 73]
+    var links: List[Int] = [0, 2, 13, 102]
+    var g: Adj = [List[Int]()]
+    var rule = EdgeBirth()
+    for k in range(4):
+        assert_equal(len(g), nodes[k], "birth rule nodes")
+        assert_equal(adj_edges(g), links[k], "birth rule edges")
+        if k < 3:
+            _ = advance(g, rule, 0)
+    var seed: Adj = [List[Int]()]
+    var path = Graph(1)
+    for _ in range(4):
+        var next = unfold_under(seed, 0, Runs(1))
+        var other = unfold(path, 0)
+        assert_equal(len(next.graph), other.graph.size(), "Runs(1) nodes")
+        seed = next.graph.copy()
+        path = other.graph.copy()
+
+
+def both_rules() raises:
+    """Ending on a repeated vertex or birth node, along the always-origin history."""
+    var g: Adj = [List[Int]()]
+    var rule = Both(Runs(1), EdgeBirth())
+    var nodes = 1
+    for k in range(2, 10):
+        var step = advance(g, rule, 0)
+        nodes = 2 if k == 2 else 2 * nodes + 1
+        assert_equal(len(g), nodes, "both rules nodes")
+        assert_equal(adj_edges(g), (1 << k) - k - 1, "both rules edges")
+        assert_equal(step.longest, k - 2, "both rules longest path")
+
+
 def main() raises:
+    both_rules()
+    birth_rule()
     history(0, [1, 2, 5, 12, 59, 1189], [0, 1, 4, 13, 79, 2115], "0^w ")
     history(1, [1, 2, 5, 13, 42, 365], [0, 1, 4, 13, 51, 586], "01^w")
     distinct_graphs(5)

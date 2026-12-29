@@ -64,7 +64,7 @@ maximum length, which no later step makes shorter, only longer.
 **What would count as progress.** A family of histories whose G_k contains, for every
 instance K of size m, a region whose Hamiltonian-type question equals K's, with k and
 the roots polynomial in m. Nothing in the data points to this, and nothing rules it out.
-This is the "history as program" row of the plan, still unattempted beyond this analysis.
+This is the plan's question "Can a choice of roots compute?", still unattempted beyond this analysis.
 
 ## 2. Route 2: longest path on explicit unfoldings
 
@@ -129,7 +129,7 @@ exponential size and is not known to be computable fast. It does say where to lo
 | explicit unfoldings | no reduction, no algorithm. Lead: gap-free unfoldings are solid, and solid grid graphs are easy |
 | easy vertices | observation in G5 (and G6, [`window.md`](window.md)), Question W, and what follows from it |
 
-Next, in order of value (ℓ_max of G6 is done, 493): a polynomial longest-path algorithm for solid layered graphs (section 2) or
+Next, in order of value: a polynomial longest-path algorithm for solid layered graphs (section 2) or
 hardness for them; a history gadget that survives growth.
 
 Code: [`../mojo/check_roots.mojo`](../mojo/check_roots.mojo), figure code

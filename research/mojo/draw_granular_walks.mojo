@@ -8,7 +8,7 @@ against experiments/granular.mojo and checks that U(G) sits inside it.
 
 from figures.scene import Scene, INK, BLUE, ORANGE
 from figures.render import save
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 from granular import higher
 
 

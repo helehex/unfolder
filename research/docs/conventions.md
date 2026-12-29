@@ -17,6 +17,8 @@
 | label, depth word | the two names of a node: its list of times [2, 3, 4], and its depth in each graph `0110` ([`notation.md`](notation.md)) |
 | total unfolding | every infinite walk from a single vertex that jumps instead of repeating ([`total-unfolding.md`](total-unfolding.md)) |
 | history, or origin history | the root chosen at each step, any choice. 0^ω, which always takes the origin, is the always-origin history; anchored if each root is the old root plus one letter |
+| event, causal graph | an event is an edge made by a step, or a jump; the causal graph has the events as nodes and an arrow from each cause. Not the graphs with a direction added ([`causal.md`](causal.md)) |
+| minimal enabling | a smallest set of events with which a step, or a walk, can still happen: the walks of all histories cut as short as they can be. The term is Winskel's, for event structures. To `G4` there is one, the past cone |
 | fold | keep the graph-theory meaning; say "projection", not "shadow" or "fold" |
 
 ## Notation
@@ -33,7 +35,7 @@
 - D(v): set of path lengths from the current root to v; l = max D(v);
   e = dist(r, v); M = 1 + max l over all neighbours.
 - Histories as words: 0^w (stationary), 01^w, (01)^w.
-- delta(v, d) means delay, except delta_r in Section 11, the indicator of the root.
+- delta(v, d) means delay, except delta_r in [`working-document.md`](working-document.md) section 11, the indicator of the root.
 
 ### Shared symbols
 
@@ -47,6 +49,8 @@ One table for every note. Add a row before using a new letter.
 | f^d(r) | the orbit of r |
 | μ_f, λ_f, τ_f = μ_f + λ_f | tail length, loop length, time of the first repeat (μ, λ, τ when f is fixed) |
 | T_L, U_L | tree of walks and its merged graph under a stopping rule L |
+| b(x), b(xy) | birth node of a node, of an edge ([`stopping-rules.md`](stopping-rules.md)) |
+| L_k(H) | the unfolding lattice over a seed H, k steps on; L_k for one vertex ([`lattice.md`](lattice.md)). Not L(M, H), a flat lattice of [`rooted-growth.md`](rooted-growth.md) |
 
 Letters that used to have two meanings, settled 2026-12-27:
 
@@ -62,9 +66,10 @@ Letters that used to have two meanings, settled 2026-12-27:
 Kronecker's δ_r (1 at the root) keeps its usual name.
 
 ## Diagrams
-Draw a figure to go with any piece of reasoning, but add it to the repo only when it helps
-explain an idea it is connected to. A figure in the repo belongs to a note, has a source (its
-program and TikZ), and shows just enough for that one idea. Name nodes by whatever makes that idea clearest.
+Draw a figure to go with any piece of reasoning, but add it to the repo only when it clearly
+explains a single idea and a note says what that idea is: never out of context. Every other
+figure goes to `build/`, since unused ones go stale and slow the work down (Max). A figure in
+the repo has a source (its program and TikZ) and shows just enough for its idea. Name nodes by whatever makes that idea clearest.
 
 Time runs down the page (and to the right for successive graphs). Nodes are
 unfilled outline circles at true (id, depth) positions. A thicker outline on the node marks the next root; no second
@@ -112,6 +117,9 @@ drawing. A graph that is not from a history has no birth order, so its edges are
 Draw arrows unless there is a reason not to. A figure that departs from a convention
 says why on the drawing or in its caption. `draw.mojo` dashes dead nodes unless given
 `--no-dead`.
+
+**Causal figures** (Max): causes and effects flow from top to bottom, and the figure says so.
+Arrows along edges keep their birth direction, so some point up.
 
 ### LaTeX first
 - **TikZ is the source of every diagram**, normally written by the Mojo tool (`mojo/draw.mojo`

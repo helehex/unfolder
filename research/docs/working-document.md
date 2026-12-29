@@ -199,6 +199,8 @@ A replay is not guaranteed. Of the 39 distinct histories that produce G5, 29 hav
 
 ## 8. Causal structure
 
+**The causal graph has the events as its nodes: each edge made by a step, and each jump.** A step is caused by the walk to its tip and, unless it stays, by the edge it walks in the graph before ([the note on causal order](causal.md), section 1). What follows is the same order counted by the nodes the events make.
+
 **A node can be built once its causes exist: the vertex it projects to, and any one living neighbour one depth earlier.** The root node (r,0) needs only r. \
 \
 A **merge** is a node with two or more neighbours one depth earlier, so two or more possible causes. A node (v,d) needs its **projection** π(v,d) = v in the old graph, and any one of those neighbours. Causes of this “all of these, and any one of those” kind are called or-causality in the theory of event structures.
@@ -207,7 +209,9 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 \text{cause}(v,d) \;=\; v \;\wedge \bigvee_{u\,\in\, N[v]\cap S_{d-1}} (u,d-1) \qquad (d\ge 1)
 ```
 
-![Causes across G1 to G4 of the always-0 history. Solid lines join each node to the vertex it projects to in the previous graph, dashed lines are steps within a level, t is level − 1 plus depth.](../figures/causes.svg)
+![The causal graph of one random walk: the edges and jumps it cannot be made without](../figures/causal/walk-causal.svg)
+
+[The note on causal order](causal.md), "The causal graph of a walk", explains this figure.
 
 A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level − 1 + depth, the last entry of a node’s label, puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
 
@@ -320,7 +324,7 @@ G° × ℕ.
 
 - U acts on embeddings that keep the root. It does not extend to all graph homomorphisms.
 - π commutes with those embeddings. ι does so when they also preserve distances.
-- (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph below allows.
+- (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph before allows.
 - The tree of walks alone never creates a cycle when iterated. Every cycle comes from gluing.
 - For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; they are not isomorphic ([structure](structure.md), section 2). An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
 

@@ -7,7 +7,7 @@ to the vertex under its end. A node of H is (name)n: a name from either level,
 reached after n steps. H is the union of all these walks.
 """
 
-from memories import unfold, Adj
+from unfolding.repeats import unfold, Adj
 
 
 struct Union(Movable):

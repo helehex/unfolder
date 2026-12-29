@@ -21,7 +21,8 @@ G₁ = one vertex, G_{k+1} = U(G_k). Two switches:
 | starting vertices | **rooted**: walks start at the origin, the next root each time | **rootless**: walks start at every vertex |
 | arrows | **kept**: the next walk follows edges only to greater depth | **forgotten**: it goes both ways |
 
-The current rule is rooted with arrows forgotten, on the history 0^ω.
+The current rule is rooted with arrows forgotten, on any history. The sizes below are along
+the always-origin history 0^ω.
 
 ## Sequences
 

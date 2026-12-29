@@ -1,11 +1,11 @@
 """Draws the graphs of a history: layout and style put together.
 
-`Style` says what is shown. The graphs come from `history.mojo`, the positions
+`Style` says what is shown. The graphs come from `unfolding/history.mojo`, the positions
 from `layout.mojo`, and the result is a Scene that `render.save` writes out.
 """
 
 from figures.scene import Scene, NODE, INK, ORANGE, BLUE, PURPLE, GREEN
-from figures.history import Step
+from unfolding.history import Step
 from figures.layout import Positions, columns, lex_order, span_order, spring, max_span, row_height
 from figures.labels import Labeller
 

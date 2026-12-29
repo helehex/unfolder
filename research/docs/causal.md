@@ -8,6 +8,8 @@ root `r_k` in `G_k`.
 
 | Result | How known |
 | --- | --- |
+| An event is caused by the walk to its tip and, unless it is a stay, the edge walked; every cause is earlier, and `G_{k+1}` may lag `G_k` by at most `δ_k` layers (section 1) | by hand; checked to `G4`, always-origin to `G5` |
+| Merging events by label invents causal chains; merging by bisimulation invents and loses none | computed, every history to `G4` |
 | The earliest time a node can be built is `depth + Σ (δ_j + 1)`, for every history | proof below; the inequality in Lean (`Traced.later`); times checked |
 | At causal time `t ≥ 1` at most `2^(t−1)` nodes are built, counting all graphs together, in every history | Lean (`labels_at_time`, over all histories merged) |
 | Birth arrows are graded: each raises an integer height `h` by exactly 1 | Lean (`Traced.diagonal`) |
@@ -18,26 +20,155 @@ root `r_k` in `G_k`.
 Lean: [`../lean/Unfolding/Causal.lean`](../lean/Unfolding/Causal.lean). Checks:
 [`../experiments/causal.mojo`](../experiments/causal.mojo).
 
-## 1. What causes a node
+## 1. Events and what causes them
 
-Call every node of every graph of a history an **event**. The node `(v, d)` of `G_{k+1}`
-needs the vertex `v`, and for `d > 0` also one walk of length `d − 1` to grow from:
+An **event** is one thing happening: an edge `[x][y]` of a graph, made by one step of a walk
+on the graph before, or a **jump** `[x][y]`, the empty walk that starts the next graph at
+`x`. The causal graph has the events as its nodes and answers, for each, "why could this
+step be taken?" It is not the graphs' own edges with a direction added.
 
-```
-(v, d)  needs  v  and  ( (u, d−1) for some u equal or next to v that a path reaches )
-(r, 0)  needs  r
-```
+A step from `x` to `y` in `G_{k+1}` needs two things:
 
-The "and" is ordinary causality and the "some" is **or-causality**. Nothing is ever
-removed, so no two events conflict: this is a general event structure without conflict
-(Winskel).
+| Cause | What it is |
+| --- | --- |
+| the walk at its tip | every step of one walk from the root to `x`, and the jump before it |
+| the thing walked | the edge of `G_k` between the vertices under `x` and `y`, so an event of the graph before |
 
-Within one graph, the links `(u, d−1) → (v, d)` are exactly the
-edges of `G_{k+1}`, pointing down. So **each graph is the Hasse diagram of its own causal
-order**, and the causal arrow is the depth direction. The sets of nodes of one graph that
-can be built, each with a parent in the set, form an antimatroid
-([`literature.md`](literature.md), "Or-causality and antimatroids"). The clock below is what
-that statement leaves open: the order between graphs.
+- A **stay** walks no edge. The vertex it stays on is already needed by the walk that
+  reached `x`, so the tip is its only direct cause.
+- A **jump** from `x` needs any one of the events that made `x`. The first event, the jump
+  from nothing to the vertex of `G1`, needs nothing.
+- A lasso can take no further step, so only a jump can follow it, and nothing grows from its
+  node. (A walk of the total unfolding standing on a lasso node can likewise only jump.)
+
+The causes of the tip are ordinary causality when one walk reaches `x`. When several do,
+any one of them is enough: **or-causality**. Nothing is ever removed, so no two events
+conflict: a general event structure without conflict (Winskel). Over boxes this splits the
+order in two, which differ from `G5` on (computed, always-origin history): `f` **must**
+precede `e` if it does under every choice of walks, and **may** if it does under some.
+"Spacetime" below makes each way of causing a box its own event, so there is one order.
+
+Every choice of roots, over the walks and with events merged, is drawn by
+[`draw_events.mojo`](../mojo/draw_events.mojo) into `build/`. Library:
+[`../mojo/unfolding/causal.mojo`](../mojo/unfolding/causal.mojo), checks
+[`test_causal.mojo`](../mojo/test_causal.mojo), figures
+[`draw_events.mojo`](../mojo/draw_events.mojo).
+
+**Merging histories.** Labels do not identify events. `[2,3][1,4]` ends the walk in the
+history rooted at `[1]` of `G2` and continues it in the history rooted at `[2]`. Merging by
+label therefore makes chains of events that no walk takes: 518 of 671 to `G4`. Merging
+instead the events with the same label, open or ended alike, the same classes following and
+the same class walked (**bisimulation**) keeps the chains exactly: 97 events with the 153
+chains of the walks (computed to `G4`).
+
+**Nodes.** A node is there once one event has made it, so the node `(v, d)` of `G_{k+1}`
+needs the vertex `v` and, for `d > 0`, one walk of length `d − 1` to grow from. The clock
+below counts in these terms. Within one graph the steps `(u, d−1) → (v, d)` are exactly the
+edges of `G_{k+1}`, so **each graph is the Hasse diagram of its own causal order of nodes**.
+The sets of nodes of one graph that can be built, each with a parent in the set, form an
+antimatroid ([`literature.md`](literature.md), "Or-causality and antimatroids").
+
+## The causal graph of a walk
+
+Take one random walk, every open move equally likely, up to the jump out of `G4` (seed 233). It
+makes 9 moves along one history. Drawn over the total unfolding, with what it needs besides:
+
+![A random walk of 9 moves on the total unfolding, with its causal past in blue](../figures/causal/walk-on-total.svg)
+
+Its **causal graph** keeps only the events the walk cannot be made without, its 9 moves and 2
+more, with causes above effects:
+
+![The causal graph of the walk: 11 edges and jumps](../figures/causal/walk-causal.svg)
+
+Each move needs the move before it (the walk must be there) and, unless it stays or jumps, the
+edge it walks in the graph before:
+
+| Move | Event | What it walks | Why it is possible |
+| --- | --- | --- | --- |
+| 1 | `[][1]` | jump | the first jump is always open |
+| 2 | `[1][2]` | a stay in `G2` | the walk is at `[1]` |
+| 3 | `[2][2,3]` | jump | the walk repeated a vertex to reach `[2]`, so it can only jump |
+| 4 | `[2,3][2,4]` | a stay in `G3` | the walk is at `[2,3]` |
+| 5 | `[2,4][2,4,5]` | jump | again only a jump is open |
+| 6 | `[2,3,6][2,4,5]` | `[2,3][2,4]` | the edge move 4 made |
+| 7 | `[1,4,7][2,3,6]` | `[1,4][2,3]` | **an edge the walk never took**, made by a walk that crosses `[1][2]` |
+| 8 | `[1,4,7][1,5,8]` | `[1,4][1,5]` | **an edge the walk never took**, made by a stay |
+| 9 | `[1,4,9][1,5,8]` | `[1,4][1,5]` | the same edge, walked the other way |
+
+The two edges of `G3` in moves 7 to 9 are the rest of its past. So a walker's options come from
+events elsewhere, which it never visited.
+
+The same walk inside every event to `G4` (the total causal graph, described below):
+
+![The walk straight down the total causal graph to G4, its causal past in blue](../figures/causal/walk-in-total.svg)
+
+**Birth direction.** Compare the labels at the two ends of an edge entry by entry: the arrow
+goes from the smaller to the larger at the first entry where they differ. Equivalently, an edge
+made by a stay points from the node to its stay, and every other edge points the way the edge
+it walked does. It is not the order in time: on the always-origin history, 29 of the 79 edges
+of `G5` point from a later label to an earlier one, such as `[2,4,5,12] → [2,4,6,11]`
+(`Causal.forwards`; checked in [`test_causal.mojo`](../mojo/test_causal.mojo)). An event's
+`[x][y]` is written along it.
+
+**Direct causes** (Max). A box has two: the edge its step walked, drawn as a coloured arrow,
+and the node the step was taken from. Another edge can be needed and still not be direct: the
+making walk crosses its edges one after another, so each acts on the box through the ones after
+it, ending with the edge walked. Figures draw no arrow for it.
+
+**Minimal enablings** (the term is Winskel's). Ask how short every walk of every history can
+be cut with a given walk still possible. Removing walks never makes a walk invalid, since a
+repeat is a matter of the walk alone, so there are smallest sets of edges that will do. An
+enabling of a walk is:
+
+- the walk's own steps and jumps, move `n` at time `n`;
+- for each edge of G it walks along, either way, what makes it: a walk on the graph before, to
+  one end and then on to the other, so **every** edge that walk crosses, and in turn what makes
+  each of those.
+
+The steps of the making walk on the edge's own graph come with it and are not needed.
+
+| | How known |
+| --- | --- |
+| To `G5` every walk has exactly one minimal enabling, and it lies on the birth lines of its steps | computed: all 11 404 walks to `G5`; to `G4` also against every choice of edges to keep |
+| A single step, over all the walks that can take it, can have several | computed, every history to `G5` |
+| Beyond `G5` a walk might have several, or need an edge off every birth line | open, not checked |
+
+The minimal enabling is not the causal graph of section 1, whose events are the edges as first
+made. Its figures show a walk. Arrows keep the edges' birth direction and may be walked either
+way; causes and effects run from top to bottom. A dashed circle is where the walk drawn could
+only jump. [`draw_enabling.mojo`](../mojo/draw_enabling.mojo) draws it for any random walk
+(`Causal.enabling`, `past`, `smallest`; checked against the rule in
+[`test_enabling.mojo`](../mojo/test_enabling.mojo)).
+
+A single step can have two smallest sets, because it may be reached in two ways:
+
+![One step with two smallest sets of events](../figures/causal/trim.svg)
+
+**Open:** the two directions of an edge as independent causes. A walk going back along an edge
+of G is here allowed by the edge alone; giving each direction its own cause is another causal
+structure, worth exploring (Max).
+
+**Every edge has one parent: what its step crossed**, an edge of the graph before, or for a
+stay a node. So the edges form trees, one under each node, and the node atop a tree is the
+longest prefix shared by the ends of every edge in it (checked on every history to `G4`).
+[`draw_tree.mojo`](../mojo/draw_tree.mojo) draws them, unmerged and merged by label.
+Merged, a label still gives its parent (drop
+the last entry at each end), and what is lost is which shapes share a history.
+
+**The total causal graph.** All nodes and edges together, merged by label (`draw_tree.mojo`,
+plain and with one walk and its causal past picked out). It holds every walk that never passes `G4`: the longest
+has 10 moves (computed, 152 walks counting every shorter one). Read it as: a box (edge) needs every arrow into it,
+the edge it walked and the node it grows from; a circle (node) needs any one. Within one history
+this gives exactly the minimal enablings of every edge to `G4`. In `G5` it does so for 4866 of
+7690 edges (computed, `test_enabling.mojo`): elsewhere it allows too little to be needed. A
+node merges several walks, and picking any arrow into it can stitch a walk that repeats a
+vertex, which the rule does not let continue. It never misses a real way. Merging histories by
+label adds more choices that no one history has.
+
+Two walks side by side, on their own graphs, on the causal graph and on the multiway causal
+graph, are drawn into `build/` by [`draw_pair.mojo`](../mojo/draw_pair.mojo) (seeds 1 and 2). The
+**past cone** of a walk after `n` moves is what those moves need. It only grows, every cause is
+earlier, and it holds edges of the graphs before that the walk never crosses.
 
 ## 2. The clock
 
@@ -65,12 +196,10 @@ The inequality `depth(v) ≤ δ_k + d` is the whole content. In Lean it is `Trac
 It follows that **layer `d` of `G_{k+1}` needs nothing deeper than layer `δ_k + d` of
 `G_k`**. Each graph can start `δ_k + 1` ticks after the one before and stay that far behind
 for ever. This is the property described in the [repository README](../../README.md),
-for any history, with the lag stated.
+for any history, with the lag stated. So `G_{k+1}` can be built layer by layer while `G_k` is
+still being built (also checked on every history to `G4` and the always-origin history to `G5`).
 
 ![History 01^w: each layer at its earliest tick](../figures/causal/schedule.svg)
-
-A walk may turn back up, but that never delays anything: the bound is on how **deep** it
-can have gone.
 
 For the stationary history, `δ_k = 0`, this is `t = level − 1 + depth`, with the vertex of
 `G1` at tick 0. In every history `t(x)` is the last entry of the node's label in the
@@ -97,6 +226,89 @@ Two properties should be kept apart.
 | loop-closing, arrows followed forwards | yes | [`variants.md`](variants.md) |
 | loop-closing, walked both ways | **no** | a shallow node gains a neighbour from a deep walk |
 | rootless | **no** | layer 1 of the next graph already holds `(v, 1)` for every `v` |
+
+### What a jump costs
+
+Let a step take one tick and a jump `c ≥ 0` (the rest of these notes take `c = 1`).
+
+**Invariant: c changes none of the walks, nodes, edges or causal order.** A node's label
+entry `i` is the steps taken by then plus `c·i`, so changing `c` renames the nodes one to
+one (proved: [`JumpCost.lean`](../lean/Unfolding/JumpCost.lean), `relabel_injective`; that
+the entries have this form, by induction on the walk, by hand).
+
+| Quantity | With a jump costing c |
+| --- | --- |
+| a path of moves from p to q | takes `τ₀ + c·Δk` ticks, `Δk` the levels gained (proved: `ticks_eq`) |
+| shortest path in the merge, any direction | `σ₀ + c·|Δk|` (checked to `G5`, `test_causal.mojo`) |
+| which nodes are at the same time | **changes**: `t = steps + c·level`. At `c = 0` every graph starts at `t = 0` |
+
+Restarting the clock at each jump is different: it does change which walks share a node,
+and there the σ row no longer holds between `c = 0` and `c > 0` (computed to `G5`, not in a test).
+
+## Spacetime
+
+Max: two walks at the same label and the same time are at the **same point of spacetime**; their
+causes differ, their place does not (2026-12-28). The definitions below separate events by
+their pasts instead, so they keep such walks apart. They are a proposal of ours that Max has
+not accepted; which to keep is open.
+
+Here an **event** is a move together with its **past**: the events it cannot be made without.
+One event **comes before** another when it is in the other's past (the causal order). Two
+events p and q are exactly one of:
+
+| Separation | When | Interval |
+| --- | --- | --- |
+| **timelike** | one comes before the other | τ, the links in the longest causal chain between them |
+| **spacelike** | neither does, and some history has both | σ = a(p, q) + a(q, p) |
+| **branchlike** | their pasts jump from different roots at some level, so no history has both | none within a spacetime; a + b is their distance across histories |
+
+Here **a(p, q)** is the longest chain of events in p's past (p included) that are not in
+q's: how far p has gone on its own since the two parted. The words are the usual ones:
+causality and conflict in an event structure (Winskel), timelike, spacelike and branchlike
+in [Wolfram's multiway causal graphs](https://www.wolframphysics.org/technical-introduction/),
+proper time as the longest chain in [causal sets](https://en.wikipedia.org/wiki/Causal_sets).
+
+- **a alone gives everything.** a(p, q) = 0 exactly when p is q or comes before it, and
+  a(p, start) = t. It obeys the triangle inequality, so it makes the events a
+  [Lawvere metric space](https://en.wikipedia.org/wiki/Metric_space#Lawvere_metric_spaces)
+  whose zero-distance order is the causal order, and a + b is an ordinary metric (proved:
+  [`Interval.lean`](../lean/Unfolding/Interval.lean); checked on the 154 events to t = 6).
+- **The choice of σ.** Order theory does not single out a spacelike distance, even for causal
+  sets ([Rideout and Wallden](https://arxiv.org/abs/0810.1768)). We take a + b, the way back
+  to the shared past and out again, which is the distance between two simultaneous points on
+  a flat 1 + 1 lattice. max(a, b) is a metric too. √(ab), the light-cone formula, is not
+  (triangle inequality fails on sampled triples). Nor is this a quadratic form: no Lorentz
+  invariance is claimed.
+- **Most pairs are branchlike**: of the pairs to t = 6, 1038 are timelike, 1825 spacelike and
+  8918 branchlike (computed).
+- **From the start, τ = t**, the moves made (by hand: every cause is earlier, and the walk is
+  itself a chain of t links). So time runs down exactly as in the total unfolding.
+- **Between other events τ can be less than the difference in t**: the earlier one may be
+  only an edge walked, far below. To `G4`, 69 of 1175 related pairs (checked,
+  `test_causal.mojo`).
+- τ obeys the reverse triangle inequality, as a longest chain must. For q before p,
+  a(p, q) is at least the difference in t, so at least τ(q, p).
+- **Not a flat spacetime.** A past is thin: each move brings at most one event from each
+  graph, so it holds at most 1 + t(k + 1) events for k jumps. The events up to t are
+  many: 19, 51, 154, 513, 1902, 8000 for t = 4 to 9 (computed), growing faster than any
+  power so far, where flat spacetime of any dimension grows as a power.
+
+![Every event to t = 6 about one event p: its past red, its future green, spacelike blue, branchlike grey.](../figures/causal/spacetime.svg)
+
+The diagram ([`draw_spacetime.mojo`](../mojo/draw_spacetime.mojo)) is the causal order
+itself: down is t, and across has no meaning. The order and both intervals are in
+[`spacetime.mojo`](../mojo/unfolding/spacetime.mojo).
+
+**Pasts from labels.** A past can be read off the walk's labels with no graph built
+([`pasts.mojo`](../mojo/unfolding/pasts.mojo)): its own moves, and under each step the edge
+between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
+are exactly the smallest enablings, one for each walk (computed, `test_causal.mojo`); beyond
+it, conjectured.
+
+**Labels do not decide the order.** Give an event s steps and k jumps (its graph's number
+less one; s + k = t). No cause has more of either than its effect, but the converse fails: of
+the pairs in one history with neither s nor k lower, 64% are related to `G4` and 40% to `G5`
+(computed, every history, in at least one way of causing).
 
 ## 3. Causal time grows like 2^t, not doubly exponentially
 
@@ -213,3 +425,4 @@ generations grow by about 3 per step over the range computed.
 
 **Open:** is there a finite number of generations whose growth is doubly exponential? And
 does a single old two-way edge family (born in `G2`) already give it?
+

@@ -7,18 +7,11 @@ born: the first entry that differs increases, so some point back up in time. Its
 label is its signature, the change of each entry after the first.
 """
 
-from figures.scene import Scene, INK, BLUE
+from figures.scene import Scene, INK, BLUE, ORANGE, GREEN, PURPLE
 from figures.render import save
+from figures.total_layout import born_back, draw_columns, layout
 from figures.labels import Labeller
-from unfolding.total import Level, total_unfolding, list_text, time
-
-
-def born_back(a: List[Int], b: List[Int]) -> Bool:
-    """The first entry that differs goes down from a to b."""
-    for i in range(min(len(a), len(b))):
-        if a[i] != b[i]:
-            return b[i] < a[i]
-    return False
+from unfolding.total import Level, total_unfolding, birth_node, list_text, time
 
 
 def signature(a: List[Int], b: List[Int]) raises -> String:
@@ -64,71 +57,43 @@ struct Arrows(Movable):
 def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
     var tall = 76.0
     var top = 96.0
-    var x = List[List[Float64]]()
+    var place = layout(levels, depth, 90.0, wide, 130.0)
     var y = List[List[Float64]]()
-    var order = List[List[Int]]()  # place in reading order: time, then column
-    var heads = List[Float64]()  # the middle of each level
-    var left = 90.0
     var deepest = 0
     for k in range(depth):
-        ref level = levels[k]
-        var col = List[Int]()
-        var columns = 1
-        for w in level.words:
-            if k == 0:
-                col.append(0)
-                continue
-            var prefix = w.copy()
-            _ = prefix.pop()
-            col.append(order[k - 1][levels[k - 1].find(prefix)])
-            columns = levels[k - 1].size()
-        var rank = List[Int]()
-        var xs = List[Float64]()
         var ys = List[Float64]()
-        for a in range(level.size()):
-            var t = time(level.words[a])
-            deepest = max(deepest, t)
-            var before = 0
-            for b in range(level.size()):
-                var s = time(level.words[b])
-                if s < t or (s == t and col[b] < col[a]):
-                    before += 1
-            rank.append(before)
-            xs.append(left + wide * Float64(col[a]))
-            ys.append(top + tall * Float64(t))
-        order.append(rank^)
-        x.append(xs^)
+        for word in levels[k].words:
+            deepest = max(deepest, time(word))
+            ys.append(top + tall * Float64(time(word)))
         y.append(ys^)
-        heads.append(left + wide * Float64(columns - 1) / 2)
-        left += wide * Float64(columns - 1) + 130
 
     var s = Scene()
-    var width = left - 40
+    var width = place.end - 40
     var foot = top + tall * Float64(deepest) + 36
     s.text(20, 24, "The total unfolding, its walks merged by label. Down is time.", 16, INK, "start", True)
     for t in range(deepest + 1):
         s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
         s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
     for k in range(depth):
-        s.text(heads[k], 56, String("length ", k), 12)
-        s.text(heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
+        s.text(place.heads[k], 56, String("length ", k), 12)
+        s.text(place.heads[k], 72, String(levels[k].size(), " node" if k == 0 else " nodes"), 10)
 
     var arrows = Arrows()
     for k in range(depth):
         for e in range(len(levels[k].from_) if k + 1 < depth else 0):
             var a = levels[k].from_[e]
             var b = levels[k].to[e]
-            arrows.add(levels[k].words[a], levels[k + 1].words[b], x[k][a], y[k][a], x[k + 1][b], y[k + 1][b], BLUE)
+            arrows.add(levels[k].words[a], levels[k + 1].words[b], place.x[k][a], y[k][a], place.x[k + 1][b], y[k + 1][b], BLUE)
         for e in range(len(levels[k].tail)):
             var a = levels[k].tail[e]
             var b = levels[k].head[e]
-            arrows.add(levels[k].words[a], levels[k].words[b], x[k][a], y[k][a], x[k][b], y[k][b], INK)
+            arrows.add(levels[k].words[a], levels[k].words[b], place.x[k][a], y[k][a], place.x[k][b], y[k][b], INK)
     for e in range(len(arrows.text)):
         arrows.lab.draw(s, e, arrows.text[e], 5, arrows.colour[e], 0.8, 5.0, 9)
     for k in range(depth):
         for a in range(levels[k].size()):
-            s.circle(x[k][a], y[k][a], 5, INK, 2.6 if k == 0 else 1.2)
-            s.text(x[k][a] + 7, y[k][a] - 5, list_text(levels[k].words[a]), 8, INK, "start")
+            s.circle(place.x[k][a], y[k][a], 5, INK, 2.6 if k == 0 else 1.2)
+            s.text(place.x[k][a] + 7, y[k][a] - 5, list_text(levels[k].words[a]), 8, INK, "start")
 
     s.line(20, foot, 52, foot, INK, 1.0)
     s.text(60, foot + 4, "a step along the graph", 12, INK, "start")
@@ -139,49 +104,86 @@ def figure(levels: List[Level], depth: Int, wide: Float64, path: String) raises:
     save(s, path, Int(max(width + 30, 520.0)), Int(foot + 80))
 
 
-def back_in_time(path: String) raises:
-    """One walk whose last step goes back in time (`walk_steps_back` in
-    lean/Unfolding/Total.lean)."""
-    var words: List[List[Int]] = [
-        List[Int](), [1], [1, 2], [1, 2, 3], [2, 3, 4], [1, 2, 5], [1, 3, 4]
-    ]
-    var ticks: List[Int] = [0, 1, 2, 3, 4, 5, 4]
-    var across: List[Int] = [0, 1, 2, 3, 4, 5, 6]
+def births(levels: List[Level], depth: Int, wide: Float64, tall: Float64, path: String) raises:
+    """The merged total unfolding, each edge named by its birth node and coloured by that node's G_k."""
+    # one colour for each G_k, as in draw_events.mojo
+    var palette: List[String] = [INK, BLUE, GREEN, ORANGE, PURPLE]
+    var top = 100.0
+    var place = layout(levels, depth, 90.0, wide, 150.0)
+    var y = List[List[Float64]]()
+    var deepest = 0
+    for k in range(depth):
+        var ys = List[Float64]()
+        for word in levels[k].words:
+            deepest = max(deepest, time(word))
+            ys.append(top + tall * Float64(time(word)))
+        y.append(ys^)
+
+    var lab = Labeller()
+    var names = List[String]()
+    var colours = List[String]()
+    var dashes = List[String]()
+
+    def add(k: Int, a: Int, m: Int, b: Int, dash: String) raises {mut lab, mut names, mut colours, mut dashes, imm y, imm place, imm levels, imm palette}:
+        ref u = levels[k].words[a]
+        ref v = levels[m].words[b]
+        var parent = birth_node(u, v)
+        if born_back(u, v):
+            lab.add(place.x[m][b], y[m][b], place.x[k][a], y[k][a])
+        else:
+            lab.add(place.x[k][a], y[k][a], place.x[m][b], y[m][b])
+        names.append(list_text(parent).replace(" ", ""))
+        colours.append(palette[len(parent)])
+        dashes.append(dash)
+
+    for k in range(depth):
+        for e in range(len(levels[k].from_) if k + 1 < depth else 0):
+            add(k, levels[k].from_[e], k + 1, levels[k].to[e], "7 4")
+        for e in range(len(levels[k].tail)):
+            add(k, levels[k].tail[e], k, levels[k].head[e], "")
 
     var s = Scene()
-    s.text(20, 24, "One walk. Down is the label's time.", 16, INK, "start", True)
-    for t in range(6):
-        var y = 70.0 + 56.0 * Float64(t)
-        s.line(60, y, 560, y, INK, 0.4, "1 5", 0.35)
-        s.text(20, y + 4, String("t = ", t), 11, INK, "start")
-    var x = List[Float64]()
-    var y = List[Float64]()
-    for i in range(len(words)):
-        x.append(90.0 + 70.0 * Float64(across[i]))
-        y.append(70.0 + 56.0 * Float64(ticks[i]))
-    for i in range(len(words) - 1):
-        var back = born_back(words[i], words[i + 1])
-        var a = i + 1 if back else i
-        var b = i if back else i + 1
-        s.edge(x[a], y[a], x[b], y[b], 5, BLUE if i < 3 else INK, 1.3, 8.0)
-    for i in range(len(words)):
-        s.circle(x[i], y[i], 5, INK, 1.2)
-        s.text(x[i] + 8, y[i] + (16.0 if ticks[i] == 5 else -6.0), list_text(words[i]), 11, INK, "start")
-    s.line(20, 390, 52, 390, BLUE, 1.3)
-    s.text(60, 394, "a jump", 12, INK, "start")
-    s.line(150, 390, 182, 390, INK, 1.3)
-    s.text(190, 394, "a step along the graph G4", 12, INK, "start")
-    s.text(20, 416, "Arrows point at birth. The walk starts at [], runs left to right, and ends at time 4.", 12, INK, "start")
-    save(s, path, 580, 430)
+    var width = place.end - 40
+    var foot = top + tall * Float64(deepest) + 50
+    s.text(20, 28, String("The total unfolding to G", depth, ", merged by label. Each edge carries its birth node."), 17, INK, "start", True)
+    for t in range(deepest + 1):
+        s.line(60, top + tall * Float64(t), width, top + tall * Float64(t), INK, 0.4, "1 5", 0.35)
+        s.text(20, top + tall * Float64(t) + 4, String("t = ", t), 11, INK, "start")
+    for k in range(depth):
+        s.text(place.heads[k], 62, String("G", k + 1), 15, palette[k], "middle", True)
+    for e in range(len(names)):
+        lab.draw(s, e, names[e], 5, colours[e], 0.9, 5.0, 8, dashes[e])
+    for k in range(depth):
+        for a in range(levels[k].size()):
+            var name = list_text(levels[k].words[a])
+            s.circle(place.x[k][a], y[k][a], 5, palette[k], 2.0)
+            s.text(place.x[k][a] + 7, y[k][a] - 5, name.replace(" ", ""), 8, INK, "start")
+
+    var notes: List[String] = [
+        "Edge label: its birth node, the longest prefix its two ends share. Colour: the G_k the birth node is in.",
+        "Node rings have the colour of their own G_k.",
+        "Solid: a step along a graph. Dashed: a jump, born of the node it leaves. Down is time.",
+        "Arrows point at birth: the first entry that differs increases.",
+    ]
+    for i in range(len(notes)):
+        s.text(20, foot + 20 * Float64(i), notes[i], 13, INK, "start")
+    save(s, path, Int(max(width + 30, 760.0)), Int(foot + 90))
 
 
 def main() raises:
-    var levels = total_unfolding(4)
-    var sizes: List[Int] = [1, 2, 7, 39]
-    for k in range(4):
+    var levels = total_unfolding(5)
+    var sizes: List[Int] = [1, 2, 7, 39, 386]
+    for k in range(5):
         print("length", k, ":", levels[k].size(), "nodes,", len(levels[k].tail), "arrows")
         if levels[k].size() != sizes[k]:
             raise Error("sizes changed")
     figure(levels, 3, 120, "figures/total/length-2.svg")
     figure(levels, 4, 96, "figures/total/length-3.svg")
-    back_in_time("figures/total/walk-back.svg")
+    births(levels, 4, 110, 100, "build/figures/total/births-g4.svg")
+    births(levels, 5, 110, 140, "build/figures/total/births-g5.svg")
+    var notes: List[String] = [
+        "A node's label is its column's name followed by its time. Arrows point at birth; no names on nodes or arrows.",
+        "The jump from a node is not drawn: it lands on the top node of the column with that node's name.",
+        "Arrow colour: the G_k of its birth node. Columns are ordered for short arrows, not in colex order; the longest arrows are faint.",
+    ]
+    draw_columns(levels, 5, "The total unfolding to G5, merged by label. Down is time.", notes, "figures/total/total-g5.svg")

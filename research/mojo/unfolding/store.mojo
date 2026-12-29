@@ -6,9 +6,13 @@ is rebuilt from k records in time linear in its size. The record of the roots
 r1..rk is D on G<r1..r(k-1)> from rk, in `<store>/ur/r1/r2/.../rk.d`, so
 histories with a common prefix share files.
 
-Every history graph is two-coloured, so the lengths at v all have the parity
+Every history graph is two-coloured, so the path lengths at v all have the parity
 of dist(r, v), and a set is written as runs "a-b" meaning a, a+2, ..., b. A
 gap-free set is one run; nothing assumes that there is only one.
+
+Every rule of repeats.mojo is stored the same way, in a folder of its own name:
+the graphs of all rules are cuts of one lattice (lattice.mojo), so D is all
+that tells them apart.
 
 A record may be incomplete. Each length is then found (a path exists), open
 (not found and not excluded) or excluded. By monotonicity this brackets the
@@ -19,10 +23,11 @@ from std.os import makedirs
 from std.os.path import exists
 
 from unfolding.graph import Graph, Unfolding, unfold_from
+from unfolding.repeats import BUDGET, Rule, Search
 
 
 comptime RULE = "ur"
-"""Undirected, rooted: the only rule the library builds."""
+"""Undirected, rooted, no vertex twice: the standard rule, `Runs(1)`."""
 comptime FORMAT = "unfolder-lengths 1"
 comptime MOST_VERTICES = 4096
 """A record takes n^2 flags in memory: 32 MB here."""
@@ -36,18 +41,21 @@ comptime DEFAULT_BUDGET = 50_000_000
 
 
 struct Lengths(Copyable, Movable):
-    """D on a graph of n vertices, from one root. Index is v * n + d."""
+    """D on a graph of n vertices, from one root. Index is v * span + d."""
 
     var n: Int
+    var span: Int
+    """One more than the largest length that fits: n for paths."""
     var found: List[Bool]
     var open: List[Bool]
     var searched: Int
     """The largest budget an incomplete record was searched with."""
 
-    def __init__(out self, n: Int):
+    def __init__(out self, n: Int, span: Int = 0):
         self.n = n
-        self.found = List[Bool](length=n * n, fill=False)
-        self.open = List[Bool](length=n * n, fill=False)
+        self.span = span if span else n
+        self.found = List[Bool](length=n * self.span, fill=False)
+        self.open = List[Bool](length=n * self.span, fill=False)
         self.searched = 0
 
     def exact(self) -> Bool:
@@ -60,17 +68,17 @@ struct Lengths(Copyable, Movable):
         """The found lengths in the shape `unfold_from` takes."""
         var out = List[List[Bool]]()
         for v in range(self.n):
-            var row = List[Bool](length=self.n, fill=False)
-            for d in range(self.n):
-                row[d] = self.found[v * self.n + d]
+            var row = List[Bool](length=self.span, fill=False)
+            for d in range(self.span):
+                row[d] = self.found[v * self.span + d]
             out.append(row^)
         return out^
 
     def merge(mut self, other: Self) raises:
         """Keeps everything either one knows."""
-        if other.n != self.n:
+        if other.n != self.n or other.span != self.span:
             raise Error("records of different graphs")
-        for i in range(self.n * self.n):
+        for i in range(self.n * self.span):
             var mine = self.found[i] or self.open[i]
             var theirs = other.found[i] or other.open[i]
             var seen = self.found[i] or other.found[i]
@@ -163,22 +171,23 @@ def next_size(g: Graph, lengths: Lengths, upper: Bool = False) -> Size:
     the size of the merged_set of D over N[x]. The two agree when D is exact.
     """
     var n = lengths.n
+    var span = lengths.span
     var nodes = 1
     var edges = 0
-    var merged_set = List[Bool](length=n, fill=False)
+    var merged_set = List[Bool](length=span, fill=False)
     for x in range(n):
-        for d in range(n):
-            var i = x * n + d
+        for d in range(span):
+            var i = x * span + d
             var here = lengths.found[i] or (upper and lengths.open[i])
             merged_set[d] = here
             if here:
                 edges += 1 + len(g.adj[x])
         for u in g.adj[x]:
-            for d in range(n):
-                var i = u * n + d
+            for d in range(span):
+                var i = u * span + d
                 if lengths.found[i] or (upper and lengths.open[i]):
                     merged_set[d] = True
-        for d in range(n):
+        for d in range(span):
             nodes += Int(merged_set[d])
     return Size(nodes, edges)
 
@@ -224,8 +233,13 @@ def find_word(words: List[List[Int]], word: List[Int]) raises -> Int:
 # --- files ----------------------------------------------------------------
 
 
-def record_path(store: String, roots: List[String]) raises -> String:
-    var path = store + "/" + RULE
+def paths_only(rule: String) -> Bool:
+    """The rule's walks are self-avoiding paths, so the checks on those apply."""
+    return "|" not in rule and (rule == RULE or rule.startswith(RULE + "+"))
+
+
+def record_path(store: String, roots: List[String], rule: String = RULE) raises -> String:
+    var path = store + "/" + rule
     for r in roots:
         path += "/" + word_text(parse_word(r))
     return path + ".d"
@@ -252,63 +266,76 @@ def _edges(g: Graph) -> Int:
 
 
 def _runs(flags: List[Bool], v: Int, n: Int) -> String:
+    """The set on line v of a table n wide, as runs in steps of 2. Paths have one
+    parity at each vertex; other rules may have runs of both."""
     var out = String("")
-    var d = 0
-    while d < n:
-        if flags[v * n + d]:
+    for d in range(n):
+        if flags[v * n + d] and (d < 2 or not flags[v * n + d - 2]):
             var end = d
             while end + 2 < n and flags[v * n + end + 2]:
                 end += 2
             out += (" " if out != "" else "") + String(d)
             if end > d:
                 out += "-" + String(end)
-            # The other parity is empty in a two-coloured graph.
-            d = end + 1
-        else:
-            d += 1
     return out
 
 
-def _header(g: Graph, roots: List[String]) raises -> String:
+def _header(g: Graph, roots: List[String], rule: String) raises -> String:
     var names = String("")
     for r in roots:
         names += " " + word_text(parse_word(r))
     return (
         FORMAT + "\n"
-        + "rule " + RULE + "\n"
+        + "rule " + rule + "\n"
         + "roots" + names + "\n"
         + "graph " + String(g.size()) + " " + String(_edges(g)) + " " + String(_hash(g)) + "\n"
     )
 
 
-def encode(g: Graph, roots: List[String], lengths: Lengths) raises -> String:
+def encode(g: Graph, roots: List[String], lengths: Lengths, rule: String = RULE) raises -> String:
     """One line per vertex in colex order: the found runs, then ? and the open ones."""
-    var out = _header(g, roots)
+    var out = _header(g, roots, rule)
     if lengths.exact():
         out += "exact yes\n"
     else:
         out += "exact no, searched " + String(lengths.searched) + "\n"
     for v in range(lengths.n):
-        out += _runs(lengths.found, v, lengths.n)
-        var open = _runs(lengths.open, v, lengths.n)
+        out += _runs(lengths.found, v, lengths.span)
+        var open = _runs(lengths.open, v, lengths.span)
         if open != "":
             out += " ? " + open
         out += "\n"
     return out + "end\n"
 
 
-def decode(text: String, g: Graph, roots: List[String]) raises -> Lengths:
+def _span(lines: List[String], n: Int) raises -> Int:
+    """One more than the largest length written on the n vertex lines."""
+    var top = 0
+    for v in range(n):
+        for part in lines[v + 5].split(" "):
+            var token = String(part)
+            if token != "" and token != "?":
+                var ends = token.split("-")
+                top = max(top, Int(String(ends[len(ends) - 1])))
+    return top + 1
+
+
+def decode(text: String, g: Graph, roots: List[String], rule: String = RULE) raises -> Lengths:
     """Reads a record and checks it against the graph and root it is for."""
     var n = g.size()
-    var lines = text.split("\n")
-    var head = _header(g, roots)
+    var lines = List[String]()
+    for line in text.split("\n"):
+        lines.append(String(line))
+    var head = _header(g, roots, rule)
     var expected = head.split("\n")
     if len(lines) < n + 6 or String(lines[n + 5]) != "end":
         raise Error("record is cut short or has the wrong number of lines")
     for i in range(4):
         if String(lines[i]) != String(expected[i]):
             raise Error("record is for something else: " + String(lines[i]) + " (expected " + String(expected[i]) + ")")
-    var out = Lengths(n)
+    var paths = paths_only(rule)
+    var span = n if paths else _span(lines, n)
+    var out = Lengths(n, span)
     var status = String(lines[4])
     if status.startswith("exact no, searched "):
         out.searched = Int(String(status.split(" ")[3]))
@@ -326,30 +353,30 @@ def decode(text: String, g: Graph, roots: List[String]) raises -> Lengths:
             var ends = token.split("-")
             var a = Int(String(ends[0]))
             var b = Int(String(ends[len(ends) - 1]))
-            if a < 0 or b >= n or a > b or (b - a) & 1:
+            if a < 0 or b >= span or a > b or (b - a) & 1:
                 raise Error("bad run " + token)
             for d in range(a, b + 1, 2):
                 if is_open:
-                    out.open[v * n + d] = True
+                    out.open[v * span + d] = True
                 else:
-                    out.found[v * n + d] = True
-    # Necessary conditions, cheap to check. The root itself is the only vertex
-    # whose whole set is {0}.
+                    out.found[v * span + d] = True
+    # Necessary conditions, cheap to check. The graph is two-coloured, but a walk
+    # may stay and go on under some rules, so parity holds only for paths.
     var root = -1
     for v in range(n):
-        if out.found[v * n]:
+        if out.found[v * span]:
             if root >= 0:
                 raise Error("two roots in the record")
             root = v
     if root < 0:
         raise Error("no root in the record")
     var dist = distances(g, root)
-    var top = longest_possible(g, root)
+    var top = longest_possible(g, root) if paths else span - 1
     for v in range(n):
-        for d in range(n):
-            var i = v * n + d
+        for d in range(span):
+            var i = v * span + d
             if out.found[i] or out.open[i]:
-                if (d - dist[v]) & 1 or d < dist[v] or d > top or (v == root and d > 0):
+                if d < dist[v] or d > top or (paths and ((d - dist[v]) & 1 or (v == root and d > 0))):
                     raise Error("impossible length " + String(d) + " at vertex " + String(v))
             if out.found[i] and out.open[i]:
                 raise Error("a length is both found and open")
@@ -361,28 +388,30 @@ def _read(path: String) raises -> String:
         return f.read()
 
 
-def load(store: String, roots: List[String], g: Graph, root: Int) raises -> Optional[Lengths]:
-    var path = record_path(store, roots)
+def load(
+    store: String, roots: List[String], g: Graph, root: Int, rule: String = RULE
+) raises -> Optional[Lengths]:
+    var path = record_path(store, roots, rule)
     if not exists(path):
         return None
-    var out = decode(_read(path), g, roots)
-    if not out.found[root * out.n]:
+    var out = decode(_read(path), g, roots, rule)
+    if not out.found[root * out.span]:
         raise Error(path + " was computed from another root")
     return out^
 
 
-def save(store: String, roots: List[String], g: Graph, lengths: Lengths) raises:
+def save(store: String, roots: List[String], g: Graph, lengths: Lengths, rule: String = RULE) raises:
     """Writes a record, keeping whatever an earlier one already knew."""
-    var path = record_path(store, roots)
+    var path = record_path(store, roots, rule)
     var merged = lengths.copy()
     if exists(path):
-        merged.merge(decode(_read(path), g, roots))
+        merged.merge(decode(_read(path), g, roots, rule))
     var parts = path.split("/")
     var folder = String("")
     for i in range(len(parts) - 1):
         folder += String(parts[i]) + "/"
     makedirs(folder, exist_ok=True)
-    var text = encode(g, roots, merged)
+    var text = encode(g, roots, merged, rule)
     with open(path, "w") as f:
         f.write(text)
 
@@ -452,6 +481,61 @@ def history_graph(
             var word = h.words[u.vertex[i]].copy()
             word.append(u.depth[i])
             words.append(word^)
+        h.words = words^
+        h.graph = u.graph.copy()
+    return h^
+
+
+# --- any rule -------------------------------------------------------------
+
+
+def lengths_under[R: Rule](
+    store: String, roots: List[String], g: Graph, root: Int, rule: R
+) raises -> Lengths:
+    """D under `rule`, from the store, or searched for and then stored. Only a
+    finished search is stored: unlike paths, these have no bounds to keep."""
+    var stored = load(store, roots, g, root, rule.name())
+    if stored:
+        return stored.take()
+    var s = Search[R](g.size(), rule.copy())
+    s.visit(g.adj, root)
+    if s.steps >= BUDGET:
+        raise Error("G" + String(len(roots) + 1) + " is not known: the search for rule " + rule.name() + " ran out")
+    var span = 0
+    for row in s.seen:
+        span = max(span, len(row))
+    # paths keep the width n, as in the records of the standard rule
+    var out = Lengths(g.size(), g.size() if paths_only(rule.name()) else span)
+    for v in range(g.size()):
+        for d in range(len(s.seen[v])):
+            out.found[v * out.span + d] = s.seen[v][d]
+    save(store, roots, g, out, rule.name())
+    return out^
+
+
+def history_graph_under[R: Rule](
+    store: String, roots: List[String], mut rule: R, most_nodes: Int = MOST_NODES
+) raises -> Stored:
+    """G<r1..rk> under any rule, searching only for what the store does not have.
+
+    `rule` comes in as the rule on G_1 and leaves as the rule on the graph
+    returned, ready to judge walks on it (`stopping_time`)."""
+    var h = Stored()
+    var so_far = List[String]()
+    for r in roots:
+        so_far.append(r)
+        var root = find_word(h.words, parse_word(r))
+        var lengths = lengths_under(store, so_far, h.graph, root, rule)
+        var size = next_size(h.graph, lengths)
+        if size.nodes > most_nodes:
+            raise Error("G" + String(len(so_far) + 1) + " has " + String(size.nodes) + " nodes, above the limit")
+        var u = unfold_from(h.graph, root, lengths.table())
+        var words = List[List[Int]]()
+        for i in range(len(u.depth)):
+            var word = h.words[u.vertex[i]].copy()
+            word.append(u.depth[i])
+            words.append(word^)
+        rule = rule.over(h.graph.adj, u.graph.adj, u.vertex, u.depth)
         h.words = words^
         h.graph = u.graph.copy()
     return h^

@@ -7,7 +7,7 @@ The path is the seven-step way from b to t in G6 of 0^w (docs/gap-free.md).
 
 from figures.scene import Scene, INK, BLUE, ORANGE
 from figures.render import save
-from figures.history import history
+from unfolding.history import history
 
 
 def f(x: Int) -> Float64:

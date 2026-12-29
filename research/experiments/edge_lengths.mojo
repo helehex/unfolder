@@ -8,7 +8,8 @@ For each rooted graph and end u: is D(u) an interval, and is its largest member
 vertices plus r and u (symmetric difference)?
 """
 
-from memories import Search, unfold, rooted_graphs, distances, edges, describe, Adj, TRAIL, BUDGET
+from memories import rooted_graphs, describe
+from unfolding.repeats import Search, unfold, distances, edges, Adj, TRAIL, BUDGET, Trail
 
 
 def smallest_joins(g: Adj) -> Dict[Int, Int]:
@@ -56,7 +57,7 @@ def bipartite(g: Adj) -> Bool:
 
 
 def check(g: Adj, mut tally: Tally, label: String) raises:
-    var s = Search(len(g), TRAIL)
+    var s = Search(len(g), Trail())
     s.visit(g, 0)
     if s.steps >= BUDGET:
         print("  cut off:", label)

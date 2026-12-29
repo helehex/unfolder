@@ -6,8 +6,14 @@ Tested with Mojo 1.3.0.
 | File | What it does |
 | --- | --- |
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
+| `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the stopping rule: repeats of nodes, edges, birth nodes, columns or depths, and `Both` or `Either` of two |
+| `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
+| `unfolding/lattice.mojo` | the lattice every rule's graphs are cuts of: its steps and distance ([`../docs/lattice.md`](../docs/lattice.md)) |
+| `test_lattice.mojo` | cuts, distance, stopping times and stored histories of other rules |
+| `draw_lattice.mojo` | the figure of [`../docs/lattice.md`](../docs/lattice.md) |
+| `../experiments/combos.mojo` | every combination of the stopping rules ([`../docs/stopping-rules.md`](../docs/stopping-rules.md)) |
 | `unfolding/store.mojo` | path-length sets on disk, sizes of the next graph without building it ([`../docs/storage.md`](../docs/storage.md)) |
 | `store.mojo` | sizes of any history, from the store: `mojo run -I mojo mojo/store.mojo 0 00 011 0110` |
 | `test_store.mojo` | stored histories agree with recomputed ones; bounds, merging, damaged records |
@@ -33,8 +39,15 @@ Tested with Mojo 1.3.0.
 | `test_symmetry.mojo` | the symmetry search agrees with brute force over all permutations, n <= 6 |
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
-| `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
+| `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps; under any repeat rule, with the clock kept or reset |
+| `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
+| `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
+| `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
+| `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
 | `unfolding/timed.mojo` | unfoldings with other clocks: merge by (vertex, what the clock reads) |
+| `figures/total_layout.mojo` | where the nodes of the total unfolding go |
+| `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
+| `figures/plot.mojo` | small line plots |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
@@ -45,7 +58,21 @@ Tested with Mojo 1.3.0.
 | `check_squaring.mojo` | writes out and checks the paths of the lattice squaring of [`../docs/growth-constant.md`](../docs/growth-constant.md) |
 | `growth_constants.mojo` | bounds on the growth constant of histories, with and without stays |
 | `draw_growth_constant.mojo` | figures of `docs/growth-constant.md` |
-| `draw_causal.mojo` | figures of `docs/causal.md` |
+| `draw_causal.mojo` | figures of `docs/causal.md`: the clock, birth order, the schedule |
+| `unfolding/causal.mojo` | events (edges and jumps) of a tree of histories, their causes, what must and can come before what |
+| `unfolding/pasts.mojo` | the causal past of a walk read off its labels, and the pasts of every walk up to a number of moves |
+| `unfolding/spacetime.mojo` | the events in causal order: timelike, spacelike or branchlike, and the interval |
+| `draw_tree.mojo` | (into `build/`) nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past (the last in `docs/causal.md`) |
+| `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees: the one of `docs/causal.md`, others into `build/` |
+| `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side (`docs/causal.md`) |
+| `draw_pair.mojo` | (into `build/`) two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |
+| `draw_walk.mojo` | one random walk and its causal past on the total unfolding to `G4` (`docs/causal.md`), each edge carrying its event; takes a seed, and a file to draw only that figure to |
+| `figures/birth_layout.mojo` | nodes and edges laid out as birth trees, for `draw_tree` and `draw_enabling` |
+| `figures/pinned.mojo` | straight arrows, fixed heights, some vertices in a middle column, the rest placed by simulated annealing, rows kept in a given order if asked |
+| `figures/events_layout.mojo` | where unmerged graphs and their events are placed |
+| `draw_events.mojo` | the causal graph, and the same over the walks, coloured by G_k |
+| `test_causal.mojo` | checks of `unfolding/causal.mojo`: the total unfolding's arrows, the asynchronous property, stays |
+| `test_enabling.mojo` | minimal enablings against the rule itself: unfold what is kept and see whether the walk can still be made |
 | `draw_origin.mojo` | figures of `docs/gap-origin.md` |
 | `draw_cutoffs.mojo` | the cut-off figure of `docs/literature.md` |
 | `draw_ingredients.mojo` | checks and figures of `docs/ingredients.md` |
@@ -67,11 +94,16 @@ Tested with Mojo 1.3.0.
 | `draw_step_back.mojo` | walks that step between levels, in the same note |
 | `draw_join.mojo` | roots along one path of G6 filling a gap ([`../docs/join.md`](../docs/join.md)) |
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
-| `draw_total.mojo` | the total unfolding, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_total.mojo` | the total unfolding, drawn with time downwards, to G4 with names and to G5 without ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_cone.mojo` | every walk through one node of the total unfolding, red before it and green after (writes to `build/`) |
+| `draw_spacetime.mojo` | the spacetime diagram of [`../docs/causal.md`](../docs/causal.md): the causal order of the events up to a number of moves, about one of them |
+| `draw_walk_pairs.mojo` | an example pair of random walks, their clock drift and their distance ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
+| `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
 | `draw_clocks.mojo` | the rules with other clocks compared ([`../docs/clocks.md`](../docs/clocks.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
+| `test_sample.mojo` | those walks against built graphs, the counts against every walk, the cut merge |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
 | `test_timed.mojo` | other clocks: every rule to G5 against a plain second version, and the proved facts |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
@@ -121,7 +153,6 @@ texlive-fonts-recommended poppler-utils`).
 
 | File in `figures/` | Layer |
 | --- | --- |
-| `history.mojo` | the graphs of a history, with words, birth arrows, copy and alive flags |
 | `layout.mojo` | colex, lex, span-minimizing and spring positions |
 | `draw_history.mojo` | style: what colour, labels, rings and dashes mean |
 | `labels.mojo` | where an edge label breaks its edge |

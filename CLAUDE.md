@@ -8,6 +8,9 @@ The rule: U(G, r) takes the paths and lassos of G from r (a walk may stay put), 
 equal (end vertex, length) pairs. G_1 is one vertex and G_{k+1} = U(G_k, r_k).
 Notes write 0^ω and 0^w for the same history; search for both.
 
+The causal graph has events (steps and jumps) as its nodes, not the nodes of the graphs:
+[causal](research/docs/causal.md), section 1 and "The causal graph of a walk".
+
 **Start here** when orchestrating or opening a thread: the [master prompt](research/docs/master-prompt.md)
 (mission, standards of evidence, working cycle) and the [plan](research/docs/plan.md).
 
@@ -42,6 +45,8 @@ Read only what the task needs.
 | unfolding without stays | [no-stay](research/docs/no-stay.md) |
 | other rules for what counts as the repeat (trails, shared memory), joined graphs | [memories](research/docs/memories.md) |
 | complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/complexity.md) |
+| the lattice under every rule, rules as stopping times | [lattice](research/docs/lattice.md) |
+| stopping rules and every combination of them | [stopping-rules](research/docs/stopping-rules.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/total-unfolding.md) |
 | total unfoldings of the other rules | [total-unfolding-rules](research/docs/total-unfolding-rules.md) |
 | walks on the joined histories, every root at once | [join](research/docs/join.md) |
@@ -58,6 +63,8 @@ Code and folder map: [research/README.md](research/README.md).
 Every figure, including a copy sent to the author, follows this list
 ([conventions](research/docs/conventions.md) has the details):
 
+- [ ] added to the repo only if it clearly explains a single idea and a note shows it, with
+      the text that gives its context; otherwise written to `build/`
 - [ ] TikZ first, made with the Mojo tool ([mojo](research/mojo/README.md)), never drawn as
       SVG or PNG
 - [ ] rendered only when needed: SVG for a note, transparent PNG for chat, nothing for a draft
