@@ -59,7 +59,9 @@ Tested with Mojo 1.3.0.
 | `test_proofs.mojo` | the pasts agree with the library that builds every graph |
 | `draw_proofs.mojo` | the figure of one walk with two pasts |
 | `../experiments/proof_depth.mojo` | how deep the pasts of random walks can be traced |
-| `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
+| `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built; its moves proved in [`Walker.lean`](../lean/Unfolding/Walker.lean) |
+| `trace_walker.mojo` | walks and their open moves, for that Lean model to replay: `mojo run tasks.mojo check-walker` |
+| `check_walk_graphs.mojo` | every graph of every history to G6 built from walks by taking every choice (G2 to G5 asynchronously), against `unfold`: edges, birth arrows, counts (7 s) |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |

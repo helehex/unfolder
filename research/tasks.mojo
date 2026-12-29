@@ -2,6 +2,7 @@
 
     mojo run tasks.mojo check                 notes, figures, then the tests
     mojo run tasks.mojo check-all             adds the slower claim checks and the Lean build
+    mojo run tasks.mojo check-walker          the walker against its proved Lean model
     mojo run tasks.mojo figures               redraws the figures of the notes (needs LaTeX)
     mojo run tasks.mojo bench                 times the slow paths
     mojo run tasks.mojo bench-compare [BASE]  against an earlier commit (origin/main)
@@ -52,6 +53,15 @@ def verify() raises:
     mojo("check_claims")
 
 
+def check_walker() raises:
+    """The Mojo walker and its Lean model, which is the one proved, move for move."""
+    sh("mkdir -p build")
+    mojo("trace_walker")
+    sh("cd lean && timeout 900 lake build walker_trace")
+    sh("lean/.lake/build/bin/walker_trace < build/walker-choices.txt > build/walker-lean.txt")
+    sh("cmp build/walker-mojo.txt build/walker-lean.txt")
+
+
 def unpack() raises:
     """The saved paths and per-node certificates, into build/."""
     sh("mkdir -p build && gzip -dc witnesses/g6-stationary-ends.paths.gz > build/g6-ends.paths")
@@ -75,11 +85,12 @@ def check_all() raises:
         "check_shortcut", "check_shallow", "check_geometry", "limit_shells", "walks",
         "walk_length", "observer", "check_core_obstruction", "check_lift",
         "check_dead", "check_leaf_bound", "check_birth_lines",
-        "check_pasts",
+        "check_pasts", "check_walk_graphs",
     ]:
         mojo(name, limit=LIMIT)
     # Lean reserves far more memory than it uses, so it gets a time limit only.
     sh("cd lean && timeout 900 lake build")
+    check_walker()
 
 
 def timings(path: String) raises -> Dict[String, Tuple[Int, String]]:
@@ -132,6 +143,8 @@ def main() raises:
         check()
     elif task == "check-all":
         check_all()
+    elif task == "check-walker":
+        check_walker()
     elif task == "figures":
         figures()
     elif task == "verify":
@@ -147,4 +160,4 @@ def main() raises:
     elif task == "gapfree":
         mojo("check_gapfree")
     else:
-        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree")
+        raise Error("tasks: check, check-all, check-walker, figures, bench, bench-compare, lengths, verify, gapfree")

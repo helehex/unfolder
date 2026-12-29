@@ -95,7 +95,8 @@ Every figure, including a copy sent to the author, follows this list
 ## Commands (run inside `research/`)
 `mojo run tasks.mojo <task>`:
 - `check`       docs links and index, figure backgrounds, then the Mojo tests
-- `check-all`   adds the slower claim checks and the Lean build (about 6 minutes)
+- `check-all`   adds the slower claim checks, the Lean build and `check-walker` (about 7 minutes)
+- `check-walker` the walker of `lazy.mojo` against its proved Lean model (about 1 minute)
 - `bench-compare <commit>`  time the slow paths against an earlier commit
 - `verify`      quick re-check of the main claims, by a second plain implementation
 - `figures`     redraw the figures of the notes (needs LaTeX, see the Mojo README)

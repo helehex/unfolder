@@ -38,6 +38,7 @@ flowchart LR
 | In a Horn program with causes earlier, an event is in every causal past exactly when some move cannot be derived without it | `avoidable_iff` | [`proofs.md`](rule/proofs.md) |
 | A past: an edge of U(G) needs the edge it walks and a path of its length; three sides of a square do not give a path of length 1 along the fourth | `unfold_needs`, `hasPath_of_unique`, `threeSides_no_path` | [`causal.md`](rule/causal.md) |
 | Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](rule/total-unfolding.md) |
+| The even-choice walker (`lazy.mojo`), as a Lean model with its node ids and memos: the moves it picks among are exactly the rule's moves from where it stands, each once, up to 2³² − 1 moves; the model matches the Mojo code node for node on 30 540 walks (that match is by computer) | `exact_moves`, `run_exact`, `run_complete`, `pick_even` | [`total-unfolding.md`](rule/total-unfolding.md), "The walker is exact" |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | A list of labels can be tested for the lasso rule without building a graph: `check` says yes exactly when some walk takes them | `Check.check_iff` | [`total-unfolding.md`](rule/total-unfolding.md) |
@@ -208,6 +209,7 @@ of 141 694).
 | Every column of G4, G5, G6 of 0^w is two gap-free runs; down a column ℓ(u, d) of G6 has a few plateaus and is not monotone; no feature of radius 2 of u in G5, nor the last 3 letters of its word, fixes the column's profile (29 profiles for 42 orbits of 59 nodes) | G4 to G6 of 0^w ([`shortcut.md`](hardness/shortcut.md), Part 3) |
 | Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |
 | Nodes along 01^w: 1, 2, 5, 13, 42, 365; edges 0, 1, 4, 13, 51, 586 | same |
+| Taking every choice of every walk gives every graph of every history to G6 (5948 G6 graphs, node for node, edge for edge, birth arrow for birth arrow), with G2 to G5 built asynchronously in random order and each G5 finished before G6 is walked from it | every root list to G6 (`check_walk_graphs.mojo`) |
 | Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
 | Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |

@@ -124,6 +124,37 @@ n more moves are W(G, x, n) = Σ_y P(y, n) + Σ_{l<n} Σ_y P(y, l) W(U(G, x), y,
 ([`sample.mojo`](../../mojo/unfolding/sample.mojo), checked against every walk to 12 moves):
 1 140 881 walks of 12 moves and 89 253 161 of 14.
 
+### The walker is exact
+
+The even-choice walker never draws a walk and then tests it. At each step it lists the open
+moves and picks one. To list them it asks which paths exist in the graphs before, so what
+has to be right is that list: every move of the rule, nothing else, and nothing twice.
+
+[`Walker.lean`](../../lean/Unfolding/Walker.lean) is the walker as a Lean program, function
+for function, with its node ids, interning tables and memos, proved against
+`Total.Step`, the rule. Standard axioms only.
+
+| Result | Lean |
+| --- | --- |
+| the open moves and the jump lead to distinct labels; each is a move of the rule, and every move of the rule is among them | `exact_moves` |
+| every run of the walker is a walk of the rule, and every walk is a run | `run_exact`, `run_complete` |
+| the words `random_ui64` keeps fall evenly into the n choices | `pick_even` |
+
+So a walk has probability ∏ 1/(open moves) over its steps, given an even pick at each.
+
+The proof does not reach:
+
+- **The Mojo code.** It is a second copy of the program, matched by hand and checked by
+  `mojo run tasks.mojo check-walker`: every walk of 10 moves and 300 of 30 give the same
+  node ids in the same order (computer, that scope).
+- **Numbers.** Lean's are unbounded, Mojo's 64 bits; they agree while node ids stay under
+  2³¹ and times under 2³² (the walker raises at that time).
+- **Randomness.** `random_ui64` is the Philox generator, pseudo-random: that its words are
+  even is assumed, not proved. It skips words under 2⁶⁴ mod n, which `pick_even` shows
+  leaves an even pick; no walk or move is thrown away.
+
+The sampler of uniform walks (`sample.mojo`) is not covered.
+
 An example, the first seeded pair.
 
 ![two walks of the total unfolding](../../figures/total/walk-pair.svg)
