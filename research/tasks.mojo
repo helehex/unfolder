@@ -43,7 +43,7 @@ def figures() raises:
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
         "geometry", "walks", "shallow", "cutoffs", "causal", "growth_constant",
         "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
-        "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks", "detour", "proofs",
+        "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks", "detour", "proofs", "unit_time",
     ]:
         mojo("draw_" + name)
 

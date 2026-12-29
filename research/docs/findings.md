@@ -156,10 +156,13 @@ flowchart LR
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`repeat-rules.md`](other-rules/repeat-rules.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`repeat-rules.md`](other-rules/repeat-rules.md)) |
 | Other clocks: a fixed number m of readings gives \|G_k\| <= m^(k-1); i mod 2 gives the binomial trees; unit time reads the Farey sequence; the root gains one edge each time if the first step always reads the same | [`clocks.md`](other-rules/clocks.md) |
+| Unit time: G is a minor of U_c(G, r); signatures are those of U; the longest path from the next root at least triples (less one) along 0^ω, so growth is at least exponential in every history | [`clocks.md`](other-rules/clocks.md) |
 
 ## 4. Checked by computer only
 
 [`clocks.md`](other-rules/clocks.md): sizes along 0^ω under nine clocks, to G5 and in places G7.
+
+[`clocks.md`](other-rules/clocks.md): every history of unit time to G5: 108 histories, 32 shapes, union by label 2, 6, 40, 2556 nodes.
 
 [`lattice.md`](rule/lattice.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
 
