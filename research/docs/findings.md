@@ -54,7 +54,7 @@ flowchart LR
 | Any graph whose nodes have times one apart along edges: the values t(root) + length of paths to v are every other number from t(v) to the largest, over all roots | `every_other_time_of_roots` | [`join.md`](join.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](causal.md) |
-| Total unfolding: its walks are the self-avoiding paths of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](total-unfolding.md) |
+| Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](total-unfolding.md) |
 | The longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order, so a + b is a metric on events ([`causal.md`](causal.md), "Spacetime") | `Interval.lean` | [`causal.md`](causal.md) |
@@ -188,6 +188,7 @@ of 141 694).
 | Walks backwards only on edges born in the latest graph: 5 2^(k-3) nodes; latest two: 2792, 9328 at G9, G10 | to G10 |
 | Twin swaps generate the root-fixing automorphisms of G2..G5 of 0^w | those graphs |
 | Phi is isometric | to G5 |
+| Sizes of histories over other seeds | an edge, paths, a triangle, a square, K4 ([`lattice.md`](lattice.md), "Other seeds") |
 | The merged-state search (end, reachable unvisited region) does not reach G6: over 4×10⁷ states on a 45-vertex block of a part of it, 584 in the whole main block ([`structure.md`](structure.md)) | parts of G6 of 0^ω; the whole is extrapolated |
 
 Without stays: some (G'5, root) has a gap (44 of 4580, none earlier); 3318 <= \|G'7\| <= 3751 along
@@ -201,8 +202,6 @@ Longest path from the root in G1..G6:
 - The joined histories ([`join.md`](join.md)): the times over every node of the merge have no
   holes up to label length 5; walking the merge gives 7, 43, 816 nodes against 7, 39, 386;
   W_k has 1, 2, 7, 43, 1051 nodes
-
-- Seeds: sizes from an edge, paths, a triangle, a square and K4 ([`lattice.md`](lattice.md), "Other seeds").
 
 ## 5. Conjectured or open
 

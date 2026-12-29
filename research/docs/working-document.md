@@ -2,6 +2,9 @@
 
 Dec 24, 2026 · @Max Brylski
 
+This is the long, readable introduction. It is not the record of what is known: where it and
+[findings](findings.md) differ, findings is right. Open questions are ranked in the [plan](plan.md).
+
 ## 1. The rule: walks and lassos
 
 **Unfold a graph about a root by replacing every lasso with a straight path.** A walk starts at the root r. Each step moves to a neighbour or stays put. In general, a walk under a stopping rule is incomplete (still running) or complete (stopped). Under this rule, those are paths and lassos.
@@ -33,9 +36,9 @@ Both patterns describe a walk that starts at r. The two conditions are needed: t
 
 ![Unfolding a square: its 22 paths and lassos form a tree, and merging equal (end, depth) pairs leaves 15 nodes](../figures/rule.svg)
 
-Repeating this from a single vertex builds a new graph each step. Below, the next root is always the origin, the node (r,0) (the stationary history 0^ω, Section 6). Each graph has a copy of the one before along the shortest paths from its origin. In the diagrams, depth goes down the page. Their arrows are birth arrows (Section 5), so some point up.
+Repeating this from a single vertex builds a new graph each step. Below, the next root is always the origin, the node (r,0) (the always-origin history 0^ω, Section 6). Each graph has a copy of the one before along the shortest paths from its origin. In the diagrams, depth goes down the page. Their arrows are birth arrows (Section 5), so some point up.
 
-![The stationary history from G1 to G4, laid out by previous vertex across and depth down. Orange edges are the copy of the previous graph and the thick ring is the next root.](../figures/stationary.svg)
+![The always-origin history from G1 to G4, laid out by previous vertex across and depth down. Orange edges are the copy of the previous graph and the thick ring is the next root.](../figures/stationary.svg)
 
 The sizes run 1, 2, 5, 12 nodes and 0, 1, 4, 13 edges. The next step, G5, already has 59 nodes and 79 edges.
 
@@ -136,7 +139,7 @@ x = \operatorname{lcp}(a,b), \qquad j = |x|+1, \qquad \{a_1\ldots a_j,\; b_1\ldo
 
 ![G4 of the always-0 history, each edge labelled by its birth node and coloured by the graph it was born in](../figures/birth.svg)
 
-For the stationary history, counted by computer on G5:
+For the always-origin history, counted by computer on G5:
 
 | Born in | Birth nodes | Edges of G5 |
 | --- | --- | --- |
@@ -213,7 +216,7 @@ A **merge** is a node with two or more neighbours one depth earlier, so two or m
 
 [The note on causal order](causal.md), "The causal graph of a walk", explains this figure.
 
-A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the stationary history more is true: t = level − 1 + depth, the last entry of a node’s label, puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
+A node of Gk is at level k. A cause is always at an earlier level, or at the same level and an earlier depth, so there are no causal loops. For the always-origin history more is true: t = level − 1 + depth, the last entry of a node’s label, puts every cause strictly earlier (proved), so all nodes with the same t can be built in parallel. This is the **asynchronous property**. For other histories the clock needs one correction: each step adds the depth of its root. [The note on causal order](causal.md) has the theorem, what follows from it, and edge signatures.
 
 ## 9. The limit of 01^ω
 
@@ -247,15 +250,8 @@ also has the terms to depth 16 and a conjectured closed form.
 
 ## 10. What we know
 
-| Result | Status |
-| --- | --- |
-| Every history nests: each graph contains a copy of the one before | proved |
-| Size at least doubles at every step | proved |
-| An edge's birth node is the longest common prefix of its endpoints | proved |
-| A tree with n ≥ 2 vertices and L non-root leaves unfolds to cycle rank L−1, delays at most 2 | proved |
-| A delay of 3 or more needs a cycle in the old graph | proved |
-| Distinct root choices giving G2 … G6: 1, 1, 4, 39, 1412, all different graphs | checked by computer |
-| Root and old graph recoverable from the unlabelled unfolding: all 276 connected rooted two-colourable graphs up to 7 vertices | checked by computer |
+Every result, sorted by how it is known, is in [findings](findings.md). One formula behind the
+tree result there:
 
 ```latex
 \text{tree:}\quad |V| = 2n+I, \quad |E| = 3n-2, \quad \beta_1 = L-1 \qquad (I = \text{vertices with children},\; L = n-I)
@@ -328,7 +324,7 @@ G° × ℕ.
 - The tree of walks alone never creates a cycle when iterated. Every cycle comes from gluing.
 - For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; they are not isomorphic ([structure](structure.md), section 2). An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
 
-## 12. Terms to decide and open questions
+## 12. Terms to decide
 
 | Idea | Proposed | Alternatives |
 | --- | --- | --- |
@@ -339,11 +335,4 @@ G° × ℕ.
 
 “Unfolding” in computer science usually means expanding a graph into a tree with no merging. This rule merges equal (vertex, depth) pairs, so the document should say so wherever the name is introduced.
 
-- [ ] Can two different (graph, root) pairs unfold to the same graph? If never, histories never merge.
-- [ ] Exactly which histories have a replay?
-- [ ] Which histories settle?
-- [ ] What survives if the stopping pattern changes (second repeat, no stays)?
-- [x] Is every graph in every history gap-free from every node? No, from G6 on.
-- [ ] Is every graph of every history gap-free from its origin?
-- [x] For 0^ω, are the colimits along ι and Φ isomorphic? No ([structure](structure.md)).
-- [ ] How does ℓ change from a word to its children?
+Open questions are in [findings](findings.md), section 5, and ranked in the [plan](plan.md).

@@ -201,7 +201,7 @@ still being built (also checked on every history to `G4` and the always-origin h
 
 ![History 01^w: each layer at its earliest tick](../figures/causal/schedule.svg)
 
-For the stationary history, `δ_k = 0`, this is `t = level − 1 + depth`, with the vertex of
+For the always-origin history, `δ_k = 0`, this is `t = level − 1 + depth`, with the vertex of
 `G1` at tick 0. In every history `t(x)` is the last entry of the node's label in the
 [total unfolding](total-unfolding.md). For other histories the clock still works once each step adds its `δ_k`.
 
@@ -309,6 +309,26 @@ it, conjectured.
 less one; s + k = t). No cause has more of either than its effect, but the converse fails: of
 the pairs in one history with neither s nor k lower, 64% are related to `G4` and 40% to `G5`
 (computed, every history, in at least one way of causing).
+
+### Observations not yet checked
+
+Reported on 2026-12-28 while exploring the walks of the total unfolding. The programs were not
+kept and nothing here has been re-run, so none of it is a result yet. Scopes are as reported.
+The first two use the pasts definition above.
+
+| Observation | Reported scope |
+| --- | --- |
+| The largest spacelike σ at time t is 2t − 3 | t = 4 to 7 |
+| At rest (only jumps), the node `[1, …, t]` has t + 1 options ("leave out at most one time i"), t − 1 of them live; after taking the one leaving out i there are 2(t − 1 − i) live moves | t ≤ 10 |
+| Causes never come from a higher graph, so influence flows from fewer jumps to more | a short argument, not written down |
+| Without the stopping rule (no walk ever has to jump), any finitely many walks can meet on one merged label: match jumps, let the graphs overlap, stay | by hand |
+| Under the stopping rule not all walks can meet: the `G4` graphs of `…[2,5][2,5,6]` and `[1][1,2][1,2,3]` are disjoint | exhaustive on `G4` |
+| Restarting the clock at each jump dilates time: mean σ grows as about 0.24 n + 1.43 (jump cost 1) against 0.44 n + 0.87 with the clock kept | fit, n = 4 to 10 |
+
+**A second proposal, also open.** Following Max's "same label and time, same point": take t the
+last entry of a label and d the distance in the merge; a pair is timelike if d = |Δt|, else
+spacelike with σ = d, and nothing is branchlike. It would replace the definitions above.
+It waits for Max.
 
 ## 3. Causal time grows like 2^t, not doubly exponentially
 
