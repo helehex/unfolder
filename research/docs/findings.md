@@ -128,8 +128,11 @@ flowchart LR
 | Walks that may step up into U(G) and back, depth above = time and each switch one step: for bipartite G no walk returns, so every history is the current rule's | parity ([`higher-order.md`](higher-order.md), section 2) |
 | The join of all roots of a graph, and of all histories at one label length, has its arrows from v at every other time from t(v) + 1 to a largest one: no gaps; finding that largest is NP-hard on arbitrary graphs | [`join.md`](join.md) |
 | Φ (every root, merged by time) iterated from one vertex contains every history and is doubly exponential, \|W_(k+1)\| ≤ 3 \|W_k\|², so c_W = lim log₂\|W_k\| / 2^k exists, with 0.1219 ≤ c_W < 0.340 (the range uses computed lattices and sizes) | [`join.md`](join.md) |
+| Other clocks: a fixed number m of readings gives \|G_k\| <= m^(k-1); i mod 2 gives the binomial trees; unit time reads the Farey sequence; the root gains one edge each time if the first step always reads the same | [`clocks.md`](clocks.md) |
 
 ## 4. Checked by computer only
+
+[`clocks.md`](clocks.md): sizes along 0^ω under nine clocks, to G5 and in places G7.
 
 [`total-unfolding.md`](total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
