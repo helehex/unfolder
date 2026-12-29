@@ -7,3 +7,8 @@ globs = ["Unfolding.+"]
 
 [[lean_lib]]
 name = "Symmetry"
+
+# replays walks on the walker model: `mojo run tasks.mojo check-walker`
+[[lean_exe]]
+name = "walker_trace"
+root = "WalkerTrace"

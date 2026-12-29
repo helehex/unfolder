@@ -8,6 +8,10 @@ up on demand and remembered, so a walk only pays for what it passes.
 
 from std.random import random_ui64
 
+comptime _WIDTH = 1 << 32
+"""Room for a time, or a number of steps, in a table's key `node * _WIDTH + time`.
+Node ids stay under 2^31, past what memory holds."""
+
 
 struct _Level(Copyable, Movable):
     """What one walk has found out about one of its graphs."""
@@ -32,6 +36,10 @@ struct _Level(Copyable, Movable):
 
 struct Walker(Copyable, Movable):
     """One walk of the total unfolding (docs/rule/total-unfolding.md).
+
+    `moves()` is proved to give the rule's moves, each once: `exact_moves` in
+    lean/Unfolding/Walker.lean, of a model that `mojo run tasks.mojo check-walker`
+    compares with this code, node for node. Change the two together.
 
     It runs along a graph G from a node x, recording itself in H = U(G, x): each
     step goes to G's end vertex or a neighbour, one row down H. The first repeat
@@ -59,7 +67,7 @@ struct Walker(Copyable, Movable):
         self.time = 0
 
     def _node(mut self, k: Int, below: Int, time: Int) raises -> Int:
-        var key = below * 4096 + time
+        var key = below * _WIDTH + time
         ref level = self.levels[k]
         if key not in level.index:
             level.index[key] = len(level.time)
@@ -105,7 +113,7 @@ struct Walker(Copyable, Movable):
             return True
         if self._apart(k, root, target) > d:
             return False
-        var key = target * 4096 + d
+        var key = target * _WIDTH + d
         if key in self.levels[k].path:
             return self.levels[k].path[key]
         var past = List[Int]()
@@ -141,6 +149,8 @@ struct Walker(Copyable, Movable):
     def moves(mut self) raises -> List[Int]:
         """The nodes of G a step may go to: none before the first jump, or after
         a repeat. The jump is one more move."""
+        if self.time + 1 >= _WIDTH:
+            raise Error("walker: times no longer fit the table keys")
         if not self.path or self.repeated:
             return List[Int]()
         var v = self.path[len(self.path) - 1]

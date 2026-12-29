@@ -42,7 +42,8 @@ Tested with Mojo 1.3.0.
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps; under any repeat rule, with the clock kept or reset |
-| `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
+| `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built; its moves proved in [`Walker.lean`](../lean/Unfolding/Walker.lean) |
+| `trace_walker.mojo` | walks and their open moves, for that Lean model to replay: `mojo run tasks.mojo check-walker` |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
