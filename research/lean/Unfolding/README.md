@@ -23,6 +23,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Interval.lean` | the interval between two events: the longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order ([`../../docs/causal.md`](../../docs/rule/causal.md), "Spacetime") |
 | `JumpCost.lean` | what a jump costs only renames the nodes, and adds the same to every path between two of them ([`../../docs/causal.md`](../../docs/rule/causal.md), "What a jump costs") |
 | `Past.lean` | what a past must hold: the shadow of each edge and a path of its length; three sides of a square do not give the fourth ([`../../docs/rule/causal.md`](../../docs/rule/causal.md), "Minimal enablings") |
+| `Horn.lean` | causal pasts as proofs in a Horn program: what is in every past is what some move cannot be derived without ([`../../docs/rule/causal.md`](../../docs/rule/causal.md), "Proofs of a walk") |
 | `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/rule/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
 | `Stutter.lean` | one more origin step only adds ([`../../docs/hardness/compute.md`](../../docs/hardness/compute.md)) |

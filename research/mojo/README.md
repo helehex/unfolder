@@ -42,6 +42,11 @@ Tested with Mojo 1.3.0.
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps; under any repeat rule, with the clock kept or reset |
+| `unfolding/proofs.mojo` | causal pasts as proofs in a Horn program, clauses made on demand: one past, the events in every past, all pasts ([`../docs/rule/causal.md`](../docs/rule/causal.md), "Proofs of a walk") |
+| `prove.mojo` | prints the causal proof of a random walk: `mojo run -I mojo mojo/prove.mojo 20 4` |
+| `test_proofs.mojo` | the pasts agree with the library that builds every graph |
+| `draw_proofs.mojo` | the figure of one walk with two pasts |
+| `../experiments/proof_depth.mojo` | how deep the pasts of random walks can be traced |
 | `unfolding/lazy.mojo` | random walks of the total unfolding, even choices, with no graph built |
 | `unfolding/sample.mojo` | its walks counted exactly, and walks drawn uniformly |
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
