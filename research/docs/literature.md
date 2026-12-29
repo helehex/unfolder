@@ -42,6 +42,9 @@ flowchart LR
 | [Kung et al., bipanpositionable bipanconnectedness](https://ir.lib.nycu.edu.tw/bitstream/11536/7599/1/000263945000014.pdf) | extract | path lengths d, d+2, d+4, … between two vertices | lengths go up to n-1, for every pair; ours stop at the longest path |
 | [Liu, Ma, *Cycle lengths and minimum degree of graphs*](https://arxiv.org/html/1508.07912v1) | extract | several x–y paths with lengths in steps of 2 | needs 2-connectivity and minimum degree; gives a run, not the whole range |
 | [OEIS A376148](https://oeis.org/A376148) | extract | our sequence | it is this project's own entry, so not independent prior work |
+| [Denisov, Wachtel, *Random walks in cones*](https://arxiv.org/abs/1110.1254) | extract (Theorem 6) | return exponent of walks in a cone | a general theorem, which [`lattice.md`](rule/lattice.md) applies |
+| [Bostan, Raschel, Salvy, *Non-D-finite excursions in the quarter plane*](https://arxiv.org/abs/1205.3300) | extract | an irrational exponent rules out a D-finite series | small steps in the quarter plane; ours is a wedge |
+| [OEIS A005043](https://oeis.org/A005043), [A102847](https://oeis.org/A102847) | extract | the edge of the no-reset count triangle; the bases of the reset counts | no graphs |
 
 ### Theorem A: a known construction
 
@@ -270,6 +273,20 @@ self-avoiding walks.
 | Time-expanded networks (memory) | U is the part of G° × N reachable along paths; flow theory does not use that restriction |
 | Pósa rotations (memory, not searched) | needs expansion of end sets; our graphs keep many low-degree nodes |
 | Kenyon's cycle-rooted spanning forests (search) | counts all choice functions at once by a determinant; a possible route from section 2 to algebra |
+
+## Proofs, provenance and compiled families
+
+Added 2026-12-29 for [causal pasts as proofs](rule/proofs.md). Read as fetched extracts, not
+in full.
+
+| Work | What it says | Where it bears |
+| --- | --- | --- |
+| [Green, Karvounarakis, Tannen](https://dl.acm.org/doi/10.1145/1265530.1265535), provenance semirings (cited from memory, not fetched) | a query's answer annotated with how it was derived, in a semiring | a causal past is a minimal witness; all of them are the why-provenance |
+| [Deutch, Milo, Roy, Tannen](https://www.math.tau.ac.il/~milo/projects/bpq/papers/icdt14b.pdf), circuits for Datalog provenance | over absorptive semirings, a circuit of size polynomial in the data holds all minimal proofs | the walk's and/or graph. Here the data is the graphs, which are not small |
+| [Circuits and formulas for Datalog over semirings](https://arxiv.org/html/2504.08914) | formulas (no sharing) can be super-polynomially larger than circuits under unbounded recursion | why shared parts must be stored once |
+| [Calautti and others](https://arxiv.org/abs/2303.12773), why-provenance for Datalog | membership is NP-complete for some queries, even with linear recursion | listing pasts is not cheap in general |
+| [Peñaloza and Sertkaya](https://iccl.inf.tu-dresden.de/w/images/4/4f/PeSe09.pdf), minimal axiom sets for Horn formulas | counting them is #P-complete | the same |
+| Minato's ZDDs, Knuth TAOCP 4A 7.1.4 ([overview](https://en.wikipedia.org/wiki/Zero-suppressed_decision_diagram)) | families of sets with shared structure, counted without listing | [`zdd.mojo`](../mojo/unfolding/zdd.mojo) |
 
 ## Names to adopt
 

@@ -35,11 +35,13 @@ flowchart LR
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](rule/geometry.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](rule/causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](rule/causal.md) |
+| In a Horn program with causes earlier, an event is in every causal past exactly when some move cannot be derived without it | `avoidable_iff` | [`proofs.md`](rule/proofs.md) |
 | A past: an edge of U(G) needs the edge it walks and a path of its length; three sides of a square do not give a path of length 1 along the fourth | `unfold_needs`, `hasPath_of_unique`, `threeSides_no_path` | [`causal.md`](rule/causal.md) |
 | Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The even-choice walker (`lazy.mojo`), as a Lean model with its node ids and memos: the moves it picks among are exactly the rule's moves from where it stands, each once, up to 2³² − 1 moves; the model matches the Mojo code node for node on 30 540 walks (that match is by computer) | `exact_moves`, `run_exact`, `run_complete`, `pick_even` | [`total-unfolding.md`](rule/total-unfolding.md), "The walker is exact" |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](rule/total-unfolding.md) |
+| A list of labels can be tested for the lasso rule without building a graph: `check` says yes exactly when some walk takes them | `Check.check_iff` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order, so a + b is a metric on events ([`causal.md`](rule/causal.md), "Spacetime") | `Interval.lean` | [`causal.md`](rule/causal.md) |
 | What a jump costs only renames the nodes of the total unfolding, and adds the cost times the levels gained to every path | `JumpCost.lean` | [`causal.md`](rule/causal.md) |
 | **Growth** | | |
@@ -83,6 +85,7 @@ flowchart LR
 | Result | Also uses |
 | --- | --- |
 | **The rule** | |
+| With no stopping rule, the distance in every G_k, about any roots, is the lattice distance of the depth words | [`lattice.md`](rule/lattice.md) |
 | Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |
@@ -101,6 +104,9 @@ flowchart LR
 | In the merged total unfolding, a node of time t whose label has t − x entries is 2x edges from [1, …, t], because a step and a jump commute | also checked on all 44 289 nodes to t = 16 ([`total-unfolding.md`](rule/total-unfolding.md), "Steps as space") |
 | No cause has more steps or more jumps than its effect | the converse fails: of such pairs in one history to G5, 40% are related, computed ([`causal.md`](rule/causal.md), "Spacetime") |
 | Every graph of every history, under any rule joining (v, d) and (w, d±1) only for w = v or v — w, lies in the unfolding lattice; over a seed H it is (L_k(H) with loops) × line, and every unfolding after the seed is two-coloured | [`lattice.md`](rule/lattice.md) |
+| No stopping rule: reset merge counts deep inside are B_1^x_1 ⋯ B_k^x_k with B_(j+1) = B_j^2 + 2 (1, 3, 11, 123, …); no reset, the level 2 edge is the Riordan numbers; the walks of t moves of the total unfolding are 2^(Θ(t^2)) | [`lattice.md`](rule/lattice.md), "Walks with no stopping rule" |
+| No stopping rule: a step needs any one event into its tail and the step it walks; y may cause x exactly when x can be walked to from y after its jumps, so side causes add no order | [`causal.md`](rule/causal.md), section 6 |
+| No stopping rule: the return counts of G4 on 0^ω (walks on the whole G3) are not D-finite, having exponent 1 + 2π/arccos(−1/5) | theorems of Denisov and Wachtel, and Bostan, Raschel and Salvy, cited, not re-proved; exponent 4.5456 computed |
 | From a connected seed with an edge, the always-origin history is at least as large as the one from a vertex, so doubly exponential | monotonicity and Theorem D ([`lattice.md`](rule/lattice.md), "Other seeds") |
 | No context-free word language gives the depth words | Theorem D |
 | No hyperedge replacement and no confluent vertex replacement (C-edNCE) grammar generates the G_k | Theorem D; theorems of Seese and of Gurski and Wanke |
@@ -165,6 +171,10 @@ flowchart LR
 [`clocks.md`](other-rules/clocks.md): every history of unit time to G5: 108 histories, 32 shapes, union by label 2, 6, 40, 2556 nodes.
 
 [`lattice.md`](rule/lattice.md): every combination of seven stopping rules gives one of 14 histories along 0^ω, or an infinite G2 (column alone).
+
+[`lattice.md`](rule/lattice.md), "Walks with no stopping rule": the return exponent of G5 is about 9.33; a walk choosing evenly has a mean level close to log_2 of its moves (200 walks to 10 000); all walks alike, about 0.31 of the moves are jumps (to 19 moves).
+
+[`causal.md`](rule/causal.md), section 6: birth lines cause every walk on G2 and G3 but not every walk on G4 (from 6 moves), with up to 5 minimal causal graphs at 8 moves; what every way of causing a node shares is only the walk up to its first pause (to time 12).
 
 [`repeat-rules.md`](other-rules/repeat-rules.md), section 7: a walk ending on its first repeated vertex, **or** birth node among its edges, gives, along 0^ω, 3·2^(k−2) − 1 nodes and a longest path of k − 1 steps (to G13; conjectured for all k). Neither rule alone grows that slowly.
 
