@@ -149,6 +149,7 @@ def columns(g: Graph, e: List[Int], l: List[Int]) -> Tuple[Int, Int]:
 
 
 def main() raises:
+    check_stay_parity()
     profiles(3)
     profiles(4)
     profiles(5)
@@ -303,3 +304,43 @@ def features(k: Int) raises:
             else:
                 first[key] = prof[u]
         print("  G" + String(k) + ": feature", names[which], "->", len(first), "values,", bad, "columns contradict the first column with that value")
+
+
+def check_stay_parity() raises:
+    """The lemma of the note, on every (graph, root) of G1 to G5 of every history, up to isomorphism: the node
+    (x, d) of U(G, r) with d of the parity opposite to dist(r, x) exists exactly when d - 1 is in D(x)."""
+    from unfolding.graph import unfold
+    from unfolding.histories import next_level
+    from unfolding.symmetry import vertex_orbits
+    var level = List[Graph]()
+    level.append(Graph(1))
+    var pairs = 0
+    var nodes = 0
+    for k in range(5):
+        if k:
+            level = next_level(level)
+        for g in level:
+            var orbit = vertex_orbits(g)
+            for r in orbit:
+                var table = path_lengths(g, r)
+                var u = unfold(g, r)
+                var e = List[Int](length=g.size(), fill=-1)
+                for v in range(g.size()):
+                    for d in range(g.size()):
+                        if table[v][d]:
+                            e[v] = d
+                            break
+                var present = Dict[String, Bool]()
+                for i in range(u.graph.size()):
+                    present[String(u.vertex[i]) + "," + String(u.depth[i])] = True
+                for v in range(g.size()):
+                    for d in range(1, g.size() + 2):
+                        if (d - e[v]) % 2 == 0:
+                            continue
+                        var has = (String(v) + "," + String(d)) in present
+                        var want = d - 1 < g.size() and table[v][d - 1]
+                        if has != want:
+                            raise Error("stay-parity lemma fails")
+                        nodes += 1
+                pairs += 1
+    print("stay-parity lemma:", pairs, "(graph, root) pairs,", nodes, "node tests, no exception")

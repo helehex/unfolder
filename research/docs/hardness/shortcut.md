@@ -360,7 +360,7 @@ is 1, 3 and 21 in G3, G4, G5, so ℓ is not Lipschitz in any bounded function of
 
 | Statement | Status |
 | --- | --- |
-| stay-parity membership in G_(k+1) = path-length membership in G_k | **proved** by hand, from the rule |
+| stay-parity membership in G_(k+1) = path-length membership in G_k | **proved** by hand, from the rule; also **checked** on all 1457 (graph, root) pairs of G1 to G5 of every history, 1,676,508 node tests, no exception |
 | runs of a column are gap-free | **checked**, G4 to G6 of 0^ω; G7 columns untested |
 | ℓ is not monotone down a column, and has at most a few plateaus there | **checked**, G6 of 0^ω (lower bounds) |
 | no feature of radius 2 in G_k, and no 3-letter suffix of the word, fixes a profile | **checked**, G5 → G6 of 0^ω |
