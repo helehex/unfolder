@@ -1,4 +1,4 @@
-"""Causality with no stopping rule (docs/rule/causal.md, "With no stopping rule").
+"""Causality with no stopping rule (docs/rule/causal.md, section 6).
 
 An event is an edge of one graph of a history, from a node to one a row down. It
 needs the edge it walks, its shadow, and one event into its tail. Every minimal
@@ -208,7 +208,7 @@ def main() raises:
             if tally.walks[k]:
                 print(
                     "   ending on G", k + 1, ": ", tally.walks[k], " walks, ", tally.short[k],
-                    " need more than their birth lines, most minimal pasts ", tally.most[k], sep="",
+                    " need more than their birth lines, most minimal causal graphs ", tally.most[k], sep="",
                 )
                 if tally.first[k] and tally.walks[k]:
                     print("      first:", tally.first[k], flush=True)

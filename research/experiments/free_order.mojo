@@ -1,5 +1,5 @@
 """The causal order of all walks together with no stopping rule, merged by label
-(docs/rule/causal.md, "With no stopping rule"). Labels are increasing lists of
+(docs/rule/causal.md, section 6). Labels are increasing lists of
 times. An event is a step (v, s - 1) to (w, s), w equal or next to v, or the jump
 from y to y with t(y) + 1 appended. A step needs one event into its tail and the
 step it walks; a jump needs one event into y.

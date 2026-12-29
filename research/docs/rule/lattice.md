@@ -129,7 +129,8 @@ reset, and the merge counts, like Pascal's triangle.
 
 Drop the stopping rule from the [total unfolding](total-unfolding.md). A walk makes two moves: a
 **step**, any step or stay on G recorded one row down in H, or a **jump** to the next graph, at
-any time. A label of **level k** has k entries.
+any time. A label of **level k** has k entries. What causes these walks is in
+[`causal.md`](causal.md), section 6.
 
 | Clock | The labels of level k | A jump appends |
 | --- | --- | --- |
@@ -248,72 +249,6 @@ Code: [`counts.mojo`](../../mojo/unfolding/counts.mojo), checked by
 [`test_counts.mojo`](../../mojo/test_counts.mojo) against graphs built from the definition of U
 and against every walk; the exponents and measures are
 [`lattice_walks.mojo`](../../experiments/lattice_walks.mojo).
-
-## Causality with no stopping rule
-
-2026-12-29. Max: explore causal structures in the full set of unconstrained walks. The events
-are those of [`causal.md`](causal.md), section 1, but no walk ever has to stop.
-
-**A step has two causes and a jump one** (by hand).
-
-| Event | Needs |
-| --- | --- |
-| step (u, d) → (v, d+1) | **any one** event into (u, d), and the step it walks, u → v a graph before (none for a stay) |
-| jump from y | any one event into y |
-
-A walk can go on from any node, however it got there, so a cause is local. With the lasso rule
-the tip needs one whole path. Or-causality now comes only from the tip.
-
-**One history holds every step** (by hand). Every step of every history, and every link between
-two steps, is in the always-origin history, since that already fills the chamber. So merging
-all walks by label invents no order among steps. With the lasso rule it does (518 of 671
-chains, [`causal.md`](causal.md)).
-
-### What may cause what is what can walk to what
-
-For a label y with j entries and x with k, let ŷ be y after k − j jumps made at once:
-t+1, t+2, … appended, where t is its time.
-
-> **y may cause x exactly when j ≤ k and x is t(x) − t(ŷ) moves from ŷ**, that is,
-> d(ŷ, x) ≤ t(x) − t(ŷ), with d the lattice distance.
-
-*Proof.* If: jump to ŷ, which needs only y, and walk to x. Only if: each direct cause has
-this property. It is plain for the tip and for a jump. A step walked has its two ends one graph
-down, at positions the walker leaves and enters, and after one jump either can stay in place
-until the walker's time and then step. It passes along chains because a jump commutes with a
-step: append to each node of a walk its time plus one, and it is a walk one graph up. ∎
-
-So the side causes (the edges walked) never add an order relation: the causal order of all walks
-together is the order in which walks visit labels. Within one level it is a light cone in the
-lattice, and d is near max |Δ_i|, so the cones are square: flat spacetime with one time and
-k − 1 directions of space. **Each jump turns the walk's time into one more direction of space.**
-(Checked: all 15 941 related pairs among the 512 labels to time 9,
-[`free_order.mojo`](../../experiments/free_order.mojo).)
-
-### What must cause what is almost nothing
-
-What **every** way of causing a node uses is only the walk up to its first pause. A label that
-starts 1, 2, …, m needs [1], [1,2], …, [1, …, m]; it also needs [1, …, m+1] and
-[1, …, m, m+2] if its next entry is m + 2; if m = 0 it needs [1], [2], …, up to its first
-entry. Everything else can be swapped for another way. (Exact on every label to time 9, not proved.)
-
-### The causal past of one walk
-
-The birth lines of a walk are in every past of it. Are they a past?
-
-| Walk ends on | Birth lines enough? | How known |
-| --- | --- | --- |
-| G2 or G3 | always, and they are the one minimal past | by hand: the lower graph is the line G2, where the shadows are connected to the root |
-| G4 | no, first at 6 moves (3 jumps, 3 steps) | every walk to 8 moves |
-| G4, G5 | from 7 moves some walks have 2 minimal pasts, at 8 moves up to 5 | the same |
-
-![a walk whose birth lines do not cause it](../../figures/lattice/free-past.svg)
-
-So the lasso rule is what keeps causality nearly definite: with it every walk to G5 has one
-minimal past, and without it choices start at G4. For a single node the choice is as wide as the
-counts above: each of the M walks into it gives its own past, so it has at least M minimal
-pasts, exactly M up to G3 (by hand). The walk counts are the counts of ways to be caused.
-Program: [`free_causal.mojo`](../../experiments/free_causal.mojo).
 
 ## The name
 

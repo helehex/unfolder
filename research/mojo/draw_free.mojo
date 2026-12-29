@@ -1,4 +1,4 @@
-"""The figure of docs/rule/lattice.md, "Causality with no stopping rule": a walk
+"""The figure of docs/rule/causal.md, section 6: a walk
 whose birth lines do not cause it.
 
     mojo run -I mojo mojo/draw_free.mojo
