@@ -199,6 +199,7 @@ of 141 694).
 | Every column of G4, G5, G6 of 0^w is two gap-free runs; down a column ℓ(u, d) of G6 has a few plateaus and is not monotone; no feature of radius 2 of u in G5, nor the last 3 letters of its word, fixes the column's profile (29 profiles for 42 orbits of 59 nodes) | G4 to G6 of 0^w ([`shortcut.md`](hardness/shortcut.md), Part 3) |
 | Nodes along 0^w: 1, 2, 5, 12, 59, 1189; edges 0, 1, 4, 13, 79, 2115 | G1..G6, rechecked from the README definition |
 | Nodes along 01^w: 1, 2, 5, 13, 42, 365; edges 0, 1, 4, 13, 51, 586 | same |
+| Taking every choice of every walk gives every graph of every history to G6 (5948 G6 graphs, node for node, edge for edge, birth arrow for birth arrow), with G2 to G5 built asynchronously in random order and each G5 finished before G6 is walked from it | every root list to G6 (`check_walk_graphs.mojo`) |
 | Distinct G2..G6: 1, 1, 4, 39, 1412; 5948 root sequences reach G6 | all, rechecked |
 | Gap-free for every root of G1..G5 (1457 cases up to symmetry) | all paths, rechecked |
 | 595 of the 1412 sixth graphs have an edge on a cycle but on no square | all, rechecked |
