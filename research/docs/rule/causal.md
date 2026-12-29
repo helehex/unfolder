@@ -83,6 +83,11 @@ open. Take the jump:
 standing at `[1,2]` is offered all three, `[1,3]`, `[2,3]` and `[1,2,3]`, because it walks
 `G2` as already built. Here `G2` is only as built as the events picked so far have made it.
 
+**Histories are kept apart** (Max, 2026-12-29: the tree is the source of truth). The same
+`[x][y]` in two histories is two events. The only merge is the unfolder's own, within one
+graph, of walks with the same end and length, which is where the first cycles come from. A
+drawing by label is only a view.
+
 In the terms of event structures (Winskel) the events made are a **configuration** and the
 open events are those it **enables**. Nothing conflicts and nothing closes: an open event
 stays open until picked. So any order that leaves no open event waiting for ever makes every
