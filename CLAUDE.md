@@ -55,6 +55,7 @@ Notes are in `research/docs/`: the pages that cut across everything at the top, 
 | why long paths are flat: core and pendants | [window](research/docs/paths/window.md) |
 | **Prediction and hardness** (`docs/hardness/`) | |
 | is there a shortcut? | [shortcut](research/docs/hardness/shortcut.md) |
+| can a choice of roots compute? what the neighbourhood of the root remembers | [compute](research/docs/hardness/compute.md) |
 | the repeated edge rule: longest walks, whether it has a shortcut | [edge-rule](research/docs/hardness/edge-rule.md) |
 | complex behaviour: depth, local limits, walk entropy, each defined | [complexity](research/docs/hardness/complexity.md) |
 | **Walks** (`docs/walks/`) | |
