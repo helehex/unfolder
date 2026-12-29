@@ -42,6 +42,7 @@ Notes are in `research/docs/`: the pages that cut across everything at the top, 
 | definitions and notation | [notation](research/docs/rule/notation.md) |
 | the total unfolding: every infinite walk that jumps instead of repeating | [total-unfolding](research/docs/rule/total-unfolding.md) |
 | causal order, the asynchronous property, edge signatures, birth order, spacetime | [causal](research/docs/rule/causal.md) |
+| causal pasts as proofs: Horn clauses, provenance circuit, how deep they can be traced, ideas to speed it up | [proofs](research/docs/rule/proofs.md) |
 | the lattice under every rule; stopping rules and their combinations | [lattice](research/docs/rule/lattice.md) |
 | projections, spectra, reflections, flat copies of G in U(G, r) | [geometry](research/docs/rule/geometry.md) |
 | categories, functions, grammars | [structure](research/docs/rule/structure.md) |

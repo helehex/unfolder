@@ -35,6 +35,7 @@ flowchart LR
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](rule/geometry.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](rule/causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](rule/causal.md) |
+| In a Horn program with causes earlier, an event is in every causal past exactly when some move cannot be derived without it | `avoidable_iff` | [`proofs.md`](rule/proofs.md) |
 | A past: an edge of U(G) needs the edge it walks and a path of its length; three sides of a square do not give a path of length 1 along the fourth | `unfold_needs`, `hasPath_of_unique`, `threeSides_no_path` | [`causal.md`](rule/causal.md) |
 | Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](rule/total-unfolding.md) |
@@ -83,6 +84,7 @@ flowchart LR
 | Result | Also uses |
 | --- | --- |
 | **The rule** | |
+| With no stopping rule, the distance in every G_k, about any roots, is the lattice distance of the depth words | [`lattice.md`](rule/lattice.md) |
 | Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |
