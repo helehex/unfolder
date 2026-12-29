@@ -20,6 +20,7 @@ in G_(k+1): the pasts are then the minimal enablings.
 
 from std.random import random_ui64
 
+from unfolding.horn import Program
 from unfolding.lazy import Walker, _Level
 from unfolding.total import list_text
 from unfolding.zdd import Families, EMPTY, NONE
@@ -431,6 +432,33 @@ struct Proofs(Movable):
                 past.append(v & 0xFFFFFFFF)
             out.append(self._in_time(past))
         return out^
+
+    def circuit(mut self, mut goals: List[Int]) raises -> Tuple[Program, List[Int]]:
+        """The clauses reachable back from the moves, as a program, with the
+        atom each of its atoms stands for. `goals` gets the moves' numbers in it."""
+        var program = Program()
+        var atoms = List[Int]()
+        var number = Dict[Int, Int]()
+        for m in self.moves:
+            self._add(m, program, atoms, number)
+            goals.append(number[m])
+        return (program^, atoms^)
+
+    def _add(
+        mut self, x: Int, mut program: Program, mut atoms: List[Int],
+        mut number: Dict[Int, Int],
+    ) raises:
+        if x in number:
+            return
+        var clauses = List[List[Int]]()
+        for way in self.ways(x):
+            var body = List[Int]()
+            for y in way:
+                self._add(y, program, atoms, number)
+                body.append(number[y])
+            clauses.append(body^)
+        number[x] = program.add(clauses^)
+        atoms.append(x)
 
     def proof(mut self, past: List[Int]) raises -> List[List[Int]]:
         """For each atom of a causal past, in its order, one clause inside it."""

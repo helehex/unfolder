@@ -43,6 +43,10 @@ Tested with Mojo 1.3.0.
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps; under any repeat rule, with the clock kept or reset |
 | `unfolding/proofs.mojo` | causal pasts as proofs in a Horn program, clauses made on demand: one past, the events in every past, all pasts ([`../docs/rule/proofs.md`](../docs/rule/proofs.md)) |
+| `unfolding/horn.mojo` | a Horn program without cycles: what all pasts hold, from past cones, and all pasts |
+| `unfolding/free.mojo` | causal pasts in the unconstrained lattice, where no search is needed |
+| `test_free.mojo` | its distances, past cones and pasts, against plain searches |
+| `../experiments/cones.mojo` | times past cones, derivation and the lattice on random walks |
 | `unfolding/zdd.mojo` | families of sets as zero-suppressed decision diagrams, kept to their smallest sets |
 | `prove.mojo` | prints the causal proof of a random walk: `mojo run -I mojo mojo/prove.mojo 20 4` |
 | `test_proofs.mojo` | the pasts agree with the library that builds every graph |

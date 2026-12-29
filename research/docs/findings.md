@@ -83,6 +83,7 @@ flowchart LR
 | Result | Also uses |
 | --- | --- |
 | **The rule** | |
+| With no stopping rule, the distance in every G_k, about any roots, is the lattice distance of the depth words | [`lattice.md`](rule/lattice.md) |
 | Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |

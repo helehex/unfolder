@@ -34,7 +34,7 @@ def mojo(program: String, args: String = "", limit: String = "") raises:
 def check() raises:
     mojo("check_docs")
     mojo("check_figures")
-    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample", "causal", "proofs", "lattice", "timed"]:
+    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample", "causal", "proofs", "free", "lattice", "timed"]:
         mojo("test_" + name)
 
 

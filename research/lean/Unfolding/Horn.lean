@@ -57,5 +57,24 @@ theorem avoidable_iff (time : α → Nat)
   · intro all
     exact ⟨_, without_supported rule x, all, fun h => without_ne rule h rfl⟩
 
+/-- **Past cones**: every past of a that leaves x out is impossible exactly when x is a
+itself, or every clause of a names something that needs x. So what all pasts hold follows
+from the causes', intersected over the clauses of the unions over their bodies. -/
+theorem needs_iff (x a : α) :
+    ¬ Without rule x a ↔ a = x ∨ ∀ body, rule a body → ∃ b ∈ body, ¬ Without rule x b := by
+  constructor
+  · intro needs
+    refine Classical.byCases Or.inl fun ne => Or.inr fun body r => ?_
+    refine Classical.byContradiction fun none => needs (.by_rule ne r fun b hb => ?_)
+    exact Classical.byContradiction fun n => none ⟨b, hb, n⟩
+  · intro h w
+    cases w with
+    | by_rule ne r all =>
+      cases h with
+      | inl e => exact ne e
+      | inr every =>
+        obtain ⟨b, hb, n⟩ := every _ r
+        exact n (all b hb)
+
 end Horn
 end Unfolding
