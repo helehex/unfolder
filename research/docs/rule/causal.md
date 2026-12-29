@@ -346,7 +346,8 @@ itself: down is t, and across has no meaning. The order and both intervals are i
 between the two labels with the last entry dropped, and so on down to a stay. To `G5` these
 are the minimal enablings; from `G6` some walks need more (section 1, "Minimal enablings").
 The events, counts and intervals of this section are those of birth lines. A walk needs 8
-moves to differ, so to `t = 7` they are pasts in full.
+moves to differ, on any graph (every walk of at most 8 moves, computed by a second program,
+2026-12-29), so to `t = 7` they are pasts in full.
 
 **Labels do not decide the order.** Give an event s steps and k jumps (its graph's number
 less one; s + k = t). No cause has more of either than its effect, but the converse fails: of
