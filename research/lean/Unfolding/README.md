@@ -20,6 +20,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Gap.lean`, `Origin.lean` | gap-free: false in general; the reduction at the origin |
 | `Join.lean` | every root at once: no time of a path's end is skipped ([`../../docs/join.md`](../../docs/walks/join.md)) |
 | `Total.lean` | the total unfolding: the walks, their labels and their merge ([`../../docs/total-unfolding.md`](../../docs/rule/total-unfolding.md)) |
+| `Check.lean` | an executable test of the lasso rule: `check w` says yes exactly when some walk of the total unfolding takes the labels `w` (`check_iff`) |
 | `Interval.lean` | the interval between two events: the longest chain in one past outside another obeys the triangle inequality and vanishes exactly on the causal order ([`../../docs/causal.md`](../../docs/rule/causal.md), "Spacetime") |
 | `JumpCost.lean` | what a jump costs only renames the nodes, and adds the same to every path between two of them ([`../../docs/causal.md`](../../docs/rule/causal.md), "What a jump costs") |
 | `Past.lean` | what a past must hold: the shadow of each edge and a path of its length; three sides of a square do not give the fourth ([`../../docs/rule/causal.md`](../../docs/rule/causal.md), "Minimal enablings") |

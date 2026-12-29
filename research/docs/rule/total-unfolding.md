@@ -63,6 +63,26 @@ of roots, and its graphs are those of the existing core, `Rooted`.
 | every edge and every step carries a signature, and a jump reads `0…0+` | `Hist.signature`, `Step.signature`, `jump_signature` |
 | at most 2^(t−1) labels end at time t ≥ 1 | `labels_at_time` |
 | the merge has a path that no walk takes | `merged_path`, `no_walk` |
+| a list of labels can be tested: `check` says yes exactly when some walk takes them | `Check.check_iff` |
+
+## Testing a walk
+
+A walk through the [unfolding lattice](lattice.md) with no stopping rule is any list of labels
+that only follows edges. [`Check.lean`](../../lean/Unfolding/Check.lean) says whether the lasso
+rule allows it, from the labels alone:
+
+    #eval Unfolding.Total.Check.check [[], [1], [1, 2], [1, 3], [1, 3, 4]]  -- true
+    #eval Unfolding.Total.Check.check [[], [1], [1, 2], [1, 3], [1, 4]]     -- false
+
+The list starts at [] and has one label for each tick. Each new label must be
+
+- **the jump**, [y, t] from y with t one more than the last entry of y; or
+- **a step** one tick on, where the node of G left is new to this stretch (the walk has not
+  repeated yet) and the next is the same node or a neighbour in G.
+
+The graph G is not built. It is named by the labels jumped from, and an edge of it is tested by
+the definition of U: a path of one exact length in the graph before, found by search, and so on
+down. That search is exponential in the worst case. It takes labels, not depth words.
 
 ## Signatures
 
