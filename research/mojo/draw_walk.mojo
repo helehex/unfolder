@@ -52,7 +52,7 @@ def figure(
 
     # the events the walk needs and does not take, and for each event of its
     # past the edge it walked
-    var sets = q.enabling(taken, q.makings())
+    var sets = q.grounded(q.enabling(taken, q.makings()))
     if len(sets) != 1:
         raise Error("this walk has more than one causal past")
     var past = Dict[String, Int]()
