@@ -2,6 +2,7 @@
 
     mojo run tasks.mojo check                 notes, figures, then the tests
     mojo run tasks.mojo check-all             adds the slower claim checks and the Lean build
+    mojo run tasks.mojo check-walker          the walker against its proved Lean model
     mojo run tasks.mojo figures               redraws the figures of the notes (needs LaTeX)
     mojo run tasks.mojo bench                 times the slow paths
     mojo run tasks.mojo bench-compare [BASE]  against an earlier commit (origin/main)
@@ -34,7 +35,7 @@ def mojo(program: String, args: String = "", limit: String = "") raises:
 def check() raises:
     mojo("check_docs")
     mojo("check_figures")
-    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample", "causal", "lattice", "timed"]:
+    for name in ["unfolding", "store", "figures", "lengths", "symmetry", "total", "sample", "causal", "proofs", "free", "lattice", "counts", "timed"]:
         mojo("test_" + name)
 
 
@@ -43,13 +44,23 @@ def figures() raises:
         "figures", "picture", "plan", "notes", "shortcut", "no_stay", "origin",
         "geometry", "walks", "shallow", "cutoffs", "causal", "growth_constant",
         "ingredients", "memories", "edge_rule", "higher", "step_back", "granular", "events",
-        "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks", "detour", "unit_time", "levels", "histories",
+        "granular_walks", "total", "total_rules", "walk_pairs", "join", "spacetime", "variants", "lattice", "walk", "tree", "enabling", "trim", "clocks", "detour", "proofs", "unit_time", "counts", "free",
+        "levels", "histories",
     ]:
         mojo("draw_" + name)
 
 
 def verify() raises:
     mojo("check_claims")
+
+
+def check_walker() raises:
+    """The Mojo walker and its Lean model, which is the one proved, move for move."""
+    sh("mkdir -p build")
+    mojo("trace_walker")
+    sh("cd lean && timeout 900 lake build walker_trace")
+    sh("lean/.lake/build/bin/walker_trace < build/walker-choices.txt > build/walker-lean.txt")
+    sh("cmp build/walker-mojo.txt build/walker-lean.txt")
 
 
 def unpack() raises:
@@ -75,11 +86,12 @@ def check_all() raises:
         "check_shortcut", "check_shallow", "check_geometry", "limit_shells", "walks",
         "walk_length", "observer", "check_core_obstruction", "check_lift",
         "check_dead", "check_leaf_bound", "check_birth_lines",
-        "check_pasts", "check_levels",
+        "check_pasts", "check_walk_graphs", "check_levels",
     ]:
         mojo(name, limit=LIMIT)
     # Lean reserves far more memory than it uses, so it gets a time limit only.
     sh("cd lean && timeout 900 lake build")
+    check_walker()
 
 
 def timings(path: String) raises -> Dict[String, Tuple[Int, String]]:
@@ -132,6 +144,8 @@ def main() raises:
         check()
     elif task == "check-all":
         check_all()
+    elif task == "check-walker":
+        check_walker()
     elif task == "figures":
         figures()
     elif task == "verify":
@@ -147,4 +161,4 @@ def main() raises:
     elif task == "gapfree":
         mojo("check_gapfree")
     else:
-        raise Error("tasks: check, check-all, figures, bench, bench-compare, lengths, verify, gapfree")
+        raise Error("tasks: check, check-all, check-walker, figures, bench, bench-compare, lengths, verify, gapfree")

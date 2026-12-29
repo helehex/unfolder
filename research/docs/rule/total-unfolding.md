@@ -63,6 +63,26 @@ of roots, and its graphs are those of the existing core, `Rooted`.
 | every edge and every step carries a signature, and a jump reads `0…0+` | `Hist.signature`, `Step.signature`, `jump_signature` |
 | at most 2^(t−1) labels end at time t ≥ 1 | `labels_at_time` |
 | the merge has a path that no walk takes | `merged_path`, `no_walk` |
+| a list of labels can be tested: `check` says yes exactly when some walk takes them | `Check.check_iff` |
+
+## Testing a walk
+
+A walk through the [unfolding lattice](lattice.md) with no stopping rule is any list of labels
+that only follows edges. [`Check.lean`](../../lean/Unfolding/Check.lean) says whether the lasso
+rule allows it, from the labels alone:
+
+    #eval Unfolding.Total.Check.check [[], [1], [1, 2], [1, 3], [1, 3, 4]]  -- true
+    #eval Unfolding.Total.Check.check [[], [1], [1, 2], [1, 3], [1, 4]]     -- false
+
+The list starts at [] and has one label for each tick. Each new label must be
+
+- **the jump**, [y, t] from y with t one more than the last entry of y; or
+- **a step** one tick on, where the node of G left is new to this stretch (the walk has not
+  repeated yet) and the next is the same node or a neighbour in G.
+
+The graph G is not built. It is named by the labels jumped from, and an edge of it is tested by
+the definition of U: a path of one exact length in the graph before, found by search, and so on
+down. That search is exponential in the worst case. It takes labels, not depth words.
 
 ## Signatures
 
@@ -103,6 +123,37 @@ with P(y, l) the paths and lassos of l steps that end at node y of U(G, x), the 
 n more moves are W(G, x, n) = Σ_y P(y, n) + Σ_{l<n} Σ_y P(y, l) W(U(G, x), y, n − 1 − l)
 ([`sample.mojo`](../../mojo/unfolding/sample.mojo), checked against every walk to 12 moves):
 1 140 881 walks of 12 moves and 89 253 161 of 14.
+
+### The walker is exact
+
+The even-choice walker never draws a walk and then tests it. At each step it lists the open
+moves and picks one. To list them it asks which paths exist in the graphs before, so what
+has to be right is that list: every move of the rule, nothing else, and nothing twice.
+
+[`Walker.lean`](../../lean/Unfolding/Walker.lean) is the walker as a Lean program, function
+for function, with its node ids, interning tables and memos, proved against
+`Total.Step`, the rule. Standard axioms only.
+
+| Result | Lean |
+| --- | --- |
+| the open moves and the jump lead to distinct labels; each is a move of the rule, and every move of the rule is among them | `exact_moves` |
+| every run of the walker is a walk of the rule, and every walk is a run | `run_exact`, `run_complete` |
+| the words `random_ui64` keeps fall evenly into the n choices | `pick_even` |
+
+So a walk has probability ∏ 1/(open moves) over its steps, given an even pick at each.
+
+The proof does not reach:
+
+- **The Mojo code.** It is a second copy of the program, matched by hand and checked by
+  `mojo run tasks.mojo check-walker`: every walk of 10 moves and 300 of 30 give the same
+  node ids in the same order (computer, that scope).
+- **Numbers.** Lean's are unbounded, Mojo's 64 bits; they agree while node ids stay under
+  2³¹ and times under 2³² (the walker raises at that time).
+- **Randomness.** `random_ui64` is the Philox generator, pseudo-random: that its words are
+  even is assumed, not proved. It skips words under 2⁶⁴ mod n, which `pick_even` shows
+  leaves an even pick; no walk or move is thrown away.
+
+The sampler of uniform walks (`sample.mojo`) is not covered.
 
 An example, the first seeded pair.
 
