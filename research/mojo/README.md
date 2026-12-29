@@ -34,6 +34,7 @@ Tested with Mojo 1.3.0.
 | `bench.mojo` | times the slow parts on fixed work (below) |
 | `unfolding/limit.mojo` | balls of the limit graph of 01^w, without building whole graphs |
 | `unfolding/total.mojo` | the total unfolding of a single vertex: its labels, arrows and jumps |
+| `unfolding/unit_time.mojo` | U1(G, r): every lasso takes one unit of time |
 | `draw.mojo` | draws any history: `mojo run -I mojo mojo/draw.mojo 0 00 011 0110`; nodes are named by lists of times, or by depth words with `--words` |
 | `draw_figures.mojo` | the figures of the notes, one function each |
 | `figures/` | the drawing system, described below |
@@ -68,9 +69,11 @@ Tested with Mojo 1.3.0.
 | `draw_granular.mojo` | the higher-order rule on granular walks, in the same note |
 | `draw_total.mojo` | the total unfolding, drawn with time downwards ([`../docs/total-unfolding.md`](../docs/total-unfolding.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/total-unfolding-rules.md)) |
+| `draw_unit_time.mojo` | the history 0^w unfolded in unit time ([`../docs/unit-time.md`](../docs/unit-time.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/no-stay.md) |
 | `test_total.mojo` | the total unfolding: 1, 2, 7, 39 labels, one tick an arrow, and every history's labels |
+| `test_unit_time.mojo` | unit time: G2..G5 against a plain second version, and the Farey times |
 | `test_unfolding.mojo` | known sizes of 0^w and 01^w to G6; 1, 1, 4, 39 distinct G2..G5; the square example |
 | `check_symmetry.mojo` | does Aut U preserve the copy; do twin swaps give the rest |
 | `check_geometry.mojo` | checks for [`../docs/geometry.md`](../docs/geometry.md): retract, weights, flat copies, spectra, reflection, distances |
