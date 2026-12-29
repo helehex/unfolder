@@ -21,7 +21,7 @@ read against two controls: a tame structure and a random graph.
 | local limit: a random node's neighbourhood | does not see what is hard to predict | proved under a hypothesis, section 3 |
 | orbits over nodes | little: a binomial tree already keeps half | checked to G6 |
 | entropy of a uniform walk | blind to the size of the space | checked, section 4 |
-| computational universality: some history computes | defined by reduction ([`compute.md`](compute.md)) | no near the root (0/1 histories); open far out |
+| computational universality: some history computes | defined by reduction ([`compute.md`](compute.md)) | no near the root (0/1 histories, first-order or monotone readings); open far out |
 
 ## 2. Computational depth: what it costs to unfold
 

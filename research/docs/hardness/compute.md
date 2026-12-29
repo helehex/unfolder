@@ -1,8 +1,9 @@
 # Can a choice of roots compute?
 
 2026-12-29. Question 4 of the [plan](../plan.md). **Answer so far: not near the root, if each
-next root is the origin or its stay leaf. There the history is stored and never processed
-beyond what a finite automaton does. Far from the root, and for other roots, it is open.**
+next root is the origin or its stay leaf and what is read there is first-order or only grows
+with the graph. There the history is stored and never processed beyond what a finite automaton
+does. Far from the root, and for other roots, it is open.**
 
 ## 1. What would count
 
@@ -14,13 +15,18 @@ down did not**. In the usual terms of a [reduction](https://en.wikipedia.org/wik
 > much weaker than A, turns each instance x into a finite history e(x) with x ∈ A exactly
 > when O holds of its last graph.
 
-Two conditions keep it from being empty.
+Three conditions keep it from being empty.
 
 - **The encoder is weaker than the problem** (say log-space for a P-complete problem).
   Otherwise it solves x and writes down one of two histories.
 - **O is a property of the rooted graph, or a query "is this word a node?"** It may not
   read the history off the names: a [label](../rule/notation.md) is already a running sum
   of root depths, so reading it would count the naming as computing.
+- **O is weak and fixed before the problem**, or O solves x itself. Along 0^ω the ball of
+  radius 2 has k(k+1)/2 − 1 nodes (section 3), so "|B_2(G_k)| is such a number for some k
+  in S" would "compute" any set S of numbers, with the encoder writing zeros. A node query,
+  a [first-order](https://en.wikipedia.org/wiki/First-order_logic) sentence, or a property
+  that only grows with the graph will not do this.
 
 [Universality](https://en.wikipedia.org/wiki/Universal_Turing_machine) is the unbounded
 version: a computable endless history per machine, and O holds of some G_k exactly when the
@@ -41,6 +47,8 @@ For a node x of G_k (a depth word x_1 … x_k) let **e_i(x)** be the distance in
 root to the image of x. B_R(G_k) is the ball of radius R about the root.
 
 **Lemma** (by hand). e_i = x_i + a_i, except that e_i = 0 when the image is the root. And
+The image is the
+root exactly when x_1 … x_i = a_1 … a_i; x_i = a_i alone does not say it. And
 e_i ≤ e_(i+1) − a_(i+1) whenever e_(i+1) > 0: **going back through a history, a node only gets
 closer to the root**, by at least one at each leaf step.
 
@@ -97,30 +105,46 @@ a monotone step over a well-quasi-order.
 embeddings preserve, such as "contains H". Then {w : B_R(G(w)) has P} is star-free.* The same
 proof, with the run lengths of w. Boolean combinations follow.
 
+**Theorem 4** (by hand). *Fix R and a first-order sentence φ about rooted graphs. Then
+{w : B_R(G(w)) satisfies φ} is star-free.*
+
+*Proof.* A node is fixed by e, so by the R positions of w where e first reaches 1, …, R
+(some may be missing). Theorem 1 keeps edges too, so the argument of Theorem 2, on columns
+(a_i, e_i(x), e_i(y)), shows that "x, y is an edge" is star-free, like "x is a node".
+Star-free is [first-order over words](https://en.wikipedia.org/wiki/Star-free_language)
+(McNaughton, Papert). So the ball is a first-order
+[interpretation](https://en.wikipedia.org/wiki/Interpretation_(model_theory)) in w, and φ
+becomes a first-order sentence about w. ∎
+
+Theorem 4 covers properties such as degrees that are lost when the graph grows.
+
 **Consequences.**
 
 - **A shortcut near the root.** Membership within distance R takes time linear in k with
   constant memory. Dickson's lemma shows the automaton exists but not how to find it. Without
   it, building the balls one after another takes time (k+R)^(O(R²)), polynomial in k.
-- **No counting.** These observables cannot tell an even number of steps from an odd one.
-- **Nothing is computed.** Star-free languages are in
+- **No counting.** The observables of Theorems 2 to 4 cannot tell an even number of steps
+  from an odd one. The size of the ball can (section 1), and is not one of them.
+- **Nothing is computed by them.** Star-free languages are in
   [AC⁰](https://en.wikipedia.org/wiki/AC0). With an AC⁰ encoder they cannot decide parity
   (Furst, Saxe, Sipser); with a log-space encoder they are not P-hard unless L = P.
-- **A simulation must look far out.** With queries at distance R, cost (k+R)^(O(R²)) rules
-  out NP-hardness for polylogarithmic R unless NP is in quasi-polynomial time. So, unless
-  that holds, the distance read must grow at least as a power of the input.
+- **A simulation must look far out.** With node queries at distance R, cost (k+R)^(O(R²))
+  rules out NP-hardness for polylogarithmic R unless NP is in quasi-polynomial time. Under
+  the [exponential time hypothesis](https://en.wikipedia.org/wiki/Exponential_time_hypothesis),
+  an encoder from 3SAT on n variables with k polynomial in n needs R = Ω(√(n / log n)).
 
 ```mermaid
 flowchart TD
-  q{"where is it read?"} -->|"within a fixed distance"| a["a finite automaton<br/>(Theorems 2, 3)"]
+  q{"where is it read?"} -->|"within a fixed distance"| a["a finite automaton<br/>(Theorems 2 to 4)"]
   q -->|"distance polylog in k"| b["quasi-polynomial time"]
   q -->|"far: longest walks"| c["open: the only place left"]
 ```
 
 ## 5. Seeds, computed
 
-A **seed** is a node that is not a repeat of a node of the graph before. Theorem 2 says
-finitely many shapes generate everything. Over all 0/1 words
+A node can be had from a shorter history in two ways: by forgetting (drop the part before
+the R-th last 1) or by deleting a repeated column (Theorem 1). A **seed** is a node that
+neither way reduces. So a seed's word has at most R ones. Over all such words
 ([`check_shallow.mojo`](../../mojo/check_shallow.mojo)):
 
 | R | words checked to length | longest seed history |
@@ -130,8 +154,11 @@ finitely many shapes generate everything. Over all 0/1 words
 | 3 | 11 | 6 |
 | 4 | 11 | 8 |
 
+A second program, written apart from this one (2026-12-29), found the same four lengths for
+words to length 13, 13, 12 and 11, and the same lengths for edges.
+
 **Conjecture:** every seed comes from a word of length at most 2R, that is, has no column to
-spare. It would give the automaton effectively. It is not true that any repeated column can be
+spare. Forgetting is needed: the root of G(1…1) has no repeated column at any length. It would give the automaton effectively. It is not true that any repeated column can be
 dropped: 002 needs both its 0s.
 
 Along 0^ω alone, to k = 12 (computed, R ≤ 5; only R ≤ 2 is proved):
@@ -149,7 +176,7 @@ node bound, and Theorem 1 on every node and edge.
 | --- | --- |
 | queries far from the root | building the graph one step from an arbitrary G is NP-hard ([`shortcut.md`](shortcut.md)); no gadget inside a history |
 | deeper roots | an inserted origin step still only adds (same proof, later roots carried along), but the letters are unbounded, so no well-quasi-order |
-| properties that embeddings do not preserve, with alternating quantifiers | nothing |
+| properties neither first-order nor preserved by embeddings, such as the parity of the ball's size | they can read k; which bounded ones are weak enough to count |
 | universality | nothing; it needs observables at unbounded distance |
 
 **Reading of this** (interpretation). Near its root an unfolding is a memory: it records the
