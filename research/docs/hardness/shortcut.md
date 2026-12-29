@@ -216,7 +216,7 @@ maximum length, which no later step makes shorter, only longer.
 **What would count as progress.** A family of histories whose G_k contains, for every
 instance K of size m, a region whose Hamiltonian-type question equals K's, with k and
 the roots polynomial in m. Nothing in the data points to this, and nothing rules it out.
-This is the plan's question "Can a choice of roots compute?", still unattempted beyond this analysis.
+This is the plan's question "Can a choice of roots compute?"; for 0/1 histories read near the root the answer is no ([`compute.md`](compute.md)).
 
 ### 2. Route 2: longest path on explicit unfoldings
 
@@ -286,3 +286,93 @@ hardness for them; a history gadget that survives growth.
 
 Code: [`../mojo/check_roots.mojo`](../../mojo/check_roots.mojo), figure code
 [`../mojo/draw_shortcut.mojo`](../../mojo/draw_shortcut.mojo).
+
+## Part 3: through the lattice
+
+2026-12-29. Each G_k is a cut of the [unfolding lattice](../rule/lattice.md), so ask what the
+cut looks like and whether D(u) can be read from the coordinates of u. **Result: no shortcut
+found, and no proof of none. The cut has no part that is easy except the lower ends; all of its
+difficulty is one function, the longest path ℓ, and ℓ is not locally determined (computed).**
+
+### 1. The cut, column by column
+
+A node of G_(k+1) is (x, d): x a node of G_k, d the last coordinate. Fix x and call its nodes in
+G_(k+1) the **column** of x. By the rule the column holds the depths
+
+- run A: d ∈ 1 + D(w) for the neighbours w of x. It has the parity of e(x).
+- run B: d ∈ 1 + D(x), the stays. It has the other parity.
+
+(Parities by two-colouring: D(w) has the parity of e(w) = e(x) ± 1.) The two runs never meet, so
+**(x, d) with d of the other parity is a node of G_(k+1) exactly when d − 1 ∈ D(x)** (by hand).
+So the stay-parity slice of one cut is the whole relation "is there a path of length n from the
+root to x" of the graph before it:
+
+> membership in G_(k+1), on the stay-parity points = path-length membership in G_k.
+
+Unrolled: a path of G_k is a self-avoiding walk of lattice steps whose every node passes the
+test one level down. Every quantifier is "there is a path", none is negated, so the statement is
+one existential statement with witnesses nested k deep (the source of the NE bound in
+[`complexity.md`](complexity.md)). A shortcut has to cut that nesting. There is no closed-form
+part to split off: the lower end of every column is the copy (x, e(x)), and everything above it is ℓ.
+
+**Checked.** In every column of G4, G5, G6 of 0^ω (computed from the exact D of G3, G4, G5), each
+of the two runs is gap-free, so a column is two numbers per run and the cut is the table
+(e(x), ℓ(x)) of G_k: nothing new for the size of the next graph, which
+[`window.md`](../paths/window.md) already uses.
+
+### 2. ℓ down a column: not monotone, and flat in steps
+
+![l(u, d) down four columns of G6](../../figures/shortcut/profiles.svg)
+
+The saved G6 table ([`path-lengths.md`](../paths/path-lengths.md)) gives ℓ(u, d), the longest path
+to (u, d), for every node of G6 of 0^ω (lower bounds, exact at 1180 of 1189 nodes). Read down a
+column (one parity at a time) ℓ is a **step function with few plateaus** that goes **down by 2
+and back up**: in column 0.0.2.2.2 it is 488 for d ≤ 7, 486 for 8 ≤ d ≤ 19, 488 at 20, 489 at 21
+and 486 again at 22. So ℓ is not monotone along the last coordinate, and a path to (u, d + 2) is
+not made by lengthening one to (u, d). The levels are 486 to 493 over a column of up to 24 nodes.
+Over all 59 columns there are only 112 changes of level (counting each parity separately) among
+1130 steps down a column, so the plateaus are long.
+
+### 3. Is a profile read off simple features? No (computed)
+
+`experiments/lattice_cut.mojo`. A **feature** fixes the profile if no two columns with equal
+features have different profiles. Columns of G_(k+1) over the 59 nodes of G5 (the case that
+matters; G4 to G5 is the same with fewer):
+
+| feature of u in G5 | values | columns that contradict |
+| --- | --- | --- |
+| e | 9 | 36 |
+| e, ℓ | 16 | 23 |
+| e, ℓ, degree | 30 | 8 |
+| and the (e, ℓ) of each neighbour | 32 | 5 |
+| and the degree of each neighbour | 39 | 3 |
+| the last 3 letters of the word | 37 | 3 |
+| the orbit of u (stable colour class, root marked) | 42 | 0 |
+
+The orbit fixes the profile for a reason (an automorphism of (G5, root) lifts, so it preserves ℓ),
+and it is the only feature here that does, with 42 classes for 59 nodes and **29** different
+profiles. In G4 → G5 it is 10 classes and 9 profiles, in G3 → G4 4 and 4. So the table is
+compressed only by symmetry and a little more, and a rule from a small neighbourhood of u fails
+already at the first graph that is large enough to test. The largest change of ℓ across one edge
+is 1, 3 and 21 in G3, G4, G5, so ℓ is not Lipschitz in any bounded function of the lattice distance.
+
+### 4. What this says
+
+| Statement | Status |
+| --- | --- |
+| stay-parity membership in G_(k+1) = path-length membership in G_k | **proved** by hand, from the rule; also **checked** on all 1457 (graph, root) pairs of G1 to G5 of every history, 1,676,508 node tests, no exception |
+| runs of a column are gap-free | **checked**, G4 to G6 of 0^ω; G7 columns untested |
+| ℓ is not monotone down a column, and has at most a few plateaus there | **checked**, G6 of 0^ω (lower bounds) |
+| no feature of radius 2 in G_k, and no 3-letter suffix of the word, fixes a profile | **checked**, G5 → G6 of 0^ω |
+| a shortcut by reading D(u) from coordinates | **not found**; the nesting of section 1 would have to collapse |
+| a proof that there is none | **out of reach** for a fixed history, as in section 1 of Part 1 |
+
+Where this points: the open data is the **thresholds** (where a column's plateau changes). In
+the columns above the early ones sit at d = 4, 6, 8 and the late ones at 20 to 22. A rule that
+gave them from ℓ_5 of the neighbours would be a recursion for ℓ_6 in terms of ℓ_5, which is what
+a shortcut would be. Not found: with e, ℓ and the degrees of the neighbours it does not close
+(section 3). Next: the same table for G7 (9 lengths of G6 are still open, so only partly), or a
+proof for the cut of a tree-like graph, where the table is explicit.
+
+Code: [`../../experiments/lattice_cut.mojo`](../../experiments/lattice_cut.mojo), figure
+[`../../mojo/draw_cut_profiles.mojo`](../../mojo/draw_cut_profiles.mojo).

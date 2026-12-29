@@ -25,6 +25,7 @@ axioms are Lean's standard `propext`, `Classical.choice` and `Quot.sound`, excep
 | `Past.lean` | what a past must hold: the shadow of each edge and a path of its length; three sides of a square do not give the fourth ([`../../docs/rule/causal.md`](../../docs/rule/causal.md), "Minimal enablings") |
 | `Causal.lean` | causal time and graded birth arrows ([`../../docs/causal.md`](../../docs/rule/causal.md)) |
 | `Balls.lean` | unfolding forgets its seed |
+| `Stutter.lean` | one more origin step only adds ([`../../docs/hardness/compute.md`](../../docs/hardness/compute.md)) |
 | `Flat.lean` | the copy is a retract; flat copies of G form a lattice, two of them with a bridge at the root |
 | `Choice.lean` | the edges of U(G) are the orbit steps of choice functions ([`walks.md`](../../docs/walks/walks.md)) |
 | `Detour.lean`, `UTurn.lean` | two lemmas for the limit graph |

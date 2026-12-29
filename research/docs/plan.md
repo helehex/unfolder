@@ -123,6 +123,10 @@ at most. So the longest walks lose a fixed amount per layer, **[proved]** by han
 for the lemmas, **[checked]** for the numbers in G5 and G6 ([`window.md`](paths/window.md)). One
 consequence for growth: c ≤ 0.1455 instead of 0.1494 ([`growth-constant.md`](growth/growth-constant.md)).
 It is no shortcut: it bounds the longest walk and does not find it.
+Through the lattice ([`shortcut.md`](hardness/shortcut.md), Part 3): the stay-parity slice of each
+cut is the path-length relation of the graph before it, so membership at one level is path-length
+membership at the one below, and the only free part is ℓ. A column's plateaus are not fixed by
+any radius-2 feature of its node **[checked]**, G5 → G6. No shortcut, and no obstruction proof.
 
 This is the best question we have, not a boundary. It is one complex behaviour among
 many; others, each with its own definition, are in [`complexity.md`](hardness/complexity.md).
@@ -134,7 +138,7 @@ many; others, each with its own definition, are in [`complexity.md`](hardness/co
 | 1 | **A shortcut for the current rule?** | a polynomial word test for one history, or a hardness proof in a relative form | [`shortcut.md`](hardness/shortcut.md), [`window.md`](paths/window.md) |
 | 2 | **Does ending on a repeated edge have one?** It sits between the solved rule and ours | which feature makes checking hard: direction, cycles, or visiting a vertex once. Half answered: one number per graph away from the ends; computing it, and the near end, are open | [`edge-rule.md`](hardness/edge-rule.md) 4 |
 | 3 | **What other complex behaviour is there?** Complexity is the [general term](https://en.wikipedia.org/wiki/Complexity); state each property claimed (depth, universality, information) on its own | a property defined, and shown to hold or fail; for depth, is "d in D(u)" hard for E? | [`complexity.md`](hardness/complexity.md) |
-| 4 | **Can a choice of roots compute?** First define what would count | a simulation of a bounded machine, or a reason there is none | [`structure.md`](rule/structure.md), [`literature.md`](literature.md) |
+| 4 | **Can a choice of roots compute far from the root?** Near it, no: a finite automaton (0/1 histories) | a simulation read at distance growing with the input, or a proof that the longest walks too are regular | [`compute.md`](hardness/compute.md) |
 | 5 | **The smallest change that switches behaviour**: tame to explosive, predictable to unpredictable. Is there a slow rule with no shortcut (the empty cell)? | the boundary, or an example that separates growth from difficulty | [`ingredients.md`](growth/ingredients.md), [`cuts.md`](growth/cuts.md), [`causal.md`](rule/causal.md) 5 |
 | 6 | **Higher-order rules** (below) | a rule that does something no one history does, or a proof that it reduces to one | [`higher-order.md`](walks/higher-order.md) |
 | 7 | **Are the length sets full almost everywhere?** It would fix what a typical place looks like | a proof of hypothesis F, or a positive share of missing lengths | [`complexity.md`](hardness/complexity.md) 3 |
