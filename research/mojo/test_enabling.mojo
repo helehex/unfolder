@@ -236,7 +236,9 @@ def check_unique(levels: Int) raises:
     for t in taken:
         var sets = q.enabling(t, makings)
         assert_equal(len(sets), 1)
-        var full = q.grounded(sets[0])
+        var graphs = q.grounded(sets)
+        assert_equal(len(graphs), 1)
+        ref full = graphs[0]
         assert_true(all_made(q, full), "a step from a node nothing makes")
         added += Int(len(full) > len(sets[0]))
     if levels == 5:
@@ -296,6 +298,27 @@ def check_beyond() raises:
                     less[i] = False
                     assert_true(not h.enough(less))
     print("beyond G5: a walk needing an edge off its birth lines, and one with two minimal enablings")
+    check_two_graphs()
+
+
+def check_two_graphs() raises:
+    """One enabling need not give one causal graph: the shortest walks with two
+    graphs have 9 moves (check_pasts.mojo), one edge set short of two."""
+    var walk: List[List[Int]] = [
+        [], [1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2, 3, 4, 5], [1, 4, 5, 6],
+        [2, 3, 4, 7], [2, 3, 4, 7, 8], [1, 2, 5, 6, 9],
+    ]
+    var q = Causal()
+    var taken = q.follow(walk)
+    var sets = q.enabling(taken, q.makings())
+    assert_equal(len(sets), 1)
+    var graphs = q.grounded(sets)
+    assert_equal(len(graphs), 2)
+    assert_equal(min(len(graphs[0]), len(graphs[1])), 18)
+    assert_equal(max(len(graphs[0]), len(graphs[1])), 22)
+    for graph in graphs:
+        assert_true(all_made(q, graph))
+    print("beyond G5: a walk with one minimal enabling and two causal graphs")
 
 
 def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:

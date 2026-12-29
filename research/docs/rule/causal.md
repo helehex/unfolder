@@ -134,6 +134,14 @@ holds as it stands, but the causal graph may hold events off the birth lines. To
 of the 11 404 walks need such an event (computed, `test_enabling.mojo`); the walks of the
 figures here need none.
 
+Where several paths make a node, any one will do, so there can be **more smallest causal
+graphs than minimal enablings**. To `G5` every walk has exactly one. The shortest walks to `G6`
+with two have 9 moves, against 10 for two enablings; one is
+`[] [1] [1,2] [1,2,3] [1,2,3,4] [2,3,4,5] [1,4,5,6] [2,3,4,7] [2,3,4,7,8] [1,2,5,6,9]`, with
+graphs of 18 and 22 events (every walk to `G6` of at most 10 moves, computed by
+[`check_pasts.mojo`](../../mojo/check_pasts.mojo), which builds the causal past from the
+definition alone and agrees with the library on every walk to `G5`).
+
 **The shadows of a walk.** Dropping the last entry of both ends of an edge of `G_{k+1}` gives
 the edge of `G_k` it walks, or a single node for a stay. Call all these edges, down to the
 stays, and the walk's own steps and jumps, its **birth lines**. Is that the causal past?

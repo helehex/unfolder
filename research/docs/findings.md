@@ -169,7 +169,9 @@ causal chains of 671; merging by bisimulation gives 97 events with exactly the 1
 
 [`causal.md`](rule/causal.md): every enabling of a walk holds the birth lines of its steps (by hand). To G6 the
 shortest walks needing more have 8 moves, and the shortest with two minimal enablings have 10 (every walk to G6 of at
-most 10 moves). A single step, over all walks, can have several.
+most 10 moves). A single step, over all walks, can have several. A walk's causal graph (the events that make each node
+stepped from, too) is unique for every walk to G5, and the shortest walks to G6 with two have 9 moves
+([`check_pasts.mojo`](../mojo/check_pasts.mojo), from the definition alone, agreeing with the library to G5).
 
 [`total-unfolding.md`](rule/total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 

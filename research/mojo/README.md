@@ -65,6 +65,7 @@ Tested with Mojo 1.3.0.
 | `unfolding/pasts.mojo` | the causal past of a walk read off its labels, and the pasts of every walk up to a number of moves |
 | `unfolding/spacetime.mojo` | the events in causal order: timelike, spacelike or branchlike, and the interval |
 | `draw_tree.mojo` | (into `build/`) nodes and edges of every history, each edge under what its step crossed, unmerged and merged; takes the depth. Also the total causal graph to `G4`, plain and with one walk and its causal past (the last in `docs/causal.md`) |
+| `check_pasts.mojo` | the causal past rebuilt from the definition, using none of the library: the same as `unfolding/causal.mojo` on every walk to `G5`, and the shortest walks to `G6` with two causal graphs |
 | `check_birth_lines.mojo` | the minimal enablings of a walk by closing its edges under what each needs: the birth lines are all of them to `G5`, not to `G6` |
 | `draw_detour.mojo` | the figure of the square that the birth lines do not close |
 | `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees: the one of `docs/causal.md`, others into `build/` |

@@ -28,7 +28,7 @@ def draw(levels: Int, number: Int, note: String = "") raises:
     var walk = walk_within(levels)
     var taken = q.follow(walk)
     var makings = q.makings()
-    var sets = q.enabling(taken, makings)
+    var sets = q.grounded(q.enabling(taken, makings))
 
     var name = String("" if levels == 4 else String("g", levels, "-"), number)
     for k in range(len(sets)):
@@ -38,7 +38,7 @@ def draw(levels: Int, number: Int, note: String = "") raises:
             which = String("Smallest causal graph ", k + 1, " of ", len(sets))
             file += "-" + String(k + 1)
         var path = String("build/figures/causal/enabling-", file, ".svg")
-        graph(q, levels, taken, q.grounded(sets[k]), which, note if note else path)
+        graph(q, levels, taken, sets[k], which, note if note else path)
 
 
 def graph(
