@@ -252,6 +252,11 @@ self-avoiding walks.
   for each τ.
 - **Where it stops.** It is about one lattice, not an iterated graph. A bounded τ does not
   admit every path of an ever larger G_k, so Theorem E does not apply to it.
+- **Windows as a shift register** (memory; [de Bruijn graphs](https://en.wikipedia.org/wiki/De_Bruijn_graph)):
+  a law from the last m vertices is a feedback shift register, and its longest walk on a
+  complete graph a de Bruijn sequence. [Moreno](https://arxiv.org/pdf/0711.1695) (extract) does
+  subshifts of finite type over words whose periodic repetition is allowed. Ours counts every
+  window: [`memory-ladder.md`](other-rules/memory-ladder.md).
 - **Edges instead of vertices** (memory, one line): in a *directed* graph, walks that
   repeat no arc are exactly the paths of the line digraph, so that rule is ours on another
   graph. Undirected it fails: the line graph of a star with three edges has a path through

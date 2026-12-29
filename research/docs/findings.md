@@ -155,6 +155,8 @@ flowchart LR
 | Without stays, the always-origin history has no locally finite limit; `Missing` implies it is gap-free from its origin | [`no-stay.md`](other-rules/no-stay.md) |
 | Loop-closing variant: F(2k-1) nodes for every history, and it stays asynchronous | [`variants.md`](other-rules/variants.md) |
 | Each vertex-rule length l puts [l, 2l+1] into the trail rules' D(u); on a cycle the three rules' D(u) are explicit | [`repeat-rules.md`](other-rules/repeat-rules.md) |
+| Longest walk with no repeated run of m = 2, 3 or 4 vertices, on every finite connected graph: a min-cost flow | the exchange and added cycles ([`memory-ladder.md`](other-rules/memory-ladder.md)) |
+| m = 3: D(u) holds dist to L′(u) (longest balanced set holding every stay and there-and-back) and L(u) − \|V\| to L(u); G4 of 0^ω has 342459 nodes and 1947909 edges | the second part uses 104 computed flows ([`memory-ladder.md`](other-rules/memory-ladder.md)) |
 | Under every memory, the largest degree of G_k is at most 2^k - 2 | [`repeat-rules.md`](other-rules/repeat-rules.md) |
 | Repeated run of m vertices (m fixed), or repeated edge: log2\|G_k\| / 2^k has a positive limit, every history | Theorem D ([`repeat-rules.md`](other-rules/repeat-rules.md)) |
 | Repeated directed edge along 0^w: a succession rule with one number per level; sizes come from binomial sums, c between 0.95 and 1; membership in G_k takes time polynomial in the bits of the word | exact sizes by computer for the bounds on c ([`repeat-rules.md`](other-rules/repeat-rules.md)) |
@@ -167,6 +169,8 @@ flowchart LR
 | Unit time: G is a minor of U_c(G, r); signatures are those of U; the longest path from the next root at least triples (less one) along 0^ω, so growth is at least exponential in every history | [`clocks.md`](other-rules/clocks.md) |
 
 ## 4. Checked by computer only
+
+[`memory-ladder.md`](other-rules/memory-ladder.md): the longest walk is a flow at m = 5, 6 too (rooted graphs to 6 vertices at m = 5, random graphs with hubs at both); at m = 3, D(u) is an interval on rooted graphs to 7 vertices.
 
 [`clocks.md`](other-rules/clocks.md): sizes along 0^ω under nine clocks, to G5 and in places G7.
 
@@ -285,3 +289,5 @@ Also open:
   account for all of it ([`growth-constant.md`](growth/growth-constant.md))?
 - Without stays: does any history have a locally finite limit?
 - Does a gap survive in every later graph? Which edges of U(G, r) lie on a square?
+
+[`memory-ladder.md`](other-rules/memory-ladder.md): **conjectured**, for every m ≥ 2 the longest walk with no repeated run of m is a flow; at m = 3, D(u) is an interval.

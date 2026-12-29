@@ -7,6 +7,9 @@ Tested with Mojo 1.3.0.
 | --- | --- |
 | `unfolding/graph.mojo` | graphs, path-length sets D(v), U(G, r) |
 | `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the stopping rule: repeats of nodes, edges, birth nodes, columns or depths, and `Both` or `Either` of two |
+| `unfolding/windows.mojo` | the longest walk with no repeated run of m vertices, as a flow and exchanges ([`../docs/other-rules/memory-ladder.md`](../docs/other-rules/memory-ladder.md)) |
+| `test_windows.mojo` | it against plain search |
+| `../experiments/window_flow.mojo` | checks of that note on many graphs, and its sizes |
 | `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |
 | `unfolding/groups.mojo` | order of a group from generators (randomised Schreier-Sims) |
@@ -125,6 +128,7 @@ Tested with Mojo 1.3.0.
 | `check_gaps.mojo` | where gaps come from: edges on a cycle but on no square, G2 to G6 |
 | `check_docs.mojo` | links in the notes resolve, and every note and program is indexed |
 | `draw_memories.mojo` | figures of [`../docs/other-rules/repeat-rules.md`](../docs/other-rules/repeat-rules.md) |
+| `draw_memory_ladder.mojo` | the figure of [`../docs/other-rules/memory-ladder.md`](../docs/other-rules/memory-ladder.md) |
 | `draw_edge_rule.mojo` | the figure of [`../docs/edge-rule.md`](../docs/hardness/edge-rule.md) |
 | `draw_higher.mojo` | the union figure of [`../docs/higher-order.md`](../docs/walks/higher-order.md) |
 | `draw_step_back.mojo` | walks that step between levels, in the same note |

@@ -18,7 +18,7 @@ the vertex rule together, the always-origin history grows only as 2^k.**
 | it repeats a vertex (the current rule) | 1, 2, 5, 12, 59, 1189 | → c < 0.15 | [`path-lengths.md`](../paths/path-lengths.md) |
 | it repeats an edge | 1, 3, 16, 369, then at least 562269 | → c < 0.731 | [`edge-rule.md`](../hardness/edge-rule.md) |
 | it repeats a directed edge | 1, 3, 23, 2331, 55004715, 6.5·10¹⁶ | → c, c ≈ 0.97345 (proved: 0.95 < c < 1) | Lean, then exact counts |
-| it repeats m vertices in a row, m = 3 | 1, 4, 104, then at least 24332 | → c | by hand |
+| it repeats m vertices in a row, m = 3 | 1, 4, 104, 342459 | → c | by hand; sizes in [`memory-ladder.md`](memory-ladder.md) |
 | never | 1, then infinite | | Lean |
 
 Sizes are along the history that always roots at the origin.
@@ -189,7 +189,7 @@ differs is the smallest closed piece that can be added to a walk.
 | directed edge | a stay (1 step), there and back (2), at any visited vertex | an interval | A − dist(r, u) |
 | edge | a stay, or an unused cycle of G | can have holes: a 4-cycle misses 2 and 3 at the root | NP-hard in general |
 | vertex | none: a piece through a visited vertex visits it again | holes | NP-hard in general |
-| m ≥ 3 vertices in a row | open | open | open |
+| m = 3 or 4 vertices in a row | exchanges at a shared run of m − 2 ([`memory-ladder.md`](memory-ladder.md)) | at m = 3, an interval wherever checked | a min-cost flow |
 
 **Edges, without direction.** The unused edges must give each vertex the right parity, so they
 form a [T-join](https://en.wikipedia.org/wiki/T-join), with T the odd vertices changed at r
@@ -203,6 +203,9 @@ shortest way back never disconnects, since each of its edges keeps its other dir
 **Vertices.** A path is a connected set with at most two edges at each vertex. The degree
 condition alone is matching again. But two pieces that share a vertex cannot be joined,
 which is exactly what the proof above does at every step.
+
+From m = 3 the line digraphs are unbalanced, yet the longest walk is still a flow
+([`memory-ladder.md`](memory-ladder.md)).
 
 So the rules keep the same growth class while the difficulty changes: **explosive does not
 mean unpredictable.** Whether the edge rule has a shortcut on its own histories is open ([`edge-rule.md`](../hardness/edge-rule.md)).
@@ -350,8 +353,8 @@ G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
   ([`edge-rule.md`](../hardness/edge-rule.md)). The longest
   trail is NP-hard in general (in a cubic graph a closed trail is a cycle).
 - Does a tower with the projection join have a larger constant than the current rule?
-- A window of 3 or more has no formula yet: line digraphs of irregular graphs are not
-  Eulerian.
+- A window of 3 or more: the longest walk is a flow, but there is no formula along the history
+  ([`memory-ladder.md`](memory-ladder.md)).
 
 ## Reproduce
 
