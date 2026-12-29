@@ -13,7 +13,7 @@ way says otherwise.
 | 5 | Pick the next thing to work on | `plan.md`, "Open questions" |
 | 6 | Add a Mojo program or a note, and pass the checks | `CLAUDE.md`, `mojo/README.md` |
 
-After a change to the layout, and every day when something has landed, walk the tasks again.
+After a change to the layout, walk the tasks again. Runs are started by hand (no schedule since 2026-12-29).
 Add a task when a real thread failed to find something.
 
 ## Results
