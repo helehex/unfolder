@@ -47,6 +47,7 @@ Tested with Mojo 1.3.0.
 | `unfolding/merged.mojo` | the total unfolding cut at a time, exactly or by its edge rule, and distances in it |
 | `unfolding/pairs.mojo` | how far apart two random walks get, and line fits |
 | `unfolding/timed.mojo` | unfoldings with other clocks: merge by (vertex, what the clock reads) |
+| `unfolding/timed_total.mojo` | every history of a clock rule, and their union by label |
 | `figures/total_layout.mojo` | where the nodes of the total unfolding go |
 | `figures/walk_pair.mojo` | any two walks, drawn over the total unfolding |
 | `figures/plot.mojo` | small line plots |
@@ -106,6 +107,7 @@ Tested with Mojo 1.3.0.
 | `draw_variants.mojo` | total unfoldings of the one-repeat rules (vertex, birth node, either), and the two clocks ([`../docs/total-unfolding-rules.md`](../docs/other-rules/total-unfolding-rules.md)) |
 | `draw_total_rules.mojo` | the total unfoldings of six rules side by side ([`../docs/total-unfolding-rules.md`](../docs/other-rules/total-unfolding-rules.md)) |
 | `draw_clocks.mojo` | the rules with other clocks compared ([`../docs/clocks.md`](../docs/other-rules/clocks.md)) |
+| `draw_unit_time.mojo` | unit time: clocks as projections, the fan, the union of histories ([`../docs/other-rules/clocks.md`](../docs/other-rules/clocks.md)) |
 | `draw_granular_walks.mojo` | the same rule walk by walk, checked against `granular.mojo`, and the other readings |
 | `draw_no_stay.mojo` | checks and figures of [`../docs/no-stay.md`](../docs/other-rules/no-stay.md) |
 | `test_sample.mojo` | those walks against built graphs, the counts against every walk, the cut merge |
