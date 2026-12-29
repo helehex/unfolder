@@ -583,7 +583,9 @@ Every causal graph of a walk holds its birth lines. Are they one?
 The counts of all three rows were found twice, by
 [`free_causal.mojo`](../../experiments/free_causal.mojo) and by the circuit of
 [`proofs.md`](proofs.md), "The unconstrained lattice", and agree on every walk to 8 moves
-(2026-12-29).
+(2026-12-29). Further out, on random walks in the lattice, the birth lines were not enough for
+36 of 100 walks of 10 moves and 66 of 99 of 14 moves (those with at most 3000 events in the
+circuit; a sample, not a rate).
 
 ![a walk whose birth lines do not cause it](../../figures/lattice/free-past.svg)
 

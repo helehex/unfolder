@@ -102,7 +102,7 @@ moves and on 56 walks of 20 and 30 moves (2026-12-29):
 
 ## The unconstrained lattice
 
-With no stopping rule ([lattice](lattice.md)) a walk can pad its path with stays, so `(u, d)`
+With no stopping rule ([causal](causal.md), section 6) a walk can pad its path with stays, so `(u, d)`
 is a node of `G_(k+1)` exactly when `d ≥ dist(r, u)`, and that distance is read off the two
 depth words ([lattice](lattice.md), "Distance"). The same program applies, with one change:
 a path need not avoid itself, so its clauses split into one per edge,
