@@ -67,6 +67,7 @@ Notes are in `research/docs/`: the pages that cut across everything at the top, 
 | the other three variants | [variants](research/docs/other-rules/variants.md) |
 | unfolding without stays | [no-stay](research/docs/other-rules/no-stay.md) |
 | what counts as the repeat: trails, shared memory, joined graphs | [repeat-rules](research/docs/other-rules/repeat-rules.md) |
+| remembering the last m vertices: shift registers, the longest walk as a flow | [memory-ladder](research/docs/other-rules/memory-ladder.md) |
 | other clocks: equal-time lassos, merging by i mod m | [clocks](research/docs/other-rules/clocks.md) |
 | total unfoldings of the other rules | [total-unfolding-rules](research/docs/other-rules/total-unfolding-rules.md) |
 | **Code and proofs** | |
