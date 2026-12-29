@@ -203,6 +203,12 @@ A single step can have two smallest sets, because it may be reached in two ways:
 
 ![One step with two smallest sets of events](../../figures/causal/trim.svg)
 
+### Proofs of a walk
+
+Read each edge crossed as a rule for building the next graph, and a causal past is a proof
+of the walk in a Horn program: [proofs](proofs.md). It finds one past, the events in every
+past and all of them, far beyond the graphs that can be built whole.
+
 **Open:** the two directions of an edge as independent causes. A walk going back along an edge
 of G is here allowed by the edge alone; giving each direction its own cause is another causal
 structure, worth exploring (Max).

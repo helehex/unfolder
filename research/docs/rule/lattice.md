@@ -42,8 +42,16 @@ region but not ℕᵏ.
 
 **Distance** (by hand in ℤᵏ). Entry i moves in n_i of the steps, those whose prefix ends before it.
 So n_i ≥ |Δ_i|, with the parity of Δ_i, and n₁ ≤ n₂ ≤ … ≤ n_k. Taking the least such n_i in turn
-gives the distance n_k, in k operations and with no graph built (`lattice.distance`). That the
-walls of 0 ≤ x₁ ≤ … do not lengthen it is checked (k ≤ 3), not proved.
+gives the distance n_k, in k operations and with no graph built (`lattice.distance`).
+
+**No rule, no walls** (by hand). In every G_k, whatever roots the history chose, the graph's own
+distance is that sum. Induction: in U(G, r), from (a, i) to (b, j), take the least
+n ≥ dist(a, b) of the parity of j − i and at least |j − i|, a shortest path p_0, …, p_n from a to
+b that stays at b once there, and depths d_t = min(i + t, j + n − t). Depths change by 1 at each
+step, and (p_t, d_t) is a node since both arguments of the min are at least dist(r, p_t). No
+shorter way exists, as a step moves the vertex at most one edge and the depth exactly 1. ∎
+Checked by search from every root met on 40 random walks, to G5 and radius 4
+([`test_free.mojo`](../../mojo/test_free.mojo)).
 
 ## Other seeds
 

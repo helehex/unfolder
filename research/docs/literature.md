@@ -274,6 +274,20 @@ self-avoiding walks.
 | Pósa rotations (memory, not searched) | needs expansion of end sets; our graphs keep many low-degree nodes |
 | Kenyon's cycle-rooted spanning forests (search) | counts all choice functions at once by a determinant; a possible route from section 2 to algebra |
 
+## Proofs, provenance and compiled families
+
+Added 2026-12-29 for [causal pasts as proofs](rule/proofs.md). Read as fetched extracts, not
+in full.
+
+| Work | What it says | Where it bears |
+| --- | --- | --- |
+| [Green, Karvounarakis, Tannen](https://dl.acm.org/doi/10.1145/1265530.1265535), provenance semirings (cited from memory, not fetched) | a query's answer annotated with how it was derived, in a semiring | a causal past is a minimal witness; all of them are the why-provenance |
+| [Deutch, Milo, Roy, Tannen](https://www.math.tau.ac.il/~milo/projects/bpq/papers/icdt14b.pdf), circuits for Datalog provenance | over absorptive semirings, a circuit of size polynomial in the data holds all minimal proofs | the walk's and/or graph. Here the data is the graphs, which are not small |
+| [Circuits and formulas for Datalog over semirings](https://arxiv.org/html/2504.08914) | formulas (no sharing) can be super-polynomially larger than circuits under unbounded recursion | why shared parts must be stored once |
+| [Calautti and others](https://arxiv.org/abs/2303.12773), why-provenance for Datalog | membership is NP-complete for some queries, even with linear recursion | listing pasts is not cheap in general |
+| [Peñaloza and Sertkaya](https://iccl.inf.tu-dresden.de/w/images/4/4f/PeSe09.pdf), minimal axiom sets for Horn formulas | counting them is #P-complete | the same |
+| Minato's ZDDs, Knuth TAOCP 4A 7.1.4 ([overview](https://en.wikipedia.org/wiki/Zero-suppressed_decision_diagram)) | families of sets with shared structure, counted without listing | [`zdd.mojo`](../mojo/unfolding/zdd.mojo) |
+
 ## Names to adopt
 
 | Ours | Established name |
