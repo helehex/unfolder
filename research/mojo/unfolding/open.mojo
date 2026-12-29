@@ -9,6 +9,9 @@ in causal.mojo.
 """
 
 
+from std.random import random_ui64
+
+
 struct Event(Copyable, Movable):
     var graph: Int
     """The graph the event is in. For a jump, the graph it starts."""
@@ -202,22 +205,35 @@ struct Configuration(Copyable, Movable):
             self.events.append(Event(pick.graph, pick.from_, head, False, pick.tip, pick.walked, graph.time + d))
         return e
 
+    def pick_evenly(mut self, picks: Int) raises:
+        """Makes `picks` events, each even among those then open. The caller
+        seeds the generator."""
+        for _ in range(picks):
+            var open = self.open()
+            _ = self.make(open[Int(random_ui64(0, UInt64(len(open) - 1)))])
+
+    def times(self, g: Int, v: Int) -> List[Int]:
+        """The list of times of node v of graph g: its point in the lattice."""
+        var out = List[Int]()
+        var graph = g
+        var node = v
+        while graph > 0:
+            out.append(self.time_of(graph, node))
+            node = self.graphs[graph].vertex[node]
+            graph = self.graphs[graph].parent
+        out.reverse()
+        return out^
+
     def time_of(self, g: Int, v: Int) -> Int:
         """The time of node v of graph g, the last entry of its label."""
         return 0 if g == 0 else self.graphs[g].time + self.graphs[g].depth[v]
 
     def label(self, g: Int, v: Int) -> String:
         """Node v of graph g as a list of times, such as [2,3,4]."""
-        var times = List[Int]()
-        var graph = g
-        var node = v
-        while graph > 0:
-            times.append(self.time_of(graph, node))
-            node = self.graphs[graph].vertex[node]
-            graph = self.graphs[graph].parent
+        var times = self.times(g, v)
         var out = String("[")
         for i in range(len(times)):
-            out += ("," if i else "") + String(times[len(times) - 1 - i])
+            out += ("," if i else "") + String(times[i])
         return out + "]"
 
     def history(self, g: Int) -> String:

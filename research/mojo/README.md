@@ -95,7 +95,7 @@ Tested with Mojo 1.3.0.
 | `draw_detour.mojo` | the figure of the square that the birth lines do not close |
 | `draw_enabling.mojo` | the minimal enabling of a random walk, laid out like the birth trees: the one of `docs/causal.md`, others into `build/` |
 | `unfolding/open.mojo` | the events made and open, building only what is picked; checked against `unfolding/causal.mojo` in `test_causal.mojo` |
-| `draw_configuration.mojo` | (into `build/`) the events made after 100 picks, each even among the open ones; takes seeds |
+| `draw_configuration.mojo` | (into `build/`) the events made after 100 picks, each even among the open ones, as a tree and on the lattice with no stopping rule (colex); takes seeds |
 | `draw_open.mojo` | events made, open and waiting after the first two jumps (`docs/causal.md`, "One event at a time") |
 | `draw_trim.mojo` | the smallest sets of events that are each enough for one step, side by side (`docs/causal.md`) |
 | `draw_pair.mojo` | (into `build/`) two random walks to `G4` on their own graphs, the causal graph and the multiway causal graph |

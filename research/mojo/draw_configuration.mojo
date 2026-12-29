@@ -9,11 +9,12 @@ Down is time and across has no meaning. A coloured arrow comes from the edge a
 step walks.
 """
 
-from std.random import seed, random_ui64
+from std.random import seed
 from std.sys import argv
 
 from figures.render import save
 from figures.scene import Scene, INK, ORANGE, BLUE, GREEN, PURPLE, RED
+from unfolding.lattice import is_step
 from unfolding.open import Configuration
 
 comptime PICKS = 100
@@ -21,6 +22,8 @@ comptime COLUMN = 17.0
 comptime RADIUS = 4.0
 comptime TOP = 84.0
 comptime LEFT = 60.0
+comptime LATTICE_COLUMN = 26.0
+comptime LATTICE_ROW = 72.0
 
 
 def colour(level: Int) -> String:
@@ -52,12 +55,153 @@ def place(children: List[List[Int]], i: Int, mut x: List[Float64], mut leaves: I
     x[i] = (x[children[i][0]] + x[children[i][len(children[i]) - 1]]) / 2
 
 
+def before(a: List[Int], b: List[Int]) -> Bool:
+    """Whether a comes first, comparing entry by entry; a prefix comes first."""
+    for i in range(min(len(a), len(b))):
+        if a[i] != b[i]:
+            return a[i] < b[i]
+    return len(a) < len(b)
+
+
+def colex(a: List[Int], b: List[Int]) -> Bool:
+    """Whether a comes first, comparing from the last entry back; the shorter
+    comes first where one ends the other."""
+    for i in range(min(len(a), len(b))):
+        var x = a[len(a) - 1 - i]
+        var y = b[len(b) - 1 - i]
+        if x != y:
+            return x < y
+    return len(a) < len(b)
+
+
+def text_of(a: List[Int]) -> String:
+    var out = String("[")
+    for i in range(len(a)):
+        out += ("," if i else "") + String(a[i])
+    return out + "]"
+
+
+def find(points: List[List[Int]], p: List[Int]) -> Int:
+    for i in range(len(points)):
+        if points[i] == p:
+            return i
+    return -1
+
+
+def on_lattice(c: Configuration, number: Int) raises:
+    """The same events on the lattice with no stopping rule, clock not reset: a
+    node is a list of times, so events of different histories can share one.
+    Down is the last time, across the list without it."""
+    var points: List[List[Int]] = [List[Int]()]
+    var tails = List[Int]()
+    var heads = List[Int]()
+    var levels = List[Int]()
+    var jumps = List[Bool]()
+    var shared = 0
+    for e in c.events:
+        var from_ = c.graphs[e.graph].parent if e.jump else e.graph
+        var a = c.times(from_, e.tail)
+        var b = c.times(e.graph, e.head)
+        # each event is a step of the lattice
+        if e.jump:
+            if len(b) != len(a) + 1 or b[len(b) - 1] != (a[len(a) - 1] + 1 if a else 1):
+                raise Error("a jump off the lattice")
+        elif not is_step(a, b):
+            raise Error("a step off the lattice")
+        for p in [a.copy(), b.copy()]:
+            if find(points, p) < 0:
+                points.append(p.copy())
+        var x = find(points, a)
+        var y = find(points, b)
+        if not e.jump and before(b, a):
+            x, y = y, x
+        var again = False
+        for k in range(len(tails)):
+            again = again or (tails[k] == x and heads[k] == y)
+        if again:
+            shared += 1
+            continue
+        tails.append(x)
+        heads.append(y)
+        levels.append(c.graphs[e.graph].level)
+        jumps.append(e.jump)
+
+    # a column for each list without its last time, in order
+    var columns: List[List[Int]] = [List[Int]()]
+    for p in points:
+        if not p:
+            continue
+        var under = p.copy()
+        _ = under.pop()
+        if find(columns, under) < 0:
+            var at = 0
+            while at < len(columns) and colex(columns[at], under):
+                at += 1
+            columns.insert(at, under^)
+
+    var x = List[Float64]()
+    var time = List[Int]()
+    var last = 0
+    for p in points:
+        var under = p.copy()
+        var t = under.pop() if under else 0
+        x.append(LEFT + LATTICE_COLUMN * Float64(find(columns, under)))
+        time.append(t)
+        last = max(last, t)
+    var width = max(680.0, LEFT + LATTICE_COLUMN * Float64(len(columns)) + 40)
+    var top = 140.0
+
+    def down(i: Int) {imm time, imm top} -> Float64:
+        return top + LATTICE_ROW * Float64(time[i])
+
+    var s = Scene()
+    s.text(16, 24, String("The same ", PICKS, " events on the lattice with no stopping rule (seed ", number, ")"), 15, INK, "start", True)
+    s.text(16, 44, String(
+        "Node: a list of times. Down: its last time. Column: the list without it, in colex order. ",
+        len(points), " nodes, ", len(tails), " edges and jumps."), 11, INK, "start")
+    s.text(16, 60, String(
+        "Arrows: birth direction. Dashed: a jump. Dotted: lattice steps between these nodes, not picked. ",
+        shared, " events fall on an edge already drawn."), 11, INK, "start")
+    for k in range(len(columns)):
+        s.text(LEFT + LATTICE_COLUMN * Float64(k), 80.0 + 11.0 * Float64(k % 4), text_of(columns[k]), 8, INK)
+    for t in range(last + 1):
+        var at = top + LATTICE_ROW * Float64(t)
+        s.line(36, at, width - 12, at, INK, 0.6, "1 5", 0.3)
+        s.text(10, at + 4, String("t=", t), 11, INK, "start")
+    # the lattice between the nodes drawn
+    for i in range(len(points)):
+        for j in range(len(points)):
+            if len(points[i]) == len(points[j]) and time[j] == time[i] + 1 and is_step(points[i], points[j]):
+                var made = False
+                for k in range(len(tails)):
+                    made = made or (tails[k] == i and heads[k] == j) or (tails[k] == j and heads[k] == i)
+                if not made:
+                    s.edge(x[i], down(i), x[j], down(j), RADIUS, INK, 0.8, 0.0, "1.5 3", 0.6)
+    for k in range(len(tails)):
+        var i = tails[k]
+        var j = heads[k]
+        s.edge(x[i], down(i), x[j], down(j), RADIUS, colour(levels[k]), 1.3, 5.0, "4 3" if jumps[k] else "")
+    for i in range(len(points)):
+        # the graph whose node it is: one past its number of times
+        mark(s, x[i], down(i), len(points[i]) + 1)
+    var foot = top + LATTICE_ROW * Float64(last) + 34
+    var deepest = 1
+    for p in points:
+        deepest = max(deepest, len(p) + 1)
+    s.text(16, foot, "node of", 11, INK, "start")
+    for level in range(1, deepest + 1):
+        var at = 84.0 + 52.0 * Float64(level - 1)
+        mark(s, at, foot - 4, level)
+        s.text(at + 8, foot, String("G", level), 11, colour(level), "start")
+    save(s, String("build/configuration-", number, "-lattice.svg"), Int(width), Int(foot + 20))
+    print("seed", number, "on the lattice: nodes", len(points), "edges", len(tails), "events sharing an edge", shared, "columns", len(columns))
+
+
 def draw(number: Int) raises:
     seed(number)
     var c = Configuration()
-    for _ in range(PICKS):
-        var open = c.open()
-        _ = c.make(open[Int(random_ui64(0, UInt64(len(open) - 1)))])
+    c.pick_evenly(PICKS)
+    on_lattice(c, number)
 
     # one tree under [] itself, which is the last entry
     var n = len(c.events)
