@@ -3,9 +3,9 @@
 
 The past is the walk's own steps and jumps, and for each step the edge it walked
 one graph down, the edge that one walked, and so on to a stay: its birth lines.
-An edge walks the edge between its ends' labels with the last entry dropped. To
-G5 this is every walk's one smallest enabling (test_causal.mojo); further it is
-conjectured.
+An edge walks the edge between its ends' labels with the last entry dropped. Every
+enabling holds these, the walk's birth lines. To G5 they are its one smallest
+enabling; from G6 some walks need more (check_birth_lines.mojo).
 """
 
 from unfolding.lazy import Walker

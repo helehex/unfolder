@@ -273,6 +273,51 @@ struct Causal(Movable):
             sets = _either_with(sets, makings[e])
         return sets^
 
+    def grounded(self, sets: List[List[Int]]) -> List[List[Int]]:
+        """Every smallest causal graph holding one of the walk's enablings: the
+        enabling and, for each node a step is taken from, one path that makes
+        it, where every node but [] has its cause. An enabling leaves these
+        steps out; they need no edge of a lower graph that it does not hold,
+        but where several paths will do there is a graph for each."""
+        var open = sets.copy()
+        var found = List[List[Int]]()
+        while open:
+            var set = open.pop()
+            var covered = False
+            for smaller in found:
+                covered = covered or _within(smaller, set)
+            if covered:
+                continue
+            var uncaused = self._uncaused(set)
+            if uncaused < 0:
+                _keep_smallest(found, set)
+                continue
+            ref e = self.events[uncaused]
+            for way in e.after:
+                var more = set.copy()
+                for f in way:
+                    if f not in more:
+                        more.append(f)
+                if e.walked >= 0 and e.walked not in more:
+                    more.append(e.walked)
+                open.append(more^)
+        return found^
+
+    def _uncaused(self, set: List[Int]) -> Int:
+        """An event of the set that cannot happen with the set alone, or -1."""
+        for i in set:
+            ref e = self.events[i]
+            # only the jump from nothing has no way before it
+            var caused = not e.after
+            for way in e.after:
+                var held = True
+                for f in way:
+                    held = held and f in set
+                caused = caused or held
+            if not caused or (e.walked >= 0 and e.walked not in set):
+                return i
+        return -1
+
     def smallest(self) -> List[List[List[Int]]]:
         """`smallest()[e]`: the smallest enablings over every walk that ends by
         making e, also one along a path that no single walk on the graph before

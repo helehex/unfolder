@@ -35,6 +35,7 @@ flowchart LR
 | The copy of G is a retract of U(G, r); the flat copies of G form a distributive lattice; with a bridge at r there are exactly two | `copy_retract`, `Section.sup`, `two_sections` | [`geometry.md`](rule/geometry.md) |
 | Every history: a node comes strictly after the vertex under it on the clock depth + sum of (root depth + 1) | `Traced.later` | [`causal.md`](rule/causal.md) |
 | Birth arrows are graded: every edge changes both depth and the number of stays in its ancestry by 1 | `Traced.diagonal` | [`causal.md`](rule/causal.md) |
+| A past: an edge of U(G) needs the edge it walks and a path of its length; three sides of a square do not give a path of length 1 along the fourth | `unfold_needs`, `hasPath_of_unique`, `threeSides_no_path` | [`causal.md`](rule/causal.md) |
 | Total unfolding: its walks are the paths and lassos from the roots of the graphs of all histories; merged, the nodes and edges of those graphs, plus the jumps; every step carries a signature | `reach_iff`, `label_iff`, `arrow_iff`, `Step.signature` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | At most 2^(t-1) labels of the total unfolding end at time t | `labels_at_time` | [`total-unfolding.md`](rule/total-unfolding.md) |
 | The merge has a path that no walk takes; every move of a walk takes one tick | `no_walk`, `Step.tick` | [`total-unfolding.md`](rule/total-unfolding.md) |
@@ -81,6 +82,7 @@ flowchart LR
 | Result | Also uses |
 | --- | --- |
 | **The rule** | |
+| Every enabling of a walk holds its birth lines; for a walk that never passes G5 they are its one minimal enabling | [`causal.md`](rule/causal.md) |
 | Events (steps and jumps) are caused by the walk to their tip and the edge walked; all causes are earlier, and G_(k+1) lags G_k by at most the root depth in layers | [`causal.md`](rule/causal.md) |
 | The clock is the earliest time each node can be built; so each graph may lag the one before by its root depth + 1 | [`causal.md`](rule/causal.md) |
 | At causal time t at most 2^(t-1) nodes are built, in every history | [`causal.md`](rule/causal.md) |
@@ -168,7 +170,11 @@ flowchart LR
 [`causal.md`](rule/causal.md), section 1: over every history to G4, merging events (steps and jumps) by label makes 518 false
 causal chains of 671; merging by bisimulation gives 97 events with exactly the 153 chains of the walks.
 
-[`causal.md`](rule/causal.md): to G5 every walk of the total unfolding has one minimal enabling, on the birth lines of its steps (all 11 404 walks; to G4 also against every choice of edges). A single step, over all walks, can have several.
+[`causal.md`](rule/causal.md): every enabling of a walk holds the birth lines of its steps (by hand). To G6 the
+shortest walks needing more have 8 moves, and the shortest with two minimal enablings have 10 (every walk to G6 of at
+most 10 moves). A single step, over all walks, can have several. A walk's causal graph (the events that make each node
+stepped from, too) is unique for every walk to G5, and the shortest walks to G6 with two have 9 moves
+([`check_pasts.mojo`](../mojo/check_pasts.mojo), from the definition alone, agreeing with the library to G5).
 
 [`total-unfolding.md`](rule/total-unfolding.md): the walks that jump instead of repeating, merged by label, give 1, 2, 7, 39 nodes at label lengths 0 to 3.
 
@@ -229,7 +235,6 @@ Longest path from the root in G1..G6:
 | --- | --- |
 | **The rule** | |
 | Two random walks of the total unfolding drift apart linearly, in jumps, in label time and in distance ([`total-unfolding.md`](rule/total-unfolding.md)) | fits to 20 steps, 20 000 pairs; the distance by the edge rule, not exact |
-| A walk's smallest past is its birth lines, read off its labels, on every graph ([`causal.md`](rule/causal.md), "Spacetime") | every walk to `G5` |
 | Shortest paths in the merged total unfolding never need times later than their ends ([`total-unfolding.md`](rule/total-unfolding.md)) | 26 000 distances to step 12, cuts 12, 14, 16 |
 | Nodes of the always-origin history built at time t are a positive fraction (about 0.4496) of 2^(t-1) ([`causal.md`](rule/causal.md)) | t <= 16 |
 | For G with an edge, U(G, r) has exactly two flat copies of G if and only if r is on a bridge ([`geometry.md`](rule/geometry.md)) | every step to G6; 4-cycle has four |

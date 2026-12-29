@@ -28,7 +28,7 @@ def draw(levels: Int, number: Int, note: String = "") raises:
     var walk = walk_within(levels)
     var taken = q.follow(walk)
     var makings = q.makings()
-    var sets = q.enabling(taken, makings)
+    var sets = q.grounded(q.enabling(taken, makings))
 
     var name = String("" if levels == 4 else String("g", levels, "-"), number)
     for k in range(len(sets)):

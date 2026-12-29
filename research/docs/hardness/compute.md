@@ -46,9 +46,8 @@ Take a word w ∈ {0,1}^(k−1): each next root is the origin (0) or its stay le
 For a node x of G_k (a depth word x_1 … x_k) let **e_i(x)** be the distance in G_i from the
 root to the image of x. B_R(G_k) is the ball of radius R about the root.
 
-**Lemma** (by hand). e_i = x_i + a_i, except that e_i = 0 when the image is the root. And
-The image is the
-root exactly when x_1 … x_i = a_1 … a_i; x_i = a_i alone does not say it. And
+**Lemma** (by hand). e_i = x_i + a_i, except that e_i = 0 when the image is the root. The image
+is the root exactly when x_1 … x_i = a_1 … a_i; x_i = a_i alone does not say it. And
 e_i ≤ e_(i+1) − a_(i+1) whenever e_(i+1) > 0: **going back through a history, a node only gets
 closer to the root**, by at least one at each leaf step.
 
