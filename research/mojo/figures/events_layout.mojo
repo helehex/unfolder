@@ -1,5 +1,5 @@
 """Where the graphs of a `Causal` go, unmerged: across is the vertex of the
-graph below, down is causal time, and each graph has its own band."""
+graph before, down is causal time, and each graph has its own band."""
 
 from figures.scene import Scene, INK
 from unfolding.causal import Causal

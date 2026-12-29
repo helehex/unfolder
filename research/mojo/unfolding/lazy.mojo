@@ -15,7 +15,7 @@ struct _Level(Copyable, Movable):
     var root: Int
     """The node the walk ran along this graph from, once it has left it."""
     var below: List[Int]
-    """Each node's node in the graph below."""
+    """Each node's node in the graph before."""
     var time: List[Int]
     var index: Dict[Int, Int]
     var near: Dict[Int, List[Int]]
@@ -115,7 +115,7 @@ struct Walker(Copyable, Movable):
 
     def _apart(self, var k: Int, var a: Int, var b: Int) -> Int:
         """No path from a to b in graph k + 1 is shorter. Dropping a label's last
-        entry takes edges to edges or stays, so every graph below gives a bound."""
+        entry takes edges to edges or stays, so every graph before gives a bound."""
         var far = 0
         while k > 0 and a != b:
             far = max(far, abs(self.levels[k].time[a] - self.levels[k].time[b]))

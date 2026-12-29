@@ -322,7 +322,7 @@ G° × ℕ.
 
 - U acts on embeddings that keep the root. It does not extend to all graph homomorphisms.
 - π commutes with those embeddings. ι does so when they also preserve distances.
-- (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph below allows.
+- (U, π) is a copointed endofunctor. The comonad law U(π) ∘ δ = id cannot even be stated, because π does not keep paths as paths, so U(π) is undefined: at G4 of 0^ω, U has a path longer than any node of the graph before allows.
 - The tree of walks alone never creates a cycle when iterated. Every cycle comes from gluing.
 - For 0^ω the origin gains a neighbour at every step, so there is no locally finite limit. The colimits along ι and along Φ (inserting 0 after the leading 0) both exist; they are not isomorphic ([structure](structure.md), section 2). An earlier version of this section called the ι colimit the limit graph. Endless words along π form a Cantor set (short argument, not formalised).
 

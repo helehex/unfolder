@@ -42,7 +42,7 @@ the earlier of the two (checked).
 
 The rules do not share their graphs. A rule's G_(k+1) keeps the steps (v, d) — (w, d + 1) with
 d ∈ D(v), where D(v) is the lengths at which its walks on G_k may go on. So the walks on G_(k+1)
-depend on the rule at every level below. What all rules share is the coordinates, the steps and
+depend on the rule at every level before. What all rules share is the coordinates, the steps and
 the format of D.
 
 Not of this form: "loops closed", which adds edges, and "one memory for all walks", where when a

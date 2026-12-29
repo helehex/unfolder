@@ -236,8 +236,8 @@ struct Causal(Movable):
         return out^
 
     def makings(self) -> List[List[List[Int]]]:
-        """`makings()[e]`: every smallest set of edges of the graphs below with
-        which e's edge is made. A walk on the graph below makes it, to x and then
+        """`makings()[e]`: every smallest set of edges of the graphs before with
+        which e's edge is made. A walk on the graph before makes it, to x and then
         on to y: the edges it crosses, and in turn what makes each of those. The
         events of e's own graph along that walk come with it and are not
         needed."""
@@ -275,7 +275,7 @@ struct Causal(Movable):
 
     def smallest(self) -> List[List[List[Int]]]:
         """`smallest()[e]`: the smallest enablings over every walk that ends by
-        making e, also one along a path that no single walk on the graph below
+        making e, also one along a path that no single walk on the graph before
         took."""
         var makings = self.makings()
         var out = List[List[List[Int]]](length=len(self.events), fill=List[List[Int]]())

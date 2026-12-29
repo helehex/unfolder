@@ -336,7 +336,7 @@ graphs, the causal graph and the multiway causal graph
 
 **The past cone.** The causal past of a walk after `n` moves is what its `n` moves need: its
 own steps and jumps so far, and each edge of the graph before that they cross, with all that
-made it. It only grows. Every cause is earlier, and the past holds edges of the graphs below
+made it. It only grows. Every cause is earlier, and the past holds edges of the graphs before
 that the walk never crosses (`draw_pair.mojo` draws both cones).
 
 **Birth direction.** Compare the labels at the two ends of an edge entry by entry: the arrow
@@ -358,7 +358,7 @@ repeat is a matter of the walk alone, so there are smallest sets of edges that w
 enabling of a walk is:
 
 - the walk's own steps and jumps, move `n` at time `n`;
-- for each edge of G it walks along, either way, what makes it: a walk on the graph below, to
+- for each edge of G it walks along, either way, what makes it: a walk on the graph before, to
   one end and then on to the other, so **every** edge that walk crosses, and in turn what makes
   each of those.
 

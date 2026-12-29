@@ -182,10 +182,10 @@ struct EdgeBirth(Rule):
 struct NodeBirth(Rule):
     """A walk ends on its first repeated birth node among its nodes, so nodes
     born at one node count as one. A node's birth node is the node of the graph
-    below that it stands over, its column; a stay therefore repeats."""
+    before that it stands over, its column; a stay therefore repeats."""
 
     var at: List[Int]
-    """The birth node of each node, as its number in the graph below."""
+    """The birth node of each node, as its number in the graph before."""
     var used: Used
 
     def __init__(out self, var at: List[Int] = [0]):
@@ -205,8 +205,8 @@ struct NodeBirth(Rule):
         return "node-birth"
 
 
-struct EdgeBelow(Rule):
-    """A walk ends on its first repeated edge of the graph below: edges lying
+struct EdgeBefore(Rule):
+    """A walk ends on its first repeated edge of the graph before: edges lying
     over one edge count as one. A stay is a new edge, of its own."""
 
     var at: List[Int]
@@ -234,12 +234,12 @@ struct EdgeBelow(Rule):
         return Self(vertex.copy())
 
     def name(self) -> String:
-        return "edge-below"
+        return "edge-before"
 
 
 struct Column(Rule):
     """A walk ends on first coming back to a column it has left. A node's column
-    is the node of the graph below that it stands over."""
+    is the node of the graph before that it stands over."""
 
     var at: List[Int]
     """The column of each node."""

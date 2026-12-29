@@ -246,7 +246,7 @@ def check_unique(levels: Int) raises:
 
 
 def box_needs(q: Causal, i: Int, mut memo: Dict[Int, List[List[Int]]]) raises -> List[List[Int]]:
-    """The smallest sets of edges below with all a box needs, reading the causal
+    """The smallest sets of edges of the graphs before with all a box needs, reading the causal
     graph locally: the edge it walked, and the node it grows from."""
     ref e = q.events[i]
     var out: List[List[Int]] = [List[Int]()]

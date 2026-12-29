@@ -1,7 +1,7 @@
 """The causal graph, and the causal graph over the walks (docs/causal.md, section 1).
 
 Down is causal time and colour says which G_k. History by history, across is the
-vertex of the graph below, and each graph has its own band. With every history
+vertex of the graph before, and each graph has its own band. With every history
 merged, across is that of the total unfolding (draw_total.mojo).
 
 Run from research/: mojo run -I mojo mojo/draw_events.mojo

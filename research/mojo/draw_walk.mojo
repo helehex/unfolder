@@ -150,7 +150,7 @@ def figure(
 
 def causes(q: Causal, event: List[Int], path: String) raises:
     """The walk's steps as events, one column per G_k, with the edge each one
-    walks in the graph below (unfolding/causal.mojo)."""
+    walks in the graph before (unfolding/causal.mojo)."""
     var s = Scene()
     s.text(20, 28, "Why the walk could take each step", 17, INK, "start", True)
     var x = List[Float64]()

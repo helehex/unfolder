@@ -20,7 +20,7 @@ struct Ball(Copyable, Movable):
     var adj: List[List[Int]]
     var depth: List[Int]
     var vertex: List[Int]
-    """The node of the graph below that each node lies over."""
+    """The node of the graph before that each node lies over."""
 
     def __init__(out self):
         """G_1: one vertex."""

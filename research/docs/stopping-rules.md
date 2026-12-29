@@ -4,6 +4,34 @@
 [unfolding lattice](lattice.md), and any two combine: stop when either says so (`Both`), or only
 when both have (`Either`). Code: [`repeats.mojo`](../mojo/unfolding/repeats.mojo).
 
+## Formal definitions
+
+A walk x₀ = r, x₁, …, xₙ on G moves at each step to a neighbour or stays (xᵢ = xᵢ₋₁). A rule
+says what step i **uses**. The stopping time τ is the first i whose use has appeared earlier in
+the walk. D(v) holds the lengths n of walks that end at v with τ > n, and U(G, r) has an edge
+(u, d) — (w, d+1) for every d in D(u) and every w that is u or a neighbour, so the repeating step
+itself is included.
+
+A node of U(G, r) is x = (v, d). Write b(x) = v (its birth node, in the graph before) and
+δ(x) = d (its depth).
+
+| Rule | Step i uses |
+| --- | --- |
+| node | xᵢ |
+| edge | {xᵢ₋₁, xᵢ}, where a stay is a loop |
+| run of m nodes (`Runs(m)`; m = 2 is the directed edge) | (xᵢ₋ₘ₊₁, …, xᵢ) |
+| node-birth | b(xᵢ) |
+| edge-birth | β(xᵢ₋₁xᵢ): the longest common label prefix, or x itself for a stay at x |
+| edge-before | {b(xᵢ₋₁), b(xᵢ)}, or for a stay at x, that stay itself |
+| column | b(xᵢ), only when it differs from b(xᵢ₋₁) |
+| depth | δ(xᵢ) |
+
+The node rules count from i = 0 and the edge rules from i = 1. `Both` stops at min(τ₁, τ₂) and
+`Either` at max(τ₁, τ₂).
+
+Not of this form: "arrows kept" and "no stays" restrict which steps exist, "loops closed" adds
+edges to the graph, and "one shared memory" depends on other walks.
+
 ## Seven conditions
 
 A walk ends on its first repeated …
@@ -14,13 +42,13 @@ A walk ends on its first repeated …
 | edge | edge, in either direction | `Trail` |
 | node-birth | birth node among its nodes: nodes born at one node count as one, so a stay repeats | `NodeBirth` |
 | edge-birth | birth node among its edges: edges born at one node count as one | `EdgeBirth` |
-| edge-below | edge of the graph below: edges lying over one edge count as one | `EdgeBelow` |
+| edge-before | edge of the graph before: edges lying over one edge count as one | `EdgeBefore` |
 | column | column it had left | `Column` |
 | depth | depth of the graph it walks | `Depth` |
 
 The birth node of a node or an edge is the node of an earlier graph whose stay made it, the
 prefix of its labels. Max's "each birth node exactly once" and "each birth edge exactly once" are
-the node-birth rule and, on one of two readings, edge-birth or edge-below.
+the node-birth rule and, on one of two readings, edge-birth or edge-before.
 
 ## Every combination
 
@@ -34,16 +62,16 @@ G2 is infinite. "≥" marks a search that hit its budget of 10⁸ walk steps.
 | edge | 1, 3, 16, 369, ≥ 17787 | 1 |
 | node-birth | 1, 2, 3, 6, 10, 18, 51, 226, 2185, ≥ 6398 | 16 |
 | edge-birth | 1, 3, 12, 73, 776, ≥ 9600 | 8 |
-| edge-below | 1, 3, 12, 83, 1465, ≥ 8908 | 2 |
+| edge-before | 1, 3, 12, 83, 1465, ≥ 8908 | 2 |
 | depth | 1, 2, 5, 12, 29, 70, 169, 408 (Pell) | 4 |
 | node, edge-birth | 1, 2, 5, 11, 23, 47, 95, 191, 383 = 3·2^(k−2) − 1 | 24 |
 | node-birth, edge-birth | 1, 2, 3, 6, 10, 17, 28, 46, 75, 122, 198, 321, 520 | 32 |
-| node, edge-below | 1, 2, 5, 11, 24, 97, 957, ≥ 9673 | 2 |
+| node, edge-before | 1, 2, 5, 11, 24, 97, 957, ≥ 9673 | 2 |
 | node, column | 1, 2, 5, 11, 24, 89, 524, ≥ 6122 | 4 |
 | edge, column | 1, 3, 16, 219, ≥ 2304 | 1 |
-| edge-below, column | 1, 3, 12, 83, 1323, ≥ 5283 | 2 |
+| edge-before, column | 1, 3, 12, 83, 1323, ≥ 5283 | 2 |
 | node-birth, depth | 1, 2, 3, 6, 10, 18, 31, 60, 118, 234, 466, 930, 1858 | 16 |
-| edge-below, depth | 1, 2, 5, 11, 24, 53, 119, 274, 644, 1533, 3675 | 12 |
+| edge-before, depth | 1, 2, 5, 11, 24, 53, 119, 274, 644, 1533, 3675 | 12 |
 
 - A repeated edge repeats a node, so adding "edge" to "node" changes nothing (by hand).
 - node-birth with edge-birth looks like the Fibonacci numbers plus a slower term: each size is

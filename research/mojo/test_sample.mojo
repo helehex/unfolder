@@ -92,7 +92,7 @@ def every_walk(mut choices: List[Int], steps: Int) raises -> Int:
 
 
 def every_move(mut choices: List[Int], levels: Int, mut moves: Dict[String, Bool]) raises:
-    """The moves of every walk that begins with these, on the graphs below
+    """The moves of every walk that begins with these, on the graphs before
     G_levels: each as the labels of its two ends."""
     var w = Walker()
     for i in choices:

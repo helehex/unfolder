@@ -327,7 +327,7 @@ Exactly 2^(k−1) nodes of G_k have a path to them, each of one length only; the
 So neither rule alone removes the explosive growth, and the two together appear to (conjectured for
 all k). Other choices of root give other sizes and longer paths.
 
-The memory of a walk is here about the graphs below the one it is on: it may spend each earlier
+The memory of a walk is here about the graphs before the one it is on: it may spend each earlier
 node once.
 
 | | G1 | G2 | G3 | G4 | G5 | G6 |

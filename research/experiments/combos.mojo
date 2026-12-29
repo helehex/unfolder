@@ -10,7 +10,7 @@ whose search hit its budget, so a lower bound.
 """
 
 from unfolding.repeats import (
-    Adj, Rule, Runs, Trail, NodeBirth, EdgeBirth, EdgeBelow, Column, Depth, advance, BUDGET,
+    Adj, Rule, Runs, Trail, NodeBirth, EdgeBirth, EdgeBefore, Column, Depth, advance, BUDGET,
 )
 
 comptime ATOMS = 7
@@ -27,13 +27,13 @@ struct Combo(Rule):
     var edge: Trail
     var node_birth: NodeBirth
     var edge_birth: EdgeBirth
-    var edge_below: EdgeBelow
+    var edge_before: EdgeBefore
     var column: Column
     var depth: Depth
 
     def __init__(
         out self, mask: Int, var edge: Trail = Trail(), var node_birth: NodeBirth = NodeBirth(),
-        var edge_birth: EdgeBirth = EdgeBirth(), var edge_below: EdgeBelow = EdgeBelow(),
+        var edge_birth: EdgeBirth = EdgeBirth(), var edge_before: EdgeBefore = EdgeBefore(),
         var column: Column = Column(), var depth: Depth = Depth(),
     ):
         self.mask = mask
@@ -41,7 +41,7 @@ struct Combo(Rule):
         self.edge = edge^
         self.node_birth = node_birth^
         self.edge_birth = edge_birth^
-        self.edge_below = edge_below^
+        self.edge_before = edge_before^
         self.column = column^
         self.depth = depth^
 
@@ -62,7 +62,7 @@ struct Combo(Rule):
                 elif entered == 3:
                     ok = self.edge_birth.enter(g, walk, w)
                 elif entered == 4:
-                    ok = self.edge_below.enter(g, walk, w)
+                    ok = self.edge_before.enter(g, walk, w)
                 elif entered == 5:
                     ok = self.column.enter(g, walk, w)
                 else:
@@ -84,7 +84,7 @@ struct Combo(Rule):
         if entered > 3 and self.has(3):
             self.edge_birth.leave()
         if entered > 4 and self.has(4):
-            self.edge_below.leave()
+            self.edge_before.leave()
         if entered > 5 and self.has(5):
             self.column.leave()
         if entered > 6 and self.has(6):
@@ -99,13 +99,13 @@ struct Combo(Rule):
             self.edge.over(g, h, vertex, depth),
             self.node_birth.over(g, h, vertex, depth),
             self.edge_birth.over(g, h, vertex, depth),
-            self.edge_below.over(g, h, vertex, depth),
+            self.edge_before.over(g, h, vertex, depth),
             self.column.over(g, h, vertex, depth),
             self.depth.over(g, h, vertex, depth),
         )
 
     def name(self) -> String:
-        var names: List[String] = ["node", "edge", "node-birth", "edge-birth", "edge-below", "column", "depth"]
+        var names: List[String] = ["node", "edge", "node-birth", "edge-birth", "edge-before", "column", "depth"]
         var out = String("")
         for atom in range(ATOMS):
             if self.has(atom):
