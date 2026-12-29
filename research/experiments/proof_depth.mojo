@@ -1,5 +1,5 @@
 """How deep the causal pasts of random walks can be traced
-(docs/rule/causal.md, "Proofs of a walk"): one walk, timed stage by stage.
+(docs/rule/proofs.md): one walk, timed stage by stage.
 
     mojo build -I mojo experiments/proof_depth.mojo -o build/proof_depth
     timeout 20 build/proof_depth <moves> <seed>
@@ -32,6 +32,8 @@ def main() raises:
     print("one", ms(), "graphs", len(p.walker.levels), "events", len(past), flush=True)
     var must = p.necessary(past)
     print("necessary", ms(), "in every past", len(must), flush=True)
-    var complete = True
-    var pasts = p.all(complete, 20_000)
-    print("all", ms(), "pasts", len(pasts), "complete", Int(complete), flush=True)
+    var pasts = p.pasts()
+    print(
+        "all", ms(), "pasts", pasts.count(), "nodes", len(pasts.families.nodes(pasts.root)),
+        "open", len(pasts.may()), "atoms", len(p.level), flush=True,
+    )

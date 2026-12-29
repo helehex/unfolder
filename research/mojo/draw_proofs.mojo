@@ -1,5 +1,5 @@
 """One walk with two causal pasts, drawn as the two proofs laid over each other
-(docs/rule/causal.md, "Proofs of a walk").
+(docs/rule/proofs.md).
 
     mojo run -I mojo mojo/draw_proofs.mojo
 """

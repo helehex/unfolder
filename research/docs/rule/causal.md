@@ -205,60 +205,9 @@ A single step can have two smallest sets, because it may be reached in two ways:
 
 ### Proofs of a walk
 
-Max: each edge crossed in the current graph adds a rule that walks can use to build the next.
-Those rules are the clauses of a [Horn program](https://en.wikipedia.org/wiki/Horn_clause)
-(Datalog without negation), with events for atoms:
-
-```
-edge (u,d)-(w,d+1) of G_(k+1)  <-  the jump into G_(k+1), the edge uw of G_k (unless u = w),
-                                   and for ONE path of length d to u in G_k:
-                                   its steps in G_(k+1) and the edges of G_k it crosses
-jump into G_(k+2)              <-  the jump into G_(k+1), and ONE step into its root
-```
-
-A clause is an "and", the choice of clause an "or". A causal past of a walk is a smallest set
-that holds its moves and, for each of its events, some clause: a proof of the walk. In the
-words of databases it is a minimal witness, and all of them together are the walk's
-[why-provenance](https://dl.acm.org/doi/10.1145/1265530.1265535) (Green, Karvounarakis,
-Tannen). [`proofs.mojo`](../../mojo/unfolding/proofs.mojo) makes clauses only for the events
-asked about, looking up paths with the [lazy walker](../../mojo/unfolding/lazy.mojo), so no
-graph is built whole. [`prove.mojo`](../../mojo/prove.mojo) prints the proof of a random walk.
-
-| Question | How it is answered | Cost |
-| --- | --- | --- |
-| one past | a first proof of each event, then leave out whatever can be left out | one path search per event, then one pass of checks per event |
-| which events are in **every** past (must) | x is, exactly when some move cannot be derived without x (Lean: `avoidable_iff`) | one derivation per event of one past |
-| **all** pasts, so which are in some (may) | choose a clause for each event without one, starting from the must events | grows as the product of the independent choices |
-| minimal enablings | the same, with `lifts` off | the same |
-
-So knowing where a walk can go is finding one proof, which is what Max expected. Knowing all
-its causes is finding every proof, and that is a different size of question: a 20-move walk
-has 595 causal pasts, sharing 54 events (`prove.mojo 20 4 all`). The must
-events need no list of pasts. When one past holds nothing but must events, it is the only one.
-
-The same walks and pasts come out as from the library that builds every graph, for every walk
-to `G5`, and the same numbers of walks with two pasts to `G6`
-([`test_proofs.mojo`](../../mojo/test_proofs.mojo)).
-
-![One walk of 9 moves with two causal pasts](../../figures/causal/proofs.svg)
-
-The figure is the shortest kind of walk with two. Everything is shared but the way to make one
-node of `G5`, which the edge walked by move 9 steps from: one event in the one past, five in
-the other.
-
-**How deep.** 30 random walks at each length, every open move equally likely, each given 10
-seconds ([`proof_depth.mojo`](../../experiments/proof_depth.mojo), one machine, 2026-12-29):
-
-| Moves | Median graphs | Median events in one past | Walked | One past | Must events | Also tried all pasts (20 000 choices): finished |
-| --- | --- | --- | --- | --- | --- | --- |
-| 20 | 10 | 28 | 30 | 30 | 30 | 28 |
-| 30 | 14 | 50 | 30 | 30 | 28 | 24 |
-| 40 | 17 | 76 | 30 | 30 | 22 | 18 |
-| 60 | 25 | 125 | 23 | 21 | 15 | 11 |
-
-The medians are over the walks that reached that stage. The walks that stop do so in an
-exhaustive search for a path of an exact length, in the walker itself and in the proofs
-alike: the same question, and the thing to improve next.
+Read each edge crossed as a rule for building the next graph, and a causal past is a proof
+of the walk in a Horn program: [proofs](proofs.md). It finds one past, the events in every
+past and all of them, far beyond the graphs that can be built whole.
 
 **Open:** the two directions of an edge as independent causes. A walk going back along an edge
 of G is here allowed by the edge alone; giving each direction its own cause is another causal

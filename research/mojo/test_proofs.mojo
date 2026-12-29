@@ -5,13 +5,14 @@ with two to G6 (check_pasts.mojo, check_birth_lines.mojo).
     mojo run -I mojo mojo/test_proofs.mojo
 """
 
-from std.random import seed
+from std.random import seed, random_ui64
 from std.testing import assert_equal, assert_true
 
 from unfolding.causal import Causal
 from unfolding.lazy import Walker
 from unfolding.proofs import Proofs, random_choices
 from unfolding.total import list_text
+from unfolding.zdd import Families, EMPTY, NONE
 
 
 def every_walk(top: Int, limit: Int) raises -> List[List[Int]]:
@@ -161,9 +162,85 @@ def deep(moves: Int, number: Int) raises:
     print("a walk of", moves, "moves to G" + String(len(p.walker.levels)) + ": its past of", len(past), "events is minimal")
 
 
+def smallest(sets: List[Int]) -> List[Int]:
+    """The sets (as bit masks) holding no other, each once, by plain search."""
+    var out = List[Int]()
+    for a in sets:
+        var keep = a not in out
+        for b in sets:
+            keep = keep and (b == a or b & a != b)
+        if keep:
+            out.append(a)
+    sort(out)
+    return out^
+
+
+def listed(f: Families, root: Int) -> List[Int]:
+    var out = List[Int]()
+    for set in f.sets(root, 1_000_000):
+        var mask = 0
+        for v in set:
+            mask |= 1 << v
+        out.append(mask)
+    sort(out)
+    return out^
+
+
+def families(rounds: Int) raises:
+    """Checks unfolding/zdd.mojo against plain lists of sets: `either`, `both` and
+    `count` on random families over six variables."""
+    seed(1)
+    var f = Families()
+    var roots: List[Int] = [NONE, EMPTY]
+    var plain: List[List[Int]] = [List[Int](), [0]]
+    for v in range(6):
+        roots.append(f.single(v))
+        plain.append([1 << v])
+    for _ in range(rounds):
+        var i = Int(random_ui64(0, UInt64(len(roots) - 1)))
+        var j = Int(random_ui64(0, UInt64(len(roots) - 1)))
+        var conjoin = random_ui64(0, 1) == 1
+        var sets = List[Int]()
+        if conjoin:
+            for a in plain[i]:
+                for b in plain[j]:
+                    sets.append(a | b)
+        else:
+            sets = plain[i].copy() + plain[j].copy()
+        var expected = smallest(sets)
+        var got = f.both(roots[i], roots[j]) if conjoin else f.either(roots[i], roots[j])
+        assert_equal(listed(f, got), expected)
+        assert_equal(f.count(got), len(expected))
+        roots.append(got)
+        plain.append(expected^)
+    print("families of sets:", rounds, "operations agree with plain lists")
+
+
+def counted(moves: Int, number: Int, expected: Int) raises:
+    """A walk with many pasts: the count, and each listed past is one."""
+    seed(number)
+    var p = Proofs(Walker(), random_choices(moves))
+    var complete = True
+    var sets = p.all(complete, 1000)
+    assert_true(complete)
+    assert_equal(len(sets), expected)
+    for past in sets:
+        _ = p.proof(past)
+        for x in past:
+            if x not in p.moves:
+                var kept = p._closure(past, x)
+                var whole = True
+                for m in p.moves:
+                    whole = whole and m in kept
+                assert_true(not whole)
+    print("a walk of", moves, "moves:", expected, "causal pasts, each minimal")
+
+
 def main() raises:
+    families(3000)
     against_library()
     two_pasts(True, 9, 16)
     two_pasts(False, 10, 0)
     deep(30, 4)
     deep(80, 1)
+    counted(20, 4, 595)

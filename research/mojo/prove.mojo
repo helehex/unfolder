@@ -1,10 +1,10 @@
-"""The causal proof of a random walk (docs/rule/causal.md, "Proofs of a walk"):
+"""The causal proof of a random walk (docs/rule/proofs.md):
 every open move equally likely, then one causal past, each event with the clause
 that allows it, and which events every past needs.
 
     mojo run -I mojo mojo/prove.mojo [moves seed [all]]
 
-With `all`, every causal past is listed too; there can be very many.
+With `all`, every causal past is counted too, and a few are listed.
 """
 
 from std.random import seed
@@ -12,6 +12,8 @@ from std.sys import argv
 
 from unfolding.lazy import Walker
 from unfolding.proofs import Proofs, random_choices
+
+comptime SHOWN = 10
 
 
 def main() raises:
@@ -46,12 +48,15 @@ def main() raises:
         print(line)
 
     if len(args) > 3 and args[3] == "all":
-        var complete = True
-        var sets = p.all(complete, 1_000_000)
-        print(len(sets), "causal pasts" if complete else "causal pasts found before giving up")
-        for set in sets:
-            var line = String(len(set), "events, beyond those in every past:")
-            for x in set:
-                if x not in must:
-                    line += " " + p.name(x)
+        var pasts = p.pasts()
+        print(
+            pasts.count(), "causal pasts, stored in",
+            len(pasts.families.nodes(pasts.root)), "diagram nodes;",
+            len(pasts.may()), "events are in some and not all. The first few, by",
+            "what they add to the events in every past:",
+        )
+        for extra in pasts.families.sets(pasts.root, SHOWN):
+            var line = String(len(extra), " events:")
+            for v in extra:
+                line += " " + p.name(v & 0xFFFFFFFF)
             print(line)

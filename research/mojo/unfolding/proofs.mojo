@@ -1,5 +1,5 @@
 """Causal pasts of a walk as proofs in a Horn program, with no graph built whole
-(docs/rule/causal.md, "Proofs of a walk").
+(docs/rule/proofs.md).
 
 An atom is an event: an edge of a graph of the walk's history, or a jump into
 one. A clause reads "this event can happen if all of these have":
@@ -22,6 +22,7 @@ from std.random import random_ui64
 
 from unfolding.lazy import Walker, _Level
 from unfolding.total import list_text
+from unfolding.zdd import Families, EMPTY, NONE
 
 
 def random_choices(moves: Int) raises -> List[Int]:
@@ -34,6 +35,34 @@ def random_choices(moves: Int) raises -> List[Int]:
         w.take(open, i)
         out.append(i)
     return out^
+
+
+struct Pasts(Movable):
+    """All the causal pasts of a walk: what each holds, and the family of what
+    else one holds."""
+
+    var must: List[Int]
+    var families: Families
+    var root: Int
+
+    def __init__(out self, var families: Families):
+        self.must = List[Int]()
+        self.families = families^
+        self.root = EMPTY
+
+    def count(self) raises -> Int:
+        return self.families.count(self.root)
+
+    def may(self) raises -> List[Int]:
+        """The atoms in some past and not in all."""
+        var seen = Dict[Int, Bool]()
+        var out = List[Int]()
+        for n in self.families.nodes(self.root):
+            var x = self.families.var_[n] & 0xFFFFFFFF
+            if x not in seen:
+                seen[x] = True
+                out.append(x)
+        return out^
 
 
 struct Proofs(Movable):
@@ -344,71 +373,64 @@ struct Proofs(Movable):
                 out.append(x)
         return out^
 
-    def all(mut self, mut complete: Bool, limit: Int = 100_000) raises -> List[List[Int]]:
-        """Every causal past. What all of them hold is found first; then a clause
-        is chosen for each atom not yet supported. Gives up after `limit`
-        choices, leaving `complete` False."""
-        complete = True
-        var past = self.one()
-        var must = self.necessary(past)
-        var found = List[List[Int]]()
-        if len(must) == len(past):
-            found.append(past^)  # a past holding all of it can hold nothing else
-            return found^
+    def pasts(mut self, limit: Int = 4_000_000) raises -> Pasts:
+        """Every causal past at once, as a provenance circuit compiled into a
+        family of sets. What all pasts hold is found first; only what they
+        choose between is stored. Raises past `limit` diagram nodes."""
+        var out = Pasts(Families(limit))
+        out.must = self.necessary(self.one())
+        var sure = Dict[Int, Bool]()
+        for x in out.must:
+            sure[x] = True
+        var made = Dict[Int, Int]()
+        # every atom in all pasts needs a clause: and over them all
+        for x in self._in_time(out.must):
+            out.root = out.families.both(out.root, self._clauses(x, sure, made, out.families))
+        return out^
 
-        var seen = Dict[String, Bool]()
-        var open = List[List[Int]]()
-        var done = List[Dict[Int, Bool]]()  # atoms already supported stay so
-        open.append(must^)
-        done.append(Dict[Int, Bool]())
-        var made = 0
-        while open:
-            var set = open.pop()
-            var held = done.pop()
-            var has = Dict[Int, Bool]()
-            for x in set:
-                has[x] = True
-            if _covers(has, found):
-                continue
-            # the latest atom with no clause inside the set
-            var choose = -1
-            var order = self._in_time(set)
-            order.reverse()
-            for x in order:
-                if self.level[x] == 0 or x in held:
-                    continue
-                if not self.supported(x, has):
-                    choose = x
-                    break
-                held[x] = True
-            if choose < 0:
-                _keep_smallest(found, self._in_time(set))
-                continue
-            # only what a clause adds matters, and of that only the smallest
-            var added = List[List[Int]]()
-            for way in self.ways(choose):
-                var new = List[Int]()
-                for y in way:
-                    if y not in has:
-                        new.append(y)
-                _keep_smallest(added, new^)
-            for new in added:
-                var more = set.copy()
-                for y in new:
-                    more.append(y)
-                var sorted_ = more.copy()
-                sort(sorted_)
-                var key = list_text(sorted_)
-                if key in seen:
-                    continue
-                seen[key] = True
-                open.append(more^)
-                done.append(held.copy())
-                made += 1
-            if made > limit:
-                complete = False
-                break
-        return found^
+    def _variable(self, x: Int) -> Int:
+        """Effects nearer the top of the diagram: on walks tried, the smaller of
+        the two orders in time."""
+        return ((0xFFFFFF - self.time(x)) << 32) + x
+
+    def _clauses(
+        mut self, x: Int, sure: Dict[Int, Bool], mut made: Dict[Int, Int],
+        mut families: Families,
+    ) raises -> Int:
+        """The smallest sets of atoms, beyond those sure, that give x one of its
+        clauses, all that they need included."""
+        var bodies = List[List[Int]]()
+        for way in self.ways(x):
+            var rest = List[Int]()
+            for y in way:
+                if y not in sure:
+                    rest.append(y)
+            if not rest:
+                return EMPTY  # a clause that costs nothing absorbs the others
+            bodies.append(rest^)
+        var any = NONE
+        for body in bodies:
+            var all_ = EMPTY
+            for y in self._in_time(body):
+                if y not in made:
+                    var needs = self._clauses(y, sure, made, families)
+                    made[y] = families.both(families.single(self._variable(y)), needs)
+                all_ = families.both(all_, made[y])
+            any = families.either(any, all_)
+        return any
+
+    def all(mut self, mut complete: Bool, limit: Int = 100_000) raises -> List[List[Int]]:
+        """Every causal past, listed: at most `limit` of them, else `complete`
+        is left False."""
+        var family = self.pasts()
+        complete = family.count() <= limit
+        var out = List[List[Int]]()
+        for extra in family.families.sets(family.root, limit):
+            var past = family.must.copy()
+            for v in extra:
+                past.append(v & 0xFFFFFFFF)
+            out.append(self._in_time(past))
+        return out^
 
     def proof(mut self, past: List[Int]) raises -> List[List[Int]]:
         """For each atom of a causal past, in its order, one clause inside it."""
@@ -423,37 +445,3 @@ struct Proofs(Movable):
                 raise Error(self.name(x) + " is not supported")
             out.append(way[0].copy())
         return out^
-
-
-def _covers(set: Dict[Int, Bool], sets: List[List[Int]]) -> Bool:
-    """Whether the set holds one of `sets`."""
-    for s in sets:
-        var inside = True
-        for x in s:
-            if x not in set:
-                inside = False
-                break
-        if inside:
-            return True
-    return False
-
-
-def _keep_smallest(mut sets: List[List[Int]], var new: List[Int]) raises:
-    """Adds `new`, unless it holds a set already there; drops those holding it."""
-    var has = Dict[Int, Bool]()
-    for x in new:
-        has[x] = True
-    if _covers(has, sets):
-        return
-    var out = List[List[Int]]()
-    for old in sets:
-        var holds = Dict[Int, Bool]()
-        for x in old:
-            holds[x] = True
-        var bigger = True
-        for x in new:
-            bigger = bigger and x in holds
-        if not bigger:
-            out.append(old.copy())
-    out.append(new^)
-    sets = out^

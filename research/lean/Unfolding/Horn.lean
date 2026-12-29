@@ -1,5 +1,5 @@
 /-!
-Causal pasts as proofs in a Horn program (`docs/rule/causal.md`, "Proofs of a walk").
+Causal pasts as proofs in a Horn program (`docs/rule/proofs.md`).
 
 A clause `rule a body` reads: the event a can happen if every event of `body` has.
 `time` puts every cause before what needs it. A set is supported if each of its events
