@@ -5,6 +5,7 @@ from unfolding.graph import Graph, unfold
 from unfolding.timed import (
     unfold_by, Timed, STEPS, FRACTION, ENDS, LEFT, BOTH, CYCLE, RULES,
 )
+from unfolding.timed_total import History, start, every_root, Union
 
 
 def check(name: String, ok: Bool) raises:
@@ -85,7 +86,46 @@ def same(rule: Int, g: Graph, r: Int, u: Timed, period: Int) raises:
     check("edge count", found == len(edges))
 
 
+def longest_from(g: Graph, v: Int, mut used: List[Bool]) -> Int:
+    """The longest path from v."""
+    used[v] = True
+    var best = 0
+    for w in g.adj[v]:
+        if not used[w]:
+            best = max(best, 1 + longest_from(g, w, used))
+    used[v] = False
+    return best
+
+
+def every_history() raises:
+    """Unit time, every choice of roots to G5 (docs, "Every history")."""
+    var level: List[History] = [start()]
+    var union_sizes: List[Int] = [2, 6, 40, 2556]
+    var union_edges: List[Int] = [1, 8, 126, 24576]
+    var histories: List[Int] = [1, 2, 8, 108]
+    var index = Dict[String, Int]()
+    for k in range(4):
+        var next = every_root(FRACTION, level)
+        check("histories", len(next) == histories[k])
+        var merged = Union(next, index)
+        check(String("union nodes, G", k + 2), merged.size() == union_sizes[k])
+        check(String("union edges, G", k + 2), len(merged.tail) == union_edges[k])
+        # The longest path at least triples, less one, from the root used.
+        var at = 0
+        for h in level:
+            for r in range(h.graph.size()):
+                var used = List[Bool](length=h.graph.size(), fill=False)
+                var before = longest_from(h.graph, r, used)
+                if k < 3:
+                    var after = List[Bool](length=next[at].graph.size(), fill=False)
+                    check("fan", longest_from(next[at].graph, 0, after) >= 3 * before - 1)
+                at += 1
+        index = merged.index.copy()
+        level = next^
+
+
 def main() raises:
+    every_history()
     # Each rule along 0^w, the root being the start of the longest lasso.
     var sizes: List[List[Int]] = [
         [2, 5, 12, 59],  # STEPS

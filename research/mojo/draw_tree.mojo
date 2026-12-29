@@ -29,7 +29,7 @@ def pick_out(mut f: Figure, q: Causal, taken: List[Int], mut tint: List[String])
     a step, through the total graph's own boxes. `tint`: orange for the walk,
     blue for the rest of what it needs (its causal past: the minimal enabling,
     one only to G4), grey for all else."""
-    var sets = q.enabling(taken, q.makings())
+    var sets = q.grounded(q.enabling(taken, q.makings()))
     if len(sets) != 1:
         raise Error("this walk has more than one causal past")
     tint = List[String](length=len(f.items), fill=INK)
