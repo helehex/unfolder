@@ -343,34 +343,92 @@ node once.
 Always-origin history, checked by computer; G6 is where the search stopped. The longest walks on
 G1 to G4 are 2^k - 1, and meet the bound 2 B_k + 1 on G1 to G3.
 
-## 8. Once per pattern (noted, not explored)
+## 8. Once per pattern
 
 Max's idea, 2026-12-29: **"the same walk can never contain the same pattern twice"**, a
-"pattern matching trimming of the unconstrained lattice". Start with [0]. [0][0] is allowed,
-"since the identity function hasn't been used yet", and its next graph has nodes [0,1] and
-[0,2]. There [0,1][0,1] is the identity again, so it is not allowed; [0,1][0,2][0,1] is, since
-an involution is unused. The merge of the allowed walks is the new graph.
+"pattern matching trimming of the unconstrained lattice". A walk carries its memory over every
+graph it walks, and patterns are read on the walk itself, not on its causal past: take each
+node's parent (drop the last label) and look at where that sequence returns to a node. So
+[012][023][014] reads as [01][02][01], the pattern xyx.
 
-Our reading, not confirmed: the pattern of a lasso is its word up to renaming, the
-[p-match class](https://doi.org/10.1007/978-1-4939-2864-4_282) of pattern matching. A
-lasso's pattern is then just (tail length, loop length). Each walk keeps the patterns it has
-spent, takes one lasso with an unspent pattern on each graph and jumps.
+A **return** is two visits to one node in the walk's stretch on one graph. Max asked for two
+things a walk may not do twice, the pattern or the loop length, over the whole walk or over any
+piece of it. Our reading of the two scopes:
 
-Max is considering both answers to whether abb, as in [0,1][0,2][0,2], is allowed:
+| Rule | On each graph the walk | May not use twice |
+| --- | --- | --- |
+| shapes, whole | ends on its first return, as now | the lasso's (tail, loop), its [p-match class](https://doi.org/10.1007/978-1-4939-2864-4_282) |
+| lengths, whole | ends on its first return | the loop length |
+| lengths, pieces | goes on past returns | the distance between any two equal nodes |
+| shapes, pieces | goes on past returns | the pattern of any piece from a node back to it |
 
-| Reading | abb after aa | G3 from a = [0,1] | What a walk spends (by hand) |
-| --- | --- | --- | --- |
-| whole pattern | allowed, a new pattern | a, ab, aba, abb: 4 nodes, 3 edges | each (tail, loop) once |
-| patterns inside too | barred, bb is aa again | a, ab, aba: a path of 3 nodes | each loop length once |
+Shapes of *every* piece would forbid everything at the second move (aba holds ab and ba, both
+xy), so only pieces with a return count. In all four a walk may jump at any time.
 
-In both, G2 is one edge. The last entry of the table holds because every lasso with loop
-length l ends in the pure cycle of length l. A first run of the whole-pattern reading gave
-G4 with 8 nodes and 8 edges, and four different G5 of 25 to 27 nodes; the script was not kept,
-so treat these numbers as unchecked.
+This reading puts Max's seven example walks where Max put them: the first five as satisfied or
+not under all four, the "depends" one satisfied only under shapes, whole, and the undecided one
+under none ([`once_check.mojo`](../../experiments/once_check.mojo)).
+
+### 8.1 The walks to 10 moves
+
+All walks of the total unfolding, by number of moves (checked by computer; two separate
+programs agree to 9 moves, and the standard column matches the earlier count at 12).
+
+| Moves | standard | shapes, whole | lengths, whole | lengths, pieces | shapes, pieces |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 4 | 4 | 4 | 4 | 4 |
+| 4 | 11 | 10 | 10 | 11 | 11 |
+| 5 | 32 | 28 | 27 | 35 | 35 |
+| 6 | 103 | 88 | 82 | 136 | 138 |
+| 7 | 359 | 302 | 273 | 640 | 658 |
+| 8 | 1389 | 1157 | 1025 | 3672 | 3781 |
+| 9 | 6098 | 5090 | 4461 | 25634 | 26314 |
+| 10 | 30240 | 25417 | 22231 | 213625 | 219287 |
+| most returns in one walk | 5 | 3 | 2 | 4 | 5 |
+
+A return here is a step onto a node the stretch has visited.
+
+### 8.2 The graphs before anything is spent
+
+A walk that jumps before it moves has spent nothing. Along that history the two whole-walk
+rules give the standard graphs (1, 2, 5, 12, 59, 1189), and the piece rules give much larger
+ones, since walks go on past their returns.
+
+| Nodes / edges | G2 | G3 | G4 | G5 |
+| --- | --- | --- | --- | --- |
+| whole (the standard rule) | 2 / 1 | 5 / 4 | 12 / 13 | 59 / 79 |
+| lengths, pieces | 2 / 1 | 6 / 7 | 59 / 151 | over 1204 nodes |
+| shapes, pieces | 2 / 1 | 7 / 8 | 130 / 317 | over 1420 nodes |
+
+![G3 and G4 before any repeat is spent](../../figures/once/unspent.svg)
+
+### 8.3 Does a walk run out?
+
+A walk can always jump, so it never stops. It can run out of returns. Take the walk that makes
+a return on every graph and jumps at once.
+
+**Under lengths (either scope) and shapes by pieces it makes two, and never a third** (proved
+by hand). Its first is the stay on G1 (loop 1), its second goes there and back on the single
+edge of G2 (loop 2), and it now stands on G3, a path of three nodes. A first return on a tree
+has loop 1 or 2, both spent. With no return open, U(G, y) is the paths of the tree from y,
+which is the tree again. So the graph is the same path for ever.
+
+**Under shapes, whole it goes on as far as computed:** there the tail counts too, and there is
+always an unused (tail, loop). G2 to G5 have 2, 4, 8 and 25 to 27 nodes, G6 135 to 252 (the
+first 400 walks followed). That it never stops is a conjecture.
+
+![The walk that repeats on every graph](../../figures/once/repeating.svg)
+
+A walk that waits does better: it jumps without returning until the graph has longer cycles,
+and spends them later. The table of 8.1 shows four returns in ten moves under lengths by
+pieces. Whether such a walk can keep finding new loop lengths for ever is open. It needs a
+graph with a cycle of each new length before it spends 1 and 2 on a tree. All G_k are
+two-coloured by time, so the only loop lengths are 1, 2 and the even numbers from 4.
 
 ## Open
 
-- Once per pattern (section 8): settle the reading, then recompute. Does it grow explosively?
+- Once per pattern (section 8): is the reading of "whole walk" Max's? Can a waiting walk make
+  returns for ever? How fast do the piece rules grow?
 - Both rules: prove the formulas, and bound the other histories.
 - The edge-birth rule (section 7): a lower bound on the growth. Is it doubly exponential with base φ? Are the
   longest walks 2^k - 1 for longer? Which other histories behave like this?

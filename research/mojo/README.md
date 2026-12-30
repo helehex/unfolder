@@ -9,6 +9,10 @@ Tested with Mojo 1.3.0.
 | `unfolding/repeats.mojo` | U(G, r) by plain search, generic over the stopping rule: repeats of nodes, edges, birth nodes, columns or depths, and `Both` or `Either` of two |
 | `unfolding/windows.mojo` | the longest walk with no repeated run of m vertices, as a flow and exchanges ([`../docs/other-rules/memory-ladder.md`](../docs/other-rules/memory-ladder.md)) |
 | `test_windows.mojo` | it against plain search |
+| `unfolding/once.mojo` | walks that may not repeat a pattern or a loop length twice: graphs, all walks of n moves ([`../docs/other-rules/repeat-rules.md`](../docs/other-rules/repeat-rules.md), section 8) |
+| `draw_once.mojo` | the figures of that section |
+| `../experiments/once_rules.mojo` | its counts and sizes |
+| `../experiments/once_check.mojo` | a second, plain implementation of those rules, and Max's example walks |
 | `../experiments/window_flow.mojo` | checks of that note on many graphs, and its sizes |
 | `unfolding/history.mojo` | the graphs of a history, with words, labels, birth arrows, copy and alive flags |
 | `unfolding/symmetry.mojo` | exact automorphism group orders, generators, vertex orbits, isomorphism |

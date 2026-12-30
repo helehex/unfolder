@@ -163,6 +163,7 @@ flowchart LR
 | Total unfolding with arrows kept: the labels are all lists with steps of 1 or 2 (Fibonacci many at each time); its walks are counted by the Motzkin numbers; their merges nest as the rules do | [`total-unfolding-rules.md`](other-rules/total-unfolding-rules.md) |
 | The merged total unfolding of the current rule is doubly exponential in the label length k: \|G_(k+1)\| <= T_k <= 2^(2^k+k-1) | [`total-unfolding-rules.md`](other-rules/total-unfolding-rules.md) |
 | A walk using each birth node once among its edges: at most 2B_k + 1 steps on G_k (B_k birth nodes on its edges), so log2\|G_k\| / 2^k → 0 along the always-origin history | [`repeat-rules.md`](other-rules/repeat-rules.md) |
+| Once per loop length, or once per shape of every returning piece: the walk that returns on every graph returns twice and never again, its graph a path of 3 nodes for ever | [`repeat-rules.md`](other-rules/repeat-rules.md) 8.3 |
 | One memory shared by all walks: Pell numbers along 0^w, \|G_(k+1)\| = 2\|G_k\| + \|G_(k-1)\| | [`repeat-rules.md`](other-rules/repeat-rules.md) |
 | Towers joining each graph to its unfolding, by copy or projection, are doubly exponential | Theorem D ([`repeat-rules.md`](other-rules/repeat-rules.md)) |
 | Other clocks: a fixed number m of readings gives \|G_k\| <= m^(k-1); i mod 2 gives the binomial trees; unit time reads the Farey sequence; the root gains one edge each time if the first step always reads the same | [`clocks.md`](other-rules/clocks.md) |
